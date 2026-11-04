@@ -1,0 +1,42 @@
+{
+  "name": "2026-11 cross-post pilot",
+  "status": "draft: captions not approved; slots are proposals. Built to run the live tests (report section 5) on one item of each kind before a full run.",
+  "timezone": "Asia/Kolkata",
+  "captions": "content/2026-11-pilot.md",
+  "items": [
+    {
+      "code": "C05", "kind": "carousel", "vertical": "repair", "lang": "ml",
+      "source": "output/awareness-carousels-studio/ml/red/05-repair-is-making",
+      "document_title": "Repair is making (2 slides)",
+      "slots": { "linkedin": "2026-11-10T09:30", "youtube": "2026-11-10T12:30", "x": "2026-11-10T10:30" },
+      "note": "Studio track (exploratory) Manglish carousel: a fluent speaker reviews the Manglish before release. Tests: LinkedIn PDF scheduling (#7), YouTube Posts tab 4:5 (#4), X thread + 4:5 uncropped (#11-13)."
+    },
+    {
+      "code": "M05", "kind": "motion", "vertical": "repair", "lang": "en",
+      "source": "nov 1st week/new motion posters/motion-posters-weave/05-repair-is-making",
+      "youtube_audio": "silent",
+      "slots": { "linkedin": "2026-11-12T09:30", "youtube": "2026-11-11T18:30", "x": "2026-11-11T10:30" },
+      "note": "Shorts audio A/B (user, 2026-11-04): M05 silent, M06 with a licensed Audio Library bed. Weave is an exploratory look."
+    },
+    {
+      "code": "M06", "kind": "motion", "vertical": "prototyping", "lang": "en",
+      "source": "nov 1st week/new motion posters/motion-posters-weave/06-version-one",
+      "youtube_audio": "silent",
+      "youtube_audio_plan": { "file": "<download an Audio Library track into output/social/music/ and set youtube_audio to {file, title, artist, licence}>" },
+      "slots": { "youtube": "2026-11-12T18:30", "x": "2026-11-12T19:30" }
+    },
+    {
+      "code": "L-why-kochi", "kind": "live", "vertical": "makerspaces", "lang": "ml",
+      "source": "output/live-action/why-kochi",
+      "qr": ["https://makerfaire.in/interestform", "https://t.me/makerfairekochi"],
+      "slots": { "linkedin": "2026-11-11T09:30", "youtube": "2026-11-13T18:30", "x": "2026-11-13T19:30" },
+      "note": "Kurian (organiser), Manglish speech. Tests: SRT on LinkedIn (#9), caption tracks + Malayalam language on Shorts (#5)."
+    },
+    {
+      "code": "V01", "kind": "image", "vertical": "volunteers", "lang": "en",
+      "source": "output/nov-week1/art/volunteer-call/post/01-pick-a-part.png",
+      "slots": { "linkedin": "2026-11-13T09:30", "youtube": "2026-11-14T12:30", "x": "2026-11-14T10:30" },
+      "note": "Re-check makerfaire.in/volunteer before release. Tests: URL in caption vs first comment (#8), X self-reply link (#16)."
+    }
+  ]
+}
