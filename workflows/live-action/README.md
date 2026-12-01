@@ -49,15 +49,18 @@ node src/breaks.mjs "<clip>" --whisper          # one proposed card per phrase, 
 | `subtitleFace` | Optional: `anton` (default), `plex` (IBM Plex Mono Medium) or `studio` (Studio Sans, drawn by the Poster Studio) |
 | `clips[].frame` | Optional: `{ width, height, x, y }` zooms and places that clip to frame the speaker: the video's box in px (object-fit cover) and its top-left offset, as Studio's resize/move writes them. It must cover the 1080×1920 frame. Carry a Studio framing edit back here, or the next build loses it. A single `footage` takes `footage.frame` |
 | `end.transition` | Optional: `"sweep"` hides the cut from the footage to the end card with the red sweep and whoosh used between clips |
+| `subtitleLanguage` | Optional: `spoken` (default) sets each card's `say`; `en` sets each card's `en` line instead, an English subtitle (the build stops if a card has none). The spoken words stay in the spec and in SUBTITLES.md's Spoken column (`src/subtitle-language.mjs`) |
 | `subtitleRows` | Optional: the two-row rule's row limit (default 2; 0 turns it off) |
 | `opener.text` | The headline, one row per `\n`, uppercase. Studio Sans sets A–Z, 0–9 and `. , ’ ?` |
 | `opener.seconds` | How long the opener holds before it has wiped away (default 3); `loop`: the letters' loop period (default 4) |
 | `clips[]` | `{ src, subtitles[] }` per clip, played back to back with a hard cut (sound faded 0.06 s each side of the cut). `src` is relative to the repo root; footage stays out of git (e.g. under the week's campaign folder). A single clip can also be written as `footage.src` + top-level `subtitles` |
-| `subtitles[]` | `{ start, end, say, means }`: times are **seconds into that clip**; `say` is what appears (uppercase; `/` forces a line break); `means` is the English meaning, for reviewers |
+| `subtitles[]` | `{ start, end, say, en, means }`: times are **seconds into that clip**; `say` is what the speaker says (uppercase; `/` forces a line break); `en` is the English subtitle, shown with `subtitleLanguage: "en"` (uppercase, `/` as in `say`); `means` is the English meaning, for reviewers |
 | `end` (poster) | `{ kind: "poster", from, label }`: the last 2.6 s of a General story (`from`), its topic label re-set to `label` |
 | `end` (cta) | `{ kind: "cta", ground: "paper", seconds: 6, label, qr: [{ url, caption }, …] }`: the end beat rendered on its own ground by `src/end-card.mjs` (Makey pops up and waves; the footer's lockup and labels as on the posters, `label` above `MAKER FAIRE KOCHI · COMING SOON`), with one or two QR codes where COMING SOON would be. Grounds: `paper red cyan yellow blue`, from `design-system/color-motion.md`; captions take the ground's letter colour, their titles its accent; on light grounds the white QR plates get an ink hairline edge. **Use paper** (the blue ground was tried and rejected) |
 
 The subtitles say **what the speaker says**: Manglish where they speak Malayalam, English where they speak English. Malayalam grammar with English maker words kept in English; "Maker Faire" and "Maker Faire Kochi" always English. Get the wording from the person who knows the footage. A card wraps automatically; use `/` where a name would split (`MAKER / FAIRE`) or a word would be left alone on the last line.
+
+**English subtitles** (`subtitleLanguage: "en"`, *Why Kochi?* since 2026-11-05): each card's `en` translates that card, so it keeps the card's timing and the moments stay on their words (the stressed word, such as CONNECTIVITY or THE BIGGEST MAKER FAIRE, stays on its card even where English would reorder the sentence). Read the cards in sequence: together they should make plain English sentences. The user approves the English wording, as with any copy; record it in `status`.
 
 ### 3. Build, review, render
 

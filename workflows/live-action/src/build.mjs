@@ -21,6 +21,7 @@ import { openStudioPage, REPO } from "./studio-page.mjs";
 import { renderEndCard } from "./end-card.mjs";
 import { envelope, characterBreak } from "./voice.mjs";
 import { wrap } from "./browser/wrap.mjs";
+import { onScreen } from "./subtitle-language.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HF = "hyperframes@0.8.229"; // pinned so a story re-renders identically; bump deliberately
@@ -74,6 +75,9 @@ const OUT = path.resolve(REPO, process.env.MFK_OUT || `output/live-action/${slug
 const fromRepo = (p) => path.resolve(REPO, p);
 // Clips: `clips: [{ src, subtitles }]`, played back to back; a single `footage` + `subtitles` is one clip.
 const clips = spec.clips ?? [{ src: spec.footage.src, subtitles: spec.subtitles, speaker: spec.footage.speaker, language: spec.footage.language, frame: spec.footage.frame }];
+// subtitleLanguage "en": the cards set each card's `en` line; the spoken words stay as `spoken` (SUBTITLES.md).
+let subLang;
+try { subLang = onScreen(spec, clips); } catch (e) { console.error(e.message); process.exit(2); }
 // A clip's optional `frame: { width, height, x, y }` zooms and places the footage to frame the speaker: the video's box
 // in px (object-fit cover) and its top-left offset, as Studio's resize/move writes them. It must cover the frame.
 for (const [i, c] of clips.entries()) if (c.frame) {
@@ -287,7 +291,7 @@ ${FACE.font ? `    @font-face { font-family: "${FACE.family}"; src: url("assets/
       line-height: ${FACE.lineHeight ?? 1}; letter-spacing: 0; }
   </style>
   <div id="root" data-composition-id="subs" data-width="${W}" data-height="${H}">
-${cards.map((c, i) => `    <!-- ${esc(c.means ?? "")} -->
+${cards.map((c, i) => `    <!-- ${esc(subLang === "en" ? `said: ${c.spoken}` : c.means ?? "")} -->
     <div id="sub-${c.id}" class="clip sub" data-start="${c.start}" data-duration="${r3(c.end - c.start)}" data-track-index="${i % 2}">
       ${faceName === "studio"
     ? `<div class="plate" id="plate-${c.id}"><img src="assets/subs/${c.id}.png" width="${sizes[c.id].w}" height="${sizes[c.id].h}" alt="${esc(flat(c.say))}" /></div>`
@@ -377,7 +381,7 @@ write("package.json", JSON.stringify({ name: slug, private: true, type: "module"
 write("hyperframes.json", JSON.stringify({ $schema: "https://hyperframes.heygen.com/schema/hyperframes.json", paths: { blocks: "compositions", components: "compositions/components", assets: "assets" }, media: { autoProxy: true }, authoringSkill: "hyperframes" }, null, 2) + "\n");
 write("meta.json", JSON.stringify({ id: slug, name: spec.title }, null, 2) + "\n");
 const ss = (t) => t.toFixed(2);
-write("SUBTITLES.md", `# ${spec.title}: subtitles\n\n${spec.status ?? ""}\n\n${clips.map((c) => `- Clip ${c.n}: \`${c.src}\`, reel ${ss(footageAt + c.at)}–${ss(footageAt + c.at + c.dur)} s`).join("\n")}\n\nClip time is seconds into that clip.\n\n| # | Clip | Reel time | Clip time | On screen | Means |\n|---|---|---|---|---|---|\n${cards.map((c, i) => `| ${i + 1} | ${c.clip} | ${ss(c.start + footageAt)}–${ss(c.end + footageAt)} | ${ss(c.src.start)}–${ss(c.src.end)} | ${c.say} | ${c.means ?? ""}${c.split ? ` (part ${c.split})` : ""} |`).join("\n")}\n`);
+write("SUBTITLES.md", `# ${spec.title}: subtitles\n\n${spec.status ?? ""}\n\n${clips.map((c) => `- Clip ${c.n}: \`${c.src}\`, reel ${ss(footageAt + c.at)}–${ss(footageAt + c.at + c.dur)} s`).join("\n")}\n\nClip time is seconds into that clip.\n\n| # | Clip | Reel time | Clip time | On screen${subLang === "en" ? " (English)" : ""} | ${subLang === "en" ? "Spoken" : "Means"} |\n|---|---|---|---|---|---|\n${cards.map((c, i) => `| ${i + 1} | ${c.clip} | ${ss(c.start + footageAt)}–${ss(c.end + footageAt)} | ${ss(c.src.start)}–${ss(c.src.end)} | ${c.say} | ${subLang === "en" ? c.spoken : c.means ?? ""}${c.split ? ` (part ${c.split})` : ""} |`).join("\n")}\n`);
 console.log(`project: ${path.relative(REPO, OUT)}  (${total} s: opener 0–${openerSec}, footage ${footageAt}–${endAt}, end ${endAt}–${total})`);
 
 // ── Check and render ─────────────────────────────────────────────────────────
