@@ -1,5 +1,6 @@
 // Drives Meta Business Suite (Instagram) in a dedicated Chrome profile over CDP. Never publishes immediately.
-// Usage: node meta.mjs launch | inspect [filter] | uploads [CODE ...] | run <CODE> [--feed|--story] [--dry-run] | batch [--dry-run]
+// Usage: node meta.mjs launch | inspect [filter] | uploads [CODE ...] [--stories] | run <CODE> [--story] [--dry-run] | batch [--stories] [--dry-run]
+// Feed posts only by default: Meta now gates story scheduling behind a paid feature (2026-11-04). --story/--stories opt in.
 // Environment:
 //   MFK_OUT          artwork folder (default output/awareness-carousels); run state lives in $MFK_OUT/scheduling/
 //   META_ASSET_ID, META_BUSINESS_ID   only needed if the open Meta page's URL doesn't carry them (they are account
@@ -283,26 +284,30 @@ async function run(page, code, kind, dry) {
 if (cmd === 'run') {
   const { browser, page } = await connect();
   page.on('dialog', (d) => d.accept());
-  const kinds = flag('--story') ? ['story'] : flag('--feed') ? ['feed'] : ['feed', 'story'];
+  // Feed only by default: Meta now gates story scheduling behind a paid feature (user, 2026-11-04). --story opts in.
+  const kinds = flag('--story') ? ['story'] : ['feed'];
   try {
     for (const kind of kinds) await run(page, args[0], kind, flag('--dry-run'));
   } finally { await browser.close(); }
 } else if (cmd === 'batch') {
-  // Every pending feed + story in calendar order; stops at the first failure.
+  // Every pending feed post in calendar order (plus its story with --stories); stops at the first failure.
   const { browser, page } = await connect();
   page.on('dialog', (d) => d.accept());
+  const kinds = flag('--stories') ? ['feed', 'story'] : ['feed'];
   try {
-    for (const p of readLedger().posts) for (const kind of ['feed', 'story']) await run(page, p.creative, kind, flag('--dry-run'));
+    for (const p of readLedger().posts) for (const kind of kinds) await run(page, p.creative, kind, flag('--dry-run'));
   } finally { await browser.close(); }
 } else if (cmd === 'uploads') {
   // Upload copies: Meta's uploader takes JPEGs reliably, so convert each creative's PNG slides (post + story) with ffmpeg.
-  // node meta.mjs uploads [CODE ...]   (default: every creative that still has work to do)
+  // node meta.mjs uploads [CODE ...] [--stories]   (default: every creative that still has work to do; posts only)
   const ledger = readLedger();
+  const stories = flag('--stories');
+  const codes = args.filter((a) => !a.startsWith('--'));
   const done = ['completed_by_user', 'published', 'scheduled'];
-  const pending = (p) => !done.includes(p.status) || !done.includes(p.story.status);
-  const jobs = ledger.posts.filter((p) => (args.length ? args.includes(p.creative) : pending(p)));
+  const pending = (p) => !done.includes(p.status) || (stories && !done.includes(p.story.status));
+  const jobs = ledger.posts.filter((p) => (codes.length ? codes.includes(p.creative) : pending(p)));
   for (const p of jobs) {
-    for (const [kind, files] of [['post', p.files], ['story', p.story.files]]) {
+    for (const [kind, files] of [['post', p.files], ...(stories ? [['story', p.story.files]] : [])]) {
       const dir = path.join(STATE, 'uploads', p.creative, kind);
       fs.mkdirSync(dir, { recursive: true });
       for (const f of files) {

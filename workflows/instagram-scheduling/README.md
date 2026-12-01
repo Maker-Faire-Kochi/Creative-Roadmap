@@ -1,6 +1,8 @@
 # Instagram scheduling
 
-Schedules the awareness carousels (feed) and their matching stories on **Meta Business Suite** for **@makerfairekochi**, from an approved plan. A Playwright script drives a dedicated Chrome window, attaches files directly (no macOS file picker) and confirms every booking in Meta's own Scheduled lists. Read `../README.md` and the repo-root `AGENTS.md` first.
+Schedules the awareness carousels (feed posts) on **Meta Business Suite** for **@makerfairekochi**, from an approved plan. A Playwright script drives a dedicated Chrome window, attaches files directly (no macOS file picker) and confirms every booking in Meta's own Scheduled lists. Read `../README.md` and the repo-root `AGENTS.md` first.
+
+**Stories are not scheduled** (user, 2026-11-04): Meta now puts story scheduling behind a paid feature, so `run`, `batch` and `uploads` handle feed posts only. The ledger still pairs each post with its story frames, ready for posting by hand; `--story` / `--stories` opt back in if the feature becomes available.
 
 **Trial reels** (reels shown to non-followers first) can only be made in the Instagram mobile app, so they go through a phone instead: `phone.py` drives the app on an Android phone over wireless debugging. See [Trial reels from a phone](#trial-reels-from-a-phone-wireless-debugging) at the end.
 
@@ -32,14 +34,14 @@ All commands read `MFK_OUT` (the artwork folder; see `../README.md`).
 1. **Plan** a run in `plans/<start-date>.json`: `start_date`, `days` (one string of creative codes per day, e.g. `"A1 B2 E3"`; letter = design A–E, number = topic), `default_times` (by posts per day, IST), `overrides` (exact `"YYYY-MM-DDTHH:MM"` per code), `weekly_counts`, `notes`. A creative (code) is used once per run. See `plans/2026-10-08.json`.
 2. **Build the ledger:** `python3 prepare.py --plan plans/<file>.json`. It inventories the PNGs (checking sizes), pairs each post with its story frames, takes captions from `$MFK_OUT/captions.md` and writes `$MFK_OUT/scheduling/{schedule.json,calendar.md,inventory.json}`. Re-running is safe: it validates and keeps existing state.
 3. **Get caption approval.** Show the user the calendar and each distinct caption (with keywords). Then `python3 prepare.py --plan ... --approve A4 C5 --basis "User: approved <what>, <date>"` (or `--approve all`). Status goes `pending_caption_approval → approved`.
-4. **Upload copies:** `node meta.mjs uploads` creates numbered JPEGs for every unfinished creative (post and story) under `scheduling/uploads/`.
+4. **Upload copies:** `node meta.mjs uploads` creates numbered JPEGs for every unfinished creative's post under `scheduling/uploads/` (`--stories` adds the story frames).
 5. **Dry-run the first job:** `node meta.mjs run <CODE> --dry-run` fills the composer (files, caption, date and time) and stops. Check the screenshot in `scheduling/shots/`.
-6. **Schedule:** `node meta.mjs run <CODE>` (feed, then story) or `node meta.mjs batch` for every approved job in calendar order. It stops at the first failure.
+6. **Schedule:** `node meta.mjs run <CODE>` (the feed post) or `node meta.mjs batch` for every approved post in calendar order. It stops at the first failure.
 7. **Verify** (see below) and report the table of date, time, creative.
 
 ## What a job does
 
-Feed: check the ledger and the account → look for an existing booking → upload the slides in order → type the caption exactly → set date and time (IST) → Schedule → confirm the post is in Meta's **Scheduled** list at that time → record the confirmation in the ledger. Story: same flow in the story composer, same slot, no caption; confirmed when Meta lists one row per frame.
+Feed: check the ledger and the account → look for an existing booking → upload the slides in order → type the caption exactly → set date and time (IST) → Schedule → confirm the post is in Meta's **Scheduled** list at that time → record the confirmation in the ledger. Story (only with `--story` / `--stories`): same flow in the story composer, same slot, no caption; confirmed when Meta lists one row per frame.
 
 If Meta's "Scheduling your post…" overlay is still up after **1 minute**, the script reloads the scheduled list. If the item is there it's recorded; if not it retries the whole job (up to 3 attempts). Page loads that fail on the network are retried 6 times, 20 seconds apart. Other errors stop the batch.
 
