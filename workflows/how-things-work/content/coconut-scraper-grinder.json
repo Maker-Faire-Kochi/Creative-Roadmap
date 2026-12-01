@@ -1,0 +1,445 @@
+{
+  "title": "How things work: coconut scraper + wet grinder",
+  "status": "EXPORTED by the user from Studio (2026-11-29); captions still machine-transcribed. DRAFT history (2026-11-27; the user liked the first render, then asked for the event end card, the HOW THINGS WORK opener and a grid variant), built while the user was away. NOT approved. (1) The spoken Malayalam was transcribed by machine (whisper large-v3 gives English or phonetic output for this clip, never clean Manglish); every card's `spoken` is a best guess and every `en` a translation of that guess. A fluent speaker must check both, and the user must approve the English wording. (2) Card 8 (\"one motor\") is the least certain: the speaker may say \"onno rando motor\" (one or two motors). (3) The machine's inside (one motor, V-belt, right-angle gearbox) is inferred from research, not documented: it is drawn and labelled as an illustration.",
+  "machine": "coconut-scraper-grinder",
+  "source": {
+    "src": "/Users/mac/Downloads/IMG_1539.MOV",
+    "speaker": "unnamed (ask the user)",
+    "language": "Malayalam",
+    "note": "Footage stays out of git. 54.6 s, 1080×1920, 30 fps.",
+    "videoEnd": 52.66,
+    "videoEndWhy": "The source turns black at 52.7 s while the voice runs on: the last good frame is held (user, 2026-11-28: a black screen for a split second at the end of the real video)."
+  },
+  "voice": {
+    "keep": [
+      [
+        0.2,
+        25.57
+      ],
+      [
+        36.6,
+        52.68
+      ]
+    ],
+    "why": "25.57–36.6 s is off-topic chatter with the people at the machine (\"come on\", talking to the operator); it is cut. The cut falls inside the 3D section, under a camera move. Since 2026-11-29 the voice ends on \"… showcase cheyyunnundaavum\" (speech to ~52.45 s; cut at 52.62 s, just before the picture turns black at 52.66 s). The first cut at 50.42 s ended too soon (user); the closing \"thank you\" is dropped.",
+    "studio": "2026-11-29: the user trimmed the end to clip 52.04 s in Studio, then asked for about 1 s more before the CTA: the voice and picture now run to 52.68 s (the source picture ends at 52.66 s), with the full \"… showcase cheyyunnundaavum\"."
+  },
+  "opener": {
+    "text": "HOW\nTHINGS\nWORK",
+    "seconds": 3,
+    "loop": 4,
+    "settings": {
+      "pressure": 0.55
+    },
+    "why": "The user (2026-11-27): \"How things work\" instead of \"How does this machine work?\" (a series title); letters slightly lighter than the studio default (pressure 0.84 → 0.55).",
+    "tag": {
+      "style": "stamp",
+      "text": "EP 1",
+      "size": 170,
+      "anchor": [
+        0.66,
+        0.84
+      ],
+      "rotate": -8,
+      "at": 1.0,
+      "fill": "#00AEEF",
+      "color": "#FFFFFF",
+      "why": "The user (2026-11-28) chose the blue stamp: EP 1 stamped onto HOW THINGS WORK with a stamping animation, tilted slightly left; brand cyan (#00AEEF, the logo's blue) filled, white letters."
+    }
+  },
+  "sections": [
+    {
+      "kind": "footage",
+      "from": 0,
+      "to": 6.0,
+      "why": "The speaker introduces the machine on camera: the real machine and person first (an explainer starts where the viewer is)."
+    },
+    {
+      "kind": "machine",
+      "from": 6.0,
+      "to": 31.17,
+      "why": "The 3D illustration acts out each step as he names it."
+    },
+    {
+      "kind": "footage",
+      "from": 31.17,
+      "to": 99,
+      "why": "Back to the speaker for his closing ask, from clip 42.4 s, where the camera has settled on him (41.35–42.4 s is a pan past a passer-by)."
+    }
+  ],
+  "sectionsNote": "Section times are voice seconds (the kept voice, back to back). Between sections, v1's red sweep and whoosh hide the cut.",
+  "subtitleLanguage": "en",
+  "subtitles": [
+    {
+      "start": 0.28,
+      "end": 3.77,
+      "spoken": "INNU NAMMAL PARICHAYAPPEDUTHUNNATH THENGA CHIRAKKANUM",
+      "en": "TODAY: A MACHINE THAT CAN SCRAPE COCONUT",
+      "sure": "fairly"
+    },
+    {
+      "start": 4.05,
+      "end": 6.2,
+      "spoken": "AATTI EDUKKANUM PATTUNNA ORU MACHINE AANU.",
+      "en": "AND GRIND, TOO.",
+      "sure": "fairly"
+    },
+    {
+      "start": 6.5,
+      "end": 10.6,
+      "spoken": "SO, EE SIDE-IL NAMMAKKU THENGA CHIRAKKAM.",
+      "en": "ON THIS SIDE, WE CAN SCRAPE COCONUT.",
+      "sure": "guess"
+    },
+    {
+      "start": 10.97,
+      "end": 15.18,
+      "spoken": "(unclear: \"… ithinte mukalil … aattam\")",
+      "en": "ON TOP, WE CAN GRIND.",
+      "sure": "guess"
+    },
+    {
+      "start": 15.43,
+      "end": 17.07,
+      "spoken": "PINNE ARI ITTU AATTI EDUKKAM,",
+      "en": "PUT IN RICE AND GRIND IT,",
+      "sure": "fairly"
+    },
+    {
+      "start": 17.3,
+      "end": 21.35,
+      "spoken": "NAMMAKKU DOSAYKKUM APPATHINUM, ALLENKIL THENGA CURRY-KKUM.",
+      "en": "FOR DOSA, FOR APPAM, OR COCONUT FOR CURRIES.",
+      "sure": "guess"
+    },
+    {
+      "start": 21.65,
+      "end": 25.57,
+      "spoken": "SHERIKKUM ORU INTERESTING MACHINE AANU.",
+      "en": "IT’S A REALLY / INTERESTING MACHINE.",
+      "sure": "fairly"
+    },
+    {
+      "start": 36.6,
+      "end": 38.95,
+      "spoken": "(unclear: \"onno rando motor …\")",
+      "en": "IT RUNS ON ONE MOTOR.",
+      "sure": "CHECK: one or two motors?"
+    },
+    {
+      "start": 41.35,
+      "end": 44.38,
+      "spoken": "ITHUPOLE SIMILAR MACHINES NAMMUDE DAILY LIFE-IL …",
+      "en": "SEEN SIMILAR MACHINES / IN DAILY LIFE?",
+      "sure": "fairly"
+    },
+    {
+      "start": 44.38,
+      "end": 46.6,
+      "spoken": "(unclear: \"… comment …\")",
+      "en": "TELL US IN THE COMMENTS.",
+      "sure": "guess"
+    },
+    {
+      "start": 46.6,
+      "end": 50.25,
+      "spoken": "INGANEYULLA MACHINES UNDENKIL …",
+      "en": "IF THERE ARE / MACHINES LIKE THIS,",
+      "sure": "guess"
+    },
+    {
+      "start": 50.55,
+      "end": 52.45,
+      "spoken": "… SHOWCASE CHEYYUNNUNDAAVUM.",
+      "en": "WE’LL BE SHOWCASING THEM.",
+      "sure": "the user (2026-11-29): \"showcase cheyyunnundaavum\"; the English is a translation"
+    }
+  ],
+  "subtitlesNote": "start/end are seconds in the source clip; the build maps them onto the kept voice.",
+  "cues": {
+    "start": 6.0,
+    "motorOn": 6.4,
+    "scrape": [
+      6.5,
+      10.5
+    ],
+    "drumCut": [
+      10.8,
+      16.6
+    ],
+    "rice": [
+      15.0,
+      16.8
+    ],
+    "tilt": [
+      17.2,
+      20.7
+    ],
+    "cabinet": [
+      27.6,
+      99
+    ],
+    "end": 31.17,
+    "lift": 0.1,
+    "why": "Voice seconds. Each event starts as he names it: the scraper on \"this side … scrape\", the cutaway into the drum on \"on top … grind\", rice on \"put in rice\", the tilt and pour on \"for dosa, for appam\", the cabinet opening on the motor line. The motor stops before the tilt (stop the drum before tilting)."
+  },
+  "shots": [
+    {
+      "at": 6.0,
+      "look": [
+        0,
+        0.55,
+        0
+      ],
+      "h": 1.55,
+      "yaw": -0.62,
+      "el": 0.45,
+      "means": "the whole machine pops in"
+    },
+    {
+      "at": 6.7,
+      "look": [
+        -0.42,
+        0.31,
+        0.06
+      ],
+      "h": 0.62,
+      "yaw": -0.18,
+      "el": 0.22,
+      "means": "the scraper side"
+    },
+    {
+      "at": 10.75,
+      "look": [
+        0,
+        0.93,
+        0.04
+      ],
+      "h": 0.82,
+      "yaw": -0.55,
+      "el": 0.78,
+      "means": "into the drum, its front half cut away"
+    },
+    {
+      "at": 15.05,
+      "look": [
+        0,
+        0.95,
+        0.04
+      ],
+      "h": 0.74,
+      "yaw": -0.45,
+      "el": 0.85,
+      "push": 0.0,
+      "means": "rice falls in"
+    },
+    {
+      "at": 17.0,
+      "look": [
+        0.02,
+        0.62,
+        0.22
+      ],
+      "h": 1.5,
+      "yaw": -1.3,
+      "el": 0.22,
+      "means": "side view: the drum tips and pours"
+    },
+    {
+      "at": 21.3,
+      "look": [
+        0,
+        0.56,
+        0
+      ],
+      "h": 1.6,
+      "yaw": -0.62,
+      "el": 0.45,
+      "drift": 0.07,
+      "means": "the whole machine again"
+    },
+    {
+      "at": 27.2,
+      "look": [
+        -0.06,
+        0.46,
+        0.0
+      ],
+      "h": 1.4,
+      "yaw": 0.55,
+      "el": 0.3,
+      "ease": 1.1,
+      "means": "as the real video fades, orbit round to the open cabinet: one motor drives both"
+    }
+  ],
+  "labels": [
+    {
+      "part": "scraper",
+      "text": "SCRAPER HEAD",
+      "from": 7.6,
+      "to": 10.3,
+      "side": "left",
+      "dy": -300
+    },
+    {
+      "part": "drum",
+      "text": "DRUM TURNS",
+      "from": 11.6,
+      "to": 16.4,
+      "side": "left",
+      "dy": -230
+    },
+    {
+      "part": "stones",
+      "text": "GRINDING STONES",
+      "from": 12.3,
+      "to": 16.4,
+      "side": "right",
+      "dy": -330
+    },
+    {
+      "part": "lever",
+      "text": "TILT LEVER",
+      "from": 17.8,
+      "to": 20.6,
+      "side": "right",
+      "dy": -200
+    },
+    {
+      "part": "motor",
+      "text": "MOTOR",
+      "from": 28.1,
+      "to": 31.1,
+      "side": "left",
+      "dy": -240
+    },
+    {
+      "part": "belt",
+      "text": "V-BELT",
+      "from": 28.6,
+      "to": 31.1,
+      "side": "right",
+      "dy": -120
+    },
+    {
+      "part": "gearbox",
+      "text": "GEARBOX",
+      "from": 29.1,
+      "to": 31.1,
+      "side": "right",
+      "dy": -320
+    },
+    {
+      "part": "scraper",
+      "text": "SCRAPER HEAD",
+      "from": 29.6,
+      "to": 31.1,
+      "side": "left",
+      "dy": 140
+    }
+  ],
+  "labelsNote": "Voice seconds. Labels name parts only (no speeds or ratings: none are documented for this machine).",
+  "tag": "ILLUSTRATION, NOT AN ENGINEERING DRAWING",
+  "end": {
+    "kind": "event",
+    "seconds": 5,
+    "lockup": "border",
+    "lockupWidth": 600,
+    "lockupTop": 420,
+    "date": [
+      {
+        "text": "5-6",
+        "rect": {
+          "x": 157,
+          "y": 600,
+          "w": 766,
+          "h": 360
+        },
+        "at": 0.3
+      },
+      {
+        "text": "FEBRUARY",
+        "rect": {
+          "x": 175,
+          "y": 1005,
+          "w": 470,
+          "h": 105
+        },
+        "at": 0.55
+      },
+      {
+        "text": "2027",
+        "rect": {
+          "x": 680,
+          "y": 1005,
+          "w": 225,
+          "h": 105
+        },
+        "at": 0.7
+      }
+    ],
+    "lines": [
+      {
+        "text": "The Grounds @ Chakola Mill"
+      },
+      {
+        "text": "makerfaire.in"
+      },
+      {
+        "text": "Free entry",
+        "small": true
+      }
+    ],
+    "linesTop": 1210,
+    "linesAt": 1.0,
+    "lineSize": 46,
+    "why": "The user (2026-11-27), from their reference story: red ground, the lockup on top, the date (5-6 February 2027, given by the user) in Poster Studio letters, then the venue, URL and \"Free entry\" (from the reference). The official border lockup is used intact: lockups are never recoloured, so the reference's all-white outline version is not drawn. Everything sits inside the central 4:5 crop.",
+    "dateNote": "Studio Sans stacks each word on its own row, so FEBRUARY and 2027 are two blocks side by side on one line, as in the reference.",
+    "lockupWhite": true,
+    "lockupWhy": "The user (2026-11-28): instead of the lockup outright, remove its white ground and turn the whole logo white, so it shows only as a white logo on the red (as in their reference). A deviation from the guidelines' never-recolour rule, at the user's request.",
+    "transition": "swipe-left",
+    "transitionWhy": "The user (2026-11-29): no \"thank you\" at the end; from \"showcase cheyyunnundaavum\" a left swipe to the CTA (it slides in from the right and pushes the footage out to the left). Replaces the blend (2026-11-29), which replaced a hold on the source's last frame.",
+    "swipeLead": 0.55,
+    "sfxShift": 0.795,
+    "studio": "2026-11-29: the user moved the end card to reel 42.5 s in Studio, then asked for 1 s more: it starts at 43.5 s and its swipe ends as the voice ends (swipeLead 0.55). Its sounds keep the user's Studio timing relative to the card (sfxShift 0.795)."
+  },
+  "variants": {
+    "grid": {
+      "opener": {
+        "box": "4:5"
+      },
+      "why": "The user (2026-11-27): a variant whose opener letters stay inside the centred 4:5 crop, so they aren't cut off in the profile grid preview. The red stays full bleed. Since 2026-11-29 only its cover image is used (--cover=2.3, after the stamp lands, before the wipe); the video isn't needed.",
+      "cover": 2.3
+    },
+    "stamp-white": {
+      "opener": {
+        "tag": {
+          "style": "stamp",
+          "text": "EP 1",
+          "size": 170,
+          "anchor": [
+            0.66,
+            0.84
+          ],
+          "rotate": -8,
+          "at": 1.0,
+          "fill": "#FFFFFF",
+          "color": "#00AEEF",
+          "edge": "#00AEEF"
+        }
+      },
+      "why": "The user (2026-11-28): make EP 1 more interesting: stamp it onto the HOW THINGS WORK letters with a stamping animation, tilted slightly left; two colourways. The existing white plate, letters in brand cyan. A 6 px cyan outer edge keeps the white plate apart from the white letters. Not chosen (2026-11-28): blue won."
+    }
+  },
+  "inserts": [
+    {
+      "kind": "footage",
+      "from": 22.0,
+      "to": 27.4,
+      "why": "The user (2026-11-28): around 25 s nothing interesting happens in the 3D, so show the real video and come back to the illustration at 30 s, with a seamless transition. Then (2026-11-29): show only stretches where the real machine is properly in frame, picture only, the voice track as it is. Source 34.0–39.9 s (the operator at the full machine, then the source's own cuts to a drum close-up at 36.9 s and back to the wide shot at 39.3 s) under voice 22.0–27.4 s. It blends in and out over the 3D, which keeps running underneath.",
+      "video": [
+        34.0
+      ]
+    }
+  ]
+}

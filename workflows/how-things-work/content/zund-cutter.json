@@ -1,0 +1,762 @@
+{
+  "title": "How things work, EP 2: the Zünd digital flatbed cutter",
+  "status": "DRAFT v4 (2026-11-30: the rolling bed added; the first tool explanation cut; each topic 3D then real); was v3 (2026-11-30: the tool head modelled after the real one, more real footage; v1 and v2 saved in output/how-things-work/zund-cutter/versions/), built while the user was away. NOT approved. The speaker's Malayalam was machine-transcribed (whisper large-v3, chunked: English translation with timestamps, plus a Manglish romanisation); every `en` is a cleaned translation and every `spoken` a rough draft. A fluent speaker must check both, and the user must approve the English. The machine's identity is from the footage (ZÜND on the machine, ICC camera module) and research (KSUM's Kochi fab lab installed a Zünd G3 L 2500 in 2020); the 3D is an illustration.",
+  "machine": "zund-cutter",
+  "sources": {
+    "s4630": "/Users/mac/Downloads/IMG_4630.MOV",
+    "s4632": "/Users/mac/Downloads/IMG_4632.MOV",
+    "s4634": "/Users/mac/Downloads/IMG_4634.MOV",
+    "s4637": "/Users/mac/Downloads/IMG_4637.MOV",
+    "s4640": "/Users/mac/Downloads/IMG_4640.MOV",
+    "s4641": "/Users/mac/Downloads/IMG_4641.MOV",
+    "s4639": "/Users/mac/Downloads/IMG_4639.MOV",
+    "s4620": "/Users/mac/Downloads/IMG_4620.MOV",
+    "s4628": "/Users/mac/Downloads/IMG_4628.MOV",
+    "s4678": "/Users/mac/Downloads/IMG_4678.MOV",
+    "s4679": "/Users/mac/Downloads/IMG_4679.MOV"
+  },
+  "sourcesNote": "Footage stays out of git (/Users/mac/Downloads, shot 2026-11-30 at a fab lab). Not used: IMG_1539 (EP 1's clip), the milling-machine clips (4621–4625; the speaker's milling comparison in 4633 was cut for length), 4629 (a first take of the intro), 4635 (a take of 4637), 4631 (0.4 s).",
+  "voice": {
+    "keep": [
+      {
+        "src": "s4630",
+        "from": 0.33,
+        "to": 9.07
+      },
+      {
+        "src": "s4630",
+        "from": 20.27,
+        "to": 28.12
+      },
+      {
+        "src": "s4632",
+        "from": 0.57,
+        "to": 7.52
+      },
+      {
+        "src": "s4634",
+        "from": 18.75,
+        "to": 32.92
+      },
+      {
+        "src": "s4632",
+        "from": 13.47,
+        "to": 28.0
+      },
+      {
+        "src": "s4637",
+        "from": 5.7,
+        "to": 27.05
+      },
+      {
+        "src": "s4640",
+        "from": 0.25,
+        "to": 5.3
+      },
+      {
+        "src": "s4640",
+        "from": 17.23,
+        "to": 28.1
+      },
+      {
+        "src": "s4641",
+        "from": 0,
+        "to": 6.47
+      }
+    ],
+    "why": "The explanation in order: what it is (4630), the design (4630), placing and finding the material (4632), the vacuum bed (4634), the rolling bed (4632), crease and cut (4637), taking out the parts and the phone stand (4640), the same accuracy every time (4641). Cut: his first, short tool explanation (4630 9–20 s; the user, 2026-11-30: the tools are explained twice, keep the second), the module swaps (4630 28–40 s), the milling comparison (4633/4634 0–18.7 s), the second creasing explanation (4640 9.8–17 s). Levelled together (loudnorm)."
+  },
+  "opener": {
+    "text": "HOW\nTHINGS\nWORK",
+    "seconds": 3,
+    "loop": 4,
+    "settings": {
+      "pressure": 0.55
+    },
+    "why": "The user (2026-11-27): \"How things work\" instead of \"How does this machine work?\" (a series title); letters slightly lighter than the studio default (pressure 0.84 → 0.55).",
+    "tag": {
+      "style": "stamp",
+      "text": "EP 2",
+      "size": 170,
+      "anchor": [
+        0.66,
+        0.84
+      ],
+      "rotate": -8,
+      "at": 1.0,
+      "fill": "#00AEEF",
+      "color": "#FFFFFF",
+      "why": "The user (2026-11-28) chose the blue stamp: EP 1 stamped onto HOW THINGS WORK with a stamping animation, tilted slightly left; brand cyan (#00AEEF, the logo's blue) filled, white letters."
+    }
+  },
+  "sections": [
+    {
+      "kind": "footage",
+      "from": 0,
+      "to": 16.59,
+      "why": "He introduces the machine on camera; the design on the real screen (insert)."
+    },
+    {
+      "kind": "machine",
+      "from": 16.59,
+      "to": 73.59,
+      "why": "Each topic: the 3D illustration first, then the real footage for the rest of it (user, 2026-11-30: don't switch back and forth)."
+    },
+    {
+      "kind": "footage",
+      "from": 73.59,
+      "to": 999,
+      "why": "The real result: taking out the parts, the folded phone stand, his closing line."
+    }
+  ],
+  "inserts": [
+    {
+      "kind": "footage",
+      "from": 8.74,
+      "to": 16.59,
+      "shots": [
+        {
+          "src": "s4620",
+          "at": 0.0,
+          "dur": 2.0
+        },
+        {
+          "src": "s4639",
+          "at": 21.5,
+          "dur": 3.2
+        },
+        {
+          "src": "s4639",
+          "at": 26.0
+        }
+      ],
+      "why": "Design: \"if you have a design in mind, draw it in CAD, and the machine cuts or folds it\": the real control panel and the design on screen, picture only."
+    },
+    {
+      "kind": "footage",
+      "from": 28.8,
+      "to": 37.71,
+      "why": "Vacuum bed: after the 3D, the real video for the rest of the topic: his hand pressing the cardboard flat (\"it won't move\"), then lifting it (\"switch off the vacuum\") (4634 24–32.9 s, lip sync)."
+    },
+    {
+      "kind": "footage",
+      "from": 46.0,
+      "to": 52.24,
+      "shots": [
+        {
+          "src": "s4632",
+          "at": 14.8
+        }
+      ],
+      "why": "Rolling bed: after the 3D conveyor, the real camera pans along the bed (4632 14.8 s on), picture only, on \"however many metres long the design\"."
+    },
+    {
+      "kind": "footage",
+      "from": 57.2,
+      "to": 61.61,
+      "shots": [
+        {
+          "src": "s4637",
+          "at": 10.66,
+          "dur": 2.4
+        },
+        {
+          "src": "s4639",
+          "at": 36.5
+        }
+      ],
+      "why": "Creasing wheel: after the 3D crease, his hand at the real head (4637 10.7 s, in sync), then the real head working the cardboard (4639 36.5 s on)."
+    },
+    {
+      "kind": "footage",
+      "from": 69.3,
+      "to": 73.59,
+      "shots": [
+        {
+          "src": "s4637",
+          "at": 22.76,
+          "dur": 1.9
+        },
+        {
+          "src": "s4628",
+          "at": 0.0,
+          "dur": 1.2
+        },
+        {
+          "src": "s4639",
+          "at": 46.0
+        }
+      ],
+      "why": "Oscillating knife: after the 3D cut, him showing the sewing-machine motion (4637 21.1 s, in sync), then the real cut: a close-up of the head over the cut cardboard (4628), then the head cutting (4639 46 s on)."
+    }
+  ],
+  "subtitleLanguage": "en",
+  "subtitles": [
+    {
+      "src": "s4630",
+      "start": 0.33,
+      "end": 3.62,
+      "spoken": "ITHU NAMMUDE DIGITAL FLATBED CUTTER AANU.",
+      "en": "THIS IS OUR DIGITAL FLATBED CUTTER.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4630",
+      "start": 4.03,
+      "end": 9.07,
+      "spoken": "SOFT MATERIALS-IL DIFFERENT OPERATIONS CHEYYAN SAHAAYIKKUNNA ORU MACHINE AANU.",
+      "en": "IT HELPS US DO ALL KINDS OF WORK / ON SOFT MATERIALS.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4630",
+      "start": 20.38,
+      "end": 22.32,
+      "spoken": "NAMMUDE MANASSIL ORU DESIGN UNDENKIL,",
+      "en": "IF YOU HAVE A DESIGN IN MIND,",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4630",
+      "start": 22.68,
+      "end": 28.12,
+      "spoken": "CAD SOFTWARE-IL VARACHU, MACHINE-IL CUT ALLENKIL FOLD CHEYYAM.",
+      "en": "DRAW IT IN CAD, AND THE MACHINE / CUTS OR FOLDS IT.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4632",
+      "start": 0.57,
+      "end": 4.0,
+      "spoken": "MATERIAL EVIDE VENAMENKILUM VEKKAM.",
+      "en": "WE CAN PLACE THE MATERIAL / ANYWHERE.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4632",
+      "start": 4.02,
+      "end": 7.42,
+      "spoken": "ORU CAMERA UNDU, ATHU MATERIAL DETECT CHEYYUM.",
+      "en": "A CAMERA DETECTS WHERE IT IS.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4634",
+      "start": 18.95,
+      "end": 24.29,
+      "spoken": "BUT IVIDE NOKKIYAAL, ITHU ORU VACUUM BED AANU. DIRECT-AAYI CLAMP CHEYYAM.",
+      "en": "BUT THIS IS A VACUUM BED: / IT CLAMPS THE SHEET DIRECTLY.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4634",
+      "start": 24.29,
+      "end": 26.29,
+      "spoken": "ITHU MOVE AAKILLA.",
+      "en": "IT WON’T MOVE.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4634",
+      "start": 26.29,
+      "end": 32.92,
+      "spoken": "RELEASE CHEYYANAMENKIL, VACUUM MAATTIYAAL EASY-AAYI EDUKKAM.",
+      "en": "TO RELEASE IT, JUST SWITCH / OFF THE VACUUM.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4632",
+      "start": 13.47,
+      "end": 16.38,
+      "spoken": "PINNE ITHINTE ORU PRATHYEKATHA, ITHU ORU ROLLING BED AANU.",
+      "en": "AND THE SPECIAL THING: / IT’S A ROLLING BED.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4632",
+      "start": 16.57,
+      "end": 19.1,
+      "spoken": "FABRIC ALLENKIL RUBBER POLULLA SAADHANANGAL,",
+      "en": "WE CAN USE IT FOR / FABRIC OR RUBBER.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4632",
+      "start": 19.45,
+      "end": 25.4,
+      "spoken": "ROLL LOAD CHEYTHAAL, MACHINE THANNE ATHINE ROLL CHEYYUM,",
+      "en": "LOAD THE ROLL, AND THE MACHINE / FEEDS IT THROUGH BY ITSELF,",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4632",
+      "start": 25.77,
+      "end": 28.0,
+      "spoken": "ETHRA METER ULLA DESIGN AANENKILUM, ATHE SETUP-IL CHEYYAM.",
+      "en": "HOWEVER MANY METRES LONG / THE DESIGN, IN ONE SETUP.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4637",
+      "start": 5.88,
+      "end": 10.5,
+      "spoken": "AADYATHE ORU CREASING WHEEL AANU. CARDBOARD MADAKKANAMENKIL,",
+      "en": "FIRST, A CREASING WHEEL: / TO FOLD THE CARDBOARD,",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4637",
+      "start": 10.72,
+      "end": 15.07,
+      "spoken": "MADAKKENDA AREAS-IL WHEEL ODICHAAL, ELUPPATHIL MADAKKAM.",
+      "en": "IT ROLLS OVER THE FOLD LINES, / SO THEY FOLD EASILY.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4637",
+      "start": 15.57,
+      "end": 18.93,
+      "spoken": "RANDAAMATHU, ITHU ORU OSCILLATING BLADE AANU.",
+      "en": "SECOND, AN OSCILLATING KNIFE.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4637",
+      "start": 19.32,
+      "end": 22.77,
+      "spoken": "THAYYAL MACHINE POLE HIGH FREQUENCY-IL OSCILLATE CHEYYUM.",
+      "en": "IT MOVES FAST, LIKE A / SEWING MACHINE.",
+      "sure": "fairly: \"thayyal machine\" (a tailoring machine), which whisper heard as \"tile machine\""
+    },
+    {
+      "src": "s4637",
+      "start": 23.1,
+      "end": 27.05,
+      "spoken": "VENDA BHAAGATHU ODICHAAL, AA BHAAGAM CUT AAYI EDUKKAM.",
+      "en": "RUN IT WHERE YOU WANT, / AND IT CUTS THAT PART OUT.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4640",
+      "start": 0.25,
+      "end": 5.3,
+      "spoken": "IPPOL EXCESS MATERIAL REMOVE CHEYYAM.",
+      "en": "NOW WE CAN REMOVE / THE EXTRA MATERIAL.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4640",
+      "start": 17.23,
+      "end": 20.52,
+      "spoken": "ATHINU SHESHAM MADAKKI ASSEMBLE CHEYYAM.",
+      "en": "THEN WE FOLD IT / AND ASSEMBLE IT.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4640",
+      "start": 22.12,
+      "end": 25.15,
+      "spoken": "ITHINE ORU CHERIYA PHONE STAND AAYI USE CHEYYAM.",
+      "en": "LET’S USE IT AS / A SMALL PHONE STAND.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4641",
+      "start": 0.0,
+      "end": 1.88,
+      "spoken": "ITHU ORU DIGITAL CUTTER AAYATHU KONDU,",
+      "en": "SINCE IT’S A DIGITAL CUTTER,",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4641",
+      "start": 2.15,
+      "end": 5.08,
+      "spoken": "ETHRA PRAAVASHYAM VENAMENKILUM REPEAT CHEYYAM",
+      "en": "WE CAN MAKE THIS AGAIN / AND AGAIN,",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4641",
+      "start": 5.42,
+      "end": 6.47,
+      "spoken": "WITH THE SAME ACCURACY.",
+      "en": "WITH THE SAME ACCURACY.",
+      "sure": "fairly"
+    }
+  ],
+  "cues": {
+    "start": 16.59,
+    "sheet": 17.6,
+    "register": [
+      20.2,
+      23.3
+    ],
+    "vacuum": [
+      24.0,
+      99
+    ],
+    "tools": [
+      -10,
+      -9
+    ],
+    "conveyor": [
+      37.75,
+      46.4
+    ],
+    "crease": [
+      52.6,
+      57.2
+    ],
+    "cut": [
+      62.3,
+      69.2
+    ],
+    "raise": 999,
+    "fold": [
+      999,
+      1000
+    ],
+    "phone": 999,
+    "end": 73.59,
+    "lift": 0.1,
+    "why": "Voice seconds. The sheet lands on \"place the material anywhere\"; the camera finds its mark on \"a camera detects where it is\"; the vacuum holds it on \"vacuum bed\"; the conveyor runs on \"it's a rolling bed\" and feeds the fabric roll; the wheel creases on the creasing wheel and the knife cuts on the oscillating knife. Real footage takes over each topic after its 3D."
+  },
+  "shots": [
+    {
+      "at": 16.59,
+      "look": [
+        0.0,
+        0.6,
+        0.1
+      ],
+      "h": 4.0,
+      "yaw": 1.3,
+      "el": 0.7,
+      "means": "the whole machine"
+    },
+    {
+      "at": 18.5,
+      "look": [
+        0.15,
+        0.9,
+        0.05
+      ],
+      "h": 2.5,
+      "yaw": 1.0,
+      "el": 0.75,
+      "means": "the sheet lands"
+    },
+    {
+      "at": 19.9,
+      "look": [
+        0.05,
+        0.14,
+        0
+      ],
+      "follow": true,
+      "h": 0.85,
+      "yaw": 1.1,
+      "el": 0.55,
+      "means": "the camera finds the mark"
+    },
+    {
+      "at": 23.54,
+      "look": [
+        0.05,
+        0.9,
+        0
+      ],
+      "h": 3.8,
+      "yaw": 1.2,
+      "el": 1.05,
+      "drift": 0.03,
+      "means": "from above: the vacuum holds the sheet"
+    },
+    {
+      "at": 37.71,
+      "look": [
+        0.25,
+        0.9,
+        0.0
+      ],
+      "h": 3.3,
+      "yaw": 0.8,
+      "el": 0.5,
+      "means": "the rolling bed: the belt moves, the cardboard rides away"
+    },
+    {
+      "at": 42.0,
+      "look": [
+        0.55,
+        0.9,
+        0.05
+      ],
+      "h": 2.5,
+      "yaw": 0.3,
+      "el": 0.62,
+      "means": "the fabric roll feeding onto the bed"
+    },
+    {
+      "at": 52.24,
+      "look": [
+        0.05,
+        0.14,
+        0
+      ],
+      "follow": true,
+      "h": 0.75,
+      "yaw": 1.15,
+      "el": 0.55,
+      "means": "the wheel creases"
+    },
+    {
+      "at": 61.8,
+      "look": [
+        0.05,
+        0.14,
+        0
+      ],
+      "follow": true,
+      "h": 0.68,
+      "yaw": 0.75,
+      "el": 0.45,
+      "means": "the knife cuts"
+    }
+  ],
+  "labels": [
+    {
+      "part": "beam",
+      "text": "GANTRY BEAM",
+      "from": 17.0,
+      "to": 18.4,
+      "side": "left",
+      "dy": -220
+    },
+    {
+      "part": "sheet",
+      "text": "CARDBOARD",
+      "from": 18.7,
+      "to": 20.0,
+      "side": "left",
+      "dy": -200
+    },
+    {
+      "part": "camera",
+      "text": "CAMERA",
+      "from": 20.5,
+      "to": 23.4,
+      "side": "left",
+      "dy": -240
+    },
+    {
+      "part": "table",
+      "text": "VACUUM BED",
+      "from": 24.3,
+      "to": 28.6,
+      "side": "right",
+      "dy": -220
+    },
+    {
+      "part": "conveyor",
+      "text": "CONVEYOR BED",
+      "from": 38.3,
+      "to": 41.0,
+      "side": "right",
+      "dy": -300
+    },
+    {
+      "part": "roll",
+      "text": "FABRIC ROLL",
+      "from": 42.4,
+      "to": 45.8,
+      "side": "left",
+      "dy": -260
+    },
+    {
+      "part": "creaser",
+      "text": "CREASING WHEEL",
+      "from": 52.8,
+      "to": 57.1,
+      "side": "right",
+      "dy": -240
+    },
+    {
+      "part": "cutter",
+      "text": "OSCILLATING KNIFE",
+      "from": 62.5,
+      "to": 69.1,
+      "side": "left",
+      "dy": -240
+    }
+  ],
+  "labelsNote": "Voice seconds. Parts named as the speaker names them; no speeds or ratings.",
+  "tag": "ILLUSTRATION, NOT AN ENGINEERING DRAWING",
+  "end": {
+    "kind": "event",
+    "seconds": 5,
+    "lockup": "border",
+    "lockupWidth": 600,
+    "lockupTop": 420,
+    "date": [
+      {
+        "text": "5-6",
+        "rect": {
+          "x": 157,
+          "y": 600,
+          "w": 766,
+          "h": 360
+        },
+        "at": 0.3
+      },
+      {
+        "text": "FEBRUARY",
+        "rect": {
+          "x": 175,
+          "y": 1005,
+          "w": 470,
+          "h": 105
+        },
+        "at": 0.55
+      },
+      {
+        "text": "2027",
+        "rect": {
+          "x": 680,
+          "y": 1005,
+          "w": 225,
+          "h": 105
+        },
+        "at": 0.7
+      }
+    ],
+    "lines": [
+      {
+        "text": "The Grounds @ Chakola Mill"
+      },
+      {
+        "text": "makerfaire.in"
+      },
+      {
+        "text": "Free entry",
+        "small": true
+      }
+    ],
+    "linesTop": 1210,
+    "linesAt": 1.0,
+    "lineSize": 46,
+    "why": "The user (2026-11-27), from their reference story: red ground, the lockup on top, the date (5-6 February 2027, given by the user) in Poster Studio letters, then the venue, URL and \"Free entry\" (from the reference). The official border lockup is used intact: lockups are never recoloured, so the reference's all-white outline version is not drawn. Everything sits inside the central 4:5 crop.",
+    "dateNote": "Studio Sans stacks each word on its own row, so FEBRUARY and 2027 are two blocks side by side on one line, as in the reference.",
+    "lockupWhite": true,
+    "lockupWhy": "The user (2026-11-28): instead of the lockup outright, remove its white ground and turn the whole logo white, so it shows only as a white logo on the red (as in their reference). A deviation from the guidelines' never-recolour rule, at the user's request.",
+    "transition": "swipe-left",
+    "transitionWhy": "The user (2026-11-29): no \"thank you\" at the end; from \"showcase cheyyunnundaavum\" a left swipe to the CTA (it slides in from the right and pushes the footage out to the left). Replaces the blend (2026-11-29), which replaced a hold on the source's last frame.",
+    "swipeLead": 0.35
+  },
+  "variants": {
+    "grid": {
+      "opener": {
+        "box": "4:5"
+      },
+      "cover": 2.3,
+      "why": "The grid-safe cover image (--cover=2.3): the opener letters and the EP 2 stamp inside the centred 4:5 crop."
+    },
+    "cta-fablab": {
+      "why": "The user (2026-11-30): two CTA variations. This one: the Fab Lab (IMG_4678 15.8–23.4 s, the cleanest of his three takes; 4676 is a false start, 4677 an earlier take), after his closing line, behind the white and red slide.",
+      "append": {
+        "voice.keep": [
+          {
+            "src": "s4678",
+            "from": 15.8,
+            "to": 23.38
+          }
+        ],
+        "wipes": [
+          {
+            "at": 95.98,
+            "kind": "slide-left",
+            "why": "Into the Fab Lab CTA."
+          }
+        ],
+        "subtitles": [
+          {
+            "src": "s4678",
+            "start": 15.8,
+            "end": 17.95,
+            "spoken": "APPO NINGALKKU ITHUPOLE ULLA IDEAS MANASSIL UNDENKIL,",
+            "en": "SO IF YOU HAVE IDEAS / LIKE THIS IN MIND,",
+            "sure": "fairly"
+          },
+          {
+            "src": "s4678",
+            "start": 18.15,
+            "end": 20.62,
+            "spoken": "ITHUPOLULLA MACHINES UPAYOGIKKANDA AAVASHYAM UNDENKIL,",
+            "en": "AND NEED MACHINES / LIKE THESE,",
+            "sure": "fairly"
+          },
+          {
+            "src": "s4678",
+            "start": 20.98,
+            "end": 23.38,
+            "spoken": "NAMMUDE FAB LAB-IL AVAILABLE AANU. DO CHECK OUT.",
+            "en": "THEY’RE AT OUR FAB LAB. / DO CHECK IT OUT.",
+            "sure": "fairly"
+          }
+        ]
+      }
+    },
+    "cta-tag": {
+      "why": "The user (2026-11-30): two CTA variations. This one: tag us (IMG_4679 0.6–7.1 s, his \"thank you\" left out), after his closing line, behind the white and red slide.",
+      "append": {
+        "voice.keep": [
+          {
+            "src": "s4679",
+            "from": 0.6,
+            "to": 7.08
+          }
+        ],
+        "wipes": [
+          {
+            "at": 95.98,
+            "kind": "slide-left",
+            "why": "Into the tag-us CTA."
+          }
+        ],
+        "subtitles": [
+          {
+            "src": "s4679",
+            "start": 0.6,
+            "end": 3.15,
+            "spoken": "ITHUPOLE ULLA ETHENKILUM INTERESTING MACHINES UPAYOGICHITTUNDENKIL,",
+            "en": "USED AN INTERESTING / MACHINE LIKE THIS,",
+            "sure": "fairly"
+          },
+          {
+            "src": "s4679",
+            "start": 3.35,
+            "end": 4.97,
+            "spoken": "EVIDEYENKILUM DOCUMENT CHEYTHITTUNDENKIL,",
+            "en": "OR DOCUMENTED ONE ANYWHERE?",
+            "sure": "fairly"
+          },
+          {
+            "src": "s4679",
+            "start": 5.3,
+            "end": 7.08,
+            "spoken": "NAMMALE TAG CHEYYAN MARAKKANDA.",
+            "en": "DON’T FORGET TO TAG US.",
+            "sure": "fairly"
+          }
+        ]
+      }
+    }
+  },
+  "wipes": [
+    {
+      "at": 89.51,
+      "kind": "slide-left",
+      "why": "The user (2026-11-30): the cut from the phone stand (4640) to his closing line (4641) with white and red screens sliding left."
+    }
+  ]
+}

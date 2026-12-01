@@ -1,0 +1,616 @@
+{
+  "title": "How things work, EP 3: the desktop PCB milling machine (a Roland Modela, MDX-20 class)",
+  "status": "DRAFT v1 (2026-12-01), built while the user was away. NOT approved. Captions machine-transcribed, awaiting a fluent speaker and the user's approval: the speaker's Malayalam was transcribed with whisper large-v3 (chunked): every `en` is a cleaned translation; the romanisation pass came back mostly in English, so every `spoken` is whisper's rough record, not a Manglish transcript, and some are fragments (marked in `sure`). The machine is named from what he says (\"Roland's PCB milling machine\", Super Fab Lab Kochi), the panel in the footage (MODELING and SCANNING lamps, VIEW / UP / DOWN keys: the MDX-20/MDX-15 panel) and the Kochi Fab Academy pages (an MDX-20); the model plate isn't legible, so labels and captions don't name the model. The 3D is an illustration. Research: output/research/reports/PCB milling machine explained.md.",
+  "machine": "pcb-mill",
+  "sources": {
+    "s4680": "/Users/mac/Downloads/IMG_4680.MOV",
+    "s4681": "/Users/mac/Downloads/IMG_4681.MOV",
+    "s4682": "/Users/mac/Downloads/IMG_4682.MOV",
+    "s4683": "/Users/mac/Downloads/IMG_4683.MOV",
+    "s4684": "/Users/mac/Downloads/IMG_4684.MOV",
+    "s4685": "/Users/mac/Downloads/IMG_4685.MOV"
+  },
+  "sourcesNote": "Footage stays out of git (/Users/mac/Downloads, shot 2026-11-30 at the Super Fab Lab, Kochi). Not used: 4680 16.5–29.2 s (his first, shorter explanation of the bits and a \"thank you\"), 4681 32.4–48.7 s (the bit change and the two processes said again, and a \"thank you\"), 4682 15.5–16.4 s (\"thank you\"), 4683 (kept as a spare: the machine from the front).",
+  "voice": {
+    "keep": [
+      {
+        "src": "s4680",
+        "from": 0.33,
+        "to": 16.47
+      },
+      {
+        "src": "s4681",
+        "from": 0.0,
+        "to": 32.37
+      },
+      {
+        "src": "s4682",
+        "from": 0.62,
+        "to": 6.95
+      }
+    ],
+    "why": "The explanation in order: where we are and what the machine is (4680), design → copper-clad board (4680), the axes and loading the work (4681), the two processes, milling the circuit then cutting it out (4681), the bits (4681), his closing line about Maker Faire Kochi (4682). Cut: his first explanation of the bits (4680 16.5–27 s; he explains them again, more fully, holding a bit, in 4681 19.6–32.4 s: keep the fuller take), 4681's repeat of the bit change and of the two processes (32.4–46.8 s), the thank-yous and the \"so\" before 4682's first line. Levelled together (loudnorm)."
+  },
+  "opener": {
+    "text": "HOW\nTHINGS\nWORK",
+    "seconds": 3,
+    "loop": 4,
+    "settings": {
+      "pressure": 0.55
+    },
+    "why": "The user (2026-11-27): \"How things work\" instead of \"How does this machine work?\" (a series title); letters slightly lighter than the studio default (pressure 0.84 → 0.55).",
+    "tag": {
+      "style": "stamp",
+      "text": "EP 3",
+      "size": 170,
+      "anchor": [
+        0.66,
+        0.84
+      ],
+      "rotate": -8,
+      "at": 1.0,
+      "fill": "#00AEEF",
+      "color": "#FFFFFF",
+      "why": "The series stamp (selected on EP 1 and EP 2): brand cyan, white letters, tilted 8° left; EP 3."
+    }
+  },
+  "sections": [
+    {
+      "kind": "footage",
+      "from": 0,
+      "to": 7.18,
+      "why": "He introduces the place and the machine on camera, standing beside it."
+    },
+    {
+      "kind": "machine",
+      "from": 7.18,
+      "to": 48.51,
+      "why": "Four topics, each the 3D illustration first and then the real footage until the next topic (user, 2026-11-30): design → copper-clad board; the axes (and loading the work); milling the circuit, then cutting it out; changing the bit."
+    },
+    {
+      "kind": "footage",
+      "from": 48.51,
+      "to": 999,
+      "why": "His closing line on camera (4682), after the white and red slide."
+    }
+  ],
+  "inserts": [
+    {
+      "kind": "footage",
+      "from": 11.6,
+      "to": 16.14,
+      "shots": [
+        {
+          "src": "s4684",
+          "at": 0.0,
+          "dur": 1.5
+        },
+        {
+          "src": "s4680",
+          "at": 13.43
+        }
+      ],
+      "why": "Design → copper-clad board: after the 3D board lands, the real machine with its copper-clad board on the table (4684), then him at the machine, his hand on the table and reaching up to the bits (4680 13.4 s on, in sync)."
+    },
+    {
+      "kind": "footage",
+      "from": 22.3,
+      "to": 27.55,
+      "why": "The axes and loading the work: after the 3D table and head move, him pointing at the machine and his hand on the table (\"once we load the work\"), then two fingers for \"two processes\" (4681 6.2–11.4 s, lip sync)."
+    },
+    {
+      "kind": "footage",
+      "from": 34.2,
+      "to": 35.75,
+      "shots": [
+        {
+          "src": "s4685",
+          "at": 0.2
+        }
+      ],
+      "why": "Milling and cutting out: after the 3D traces and outline, the real head over the real board, its used FR-1 sacrificial sheet showing the outlines of boards already cut out (4685, picture only). No footage shows the machine milling; this is the closest real shot."
+    },
+    {
+      "kind": "footage",
+      "from": 41.0,
+      "to": 48.51,
+      "why": "The bit: after the 3D bit change, him on \"this is the bit\": he takes a bit from the holder, holds it up, shows it at the spindle head and puts it back (4681 24.9–32.4 s, lip sync, 7.5 s: he handles the bit throughout)."
+    }
+  ],
+  "subtitleLanguage": "en",
+  "subtitles": [
+    {
+      "src": "s4680",
+      "start": 0.35,
+      "end": 3.45,
+      "spoken": "WE HAVE IT IN SUPER FAB LAB KOCHI ACTUALLY.",
+      "en": "WE’RE AT THE / SUPER FAB LAB, KOCHI.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4680",
+      "start": 3.79,
+      "end": 7.2,
+      "spoken": "SO THIS IS ROLAND’S PCB MILLING MACHINE ACTUALLY.",
+      "en": "THIS IS ROLAND’S / PCB MILLING MACHINE.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4680",
+      "start": 7.51,
+      "end": 10.13,
+      "spoken": "SO AFTER DESIGNING THE PCBS,",
+      "en": "AFTER WE DESIGN / THE PCB,",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4680",
+      "start": 10.35,
+      "end": 16.47,
+      "spoken": "ALL ARE USED IN COPPER CLAD MILLING MACHINE.",
+      "en": "THIS MACHINE MILLS IT / ON COPPER-CLAD BOARD.",
+      "sure": "unsure: whisper's translation reads \"it is a machine that mills copper clad\"; its romanisation came back garbled"
+    },
+    {
+      "src": "s4681",
+      "start": 0.0,
+      "end": 2.31,
+      "spoken": "SO IN THIS MACHINE,",
+      "en": "IN THIS MACHINE,",
+      "sure": "fairly; the break between this card and its neighbour is estimated from a short pause"
+    },
+    {
+      "src": "s4681",
+      "start": 2.41,
+      "end": 4.52,
+      "spoken": "THE BASE WILL MOVE",
+      "en": "THE BASE MOVES,",
+      "sure": "fairly; the break between this card and its neighbour is estimated from a short pause"
+    },
+    {
+      "src": "s4681",
+      "start": 4.62,
+      "end": 7.06,
+      "spoken": "AND THE HEAD OF THE SPINDLE WILL ALSO CHANGE.",
+      "en": "AND THE SPINDLE HEAD / MOVES TOO.",
+      "sure": "fairly: whisper heard \"change\" (maarum: move or change); he means it moves (Roland's manuals: the table moves in Y, the head in X and Z)"
+    },
+    {
+      "src": "s4681",
+      "start": 7.42,
+      "end": 11.41,
+      "spoken": "SO ONCE WE LOAD THE WORK, THERE WILL BE TWO KINDS OF PROCESSES.",
+      "en": "ONCE WE LOAD THE WORK, / THERE ARE TWO PROCESSES.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4681",
+      "start": 11.62,
+      "end": 14.33,
+      "spoken": "PCB MILLING ...",
+      "en": "WE MILL THE PCB:",
+      "sure": "unsure: the translation starts \"If not\" (perhaps onnenkil, \"either\" or \"one\"), left out; the romanisation for 11.5–19.5 s came back garbled"
+    },
+    {
+      "src": "s4681",
+      "start": 14.43,
+      "end": 16.66,
+      "spoken": "... THE PATTERNS OF THE CIRCUIT ...",
+      "en": "THE CIRCUIT’S PATTERN / IS MILLED,",
+      "sure": "fairly (translation only)"
+    },
+    {
+      "src": "s4681",
+      "start": 16.81,
+      "end": 19.32,
+      "spoken": "... CUT THE PCB ...",
+      "en": "THEN WE CUT IT OUT / OF THE BOARD.",
+      "sure": "fairly (translation only: \"Then we will cut it from the PCB\")"
+    },
+    {
+      "src": "s4681",
+      "start": 19.61,
+      "end": 24.59,
+      "spoken": "SO WE CAN CHANGE THE BIT ACCORDING TO THE PROCESS.",
+      "en": "WE CHANGE THE BIT / FOR EACH PROCESS.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4681",
+      "start": 24.95,
+      "end": 27.11,
+      "spoken": "THIS IS THE BIT.",
+      "en": "THIS IS THE BIT.",
+      "sure": "fairly"
+    },
+    {
+      "src": "s4681",
+      "start": 28.12,
+      "end": 32.37,
+      "spoken": "THE BIT WILL BE CHANGED TO THE SPINDLE HEAD.",
+      "en": "AND IT GOES INTO / THE SPINDLE HEAD.",
+      "sure": "fairly: \"we will be changing the bit to the spindle head\""
+    },
+    {
+      "src": "s4682",
+      "start": 0.72,
+      "end": 3.45,
+      "spoken": "SO DIFFERENT MANUFACTURING PROCESSES,",
+      "en": "DIFFERENT MANUFACTURING / PROCESSES AND MACHINES",
+      "sure": "fairly; the break between this card and its neighbour is estimated from a short pause"
+    },
+    {
+      "src": "s4682",
+      "start": 3.55,
+      "end": 6.87,
+      "spoken": "WILL BE PRESENTED IN THE MAKER FAIRE KOCHI.",
+      "en": "WILL BE SHOWN AT / MAKER FAIRE KOCHI.",
+      "sure": "fairly: whisper heard \"Microfire Coach\" (Maker Faire Kochi); the split from the card before is estimated, and in Malayalam word order \"Maker Faire Kochi\" may come first"
+    }
+  ],
+  "cues": {
+    "start": 7.18,
+    "design": [
+      7.5,
+      9.6
+    ],
+    "board": 10.2,
+    "spin": [
+      [
+        10.9,
+        16.0
+      ],
+      [
+        27.4,
+        34.3
+      ]
+    ],
+    "bed": [
+      18.55,
+      20.66
+    ],
+    "head": [
+      20.76,
+      22.3
+    ],
+    "mill": [
+      27.9,
+      32.6
+    ],
+    "change": 32.75,
+    "cut": [
+      33.0,
+      34.1
+    ],
+    "swap": [
+      36.0,
+      40.8
+    ],
+    "end": 48.51,
+    "lift": 0.1,
+    "why": "Voice seconds. The toolpath (cyan) draws on \"after we design the PCB\"; the copper-clad blank lands on its tape on \"copper-clad\" and the spindle comes on; the table runs front to back on \"the base moves\" and the head along the rails and down on \"the spindle head moves too\"; the V-bit cuts the isolation grooves around the five copper islands on \"we mill the PCB, the circuit's pattern\" (the table and the head moving together), the bit changes to an end mill and cuts the outline on \"then we cut it out\"; the end mill goes back to the holder and the V-bit comes into the spindle on \"we change the bit for each process\". The carriage loop's front bar lifts off and shrinks away while the bit cuts (a cutaway), so the cut shows; the head waits at the right while the toolpath draws.",
+    "cutaway": [
+      27.3,
+      34.4
+    ]
+  },
+  "shots": [
+    {
+      "at": 7.18,
+      "look": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "h": 0.95,
+      "yaw": -0.5,
+      "el": 0.5,
+      "means": "the whole machine"
+    },
+    {
+      "at": 7.6,
+      "look": [
+        0.0,
+        0.075,
+        0.015
+      ],
+      "h": 0.2,
+      "yaw": -0.3,
+      "el": 1.0,
+      "drift": 0.01,
+      "means": "from above the table: the toolpath draws"
+    },
+    {
+      "at": 10.0,
+      "look": [
+        0.03,
+        0.09,
+        0.015
+      ],
+      "h": 0.28,
+      "yaw": -0.45,
+      "el": 0.7,
+      "means": "the blank lands, the head over it"
+    },
+    {
+      "at": 16.14,
+      "look": [
+        0.0,
+        0.12,
+        0.02
+      ],
+      "h": 0.95,
+      "yaw": -0.6,
+      "el": 0.45,
+      "means": "the whole machine: the rails, the table moves (Y)"
+    },
+    {
+      "at": 20.5,
+      "look": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "h": 0.62,
+      "yaw": -0.45,
+      "el": 0.38,
+      "means": "the head moves along the rails (X) and down (Z)"
+    },
+    {
+      "at": 27.55,
+      "look": [
+        0.0,
+        0.004,
+        0.0
+      ],
+      "follow": true,
+      "h": 0.135,
+      "yaw": -0.35,
+      "el": 1.0,
+      "means": "the V-bit cuts the isolation grooves"
+    },
+    {
+      "at": 32.7,
+      "look": [
+        0.0,
+        0.004,
+        0.0
+      ],
+      "follow": true,
+      "h": 0.15,
+      "yaw": -0.3,
+      "el": 1.0,
+      "means": "the end mill cuts the outline"
+    },
+    {
+      "at": 35.75,
+      "look": [
+        -0.12,
+        0.15,
+        -0.04
+      ],
+      "h": 0.3,
+      "yaw": 0.4,
+      "el": 0.5,
+      "means": "from the front right: the bit holder on the left tower and the parked head"
+    },
+    {
+      "at": 38.4,
+      "look": [
+        -0.065,
+        0.12,
+        0.0
+      ],
+      "h": 0.17,
+      "yaw": 0.35,
+      "el": 0.25,
+      "means": "the bit goes into the spindle"
+    }
+  ],
+  "labels": [
+    {
+      "part": "toolpath",
+      "text": "TOOLPATH",
+      "from": 8.1,
+      "to": 9.8,
+      "side": "right",
+      "dy": -240
+    },
+    {
+      "part": "board",
+      "text": "COPPER-CLAD BOARD",
+      "from": 10.4,
+      "to": 11.6,
+      "side": "left",
+      "dy": -260
+    },
+    {
+      "part": "rails",
+      "text": "STEEL RAILS",
+      "from": 16.5,
+      "to": 18.4,
+      "side": "right",
+      "dy": -240
+    },
+    {
+      "part": "bed",
+      "text": "TABLE",
+      "from": 18.7,
+      "to": 20.6,
+      "side": "right",
+      "dy": -200
+    },
+    {
+      "part": "head",
+      "text": "SPINDLE HEAD",
+      "from": 20.8,
+      "to": 22.3,
+      "side": "left",
+      "dy": -200
+    },
+    {
+      "part": "bit",
+      "text": "V-BIT",
+      "from": 28.0,
+      "to": 30.2,
+      "side": "left",
+      "dy": -260
+    },
+    {
+      "part": "groove",
+      "text": "ISOLATION CUT",
+      "from": 30.4,
+      "to": 32.5,
+      "side": "right",
+      "dy": -260
+    },
+    {
+      "part": "outline",
+      "text": "OUTLINE CUT",
+      "from": 33.1,
+      "to": 34.2,
+      "side": "right",
+      "dy": -240
+    },
+    {
+      "part": "holder",
+      "text": "BIT HOLDER",
+      "from": 36.8,
+      "to": 38.3,
+      "side": "left",
+      "dy": -240
+    },
+    {
+      "part": "chuck",
+      "text": "SET SCREW",
+      "from": 38.6,
+      "to": 40.9,
+      "side": "right",
+      "dy": -220
+    }
+  ],
+  "labelsNote": "Voice seconds. Parts named as the speaker names them (spindle head, bit) or as the sources name them (Roland's manuals: table, set screw; Kochi's Fab Academy pages: a V-bit for traces, an end mill for the outline); no speeds or ratings. \"Base\" is his word for the table.",
+  "tag": "ILLUSTRATION, NOT AN ENGINEERING DRAWING",
+  "end": {
+    "kind": "event",
+    "seconds": 5,
+    "lockup": "border",
+    "lockupWidth": 600,
+    "lockupTop": 420,
+    "date": [
+      {
+        "text": "5-6",
+        "rect": {
+          "x": 157,
+          "y": 600,
+          "w": 766,
+          "h": 360
+        },
+        "at": 0.3
+      },
+      {
+        "text": "FEBRUARY",
+        "rect": {
+          "x": 175,
+          "y": 1005,
+          "w": 470,
+          "h": 105
+        },
+        "at": 0.55
+      },
+      {
+        "text": "2027",
+        "rect": {
+          "x": 680,
+          "y": 1005,
+          "w": 225,
+          "h": 105
+        },
+        "at": 0.7
+      }
+    ],
+    "lines": [
+      {
+        "text": "The Grounds @ Chakola Mill"
+      },
+      {
+        "text": "makerfaire.in"
+      },
+      {
+        "text": "Free entry",
+        "small": true
+      }
+    ],
+    "linesTop": 1210,
+    "linesAt": 1.0,
+    "lineSize": 46,
+    "why": "The user (2026-11-27), from their reference story: red ground, the lockup on top, the date (5-6 February 2027, given by the user) in Poster Studio letters, then the venue, URL and \"Free entry\" (from the reference). The official border lockup is used intact: lockups are never recoloured, so the reference's all-white outline version is not drawn. Everything sits inside the central 4:5 crop.",
+    "dateNote": "Studio Sans stacks each word on its own row, so FEBRUARY and 2027 are two blocks side by side on one line, as in the reference.",
+    "lockupWhite": true,
+    "lockupWhy": "The user (2026-11-28): instead of the lockup outright, remove its white ground and turn the whole logo white, so it shows only as a white logo on the red (as in their reference). A deviation from the guidelines' never-recolour rule, at the user's request.",
+    "transition": "swipe-left",
+    "transitionWhy": "The user (2026-11-29): no \"thank you\" at the end; from \"showcase cheyyunnundaavum\" a left swipe to the CTA (it slides in from the right and pushes the footage out to the left). Replaces the blend (2026-11-29), which replaced a hold on the source's last frame.",
+    "swipeLead": 0.35
+  },
+  "variants": {
+    "grid": {
+      "opener": {
+        "box": "4:5"
+      },
+      "cover": 2.3,
+      "why": "The grid-safe cover image (--cover=2.3): the opener letters and the EP 3 stamp inside the centred 4:5 crop."
+    },
+    "cta-tag": {
+      "why": "His only call to action (IMG_4682 7.2–15.5 s, his \"thank you\" left out): know an interesting machine? tag us and share the explainer videos. After his closing line, behind the white and red slide. His other on-camera line (4682 0.7–6.9 s, Maker Faire Kochi will show different processes and machines) is a closing line, not a call to action, so it closes the main cut.",
+      "append": {
+        "voice.keep": [
+          {
+            "src": "s4682",
+            "from": 7.18,
+            "to": 15.51
+          }
+        ],
+        "wipes": [
+          {
+            "at": 54.84,
+            "kind": "slide-left",
+            "why": "Into the tag-us CTA (the pause between his two lines is cut)."
+          }
+        ],
+        "subtitles": [
+          {
+            "src": "s4682",
+            "start": 7.24,
+            "end": 11.92,
+            "spoken": "SO IF YOU HAVE ANY INTERESTING OR YOU KNOW ANY KIND OF MACHINES,",
+            "en": "IF YOU KNOW ANY / INTERESTING MACHINES,",
+            "sure": "fairly"
+          },
+          {
+            "src": "s4682",
+            "start": 12.26,
+            "end": 13.85,
+            "spoken": "YOU CAN TAG US",
+            "en": "TAG US",
+            "sure": "fairly; the break between this card and its neighbour is estimated from a short pause"
+          },
+          {
+            "src": "s4682",
+            "start": 14.19,
+            "end": 15.48,
+            "spoken": "AND SHARE THE EXPLAINED VIDEOS.",
+            "en": "AND SHARE THE / EXPLAINER VIDEOS.",
+            "sure": "fairly: whisper heard \"explained videos\""
+          }
+        ]
+      }
+    }
+  },
+  "wipes": [
+    {
+      "at": 48.51,
+      "kind": "slide-left",
+      "why": "The series' white and red slide across the cut into his closing line (4681 → 4682)."
+    }
+  ]
+}

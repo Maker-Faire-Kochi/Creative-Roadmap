@@ -1,0 +1,748 @@
+{
+  "title": "How things work, EP 4: the Trotec Speedy 100 laser cutter",
+  "status": "DRAFT v1 (2026-12-01), built while the user was away. NOT approved. Captions machine-transcribed (whisper large-v3, chunked: a timed English translation; its Manglish pass came out as English, so every `spoken` is a rough reconstruction), awaiting a fluent speaker and the user's approval of the English. The machine's identity is from the footage (\"Speedy 100\" and \"trotec\" on the front; he names it and the Super Fab Lab, Kochi) and research (Trotec manuals: 610 × 305 mm working area, sealed CO₂ source, the table moves in Z, the manual focus tool; fablabs.io and Fab Academy pages list a Trotec Speedy 100 at Super Fablab Kerala). No wattage is legible or sourced for this unit and the extractor's model plate isn't readable, so neither is named. The 3D is an illustration; the first mirror's place is inferred. One CTA (IMG_4695, workshops at Maker Faire) as the variant cta-workshop; its first 15.5 s (a false start and the event date) is cut.",
+  "machine": "laser-cutter",
+  "sources": {
+    "s4693": "/Users/mac/Downloads/IMG_4693.MOV",
+    "s4694": "/Users/mac/Downloads/IMG_4694.MOV",
+    "s4686": "/Users/mac/Downloads/IMG_4686.MOV",
+    "s4687": "/Users/mac/Downloads/IMG_4687.MOV",
+    "s4688": "/Users/mac/Downloads/IMG_4688.MOV",
+    "s4689": "/Users/mac/Downloads/IMG_4689.MOV",
+    "s4690": "/Users/mac/Downloads/IMG_4690.MOV",
+    "s4695": "/Users/mac/Downloads/IMG_4695.MOV"
+  },
+  "sourcesNote": "Footage stays out of git (/Users/mac/Downloads, shot 2026-11-30 at the Super Fab Lab, Kochi). Used: 4693 (tour, 65 s), 4694 (open, load, focus, close; 38 s), B-roll 4686 (wide with the extractor), 4687 (Speedy 100 front), 4688 (bed and head), 4689 (keypad), 4690 (head and cable chain moving), and 4695 (CTA, variant only). Not used: 4691 and 4692 (the lid being lifted; covered by 4694's own footage).",
+  "voice": {
+    "keep": [
+      {
+        "src": "s4693",
+        "from": 0.6,
+        "to": 8.97
+      },
+      {
+        "src": "s4693",
+        "from": 23.6,
+        "to": 38.77
+      },
+      {
+        "src": "s4693",
+        "from": 18.55,
+        "to": 23.15
+      },
+      {
+        "src": "s4694",
+        "from": 0.05,
+        "to": 9.63
+      },
+      {
+        "src": "s4694",
+        "from": 9.88,
+        "to": 12.12
+      },
+      {
+        "src": "s4693",
+        "from": 41.05,
+        "to": 49.88
+      },
+      {
+        "src": "s4694",
+        "from": 17.18,
+        "to": 27.68
+      },
+      {
+        "src": "s4694",
+        "from": 28.13,
+        "to": 36.38
+      }
+    ],
+    "why": "The explanation in order: what it is (4693 0.6–9), what it does and on what (4693 23.6–38.8), the exhaust (4693 18.6–23.2, his own order: after the head, before cutting it is the next part he names), loading the cardboard and the laser head (4694 0–12.1), the control panel and X/Y (4693 41–49.9), focusing by hand (4694 17.2–27.7), closing it and running the file (4694 28.1–36.4: the closing line). Cut: 4693 9.4–18.2 (a first, looser tour of the head and the base: 4694 explains both on camera, the fuller take); 4693 39.2–40.8 (\"the laser head is used in this\", a repeat); 4693 49.9–64 (setting the workpiece and focusing again: 4694 does both with his hands, the fuller take); 4694 12.1–17.2 (\"this head can also be moved\": the X/Y line says it fully); the \"yeah\" and \"thank you\" ends. Levelled together (loudnorm)."
+  },
+  "opener": {
+    "text": "HOW\nTHINGS\nWORK",
+    "seconds": 3,
+    "loop": 4,
+    "settings": {
+      "pressure": 0.55
+    },
+    "why": "The user (2026-11-27): \"How things work\" instead of \"How does this machine work?\" (a series title); letters slightly lighter than the studio default (pressure 0.84 → 0.55).",
+    "tag": {
+      "style": "stamp",
+      "text": "EP 4",
+      "size": 170,
+      "anchor": [
+        0.66,
+        0.84
+      ],
+      "rotate": -8,
+      "at": 1.0,
+      "fill": "#00AEEF",
+      "color": "#FFFFFF",
+      "why": "The series stamp (EP 2's): brand cyan, white letters, tilted 8° left; EP 4 for this episode."
+    }
+  },
+  "sections": [
+    {
+      "kind": "footage",
+      "from": 0,
+      "to": 8.37,
+      "why": "He introduces the machine at the Super Fab Lab; the real machine (wide, then the Speedy 100 front) comes in over his line as B-roll."
+    },
+    {
+      "kind": "machine",
+      "from": 8.37,
+      "to": 59.29,
+      "why": "Each topic: the 3D illustration first, then the real footage for the rest of it (user, 2026-11-30: don't switch back and forth)."
+    },
+    {
+      "kind": "footage",
+      "from": 59.29,
+      "to": 999,
+      "why": "His closing line on camera: he closes the lid, loads the file and cuts or engraves."
+    }
+  ],
+  "inserts": [
+    {
+      "kind": "footage",
+      "from": 3.7,
+      "to": 8.37,
+      "shots": [
+        {
+          "src": "s4686",
+          "at": 0.0,
+          "dur": 2.4
+        },
+        {
+          "src": "s4687",
+          "at": 0.0
+        }
+      ],
+      "why": "Intro: on \"this is the Speedy 100, Trotec's laser cutting and engraving machine\" the real machine: wide with the extractor beside it (4686), then the Speedy 100 front (4687). Picture only; 4686 is 29.97 fps (the build retimes it)."
+    },
+    {
+      "kind": "footage",
+      "from": 17.0,
+      "to": 23.54,
+      "shots": [
+        {
+          "src": "s4693",
+          "at": 31.98,
+          "dur": 2.95
+        },
+        {
+          "src": "s4688",
+          "at": 0.0,
+          "dur": 2.6
+        },
+        {
+          "src": "s4693",
+          "at": 37.53
+        }
+      ],
+      "why": "What it cuts: after the 3D beam, engraving and cut, the real thing: him pointing into the machine on \"cardboard, acrylic\" (4693 32–35 s, in sync), the real head over the cardboard on the bed with a cut-out hole (4688), and his hand on the lid on \"cut or engrave them\" (4693 37.5 s, in sync)."
+    },
+    {
+      "kind": "footage",
+      "from": 25.6,
+      "to": 28.14,
+      "why": "Exhaust: after the 3D air path into the extractor and through its filters, his hand on the real extractor (4693 20–23 s, lip sync)."
+    },
+    {
+      "kind": "footage",
+      "from": 32.0,
+      "to": 39.96,
+      "why": "The workpiece and the head: after the 3D lid and sheet, his hand on the real 3 mm cardboard in the open machine, then on the laser head (4694 3.9–12.1 s, lip sync across the small cut at 9.6 s)."
+    },
+    {
+      "kind": "footage",
+      "from": 43.6,
+      "to": 48.79,
+      "shots": [
+        {
+          "src": "s4689",
+          "at": 0.0,
+          "dur": 1.6
+        },
+        {
+          "src": "s4690",
+          "at": 0.5
+        }
+      ],
+      "why": "Control panel and X/Y: after the 3D jog, the real keypad (4689) and the real head running along the arm, its cable chain following (4690)."
+    },
+    {
+      "kind": "footage",
+      "from": 53.4,
+      "to": 59.29,
+      "why": "Focus: after the 3D (the table rising until the focus tool tips), him taking the real focus tool and hanging it on the head (4694 21.8–27.7 s, lip sync)."
+    }
+  ],
+  "subtitleLanguage": "en",
+  "subtitles": [
+    {
+      "src": "s4693",
+      "start": 0.6,
+      "end": 3.84,
+      "spoken": "SUPER FAB LAB KOCHI.",
+      "en": "WE’RE AT THE SUPER FAB LAB, / KOCHI.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4693",
+      "start": 3.84,
+      "end": 7.03,
+      "spoken": "SO THIS IS SPEEDY 100, TROTEC-INTE LASER CUTTING",
+      "en": "THIS IS THE SPEEDY 100, / TROTEC’S LASER CUTTING",
+      "sure": "fairly: the name is on the machine (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4693",
+      "start": 7.45,
+      "end": 8.97,
+      "spoken": "AND ENGRAVING MACHINE AANU.",
+      "en": "AND ENGRAVING MACHINE.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4693",
+      "start": 23.6,
+      "end": 31.73,
+      "spoken": "SO, PRIMARILY LASER HEAD CUTTING ALLENKIL ENGRAVING PROCESS-INU AANU USE CHEYYUNNATHU.",
+      "en": "WE MAINLY USE THE LASER HEAD / TO CUT OR ENGRAVE.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4693",
+      "start": 32.08,
+      "end": 33.88,
+      "spoken": "SO, CARDBOARD ALLENKIL ACRYLIC,",
+      "en": "CARDBOARD, ACRYLIC",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4693",
+      "start": 34.1,
+      "end": 38.77,
+      "spoken": "WOOD-IL LASER CUTTING ALLENKIL ENGRAVING CHEYYAAM.",
+      "en": "OR WOOD: WE CAN LASER-CUT / OR ENGRAVE THEM.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4693",
+      "start": 18.55,
+      "end": 23.15,
+      "spoken": "ITHAANU SYSTEM, ITHAANU EXHAUST VARUNNATHU.",
+      "en": "AND THIS IS THE EXHAUST / SYSTEM.",
+      "sure": "unsure: whisper heard \"this is the system… this is where the exhaust comes\"; his hand is on the extractor (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4694",
+      "start": 0.05,
+      "end": 2.66,
+      "spoken": "OPEN CHEYTHITTU WORK PIECE SET CHEYYUM.",
+      "en": "WE OPEN IT AND / SET THE WORKPIECE.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4694",
+      "start": 2.66,
+      "end": 7.35,
+      "spoken": "ITHINTE AKATHU ORU 3MM CARDBOARD AANU SET CHEYTHIRIKKUNNATHU.",
+      "en": "INSIDE, THERE’S A SHEET / OF 3 MM CARDBOARD.",
+      "sure": "fairly: \"3mm\" heard clearly in both passes (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4694",
+      "start": 7.78,
+      "end": 9.63,
+      "spoken": "WORK PIECE SET CHEYTHA SHESHAM,",
+      "en": "AFTER SETTING THE WORKPIECE,",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4694",
+      "start": 9.88,
+      "end": 12.12,
+      "spoken": "ITHAANU ACTUALLY LASER HEAD.",
+      "en": "THIS IS THE LASER HEAD.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4693",
+      "start": 41.05,
+      "end": 43.23,
+      "spoken": "ITHAANU CONTROL PANEL.",
+      "en": "THIS IS THE CONTROL PANEL.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4693",
+      "start": 43.52,
+      "end": 49.88,
+      "spoken": "ITHIL X AND Y DIRECTION-IL LASER HEAD MOVE CHEYYIKKAAM.",
+      "en": "WITH IT, WE CAN MOVE THE / LASER HEAD IN X AND Y.",
+      "sure": "fairly: the voice runs to 49.9 s without a clear pause (cut on a short dip) (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4694",
+      "start": 17.18,
+      "end": 21.6,
+      "spoken": "ITHINU AUTO FOCUS ILLA, MANUAL AAYITTU FOCUS CHEYYANAM.",
+      "en": "IT HAS NO AUTOFOCUS, / SO WE FOCUS BY HAND.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4694",
+      "start": 21.98,
+      "end": 23.73,
+      "spoken": "EE TOOL VECHAANU FOCUS SET CHEYYUNNATHU.",
+      "en": "WE SET THE FOCUS / WITH THIS TOOL.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4694",
+      "start": 24.02,
+      "end": 27.0,
+      "spoken": "FOCUS SET AAYIKKAZHINJAAL,",
+      "en": "ONCE THE FOCUS IS SET,",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)",
+      "why": "Ends at 27.0 s (the voice runs to 27.7) so the card is gone before the white and red slide comes in."
+    },
+    {
+      "src": "s4694",
+      "start": 28.5,
+      "end": 30.43,
+      "spoken": "PROPER AAYITTU CLOSE CHEYTHITTU,",
+      "en": "WE CLOSE IT PROPERLY,",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)",
+      "why": "Starts 0.37 s after the cut, once the white and red slide has passed (the check flagged the card under the slide)."
+    },
+    {
+      "src": "s4694",
+      "start": 30.73,
+      "end": 34.33,
+      "spoken": "COMPUTER-IL NINNU WORK FILE LOAD CHEYTHU,",
+      "en": "LOAD THE WORK FILE / FROM THE COMPUTER,",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    },
+    {
+      "src": "s4694",
+      "start": 34.75,
+      "end": 36.38,
+      "spoken": "CUT ALLENKIL ENGRAVE CHEYYAAM.",
+      "en": "AND CUT OR ENGRAVE IT.",
+      "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+    }
+  ],
+  "cues": {
+    "start": 8.37,
+    "lid": [
+      [
+        -99,
+        0
+      ],
+      [
+        28.25,
+        1
+      ]
+    ],
+    "window": [
+      9.0,
+      17.2
+    ],
+    "cutaway": [
+      10.3,
+      12.9
+    ],
+    "beam": [
+      10.5,
+      11.7,
+      12.9
+    ],
+    "engrave": [
+      12.9,
+      14.8
+    ],
+    "cut": [
+      15.0,
+      16.9
+    ],
+    "exhaust": [
+      [
+        12.9,
+        17.2
+      ],
+      [
+        23.6,
+        28.2
+      ]
+    ],
+    "filters": [
+      23.9,
+      28.2
+    ],
+    "reload": 28.7,
+    "jog": [
+      41.0,
+      43.45
+    ],
+    "focus": [
+      49.9,
+      52.6
+    ],
+    "end": 59.29,
+    "lift": 0.1,
+    "why": "Voice seconds. The lid is shut and its glass opens as a cutaway window on \"we mainly use the laser head\"; the back housing lifts off and the beam runs tube → mirror → arm → head; it engraves, then cuts, on \"to cut or engrave\" (the smoke drawn to the back). On \"the exhaust\" the air flows along the hose into the extractor and its front lifts to show the filters. The lid opens and a fresh sheet lands on \"we open it and set the workpiece\"; the head jogs in X and Y after \"this is the control panel\"; the table rises until the focus tool tips on \"no autofocus, so we focus by hand\"."
+  },
+  "shots": [
+    {
+      "at": 8.37,
+      "look": [
+        0.3,
+        0.66,
+        0.0
+      ],
+      "h": 2.6,
+      "yaw": -0.5,
+      "el": 0.48,
+      "means": "the machine and its extractor, from the front left (as the B-roll)"
+    },
+    {
+      "at": 9.1,
+      "look": [
+        -0.12,
+        0.76,
+        -0.06
+      ],
+      "h": 1.2,
+      "yaw": -0.3,
+      "el": 0.85,
+      "means": "the laser head through the window"
+    },
+    {
+      "at": 10.4,
+      "look": [
+        0.12,
+        0.8,
+        -0.14
+      ],
+      "h": 1.4,
+      "yaw": 0.4,
+      "el": 1.0,
+      "drift": 0.01,
+      "means": "the back and right covers off: the beam path"
+    },
+    {
+      "at": 12.7,
+      "look": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "follow": true,
+      "h": 0.5,
+      "yaw": 0.45,
+      "el": 0.75,
+      "means": "engraving, close"
+    },
+    {
+      "at": 14.9,
+      "look": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "follow": true,
+      "h": 0.55,
+      "yaw": 0.15,
+      "el": 0.82,
+      "means": "cutting"
+    },
+    {
+      "at": 23.54,
+      "look": [
+        0.7,
+        0.6,
+        0.0
+      ],
+      "h": 2.1,
+      "yaw": 0.3,
+      "el": 0.45,
+      "means": "the air drawn out into the extractor; its filters"
+    },
+    {
+      "at": 28.14,
+      "look": [
+        -0.05,
+        0.72,
+        0.0
+      ],
+      "h": 1.5,
+      "yaw": -0.35,
+      "el": 0.85,
+      "means": "the lid opens; a fresh sheet"
+    },
+    {
+      "at": 39.96,
+      "look": [
+        0.2,
+        0.82,
+        -0.03
+      ],
+      "h": 1.3,
+      "yaw": -0.3,
+      "el": 0.9,
+      "means": "the control panel"
+    },
+    {
+      "at": 40.9,
+      "look": [
+        -0.06,
+        0.74,
+        -0.02
+      ],
+      "h": 1.15,
+      "yaw": -0.1,
+      "el": 1.25,
+      "means": "from above: the head moves in X and Y"
+    },
+    {
+      "at": 48.79,
+      "look": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "follow": true,
+      "h": 0.4,
+      "yaw": 0.35,
+      "el": 0.8,
+      "push": 0.0,
+      "means": "the focus tool and the rising table"
+    }
+  ],
+  "labels": [
+    {
+      "part": "head",
+      "text": "LASER HEAD",
+      "from": 9.5,
+      "to": 10.9,
+      "side": "right",
+      "dy": -220
+    },
+    {
+      "part": "tube",
+      "text": "LASER SOURCE",
+      "from": 11.0,
+      "to": 12.0,
+      "side": "left",
+      "dy": -240
+    },
+    {
+      "part": "mirror",
+      "text": "MIRROR",
+      "from": 12.0,
+      "to": 12.8,
+      "side": "right",
+      "dy": -240
+    },
+    {
+      "part": "lens",
+      "text": "LENS",
+      "from": 13.2,
+      "to": 14.7,
+      "side": "right",
+      "dy": -220
+    },
+    {
+      "part": "extractor",
+      "text": "FUME EXTRACTOR",
+      "from": 24.25,
+      "to": 24.95,
+      "side": "left",
+      "dy": -240
+    },
+    {
+      "part": "filter",
+      "text": "FILTERS",
+      "from": 25.0,
+      "to": 25.85,
+      "side": "left",
+      "dy": -200
+    },
+    {
+      "part": "bed",
+      "text": "HONEYCOMB TABLE",
+      "from": 28.9,
+      "to": 30.5,
+      "side": "right",
+      "dy": -240
+    },
+    {
+      "part": "sheet",
+      "text": "3 MM CARDBOARD",
+      "from": 30.6,
+      "to": 32.0,
+      "side": "left",
+      "dy": -240
+    },
+    {
+      "part": "keypad",
+      "text": "CONTROL PANEL",
+      "from": 40.1,
+      "to": 41.9,
+      "side": "left",
+      "dy": -220
+    },
+    {
+      "part": "head",
+      "text": "LASER HEAD",
+      "from": 42.0,
+      "to": 43.5,
+      "side": "right",
+      "dy": -220
+    },
+    {
+      "part": "focus",
+      "text": "FOCUS TOOL",
+      "from": 49.3,
+      "to": 53.3,
+      "side": "left",
+      "dy": -220
+    }
+  ],
+  "labelsNote": "Voice seconds. Parts named as he names them (laser head, control panel, the tool, the cardboard) plus four named from the research (laser source, mirror, lens, filters; the Trotec manuals and extractor datasheets). No wattage, speed or rating. The beam is drawn red (the action); the real CO₂ beam is invisible infrared.",
+  "tag": "ILLUSTRATION, NOT AN ENGINEERING DRAWING",
+  "end": {
+    "kind": "event",
+    "seconds": 5,
+    "lockup": "border",
+    "lockupWidth": 600,
+    "lockupTop": 420,
+    "date": [
+      {
+        "text": "5-6",
+        "rect": {
+          "x": 157,
+          "y": 600,
+          "w": 766,
+          "h": 360
+        },
+        "at": 0.3
+      },
+      {
+        "text": "FEBRUARY",
+        "rect": {
+          "x": 175,
+          "y": 1005,
+          "w": 470,
+          "h": 105
+        },
+        "at": 0.55
+      },
+      {
+        "text": "2027",
+        "rect": {
+          "x": 680,
+          "y": 1005,
+          "w": 225,
+          "h": 105
+        },
+        "at": 0.7
+      }
+    ],
+    "lines": [
+      {
+        "text": "The Grounds @ Chakola Mill"
+      },
+      {
+        "text": "makerfaire.in"
+      },
+      {
+        "text": "Free entry",
+        "small": true
+      }
+    ],
+    "linesTop": 1210,
+    "linesAt": 1.0,
+    "lineSize": 46,
+    "why": "The user (2026-11-27), from their reference story: red ground, the lockup on top, the date (5-6 February 2027, given by the user) in Poster Studio letters, then the venue, URL and \"Free entry\" (from the reference). The official border lockup is used intact: lockups are never recoloured, so the reference's all-white outline version is not drawn. Everything sits inside the central 4:5 crop.",
+    "dateNote": "Studio Sans stacks each word on its own row, so FEBRUARY and 2027 are two blocks side by side on one line, as in the reference.",
+    "lockupWhite": true,
+    "lockupWhy": "The user (2026-11-28): instead of the lockup outright, remove its white ground and turn the whole logo white, so it shows only as a white logo on the red (as in their reference). A deviation from the guidelines' never-recolour rule, at the user's request.",
+    "transition": "swipe-left",
+    "transitionWhy": "The user (2026-11-29): no \"thank you\" at the end; from \"showcase cheyyunnundaavum\" a left swipe to the CTA (it slides in from the right and pushes the footage out to the left). Replaces the blend (2026-11-29), which replaced a hold on the source's last frame.",
+    "swipeLead": 0.35
+  },
+  "variants": {
+    "grid": {
+      "opener": {
+        "box": "4:5"
+      },
+      "cover": 2.3,
+      "why": "The grid-safe cover image (--cover=2.3): the opener letters and the EP 4 stamp inside the centred 4:5 crop."
+    },
+    "cta-workshop": {
+      "why": "His one call to action (IMG_4695): Maker Faire's laser engraving and cutting workshops, \"come to Maker Faire\". Kept 15.9–26.95 s only: 0–10.2 s is a false start and 10.2–15.5 s says the event date, which belongs on the end card alone. After his closing line, behind the white and red slide.",
+      "append": {
+        "voice.keep": [
+          {
+            "src": "s4695",
+            "from": 15.9,
+            "to": 26.95
+          }
+        ],
+        "wipes": [
+          {
+            "at": 67.54,
+            "kind": "slide-left",
+            "why": "Into the workshop CTA."
+          }
+        ],
+        "subtitles": [
+          {
+            "src": "s4695",
+            "start": 16.25,
+            "end": 18.5,
+            "spoken": "MAKER FAIRE-INTE BHAAGAMAAYI,",
+            "en": "AS PART OF MAKER FAIRE,",
+            "sure": "fairly: the split at 18.5 s is estimated, no pause there (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)",
+            "why": "Starts after the slide into the CTA has passed."
+          },
+          {
+            "src": "s4695",
+            "start": 18.5,
+            "end": 21.18,
+            "spoken": "LASER ENGRAVING CUTTING-IL WORKSHOPS NADATHUNNUNDU.",
+            "en": "WE’RE RUNNING WORKSHOPS ON / LASER ENGRAVING AND CUTTING.",
+            "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+          },
+          {
+            "src": "s4695",
+            "start": 21.48,
+            "end": 24.23,
+            "spoken": "SO LASER ENGRAVING ALLENKIL CUTTING-IL INTEREST UNDENKIL,",
+            "en": "SO IF YOU’RE INTERESTED IN / LASER ENGRAVING OR CUTTING,",
+            "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+          },
+          {
+            "src": "s4695",
+            "start": 24.55,
+            "end": 26.93,
+            "spoken": "MAKER FAIRE-ILEKKU VARU.",
+            "en": "COME TO MAKER FAIRE.",
+            "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+          }
+        ]
+      }
+    }
+  },
+  "wipes": [
+    {
+      "at": 59.29,
+      "kind": "slide-left",
+      "why": "Into his closing line (4694 28.1 s: he closes the lid), as EP 2's cut into the closing line."
+    }
+  ],
+  "tagWhy": "The series tag. The beam is drawn red as the action; a real CO₂ beam is invisible."
+}
