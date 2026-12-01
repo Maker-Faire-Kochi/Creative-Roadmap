@@ -1,0 +1,13 @@
+{
+  "name": "mfk-make-with-makey",
+  "private": true,
+  "type": "module",
+  "description": "Maker Faire Kochi, Make with Makey sprint teasers: a Poster Studio callout (white on red), a Makey cut-out and a red-on-white COMING SOON block, as post and story stills and the Studio's own 8-second loop",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "render": "node src/build.mjs --video"
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}
