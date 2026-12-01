@@ -90,5 +90,6 @@ The guidelines' illustration language, built in code:
 | `beam-crank` | `crank` (red), `arm` | You try: turning the crank lifts the arm |
 | `beam-frame-s` / `-m` / `-l` | `side0`–`side3` | One vocabulary at many sizes |
 | `beam-link` | `swing` | A connection that pins two things together |
+| `beam-clapper` | `clapper` | Filming, the media team: a paper slate and two striped ink sticks on one pin, the top one open. Makey can hold it (tableau actor `hold`) |
 
 The kit is our own work and procedural (no file). The library serves it beside the CC0 models.

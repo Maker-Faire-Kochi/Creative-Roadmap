@@ -165,6 +165,58 @@ export const BEAMS: Record<string, { title: string, uses: string, build(m: Mater
       return finish(`beam-frame-${k}`, b)
     },
   }])),
+  'beam-clapper': {
+    title: 'Clapperboard: a paper slate, two striped ink sticks on one pin (the top one open)',
+    uses: 'Filming, the media team: the top stick swings shut (turn "clapper").',
+    build(m) {
+      const b: Built = { root: new THREE.Group(), parts: {}, meshes: [] }
+      const r = WIDTH / 2, W = 3 * PITCH + 2 * r, H = 2.2 * PITCH, R = PITCH * 0.08
+      // The slate: one opaque paper plate as wide as the sticks (their round ends included), with round corners
+      // and three ink rules for the scene, take and roll lines. It hangs from the base stick's lower edge.
+      const s = new THREE.Shape()
+      s.moveTo(R, 0); s.lineTo(W - R, 0); s.absarc(W - R, R, R, -Math.PI / 2, 0, false)
+      s.lineTo(W, H - R); s.absarc(W - R, H - R, R, 0, Math.PI / 2, false)
+      s.lineTo(R, H); s.absarc(R, H - R, R, Math.PI / 2, Math.PI, false)
+      s.lineTo(0, R); s.absarc(R, R, R, Math.PI, Math.PI * 1.5, false)
+      const slateGeo = new THREE.ExtrudeGeometry(s, { depth: THICK, bevelEnabled: false, curveSegments: 8 })
+      const slate = new THREE.Mesh(slateGeo, m.face.light)
+      slate.position.set(-r, -H - r * 1.1, 0)
+      const slateEdges = edgesFor(slateGeo, m, 20)
+      slateEdges.position.copy(slate.position)
+      b.root.add(slate, slateEdges)
+      b.meshes.push({ mesh: slate, key: 'light', part: 'slate' })
+      for (const y of [0.25, 0.5, 0.75]) {
+        const rule = new THREE.Mesh(new THREE.BoxGeometry(W * 0.8, PITCH * 0.03, 0.002), m.face.dark)
+        rule.position.set(-r + W / 2, -H - r * 1.1 + H * y, THICK + 0.001)
+        b.root.add(rule)
+        b.meshes.push({ mesh: rule, key: 'dark', part: 'slate' })
+      }
+      // A stick: an ink beam (no slot) with paper stripes slanting across its face.
+      const stick = (name: string, lean: number) => {
+        const g = new THREE.Group()
+        g.add(beam(m, b, `${name}-beam`, 3, 'dark', false))
+        for (let x = 0.07; x < 3 * PITCH - 0.03; x += 0.06) {
+          const p = new THREE.Shape()
+          p.moveTo(x, -r); p.lineTo(x + 0.025, -r); p.lineTo(x + 0.025 + lean, r); p.lineTo(x + lean, r); p.closePath()
+          const geo = new THREE.ExtrudeGeometry(p, { depth: 0.002, bevelEnabled: false })
+          const stripe = new THREE.Mesh(geo, m.face.light)
+          stripe.position.z = THICK + 0.0005
+          g.add(stripe)
+          b.meshes.push({ mesh: stripe, key: 'light', part: name })
+        }
+        return g
+      }
+      b.root.add(stick('base', 0.03), pin(m, THICK * 2.1))
+      const clapper = new THREE.Group()
+      clapper.name = 'clapper'
+      clapper.position.z = THICK * 1.05
+      clapper.rotation.z = 0.5
+      clapper.add(stick('top', -0.03))
+      b.root.add(clapper)
+      b.parts.clapper = clapper
+      return finish('beam-clapper', b)
+    },
+  },
   'beam-link': {
     title: 'A single beam, 4 pitches (a connection)',
     uses: 'A connection: the beam swings across and pins two things together.',
