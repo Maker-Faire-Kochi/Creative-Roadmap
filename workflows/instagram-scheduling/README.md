@@ -117,10 +117,11 @@ Meta Business Suite can't make a reel a **trial**; only the Instagram app can. `
 ### Rules (in addition to the ones above)
 1. **The caption is approved first**, word for word, as for the feed. Write it to a text file (it can live in `output/`) and pass that file. The script types it, reads the field back and stops if it differs in any character.
 2. **Schedule only. Never tap Share.** The script checks that the button reads *Schedule* and, by default, stops just before it (`READY, not submitted`). Look at `shots/ready.png`, then rerun with `--submit` or tap Schedule yourself. Do the first reel of a run this way; the rest can go with `--submit`.
-3. **Trial on, tag @makerfaire** (user, 2 Nov 2026). The tag goes in *Tag people*, not the caption (the caption has no account tags). "Automatically share to everyone" in Trial settings stays **off** unless the user asks: a trial that does well is shared to followers by hand.
-4. **Check the content before it goes on the phone:** no event date, CODING not CODE, and any QR decodes to the right URL (decode a frame of the end card with `jsqr`).
-5. **The cover:** if the video starts on a blank ground before its title draws in, set the cover to the title frame (`--cover-drag`, below), and say so in the report.
-6. **Keep the phone's address out of the repo.** It goes in `MFK_ADB_SERIAL` in your shell; screenshots and the ledger go to `output/trial-reels/` (`MFK_PHONE_OUT`).
+3. **AI label for AI voices** (user, 5 Nov 2026): a reel narrated by a text-to-speech voice (the difference reels) goes with `--ai-label`. Meta asks for the label on realistic-sounding AI audio.
+4. **Trial on, tag @makerfaire** (user, 2 Nov 2026). The tag goes in *Tag people*, not the caption (the caption has no account tags). "Automatically share to everyone" in Trial settings stays **off** unless the user asks: a trial that does well is shared to followers by hand.
+5. **Check the content before it goes on the phone:** no event date, CODING not CODE, and any QR decodes to the right URL (decode a frame of the end card with `jsqr`).
+6. **The cover:** if the video starts on a blank ground before its title draws in, set the cover to the title frame (`--cover-drag`, below), and say so in the report.
+7. **Keep the phone's address out of the repo.** It goes in `MFK_ADB_SERIAL` in your shell; screenshots and the ledger go to `output/trial-reels/` (`MFK_PHONE_OUT`).
 
 ### One-time pairing (the user does this on the phone)
 1. On the phone: **Settings → Developer options → Wireless debugging** (on), then **Pair device with pairing code**.
@@ -140,12 +141,13 @@ Then, on the phone (or with `phone.py shot` and taps): Instagram → **+** → *
 
 ```bash
 python3 phone.py reel --tile 608,970 --caption output/trial-reels/why-kochi.txt \
-  --date 2026-11-02 --time 12:30 [--cover-drag 35]      # stops before Schedule
+  --date 2026-11-02 --time 12:30 [--cover-drag 35] [--paste] [--ai-label] [--name "<reel>"]   # stops before Schedule
+# --paste for anything but a short ASCII caption: copies it on the phone through Chrome and pastes (no autocorrect)
 # check output/trial-reels/shots/ready.png, then repeat with --submit (or tap Schedule)
 python3 phone.py scheduled                     # Settings → Scheduled content: confirm it is listed at the time
 ```
 
-What `reel` does: pick the tile → Next → (cover) → type the caption, read it back → Tag people → @makerfaire → **Trial** toggle on, then check that Audience reads *Trial* → More options → **Schedule this reel** → check the date row → set the 24-hour time dial → check the time row → back to the share screen and check the button reads *Schedule* → (with `--submit`) Schedule, and append a line to `output/trial-reels/ledger.jsonl`. Any check that fails stops the run with `FAIL:` and the screen as it is. Find out where it stopped with `phone.py shot <name>` before you touch anything.
+What `reel` does: pick the tile → Next → (cover) → type the caption, read it back → Tag people → @makerfaire → **Trial** toggle on, then check that Audience reads *Trial* → More options → **Schedule this reel** → check the date row → set the date in the date picker when it isn't today → set the 24-hour time dial → check the time row → back to the share screen → (with `--ai-label`) turn on *Add AI label* and check it reads on → check the button reads *Schedule* → (with `--submit`) Schedule, and append a line to `output/trial-reels/ledger.jsonl`. Any check that fails stops the run with `FAIL:` and the screen as it is. Find out where it stopped with `phone.py shot <name>` before you touch anything.
 
 Report the run as a table of time (IST) and reel, plus caption, tag, Trial, cover and anything you changed without asking. Trial reels are booked outside `meta.mjs`, so they aren't in its `schedule.json`; the record is `ledger.jsonl` plus Instagram's Scheduled content list.
 
@@ -156,8 +158,9 @@ Report the run as a table of time (IST) and reel, plus caption, tag, Trial, cove
 | `adb connect` "failed to connect" / refused | This Mac isn't paired with the phone, or the connect port changed. Pair again (above) and read the current port |
 | `no Trial toggle` | Trial reels need a **public professional** account (about 200 followers for professional accounts) that is eligible for recommendations. On 2 Nov the toggle was missing after the app had updated itself, although the account had posted trials before. The user got it back on the phone. Ask the user to check rather than guessing; never post without Trial as a workaround |
 | `caption mismatch` | Autocorrect changed a word (e.g. "interestform" → "interest form"), or typing began before the field had focus. Clear the field and rerun. The script sends text in pieces that end at spaces, so a word is never split |
-| `non-ASCII character` | `adb input text` can't type Malayalam or emoji. Paste those captions on the phone by hand, then let the script verify them (or do the rest by hand) |
-| `the date row isn't …` | The date picker isn't automated; the script books the date already shown (today). For another day, set the date by hand on the phone |
+| `non-ASCII character` | `adb input text` can't type Malayalam or emoji. Use `--paste` |
+| `caption mismatch` on a long caption | Gboard autocorrects typed words even with `--careful` ("inventor," → "inventory,", "SuperFabLab" → "Super Fab Lab"). Use `--paste`: the Mac serves a one-button page to the phone's Chrome over `adb reverse`, the script taps *Copy caption* and pastes into Instagram, then reads it back (5 Nov 2026). If the page shows `FAILED`, Chrome blocked the clipboard: open `localhost:8765` once by hand and allow it |
+| `the date picker shows the wrong day` / `the date row isn't …` | The picker pages by month (Next month); a day more than two months out isn't reached. Take a `shot` and set it by hand |
 | `less than 15 minutes` | As for the feed: ask the user for a new time |
 | Back closed Instagram / taps land on the wrong screen | The share screen scrolls, so positions move. Relaunch (`adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1`), take a `shot` and continue from what is on screen |
 | Settings search box empty | The text arrived before the box had focus; tap the box and type again |

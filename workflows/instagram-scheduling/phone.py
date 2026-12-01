@@ -7,7 +7,7 @@ so Meta Business Suite (meta.mjs) can't do this. Read README.md ("Trial reels fr
   python3 phone.py push VIDEO NAME             copy a video to the phone's Movies/MFK as NAME and index it
   python3 phone.py shot NAME                   screenshot + a summary of the screen's text/clickable nodes
   python3 phone.py reel --tile X,Y --caption FILE --date YYYY-MM-DD --time HH:MM [--tag makerfaire]
-                        [--cover-drag PX] [--submit]
+                        [--cover-drag PX] [--ai-label] [--name NAME] [--submit]
       From Instagram's "New reel" gallery: pick the tile, type and verify the caption, tag, Trial on, schedule at
       DATE TIME (phone time zone, IST), then STOP before the Schedule button unless --submit is given.
   python3 phone.py scheduled                   open Settings → Scheduled content and print what is booked
@@ -47,7 +47,8 @@ def dump():
             mm = re.search(k + r'''=(?:"([^"]*)"|'([^']*)')''', n)
             return html.unescape((mm.group(1) if mm.group(1) is not None else mm.group(2)) if mm else "")
         nodes.append({"t": g("text"), "d": g("content-desc"), "id": g("resource-id").split("/")[-1],
-                      "b": list(map(int, re.findall(r"\d+", g("bounds")))), "c": g("clickable") == "true"})
+                      "b": list(map(int, re.findall(r"\d+", g("bounds")))), "c": g("clickable") == "true",
+                      "k": g("checkable") == "true", "on": g("checked") == "true"})
     return nodes
 def find(nodes, **kw):
     for n in nodes:
@@ -86,13 +87,54 @@ def chunks(line, size=60):
         cut = line.rfind(" ", 0, size) + 1 or size
         yield line[:cut]; line = line[cut:]
     if line: yield line
-def type_caption(text):
+def type_caption(text, careful=False):
     lines = text.split("\n")
     for i, line in enumerate(lines):
-        for c in chunks(line):
-            sh("input", "text", esc(c)); time.sleep(0.15)
+        if careful:
+            # --careful: autocorrect rewrites a word when a space or punctuation mark follows it ("inventor," →
+            # "inventory,"). Each run of letters/digits is committed with a cursor move before the next character.
+            for run in re.findall(r"[A-Za-z0-9']+|[^A-Za-z0-9']+", line):
+                sh("input", "text", esc(run)); time.sleep(0.05)
+                if run[0].isalnum() or run[0] == "'": sh("input", "keyevent", "KEYCODE_MOVE_END"); time.sleep(0.05)
+        else:
+            for c in chunks(line):
+                sh("input", "text", esc(c)); time.sleep(0.15)
         sh("input", "keyevent", "KEYCODE_MOVE_END"); time.sleep(0.15)
         if i < len(lines) - 1: sh("input", "keyevent", "66"); time.sleep(0.15)
+
+
+# Pasting: Gboard autocorrects typed words ("inventor," → "inventory,") and adb can't type Malayalam or emoji, and
+# Android 16 has no shell command for the clipboard. So the Mac serves a one-button page to the phone's Chrome over
+# `adb reverse` (localhost is a secure context, so the Clipboard API works), the button is tapped (a real user
+# gesture), and the caption is pasted into Instagram with KEYCODE_PASTE, then read back as usual.
+PASTE_PORT = 8765
+def clipboard_set(text):
+    import http.server, threading
+    page = ('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MFK caption</title>'
+            '<style>body{font:18px system-ui;margin:24px}button{font-size:28px;padding:28px;width:100%;background:#ED1C24;'
+            'color:#fff;border:0;border-radius:16px;margin-top:120px}pre{white-space:pre-wrap;font-size:13px}</style>'
+            '<button id="copy">Copy caption</button><div id="s">not copied</div><pre id="t"></pre><script>const CAP='
+            + json.dumps(text, ensure_ascii=False).replace("</", "<\\/") +
+            ';document.getElementById("t").textContent=CAP;document.getElementById("copy").onclick=async()=>{try{await '
+            'navigator.clipboard.writeText(CAP);document.getElementById("s").textContent="COPIED "+CAP.length}catch(e){'
+            'document.getElementById("s").textContent="FAILED "+e}}</script>').encode("utf-8")
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers(); self.wfile.write(page)
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", PASTE_PORT), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        adb("reverse", f"tcp:{PASTE_PORT}", f"tcp:{PASTE_PORT}", check=True)
+        sh("am", "start", "-a", "android.intent.action.VIEW", "-d", f"http://localhost:{PASTE_PORT}/?t={int(time.time())}", "-p", "com.android.chrome")
+        ns, btn = wait_for(lambda ns: find(ns, t="Copy caption"), "the copy page in Chrome", tries=15)
+        b = btn["b"]; tap(b[0] + 120, (b[1] + b[3]) // 2, 2)
+        n = len(text)
+        ns, _ = wait_for(lambda ns: find(ns, t=lambda t: t.startswith(("COPIED", "FAILED"))), "the copy result")
+        if not find(ns, t=f"COPIED {n}"): die(f"the page didn't copy the caption: {find(ns, t=lambda t: t.startswith('FAILED'))}")
+    finally:
+        srv.shutdown(); adb("reverse", "--remove", f"tcp:{PASTE_PORT}")
+    sh("monkey", "-p", "com.instagram.android", "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(3)
 
 
 def cmd_connect(a):
@@ -149,8 +191,15 @@ def cmd_reel(a):
         tap(*ctr(done), 3)
         ns, cap = wait_for(lambda ns: find(ns, id="caption_input_text_view"), "the share screen after the cover")
 
-    step("caption"); tap(*ctr(cap), 1.5)
-    type_caption(want); time.sleep(1)
+    if a.paste:
+        step("caption: copy it on the phone (Chrome), then paste")
+        clipboard_set(want)
+        ns, cap = wait_for(lambda ns: find(ns, id="caption_input_text_view"), "the share screen after copying")
+        tap(*ctr(cap), 1.5)
+        sh("input", "keyevent", "KEYCODE_PASTE"); time.sleep(1.5)
+    else:
+        step("caption"); tap(*ctr(cap), 1.5)
+        type_caption(want, careful=a.careful); time.sleep(1)
     ns = dump(); got = (find(ns, id="caption_input_text_view") or {}).get("t", "")
     if got != want: die(f"caption mismatch (clear the field and rerun):\n{got!r}")
     tap(*ctr(find(ns, t="OK") or die("no OK after the caption")), 2)
@@ -191,7 +240,22 @@ def cmd_reel(a):
     ns, trow = wait_for(lambda ns: find(ns, d=lambda d: d.startswith("Time, ")), "the schedule rows")
     date_label = f"Date, {when:%a, %b} {when.day}, {when.year}"
     if not find(ns, d=date_label):
-        die(f"the date row isn't '{date_label}'. The date picker isn't automated: set the date by hand, or book today")
+        # Another day: the date row opens Android's date picker; each day reads "06 November 2026" (Next month pages on).
+        drow = find(ns, d=lambda d: d.startswith("Date, ")) or die("no date row")
+        tap(*ctr(drow), 2)
+        wait_for(lambda ns: find(ns, id="date_picker_header_date"), "the date picker")
+        day = f"{when.day:02d} {when:%B %Y}"
+        for _ in range(3):
+            ns = dump(); cell = find(ns, d=day)
+            if cell: break
+            tap(*ctr(find(ns, d="Next month") or die("no Next month in the date picker")), 1.2)
+        tap(*ctr(cell or die(f"no '{day}' in the date picker")), 1.2)
+        ns = dump()
+        if find(ns, id="date_picker_header_date")["t"] != f"{when:%a} {when.day} {when:%b}": die("the date picker shows the wrong day")
+        tap(*ctr(find(ns, t="OK", id="button1")), 1.5)
+        ns = dump()
+        if not find(ns, d=date_label): die(f"the date row isn't '{date_label}' after the picker")
+        trow = find(ns, d=lambda d: d.startswith("Time, "))
     tap(*ctr(trow), 2)
     wait_for(lambda ns: find(ns, id="hours"), "the time dial")
     tap(*ctr(find(dump(), d=str(when.hour)) or die(f"no hour {when.hour} on the dial")), 1.2)
@@ -206,7 +270,20 @@ def cmd_reel(a):
     ns = dump(); booked = [n["t"] for n in ns if "GMT+" in n["t"]]
     print("  booked for:", booked)
     tap(83, 218, 2)  # back to the share screen
-    ns = dump(); sb = find(ns, id="share_button")
+    ns = dump()
+    if a.ai_label:
+        # "Add AI label": Meta asks for it on realistic-sounding AI audio, e.g. a text-to-speech narrator (user, 5 Nov 2026).
+        step("AI label on")
+        row = find(ns, t="Add AI label")
+        if not row: sh("input", "swipe", "600", "900", "600", "2000", "400"); time.sleep(1.5); ns = dump(); row = find(ns, t="Add AI label")
+        if not row: die("no 'Add AI label' on the share screen")
+        sw = [n for n in ns if n["k"] and n["b"][0] >= 1000 and n["b"][1] <= row["b"][3] and n["b"][3] >= row["b"][1]]
+        if not sw: die("no switch beside 'Add AI label'")
+        if not sw[0]["on"]: tap(*ctr(sw[0]), 2); ns = dump()
+        sw = [n for n in ns if n["k"] and n["b"][0] >= 1000 and n["b"][1] <= row["b"][3] and n["b"][3] >= row["b"][1]]
+        if not (sw and sw[0]["on"]): die("the AI label switch is not on")
+        if not find(ns, id="inline_subtitle", t="Trial"): die("Audience is not Trial after the AI label")
+    sb = find(ns, id="share_button")
     if not sb or sb["d"] != "Schedule": die(f"the button reads {sb and sb['d']!r}, not Schedule. Never tap Share")
     shot("ready")
     if not a.submit:
@@ -214,8 +291,8 @@ def cmd_reel(a):
     step("tap Schedule"); tap(*ctr(sb), 6)
     os.makedirs(OUT, exist_ok=True)
     with open(f"{OUT}/ledger.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps({"at": datetime.datetime.now().isoformat(timespec="seconds"), "scheduled": when.isoformat(),
-                            "trial": True, "tag": a.tag, "caption_sha256": hashlib.sha256(want.encode()).hexdigest(),
+        f.write(json.dumps({"at": datetime.datetime.now().isoformat(timespec="seconds"), **({"reel": a.name} if a.name else {}),
+                            "scheduled": when.isoformat(), "trial": True, "tag": a.tag, "ai_label": bool(a.ai_label), "caption_sha256": hashlib.sha256(want.encode()).hexdigest(),
                             "caption_file": a.caption, "booked": booked, "verified": False}, ensure_ascii=False) + "\n")
     print("submitted; now run `python3 phone.py scheduled` to confirm it is in the list")
 
@@ -242,6 +319,10 @@ c = s.add_parser("shot"); c.add_argument("name"); c.set_defaults(f=lambda a: sho
 c = s.add_parser("reel"); c.add_argument("--tile", default="608,970", help="the gallery tile (default: first video tile)")
 c.add_argument("--caption", required=True); c.add_argument("--date", required=True); c.add_argument("--time", required=True)
 c.add_argument("--tag", default="makerfaire"); c.add_argument("--cover-drag", type=int, default=0)
+c.add_argument("--ai-label", action="store_true", help="turn on Add AI label (AI voice-over)")
+c.add_argument("--paste", action="store_true", help="put the caption on the phone's clipboard (Chrome page) and paste it: no autocorrect, any script")
+c.add_argument("--careful", action="store_true", help="type word by word so autocorrect can't rewrite words (slower)")
+c.add_argument("--name", default="", help="the reel's name for the ledger")
 c.add_argument("--submit", action="store_true"); c.set_defaults(f=cmd_reel)
 c = s.add_parser("scheduled"); c.set_defaults(f=cmd_scheduled)
 a = p.parse_args()
