@@ -37,10 +37,11 @@ const LOOK = {
 };
 const FONTS = [{ family: "IBM Plex Mono", url: "/repo/guidelines/brand-guidelines/fonts/IBMPlexMono-Medium.ttf", descriptors: { weight: "500" } }];
 
-export async function renderEndCard({ ground = "blue", seconds = 6, label, signoff = "MAKER FAIRE KOCHI · COMING SOON", out }) {
+// base: the footer's baseline in px (default the story's 1670; the difference reels set it lower).
+export async function renderEndCard({ ground = "blue", seconds = 6, label, signoff = "MAKER FAIRE KOCHI · COMING SOON", out, base }) {
   if (!GROUNDS[ground]) throw new Error(`end card ground "${ground}": one of ${Object.keys(GROUNDS).join(", ")}`);
   if (!fs.existsSync(path.join(MP, "build/stage.js"))) throw new Error("workflows/motion-posters/build/stage.js missing: run npm run build:stage there");
-  const F = STORY;
+  const F = base ? { ...STORY, base } : STORY;
   const logos = Object.fromEntries(Object.entries(LOGOS).map(([k, l]) => { const h = F.logoW * l.ratio; return [k, { x: PAD, y: F.base - h, w: F.logoW, h }]; }));
   const layout = {
     type: { x: 44, y: F.type[0], w: F.w - 88, h: F.type[1] },

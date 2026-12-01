@@ -1,0 +1,15 @@
+{
+  "name": "mfk-difference-reels",
+  "private": true,
+  "type": "module",
+  "description": "Maker Faire Kochi difference reels: Makey narrates the difference between two labelled pictures, pair by pair (the 'what's the difference?' trend), in Malayalam and English, assembled with HyperFrames",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "render": "node src/build.mjs --render",
+    "bakeoff": "node src/bakeoff.mjs",
+    "makey": "node src/makey.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}
