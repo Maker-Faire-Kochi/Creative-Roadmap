@@ -1,0 +1,252 @@
+{
+  "title": "Why Kochi?",
+  "status": "v2 (2026-11-04): the cuts trial (output/live-action/why-kochi-cuts) as a spec. Subtitles as v1 (wording and grouping from the user, 2026-11-02); Manglish needs a fluent speaker's review before release. Moments selected with the user over three rounds (2026-11-04); the train position is the user's own Studio edit.",
+  "subtitleSplit": false,
+  "subtitleSplitWhy": "The user set these cards (2026-11-02): \"this much break shouldn't be there\". Still at most two rows; a long card sets smaller instead of splitting.",
+  "subtitleLanguage": "en",
+  "subtitleLanguageWhy": "The user (2026-11-05): English subtitles instead of Manglish. Each card's `en` keeps its card's timing, so the moments still land on their words (CONNECTIVITY, 2027, THE BIGGEST MAKER FAIRE, YOUR PROJECTS). Translated from the cards' `means`; approved by the user 2026-11-05 (reviewed in Studio, then \"export\").",
+  "opener": {
+    "text": "WHY\nKOCHI?",
+    "seconds": 3,
+    "loop": 4,
+    "settings": {
+      "pressure": 0,
+      "contrast": 0,
+      "style": "original"
+    },
+    "settingsWhy": "At the studio defaults (pressure 0.84, contrast 0.62, jostle) the W of WHY fills in and reads as a U. The user asked for a much lighter W (2026-11-02): pressure 0, contrast 0 and the plain original style bring it to the weight of the other letters."
+  },
+  "clips": [
+    {
+      "src": "nov 1st week/kurian vids/C0003.MP4",
+      "speaker": "Kurian",
+      "subtitles": [
+        {
+          "start": 0.3,
+          "end": 2.19,
+          "say": "SUPER FAB LAB AANENKILUM,",
+          "en": "WHETHER IT'S THE / SUPER FAB LAB",
+          "means": "Whether it's the Super Fab Lab,"
+        },
+        {
+          "start": 2.19,
+          "end": 3.85,
+          "say": "TINKER SPACE AANENKILUM, ELLAM",
+          "en": "OR TINKER SPACE, IT'S ALL",
+          "means": "or Tinker Space, it's all"
+        },
+        {
+          "start": 3.85,
+          "end": 4.6,
+          "say": "ACTUALLY KOCHIYIL AANU.",
+          "en": "ACTUALLY IN KOCHI.",
+          "means": "actually in Kochi."
+        },
+        {
+          "start": 4.9,
+          "end": 6.77,
+          "say": "AND CONNECTIVITY NOKKUMBOL,",
+          "en": "AND WHEN IT COMES TO CONNECTIVITY,",
+          "means": "And when it comes to connectivity,"
+        },
+        {
+          "start": 6.77,
+          "end": 7.64,
+          "say": "ETTAVUM KOODUTHAL AALUKALKKU",
+          "en": "IT'S WHERE THE MOST PEOPLE",
+          "means": "the most people"
+        },
+        {
+          "start": 7.64,
+          "end": 9.07,
+          "say": "VARAAN PATTUNNA, ETHI CHERAAN PATTUNNA",
+          "en": "CAN COME TO, CAN REACH:",
+          "means": "can come to, can reach,"
+        },
+        {
+          "start": 9.07,
+          "end": 10.9,
+          "say": "KIND OF SPACE KOCHI AAYATHU KONDAANU.",
+          "en": "KOCHI IS THAT / KIND OF SPACE. SO",
+          "means": "that kind of space is Kochi, so"
+        },
+        {
+          "start": 11.2,
+          "end": 15.35,
+          "say": "EE KOLLAM, 2027, MAKER FAIRE KOCHIYIL VACH RUN CHEYYUNNATH.",
+          "en": "THIS YEAR, 2027, WE ARE RUNNING MAKER FAIRE IN KOCHI.",
+          "means": "this year, 2027, we are running Maker Faire in Kochi."
+        }
+      ],
+      "frame": {
+        "width": 1469,
+        "height": 2611,
+        "x": -137.9,
+        "y": -76.3
+      },
+      "frameWhy": "Matched to the user's Studio framing of C0007 in Call for Volunteers (2026-11-03): the same face size (296 px wide) and face centre (510, 753) in the frame, from macOS Vision face detection on 7 frames of C0003 (median)."
+    },
+    {
+      "src": "nov 1st week/kurian vids/C0004.MP4",
+      "speaker": "Kurian",
+      "subtitles": [
+        {
+          "start": 0.55,
+          "end": 2.96,
+          "say": "NINGAL ORU MAKER AANU, ORU HOBBYIST AANU,",
+          "en": "IF YOU'RE A MAKER, / A HOBBYIST,",
+          "means": "If you're a maker, a hobbyist,"
+        },
+        {
+          "start": 2.96,
+          "end": 5.69,
+          "say": "AND 2027 KOCHIYIL VACHU NADAKKUNNA",
+          "en": "AND IN 2027, IN KOCHI,",
+          "means": "and at the 2027 one held in Kochi,"
+        },
+        {
+          "start": 5.69,
+          "end": 6.56,
+          "say": "THE BIGGEST MAKER FAIRE IL",
+          "en": "AT THE BIGGEST MAKER FAIRE,",
+          "means": "the biggest Maker Faire,"
+        },
+        {
+          "start": 6.56,
+          "end": 8.15,
+          "say": "NINGALKKU PART AAKAAN THALPARYAM UND",
+          "en": "YOU WANT TO TAKE PART,",
+          "means": "you would like to take part,",
+          "timingWhy": "The user (2026-11-03): card 12 holds to 26.5 s reel time, then card 13 follows."
+        },
+        {
+          "start": 8.15,
+          "end": 9.57,
+          "say": "ALLENKIL NINGALUDE PROJECTS SHOWCASE",
+          "en": "OR SHOWCASE / YOUR PROJECTS,",
+          "means": "or your projects, to showcase them,"
+        },
+        {
+          "start": 9.57,
+          "end": 10.7,
+          "say": "CHEYYAAN THALPARYAM UNDENKIL,",
+          "en": "IF YOU'RE INTERESTED,",
+          "means": "if you are interested,"
+        },
+        {
+          "start": 10.97,
+          "end": 11.8,
+          "say": "PLEASE CHECK OUT THE LINK.",
+          "en": "PLEASE CHECK OUT THE LINK.",
+          "means": "please check out the link."
+        }
+      ],
+      "frame": {
+        "width": 1559,
+        "height": 2772,
+        "x": -264.6,
+        "y": -157.9
+      },
+      "frameWhy": "Matched to the user's Studio framing of C0007 in Call for Volunteers (2026-11-03): the same face size (296 px wide) and face centre (510, 753) in the frame, from macOS Vision face detection on 7 frames of C0004 (median)."
+    }
+  ],
+  "transitions": {
+    "between": "flash",
+    "end": "plate"
+  },
+  "transitionsWhy": "Trial (2026-11-04): a red-to-white flash between the clips instead of the sweep (the sweep repeats the opener wipe); the screen shrinks into a plate and flies out left onto the CTA card, clear of the lockup.",
+  "moments": [
+    {
+      "kind": "cutouts",
+      "says": "AND CONNECTIVITY NOKKUMBOL,",
+      "clip": 1,
+      "at": 5.7,
+      "dur": 3.32,
+      "items": [
+        {
+          "photo": "kochi-metro",
+          "x": 0,
+          "y": 120,
+          "width": 400,
+          "from": "left",
+          "tilt": -3
+        },
+        {
+          "photo": "vande-bharat-ernakulam",
+          "x": 720,
+          "y": 292,
+          "width": 720,
+          "from": "right",
+          "tilt": 2
+        }
+      ],
+      "why": "The user: on connectivity, bring in the metro and train together and remove them after 3 seconds. The train sits where the user moved it in Studio (+80, -8 px); the speaker matte was removed by the user."
+    },
+    {
+      "kind": "year",
+      "says": "EE KOLLAM, 2027,",
+      "text": "2027",
+      "color": "red",
+      "clip": 1,
+      "at": 11.7,
+      "dur": 3.75,
+      "x": -60,
+      "y": 0,
+      "width": 1200,
+      "why": "A stressed word (the user asked for 2027). Red because the neutral digits blended with the beige wall (user, 2026-11-04)."
+    },
+    {
+      "kind": "logo",
+      "says": "THE BIGGEST MAKER FAIRE IL",
+      "lockup": "border",
+      "clip": 2,
+      "at": 5.4,
+      "dur": 2.4,
+      "x": 140,
+      "y": 220,
+      "width": 800,
+      "why": "The user asked for the Maker Faire Kochi logo on the stressed Maker Faire. It grows (biggest). A low bass swell; the pop + sparkle was rejected."
+    },
+    {
+      "kind": "objects",
+      "says": "ALLENKIL NINGALUDE PROJECTS SHOWCASE",
+      "clip": 2,
+      "at": 8.2,
+      "dur": 2.75,
+      "items": [
+        {
+          "model": "desk-fan",
+          "x": -70,
+          "y": 260,
+          "size": 440,
+          "from": "left"
+        },
+        {
+          "model": "robot-arm",
+          "x": 640,
+          "y": 220,
+          "size": 520,
+          "from": "right"
+        }
+      ],
+      "why": "Projects that work: a fan spinning, an arm moving (design-system 3D on a transparent ground; the white plate was rejected)."
+    }
+  ],
+  "end": {
+    "kind": "cta",
+    "ground": "paper",
+    "seconds": 6,
+    "label": "WHY KOCHI",
+    "qr": [
+      {
+        "url": "https://makerfaire.in/interestform",
+        "caption": "INTEREST FORM"
+      },
+      {
+        "url": "https://t.me/makerfairekochi",
+        "caption": "TELEGRAM"
+      }
+    ],
+    "groundWhy": "Paper, as the General end card: the blue ground didn't work (user, 2026-11-02)."
+  }
+}

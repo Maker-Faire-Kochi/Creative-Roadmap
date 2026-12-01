@@ -1,0 +1,150 @@
+{
+  "title": "What is Maker Faire?",
+  "status": "v2 draft (2026-11-05). Card times and Manglish wording as v1 (approved by the user 2026-11-02; wordingChange 2026-11-03). English cards translated from the cards' `means`; moments and end card chosen by the user. Wording, placements and timing approved by the user in Studio and exported (2026-11-05).",
+  "subtitleLanguage": "en",
+  "subtitleLanguageWhy": "The user (2026-11-05): English subtitles, as Why Kochi. Each card's `en` keeps its card's timing, so the moments stay on their words (MAKER FAIRE, 2027, BUILDING).",
+  "subtitleSplit": false,
+  "subtitleSplitWhy": "Cards kept as timed in v1; at most two rows, a long card sets smaller instead of splitting (v1 used up to four rows, before the two-row rule).",
+  "opener": {
+    "text": "WHAT\nIS\nMAKER\nFAIRE?",
+    "seconds": 3,
+    "loop": 4
+  },
+  "footage": {
+    "src": "nov 1st week/kurian vids/C0002.MP4",
+    "speaker": "Kurian",
+    "language": "Malayalam with English stretches",
+    "frame": {
+      "width": 1713,
+      "height": 3045,
+      "x": -323.3,
+      "y": -629.6
+    },
+    "frameWhy": "Matched to the user's Studio framing of C0007 in Call for Volunteers (2026-11-03): the same face size (296 px wide) and face centre (510, 753) in the frame, from macOS Vision face detection on 7 frames of C0002 (median)."
+  },
+  "transitions": {
+    "end": "cut"
+  },
+  "transitionsWhy": "The user (2026-11-05): the General COMING SOON poster end card with a hard cut, as v1. One clip, so no between-clip transition.",
+  "moments": [
+    {
+      "kind": "logo",
+      "says": "AVARE CELEBRATE CHEYYUNNA ETTAVUM VALIYA FESTIVAL AANU MAKER FAIRE.",
+      "lockup": "border",
+      "clip": 1,
+      "at": 4.9,
+      "dur": 1.9,
+      "x": 140,
+      "y": 220,
+      "width": 800,
+      "why": "The stressed Maker Faire gets the official lockup; it grows (the biggest festival). Silent (user, 2026-11-05). Chosen by the user 2026-11-05."
+    },
+    {
+      "kind": "year",
+      "says": "AND NEXT YEAR 2027",
+      "text": "2027",
+      "color": "red",
+      "clip": 1,
+      "at": 6.9,
+      "dur": 3.0,
+      "x": -60,
+      "y": 0,
+      "width": 1200,
+      "why": "The stressed year: red CC0 digits and the beam-built 7 (red because neutral digits blended into the wall, Why Kochi 2026-11-04). Chosen by the user 2026-11-05."
+    },
+    {
+      "kind": "objects",
+      "says": "AND NINGAL ENTHENKILUM BUILD CHEYYUNNUND",
+      "clip": 1,
+      "at": 13.6,
+      "dur": 2.6,
+      "items": [
+        {
+          "model": "desk-fan",
+          "x": -70,
+          "y": 260,
+          "size": 440,
+          "from": "left"
+        },
+        {
+          "model": "robot-arm",
+          "x": 640,
+          "y": 220,
+          "size": 520,
+          "from": "right"
+        }
+      ],
+      "why": "Building something: things that work, a fan spinning and an arm moving (design-system CC0 3D on a transparent ground). Chosen by the user 2026-11-05."
+    }
+  ],
+  "end": {
+    "from": "nov 1st week/new motion posters/motion-posters-general/05-repair-is-making/story.mp4",
+    "label": "WHAT IS MAKER FAIRE"
+  },
+  "subtitles": [
+    {
+      "start": 0.38,
+      "end": 2.9,
+      "say": "GLOBALLY ETTAVUM KOODUTHAL MAKERS VARUKAYUM",
+      "en": "GLOBALLY, THE MOST MAKERS COME",
+      "means": "Globally, the most makers are coming"
+    },
+    {
+      "start": 2.9,
+      "end": 6.03,
+      "say": "AVARE CELEBRATE CHEYYUNNA ETTAVUM VALIYA FESTIVAL AANU MAKER FAIRE.",
+      "en": "TO CELEBRATE AT THE BIGGEST / FESTIVAL: MAKER FAIRE.",
+      "means": "and the biggest festival they celebrate is Maker Faire."
+    },
+    {
+      "start": 6.43,
+      "end": 7.94,
+      "say": "AND NEXT YEAR 2027",
+      "en": "AND NEXT YEAR, 2027,",
+      "means": "And next year, 2027,"
+    },
+    {
+      "start": 7.94,
+      "end": 11.2,
+      "say": "WE ARE ACTUALLY / HOSTING THE / MAKER FAIRE / IN KERALA",
+      "en": "WE ARE ACTUALLY HOSTING / THE MAKER FAIRE IN KERALA.",
+      "means": "we are actually hosting the Maker Faire in Kerala."
+    },
+    {
+      "start": 11.55,
+      "end": 13.25,
+      "say": "SO, IF YOU / ARE A MAKER",
+      "en": "SO, IF YOU ARE A MAKER",
+      "means": "So, if you are a maker"
+    },
+    {
+      "start": 13.5,
+      "end": 15.3,
+      "say": "AND NINGAL ENTHENKILUM BUILD CHEYYUNNUND",
+      "en": "AND YOU'RE BUILDING SOMETHING,",
+      "means": "and you are building something,"
+    },
+    {
+      "start": 15.55,
+      "end": 17.4,
+      "say": "PUTHYATH AAYT ENTHENKILUM LEARN CHEYYUNNUND",
+      "en": "LEARNING SOMETHING NEW,",
+      "means": "learning something new,"
+    },
+    {
+      "start": 17.4,
+      "end": 19.9,
+      "say": "NINGALK BAAKKI ULLA MAKERS NE MEET CHEYYANAM ENNUNDENKIL",
+      "en": "OR WANT TO MEET / THE OTHER MAKERS,",
+      "means": "and if you want to meet the other makers,"
+    },
+    {
+      "start": 20.25,
+      "end": 21,
+      "say": "COME DOWN / TO KOCHI",
+      "en": "COME DOWN TO KOCHI.",
+      "means": "come down to Kochi."
+    }
+  ],
+  "wordingChange": "2026-11-03, the user: card 1 VALIYA → KOODUTHAL, card 2 AVARU → AVARE."
+}
