@@ -65,6 +65,18 @@ Search Kenney first (furniture, food, survival, factory, prototype, city kits), 
 3. `npm run sheet -- --manifest <id>` checks it against this standard (the tool prints its size and parts).
 4. Credit it in `CREDITS.md`.
 
+## Map plates (`src/maps.ts`)
+
+There is no CC0 3D model of Kerala (searched 2026-11-16: the marketplace models are paid or forbid derivatives, and Wikimedia's district maps are CC BY-SA). A map is therefore **cut in code from public-domain outline data**, the third allowed source beside CC0 models and the beam kit:
+- **Source:** Natural Earth 1:10m Admin 1 (public domain; no permission or credit needed), at a pinned release with its sha256 checked. Kerala is feature `IN-KL` of release v5.1.2.
+- **Build:** `tools/kerala-map.mjs` projects the outline flat (north is −z, away from the default camera), simplifies it and writes `src/maps/kerala-outline.ts` (generated; `--check` confirms it is current). `src/maps.ts` extrudes it into one opaque `light` plate, 0.03 m thick, with ink hairlines. One plate, no districts: Natural Earth has none.
+- **Places:** only real places are named parts on the plate (Kochi). Other objects on it illustrate "all over the state", not locations.
+- It is an illustration of the shape, never a survey map. Frame it from high up (pitch about 0.95, yaw 0) so north is up and the outline reads.
+
+| Plate | Parts | Meaning |
+|---|---|---|
+| `map-kerala` | `plate`, `kochi` | The place: Kerala and its makers. 1 m north to south (scale it) |
+
 ## The beam kit (`src/beams.ts`)
 
 The guidelines' illustration language, built in code:

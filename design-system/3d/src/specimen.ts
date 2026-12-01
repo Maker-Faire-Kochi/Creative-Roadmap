@@ -5,6 +5,7 @@ import { addLights, fitOrtho } from './kit'
 import type { Materials } from './palette'
 import { loadModel, type Model, type ModelSpec } from './restyle'
 import { BEAMS } from './beams'
+import { MAPS } from './maps'
 
 let renderer: THREE.WebGLRenderer | null = null
 
@@ -15,7 +16,7 @@ export async function renderTile(url: string, spec: ModelSpec, m: Materials, siz
     renderer.setClearColor(0x000000, 0)
   }
   renderer.setSize(size, size, false)
-  const model: Model = spec.id in BEAMS ? BEAMS[spec.id]!.build(m) : await loadModel(url, spec, m)
+  const model: Model = spec.id in BEAMS ? BEAMS[spec.id]!.build(m) : spec.id in MAPS ? MAPS[spec.id]!.build(m) : await loadModel(url, spec, m)
   const scene = new THREE.Scene()
   addLights(scene)
   scene.add(model.root)

@@ -19,6 +19,6 @@ for (const [k, list] of [...byPack].sort()) {
   for (const { id, e } of list) md += `| \`${id}\` | ${e.title} | [${e.source.page.replace(/^https:\/\//, "")}](${e.source.page})${e.source.path ? ` · \`${e.source.path}\`` : ""} |\n`;
   md += "\n";
 }
-md += `## Our own\n\nThe beam kit (\`src/beams.ts\`) is procedural and made for this design system, after the guidelines' straight-beam baseline. The makerfaire.in actors used by the motion posters (Makey, the people) stay in their own repository, [Maker-Faire-Kochi/Website](https://github.com/Maker-Faire-Kochi/Website) by Shaan Shoukath and twilighty-abhi, as a pinned submodule; they are not part of this library.\n`;
+md += `## Our own\n\nThe beam kit (\`src/beams.ts\`) is procedural and made for this design system, after the guidelines' straight-beam baseline. The map plates (\`src/maps.ts\`) are our own code too, cut from public-domain outline data: Kerala from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 1:10m Admin 1, release v5.1.2, feature IN-KL (public domain; credited though no credit is required). The makerfaire.in actors used by the motion posters (Makey, the people) stay in their own repository, [Maker-Faire-Kochi/Website](https://github.com/Maker-Faire-Kochi/Website) by Shaan Shoukath and twilighty-abhi, as a pinned submodule; they are not part of this library.\n`;
 fs.writeFileSync(path.join(D, "CREDITS.md"), md);
 console.log(`3d/CREDITS.md: ${Object.keys(m.models).length} models`);

@@ -1,6 +1,6 @@
 // Contact sheet: renders models restyled to the standard, one tile each, three-quarter orthographic view, so a
 // reviewer (or the person picking CC0 models) can check them against 3d/STANDARD.md at a glance.
-// usage: node 3d/tools/sheet.mjs --out=sheet.png [--cols=6] [--tile=320] (<file.glb> ... | --manifest [id ...] | --beams)
+// usage: node 3d/tools/sheet.mjs --out=sheet.png [--cols=6] [--tile=320] (<file.glb> ... | --manifest [id ...] | --beams | --maps)
 // Needs build/ds3d.js (npm run build) and Google Chrome.
 import fs from "node:fs";
 import path from "node:path";
@@ -15,7 +15,10 @@ const out = path.resolve(opt("out", "sheet.png")), cols = +opt("cols", 6), tile 
 const rest = args.filter((a) => !a.startsWith("--"));
 const manifest = JSON.parse(fs.readFileSync(path.join(DS, "3d/manifest.json"), "utf8"));
 let items;
-if (args.includes("--beams")) {
+if (args.includes("--maps")) {
+  // Map plates are procedural too (src/maps.ts).
+  items = ["map-kerala"].map((id) => ({ label: id, url: "", spec: { id, file: "", height: 1 } }));
+} else if (args.includes("--beams")) {
   // The beam kit is procedural: its ids come from the bundle.
   items = ["beam-gesture", "beam-crank", "beam-frame-s", "beam-frame-m", "beam-frame-l", "beam-link"].map((id) => ({ label: id, url: "", spec: { id, file: "", height: 1 } }));
 } else if (args.includes("--manifest")) {
