@@ -6,10 +6,12 @@
   "scripts": {
     "build:stage": "node src/stage/bundle.mjs",
     "render:general": "node src/render.mjs --look=general",
+    "render:makey-different": "MFK_SPECIALS=1 MFK_OUT=output/motion-posters-general-makey-different node src/render.mjs --look=general 20-",
     "render:noise": "node src/render.mjs --look=noise",
     "render:colour": "node src/render.mjs --look=colour",
     "render:noise-shift": "node src/render.mjs --look=noise-shift",
     "wording": "node src/wording.mjs",
+    "wording:makey-different": "MFK_SPECIALS=1 MFK_WORDING=output/motion-posters-wording-makey-different.html node src/wording.mjs",
     "specimen:studio-sans": "node src/specimen-studio-sans.mjs",
     "render:weave": "node src/render.mjs --look=weave",
     "render:weave-plain": "node src/render.mjs --look=weave-plain"

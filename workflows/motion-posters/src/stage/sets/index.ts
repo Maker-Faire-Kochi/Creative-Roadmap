@@ -1,5 +1,6 @@
 // The sets a storyboard can name. Each builds a website scene (vendor/website/app/three) and may add cues of its
 // own (camera shots, props) on top of the scene's action() names.
+import type * as THREE from 'three'
 import type { SceneContext, SceneInstance } from '../../../vendor/website/app/three/core/stage'
 import backwater from '../../../vendor/website/app/three/scenes/backwater/index'
 import { scrollShot } from '../../../vendor/website/app/three/scenes/backwater/shots'
@@ -15,6 +16,8 @@ import tableau from './tableau'
 export interface MadeSet {
   inst: SceneInstance
   cue: ((name: string, arg?: unknown) => string | null) | null
+  /** A point above an actor's head, in world space (the speech bubble's tail): the tableau only. */
+  anchor?: (name: string, out: THREE.Vector3) => THREE.Vector3 | null
 }
 
 type SetFactory = (ctx: SceneContext, opts: Record<string, unknown>) => Promise<MadeSet>
@@ -62,7 +65,7 @@ export const SETS = {
   /** Our stage: CC0 props from design-system/3d plus the website's actors, per beat (sets/tableau.ts); cue edges <bool>. */
   tableau: async (ctx, opts) => {
     const inst = await tableau(ctx, opts as never)
-    return { inst, cue: (name, arg) => (name === 'edges' ? (inst.edges(arg !== false), 'edges') : null) }
+    return { inst, cue: (name, arg) => (name === 'edges' ? (inst.edges(arg !== false), 'edges') : null), anchor: (name, out) => inst.anchor(name, out) }
   },
   /** The hero playground: Makey, ducks, the balancer and the dog playing football (plays by itself). */
   hero: async ctx => ({ inst: await hero(ctx), cue: null }),

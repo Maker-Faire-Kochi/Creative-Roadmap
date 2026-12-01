@@ -38,6 +38,10 @@ A story shorter than 12 s holds longer. A longer one tightens, to no less than 0
 - Effects: spark (red: a fault; cyan: a connection made), smoke, seam, cable, pages, link, ripple.
 - Everything is a pure function of time, so renders repeat exactly.
 
+## Narrator (speech bubble)
+
+A poster can have a narrator (storyboard `bubble`, first used on 02 with Makey). The lettering band becomes a white bubble with an ink hairline outline, and its tail points at the narrator's head, following it through camera moves and hops. The bubble pops open once, from the tail's root, as the first scene starts. It stays open, so the letters never hang outside it while they swap, and gives a 5% squeeze-and-bounce as each new line comes in. The letters are the same Poster Studio letters as any beat, inset by the bubble's padding. General look and `text-top` only for now.
+
 ## Camera
 
 **Every text change moves the camera.** A move starts displaced from the beat's framing and settles into it over 0.9 s (quintic), then keeps drifting the same way slowly while the beat holds. The moves:

@@ -11,8 +11,8 @@ import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { TOPICS } from "../../awareness-carousels/content/topics.mjs";
-import { STORYBOARDS, END_SAY, END_STAGE } from "../content/storyboards.mjs";
+import { TOPICS, SPECIALS } from "../../awareness-carousels/content/topics.mjs";
+import { STORYBOARDS, SPECIAL_STORYBOARDS, END_SAY, END_STAGE } from "../content/storyboards.mjs";
 import { beatRows, rowText, wordCount, sentence, SETTABLE } from "./copy.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -114,6 +114,9 @@ const RICH_WORDS = 6;
 // Weave type areas: the whole post with a margin; on a story, the full width between Instagram's top and bottom
 // overlays. The end card keeps a band under the letters for the lockup.
 const WEAVE = { post: { margin: 36, top: 36, bottom: 1314, logoW: 520 }, story: { margin: 36, top: 200, bottom: 1660, logoW: 560 } };
+// Speech bubble (storyboard `bubble: "<actor>"`): the type band becomes a white bubble whose tail points down at
+// the actor's head; the letters sit inside it, inset by its padding. General look and text-top only for now.
+const BUBBLE = { out: 24, padX: 56, padY: 40, looks: ["general"] };
 const MOVES = ["push-in", "orbit-l", "crane-down", "orbit-r", "truck-l", "pull-out", "crane-up", "truck-r"];
 const DIRS = { "orbit-l": [1, 0], "truck-l": [1, 0], "orbit-r": [-1, 0], "truck-r": [-1, 0], "crane-up": [0, 1], "crane-down": [0, -1] };
 
@@ -127,6 +130,14 @@ if (!LOOKS[lookArg]) { console.error(`Pass --look=${Object.keys(LOOKS).join("|")
 if (placeArg && !PLACES.includes(placeArg)) { console.error(`--place is ${PLACES.join(" or ")}`); process.exit(2); }
 const LOOK = LOOKS[lookArg];
 const only = ARGS.filter((a) => !a.startsWith("--"));
+// One-off specials are opt-in so the default 19-topic run, its gallery and its QA report stay unchanged.
+const WITH_SPECIALS = Boolean(process.env.MFK_SPECIALS);
+const ALL_TOPICS = WITH_SPECIALS ? { ...TOPICS, ...SPECIALS } : TOPICS;
+const ALL_STORYBOARDS = WITH_SPECIALS ? { ...STORYBOARDS, ...SPECIAL_STORYBOARDS } : STORYBOARDS;
+if (only.length && !Object.keys(ALL_TOPICS).some((k) => only.some((o) => k.startsWith(o)))) {
+  console.error(`No topic matches ${only.join(" ")}${WITH_SPECIALS ? "" : " (one-off specials need MFK_SPECIALS=1)"}`);
+  process.exit(2);
+}
 const OUT_DIR = path.resolve(REPO, process.env.MFK_OUT || `output/motion-posters-${lookArg}${placeArg ? `-${placeArg}` : ""}${LOOK.weave && HERO === "beams" ? "-beams" : ""}`);
 for (const [dir, file] of [[STUDIO, "src/scene.js"], [WEBSITE, "app/three/core/kit.ts"]])
   if (!fs.existsSync(path.join(dir, file))) { console.error(`${path.relative(PKG, dir)} missing: run git submodule update --init`); process.exit(2); }
@@ -147,7 +158,7 @@ function at(v, beat) {
 }
 
 function timeline(key, look = LOOK) {
-  const t = TOPICS[key], sb = STORYBOARDS[key], issues = [];
+  const t = ALL_TOPICS[key], sb = ALL_STORYBOARDS[key], issues = [];
   if (!t) throw new Error(`No topic ${key}`);
   if (!sb?.beats) return { issues: ["no storyboard yet"], beats: [], seconds: 0 };
   if (sb.beats.length !== t.slides.length) issues.push(`${sb.beats.length} beats for ${t.slides.length} slides`);
@@ -169,6 +180,9 @@ function timeline(key, look = LOOK) {
       else if (!hero.means) issues.push(`beat ${i + 1}: the weave hero needs a means`);
     }
     else if (!b.stage && !b.set && !sb.set) issues.push(`beat ${i + 1}: no stage`);
+    if (sb.bubble && !BUBBLE.looks.includes(lookArg)) issues.push(`the speech bubble is not supported in the ${lookArg} look yet`);
+    if (sb.bubble && place !== "text-top") issues.push(`the speech bubble needs text-top (its tail points down), not ${place}`);
+    if (sb.bubble && b.stage && !(b.stage.actors ?? []).some((a) => a.name === sb.bubble)) issues.push(`beat ${i + 1}: the bubble's speaker "${sb.bubble}" is not on stage`);
     const lead = look.shift && i > 0 ? 0.3 : 0.12, rel = [];
     let k = lead;
     rows.forEach((r, ri) => { if (ri) k += Math.max(0.4, 0.24 * rows[ri - 1].words.length); rel.push(k); });
@@ -194,6 +208,7 @@ function timeline(key, look = LOOK) {
       rows: rows.map((r, ri) => ({ ...r, t: start + rel[ri] * f })),
       ground: i === t.slides.length - 1 ? g.payoff : g.beats[i % g.beats.length],
       tx: b.tx ?? TX_ORDER[(i + topicNo) % TX_ORDER.length], stage: b.stage, cues: [], cut: CUT,
+      bubble: sb.bubble ?? null,
     };
     if (look.weave) {
       beat.mode = b.weave?.layout ?? (wordCount(rows) >= RICH_WORDS ? "in-text" : "band");
@@ -221,6 +236,8 @@ function timeline(key, look = LOOK) {
     stage: look.weave ? { ...END_STAGE, do: END_STAGE.do.map(([m, w, tt, p]) => [m, w, tt + 0.7, p]), act: END_STAGE.act.map(([a, w, tt, o]) => [a, w, tt + 0.5, o]) } : END_STAGE,
     rows: beatRows({ lines: [END_SAY] }).map((r) => ({ ...r, t: clock + (look.shift ? 0.3 : 0.12) })),
     ground: g.end, tx: "iris", txDir: [1, 0], cues: [], last: true, cut: CUT, pop: clock + 0.75, exit: Infinity,
+    // A bubble poster's sign-off is said by the sign-off Makey.
+    bubble: sb.bubble ? END_STAGE.actors[0].name : null,
     ...(look.weave ? { mode: "band", place: nextPlace() } : {}),
     means: "The sign-off: Makey, the maker robot, pops up and waves the viewer in.",
   });
@@ -245,7 +262,8 @@ function timeline(key, look = LOOK) {
   }
   const seconds = clock + END;
   if (beats.length && (seconds < MIN_S - 0.01 || seconds > MAX_S + 0.01)) issues.push(`${seconds.toFixed(1)} s, outside ${MIN_S}–${MAX_S} s`);
-  return { beats, seconds, issues, place, label: `${key.slice(0, 2)} / ${t.label.toUpperCase()}` };
+  const label = t.special ? t.label.toUpperCase() : `${key.slice(0, 2)} / ${t.label.toUpperCase()}`;
+  return { beats, seconds, issues, place, bubble: Boolean(sb.bubble), label };
 }
 
 /**
@@ -266,7 +284,7 @@ function heroStage(hero, name, pop, exit) {
   };
 }
 
-function layout(fmt, place) {
+function layout(fmt, place, bubble = false) {
   const F = FORMATS[fmt], P = F[place];
   if (LOOK.weave) {
     const Wv = WEAVE[fmt], type = { x: Wv.margin, y: Wv.top, w: F.w - Wv.margin * 2, h: Wv.bottom - Wv.top };
@@ -295,8 +313,12 @@ function layout(fmt, place) {
     const h = F.logoW * l.ratio;
     return [k, { x: PAD, y: F.base - h, w: F.logoW, h }];
   }));
+  // A bubble poster: the bubble takes the type band (a little larger), the letters sit inside its padding.
+  const band = { x: 44, y: P.type[0], w: F.w - 88, h: P.type[1] };
+  const bub = bubble ? { x: band.x - BUBBLE.out / 2, y: band.y - BUBBLE.out, w: band.w + BUBBLE.out, h: band.h + BUBBLE.out * 2, r: 52 } : null;
   return {
-    type: { x: 44, y: P.type[0], w: F.w - 88, h: P.type[1] },
+    bubble: bub,
+    type: bub ? { x: bub.x + BUBBLE.padX, y: bub.y + BUBBLE.padY, w: bub.w - BUBBLE.padX * 2, h: bub.h - BUBBLE.padY * 2 } : band,
     window: { x: 0, y: P.window[0], w: F.w, h: P.window[1] },
     focus: [0, 1, P.window[0] / F.h, (P.window[0] + P.window[1]) / F.h],
     footer: { pad: PAD, logos, labelSize: F.labelSize, base: F.base, top: Math.min(...Object.values(logos).map((l) => l.y)) },
@@ -337,13 +359,13 @@ const png = (url) => Buffer.from(url.split(",")[1], "base64");
 
 const report = [];
 const { browser, page } = await openPage();
-for (const key of Object.keys(TOPICS)) {
+for (const key of Object.keys(ALL_TOPICS)) {
   if (only.length && !only.some((o) => key.startsWith(o))) continue;
   const story = timeline(key), dir = path.join(OUT_DIR, key);
   if (story.issues.length) { report.push({ topic: key, issues: story.issues }); console.log(`${key}: ISSUES ${story.issues.join(" | ")}`); continue; }
   fs.mkdirSync(dir, { recursive: true });
   for (const fmt of Object.keys(FORMATS)) {
-    const F = FORMATS[fmt], L = layout(fmt, story.place), frames = Math.round(story.seconds * FPS), issues = [];
+    const F = FORMATS[fmt], L = layout(fmt, story.place, story.bubble), frames = Math.round(story.seconds * FPS), issues = [];
     // Weave: each beat's hole in pixels, inside the type area it sits in.
     const holed = story.beats.map((b) => {
       if (!LOOK.weave || b.mode !== "in-text") return b;
@@ -373,6 +395,9 @@ for (const key of Object.keys(TOPICS)) {
       if (checks.has(i)) {
         const v = await page.evaluate(() => window.poster.stageVariance());
         if (v.covered < 0.02 || v.spread < 4) issues.push(`3D stage looks blank at ${(i / FPS).toFixed(1)} s`);
+        // The bubble's tail must have a head to point at, below the bubble and inside the poster.
+        const h = s.head, bb = L.bubble;
+        if (now.bubble && (!h || h.x < 0 || h.x > F.w || h.y > F.h || h.y < bb.y + bb.h)) issues.push(`bubble tail has no head below it at ${(i / FPS).toFixed(1)} s`);
       }
       await enc.write(buf);
     }
@@ -390,7 +415,7 @@ await browser.close();
 
 // ── Review gallery and QA report ───────────────────────────────────────────
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
-const rows = Object.keys(TOPICS).filter((k) => fs.existsSync(path.join(OUT_DIR, k, "post.mp4"))).map((k) => {
+const rows = Object.keys(ALL_TOPICS).filter((k) => fs.existsSync(path.join(OUT_DIR, k, "post.mp4"))).map((k) => {
   const s = timeline(k), v = (f) => `<a href="${k}/${f}.mp4"><video src="${k}/${f}.mp4" poster="${k}/${f}.png" autoplay muted loop playsinline></video></a>`;
   const beats = s.beats.map((b) => `<li><span class="sw" style="background:${GROUNDS[b.ground].bg}"></span><b>${esc(sentence(b.rows))}</b>${b.means ? ` <span class="means">${esc(b.means)}</span>` : ""} <span class="meta">${b.set} · ${b.cam}${LOOK.shift ? ` · ${b.tx}` : ""}</span></li>`).join("");
   return `<article><p class="meta">${esc(s.label)} · ${s.seconds.toFixed(1)} s · ${s.place}</p><div class="v">${v("post")}${v("story")}</div><ol>${beats}</ol></article>`;

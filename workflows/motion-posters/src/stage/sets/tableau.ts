@@ -1,12 +1,15 @@
 // The tableau: our stage for a poster's beats. Each beat sets out CC0 props from the design system's library
 // (design-system/3d, restyled to its standard) and, where a person or a robot is the subject, the makerfaire.in
-// actors (Makey, the people), then plays the beat's motions, effects and actions at the times the storyboard
-// gives (render.mjs resolves them to poster seconds). Props a beat keeps carry over to the next beat; the rest
-// shrink away as the beat ends and the next beat's props come in. The camera frames each beat's props from an
-// elevated three-quarter view; entry.ts adds the beat's camera move on top.
+// actors (Makey, the duck, the dog, the balancer and the people), then plays the beat's motions, effects and actions
+// at the times the storyboard gives (render.mjs resolves them to poster seconds). Props a beat keeps carry over to
+// the next beat; the rest shrink away as the beat ends and the next beat's props come in. The camera frames each
+// beat's props from an elevated three-quarter view; entry.ts adds the beat's camera move on top.
 import * as THREE from 'three'
 import type { SceneContext, SceneInstance } from '../../../vendor/website/app/three/core/stage'
-import type { RobotCommand } from '../../../vendor/website/app/three/robots/types'
+import type { Robot, RobotCommand } from '../../../vendor/website/app/three/robots/types'
+import { createBalancer } from '../../../vendor/website/app/three/robots/balancer/balancer'
+import { createDog } from '../../../vendor/website/app/three/robots/dog/dog'
+import { createDuck } from '../../../vendor/website/app/three/robots/duck/duck'
 import { createMakey } from '../../../vendor/website/app/three/robots/makey/makey'
 import { createPerson } from '../../../vendor/website/app/three/people/person'
 import {
@@ -16,7 +19,21 @@ import {
 
 type V3 = [number, number, number]
 export interface PropSpec { name: string, model: string, at?: V3, yaw?: number, scale?: number, keep?: boolean }
-export interface ActorSpec { name: string, kind: 'makey' | 'person', variant?: string, seed?: number, at?: V3, yaw?: number, keep?: boolean, look?: Record<string, unknown>, accent?: boolean }
+/** Makey holds a prop: each frame the prop's base sits at the hand(s) (both: between them), plus offset (m). */
+export interface HoldSpec { prop: string, hand?: 'left' | 'right' | 'both', offset?: V3 }
+/**
+ * Makey's arms held in a pose: ten joint values, left arm then right, each [shoulder pitch, shoulder roll, elbow x,
+ * elbow z, wrist] in radians (the gait's own Arm5 order; pitch negative brings the arm forward, roll positive out to
+ * the side). Set after every gait step, so a wave or a hop no longer moves the arms.
+ */
+export type ArmPose = [number, number, number, number, number, number, number, number, number, number]
+export interface ActorSpec {
+  name: string,
+  kind: 'makey' | 'duck' | 'dog' | 'balancer' | 'person',
+  variant?: string, seed?: number, at?: V3, yaw?: number, keep?: boolean,
+  look?: Record<string, unknown>, accent?: boolean | 'red' | 'cyan' | 'accent' | 'dark',
+  hold?: HoldSpec, arms?: ArmPose,
+}
 export interface BeatSpec {
   start: number
   end: number
@@ -33,12 +50,12 @@ export interface BeatSpec {
   act?: [string, string, number, Record<string, unknown>?][]
 }
 
-interface Actor { holder: THREE.Group, step(dt: number): void, frame(a: number): void, play(action: string, o?: Record<string, unknown>): void, size: THREE.Vector3 }
+interface Actor { holder: THREE.Group, step(dt: number): void, frame(a: number): void, play(action: string, o?: Record<string, unknown>): void, size: THREE.Vector3, head?(out: THREE.Vector3): THREE.Vector3 }
 
 const ENTER = new Set(['drop', 'pop', 'rise', 'slide'])
 const EXIT_S = 0.3
 
-export default async function create(ctx: SceneContext, opts: { beats: BeatSpec[], manifest: Manifest, base: string, warm: number, t0?: number, fill?: number }): Promise<SceneInstance & { edges(on: boolean): void }> {
+export default async function create(ctx: SceneContext, opts: { beats: BeatSpec[], manifest: Manifest, base: string, warm: number, t0?: number, fill?: number }): Promise<SceneInstance & { edges(on: boolean): void, anchor(name: string, out: THREE.Vector3): THREE.Vector3 | null }> {
   const scene = new THREE.Scene()
   addLights(scene)
   const m = createMaterials()
@@ -52,6 +69,22 @@ export default async function create(ctx: SceneContext, opts: { beats: BeatSpec[
   const actors: Actor[] = []
   const acts: { t: number, actor: Actor, action: string, o?: Record<string, unknown>, done: boolean }[] = []
 
+  const IDLE: RobotCommand = { speed: 0, yawRate: 0 }
+  /** The visible bounds of a robot at rest, without the hidden contact shadow and selection marker. */
+  const measureRobot = (root: THREE.Object3D) => {
+    root.updateMatrixWorld(true)
+    const box = new THREE.Box3()
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh || !mesh.visible) return
+      const mat = mesh.material as THREE.Material | THREE.Material[] | undefined
+      if (!mat || (Array.isArray(mat) ? mat.every(m => !m.visible) : !mat.visible)) return
+      box.expandByObject(mesh)
+    })
+    const size = box.getSize(new THREE.Vector3())
+    return new THREE.Vector3(Math.max(size.x, 0.08), Math.max(size.y, 0.08), Math.max(size.z, 0.08))
+  }
+
   const makeActor = (s: ActorSpec): Actor => {
     const holder = new THREE.Group()
     if (s.kind === 'makey') {
@@ -61,24 +94,69 @@ export default async function create(ctx: SceneContext, opts: { beats: BeatSpec[
       const cmd: RobotCommand = { speed: 0, yawRate: 0 }
       return {
         holder, size: new THREE.Vector3(0.18, 0.26, 0.14),
-        step: dt => makey.step(dt, cmd),
+        step: dt => {
+          makey.step(dt, cmd)
+          // A held arm pose overwrites the gait's arm joints (pose q[12..21]) on both poses the frame lerps between.
+          if (s.arms) for (const p of [makey.gait.prev, makey.gait.cur]) for (let j = 0; j < 10; j++) p.q[12 + j] = s.arms[j]!
+        },
         frame: a => makey.frame(a),
-        play: (action) => {
-          if (action === 'wave') makey.wave(1)
+        head: out => makey.headPoint(out),
+        play: (action, o) => {
+          // wave: { side } +1 left arm (default), -1 right, 0 both. look: { at: [x, y, z] } turns the head (difference reels);
+          // with world: true the point is a stage point, taken into Makey's own frame (it stands moved and turned).
+          if (action === 'wave') makey.wave(typeof o?.side === 'number' ? o.side : 1)
+          else if (action === 'look') {
+            const p = o?.at as V3 | undefined
+            if (p && o?.world) holder.updateMatrixWorld(true)
+            makey.lookAt(p ? (o?.world ? holder.worldToLocal(new THREE.Vector3(...p)) : new THREE.Vector3(...p)) : null)
+          }
           else if (action === 'hop') makey.react('tap')
           else makey.react(action as never)
         },
       }
     }
-    const p = createPerson(ctx, { seed: s.seed ?? 3, variant: (s.variant ?? 'shirt') as never, posterMode: false, look: s.look as never, accent: s.accent })
-    holder.add(p.root)
-    p.placeAt(0, 0, 0)
-    const h = s.variant === 'child' ? 1.15 : 1.7
+    if (s.kind === 'person') {
+      const p = createPerson(ctx, { seed: s.seed ?? 3, variant: (s.variant ?? 'shirt') as never, posterMode: false, look: s.look as never, accent: s.accent === true })
+      holder.add(p.root)
+      p.placeAt(0, 0, 0)
+      const h = s.variant === 'child' ? 1.15 : 1.7
+      return {
+        holder, size: new THREE.Vector3(0.5, h, 0.3),
+        step: dt => p.step(dt),
+        frame: a => p.frame(a),
+        play: (action, o) => p.play(action as never, o as never),
+      }
+    }
+    if (s.arms) throw new Error(`"${s.name}" (${s.kind}) has no arm pose; arms are Makey's only`)
+    const accent = typeof s.accent === 'string' ? s.accent : 'dark'
+    const seed = s.seed ?? { duck: 11, dog: 12, balancer: 13 }[s.kind]
+    const robot: Robot = s.kind === 'duck'
+      ? createDuck(ctx, { accent, seed, posterMode: true })
+      : s.kind === 'dog'
+        ? createDog(ctx, { accent, seed, posterMode: true })
+        : createBalancer(ctx, { accent, seed, posterMode: true })
+    holder.add(robot.root)
+    robot.placeAt(0, 0, 0)
+    robot.frame(1)
     return {
-      holder, size: new THREE.Vector3(0.5, h, 0.3),
-      step: dt => p.step(dt),
-      frame: a => p.frame(a),
-      play: (action, o) => p.play(action as never, o as never),
+      holder, size: measureRobot(robot.root),
+      step: dt => robot.step(dt, IDLE),
+      frame: a => robot.frame(a),
+      head: out => robot.headPoint(out),
+      play: (action, o) => {
+        if (action === 'look') {
+          const p = o?.at as V3 | undefined
+          if (p && o?.world) holder.updateMatrixWorld(true)
+          robot.lookAt(p ? (o?.world ? holder.worldToLocal(new THREE.Vector3(...p)) : new THREE.Vector3(...p)) : null)
+        }
+        else if (action === 'wave') {
+          if (!robot.wave) throw new Error(`"${s.name}" (${s.kind}) has no wave`)
+          robot.wave(typeof o?.side === 'number' ? o.side : 1)
+        }
+        else if (action === 'hop') robot.react('tap')
+        else if (action === 'tumble' || action === 'shove' || action === 'tap') robot.react(action)
+        else throw new Error(`"${s.name}" (${s.kind}) cannot "${action}"`)
+      },
     }
   }
 
@@ -162,6 +240,27 @@ export default async function create(ctx: SceneContext, opts: { beats: BeatSpec[
     }
   }
 
+  // Holds: a prop follows Makey's wrist(s) (the skeleton's "wrist" nodes: left arm first).
+  const holds: (() => void)[] = []
+  for (const beat of opts.beats) for (const s of beat.actors ?? []) {
+    if (!s.hold) continue
+    if (s.kind !== 'makey') throw new Error(`"${s.name}" (${s.kind}) cannot hold a prop; only Makey has wrists`)
+    const actor = things.get(s.name)!, prop = things.get(s.hold.prop)
+    if (!prop || !prop.model) throw new Error(`${s.name} holds "${s.hold.prop}", which is not a prop on stage`)
+    const wrists: THREE.Object3D[] = []
+    actor.root.traverse(o => { if (o.name === 'wrist') wrists.push(o) })
+    const hand = s.hold.hand ?? 'both'
+    const use = hand === 'both' ? wrists : [wrists[hand === 'left' ? 0 : 1]!]
+    if (!use.length || use.some(w => !w)) throw new Error(`${s.name} has no wrist to hold with`)
+    const off = new THREE.Vector3(...(s.hold.offset ?? [0, 0, 0])), p = new THREE.Vector3()
+    holds.push(() => {
+      actor.root.updateMatrixWorld(true)
+      const at = new THREE.Vector3()
+      for (const w of use) at.add(w.getWorldPosition(p))
+      prop.root.position.copy(at.divideScalar(use.length).add(off))
+    })
+  }
+
   // The framing per beat: given, or fitted round the beat's things at rest.
   const frames = opts.beats.map((beat) => {
     const box = new THREE.Box3()
@@ -194,6 +293,7 @@ export default async function create(ctx: SceneContext, opts: { beats: BeatSpec[
       director.update(t)
       for (const fx of effects) fx.update(t)
       for (const a of actors) a.frame(alpha)
+      for (const h of holds) h()
       // The current beat's framing (the end card keeps the last).
       let i = opts.beats.findIndex(b => t < b.end)
       if (i < 0) i = opts.beats.length - 1
@@ -213,6 +313,17 @@ export default async function create(ctx: SceneContext, opts: { beats: BeatSpec[
     resize(w, h) {
       aspect = w / h
       fitOrtho(camera, w, h, 1)
+    },
+    /**
+     * The speech bubble's anchor: a point just above an actor's head, in world space (null while the actor is off
+     * stage or still too small to speak). The poster projects it and points the bubble's tail at it.
+     */
+    anchor(name, out) {
+      const th = things.get(name)
+      if (!th?.actor?.head || !th.root.visible) return null
+      th.root.updateMatrixWorld(true)
+      if (th.root.getWorldScale(out).x < 0.35) return null
+      return th.actor.head(out).add(new THREE.Vector3(0, 0.075 * th.root.scale.x, 0))
     },
     /** Ink edges disappear on ink and blue grounds; the faces carry the form there. */
     edges(on) {

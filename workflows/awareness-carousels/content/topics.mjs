@@ -742,3 +742,47 @@ export const TOPICS = {
     "caption": "Show how your project works, hear what others notice, and compare approaches with another maker. A Faire creates opportunities for useful conversations and possible collaborations. Who would you like to compare notes with?"
   }
 };
+
+// One-off motion-poster specials. These are not awareness carousel topics and are not part of TOPICS: they render
+// only with MFK_SPECIALS=1 (see workflows/motion-posters/README.md).
+export const SPECIALS = {
+  "20-what-makes-makey-different": {
+    "special": true,
+    "label": "MAKEY",
+    "chapter": "What makes it different?",
+    "question": "What makes Makey different from other event mascots?",
+    "slides": [
+      {
+        "lines": [
+          "A mascot can",
+          "just *pose.*"
+        ]
+      },
+      {
+        "lines": [
+          "Makey",
+          "*makes.*"
+        ]
+      },
+      {
+        "lines": [
+          "It tries.",
+          "It *falls.*"
+        ]
+      },
+      {
+        "lines": [
+          "It gets",
+          "*back up.*"
+        ]
+      },
+      {
+        "lines": [
+          "That’s what",
+          "makes Makey",
+          "*different.*"
+        ]
+      }
+    ]
+  }
+};

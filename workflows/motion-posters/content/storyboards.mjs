@@ -1,5 +1,5 @@
-// Motion poster storyboards: one short story per awareness topic. Beat i is slide i of the topic in
-// ../../awareness-carousels/content/topics.mjs, the copy's source of truth.
+// Motion poster storyboards: one short story per awareness topic, plus the opt-in SPECIAL_STORYBOARDS one-offs.
+// Beat i is slide i of the topic in ../../awareness-carousels/content/topics.mjs, the copy's source of truth.
 //
 // Lettering: the slide's full sentence, one carousel line per row (design-system/copy.md). A beat replaces it only
 // with `say` (rows, with the slide's *accent* / ~struck~ marks) and a `why`; every rewrite is listed in the
@@ -8,13 +8,17 @@
 // The 3D (design-system/motion.md): each beat's objects act its sentence out, and `means` says how, for review.
 //   stage.props   [{ name, model (design-system/3d/manifest.json), at: [x, y, z] metres, yaw, scale, keep }]
 //                 keep: carry the prop from the previous beat (otherwise it shrinks away as its beat ends).
-//   stage.actors  [{ name, kind: "makey" | "person", variant (shirt kurta mundu skirt headscarf child), seed, at, yaw }]
+//   stage.actors  [{ name, kind: "makey" | "duck" | "dog" | "balancer" | "person", variant (shirt kurta mundu skirt
+//                   headscarf child), seed, at, yaw, accent: "dark" (neutralises a robot's head shell) }]
 //   stage.do      [[motion, "prop" or "prop.part", time, params]]  motions: design-system/3d/src/motions.ts
 //                 (drop pop rise slide shrink sink move spin turntable turn swing shake bob recolor glow)
 //   stage.fx      [[effect, time, params]]  effects: design-system/3d/src/fx.ts (spark smoke seam cable pages link ripple);
 //                 a point may name a prop: "@fan", "@fan+[0,0.1,0]"
-//   stage.act     [[action, actor, time]]  Makey: tumble wave hop shove; people: wave clap point step-back
+//   stage.act     [[action, actor, time, options]]  Makey: tumble wave hop shove look; other robots: tumble shove hop look;
+//                 people: wave clap point step-back
 //   stage.frame   { at, view, yaw, pitch } to override the framing fitted round the beat's things
+// bubble: "<actor>" (per topic): the sentence is said in a speech bubble whose tail points at that actor's head
+//                 (General look, text-top); the end card's bubble is the sign-off Makey's.
 // Times are seconds from the beat's start, or "r1" (when row 1 of the lettering comes in), "r1+0.3", "end-0.4".
 // cam: the camera move that opens the beat (push-in pull-out orbit-l orbit-r crane-up crane-down truck-l truck-r).
 // tx: the colour transition in the Colour looks (iris wipe shutter rise). place: "text-top" | "model-top".
@@ -36,7 +40,109 @@ const DIGIT_YAW = 0.9; // turns a digit's face (its wood face) square to the def
 const BENCH = 0.34; // 06: the three failures side by side
 const along = (i, n, gap) => { const k = (i - (n - 1) / 2) * gap; return [+(k * 0.81).toFixed(3), 0, +(k * 0.58).toFixed(3)]; };
 
+// 02: the Kerala map plate (design-system/3d/src/maps.ts, cut from Natural Earth's public-domain outline), 1 m north
+// to south, laid out at KS scale; north is up on screen (yaw 0). onMap() turns a plate point ([x, z] in the
+// generated outline's metres) into a stage point on the plate's top face. Only Kochi is a real position
+// (KERALA_PLACES in 3d/src/maps/kerala-outline.ts); the other objects just stand along the state, north to south.
+const KS = 1, PLATE_TOP = 0.03 * KS;
+/** A prop's scale on the map: its size beside a 1 m plate, times KS. */
+const sz = (k) => +(k * KS).toFixed(3);
+const onMap = ([x, z]) => [+(x * KS).toFixed(3), +PLATE_TOP.toFixed(4), +(z * KS).toFixed(3)];
+const KOCHI = [0.0308, 0.1341];
+const KERALA_FRAME = { at: [-0.06, 0.05, 0.02], view: 0.98, yaw: 0, pitch: 0.95 };
+const MAP = { name: "kerala", model: "map-kerala", at: [0, 0, 0], scale: KS };
+// Makey stands in the sea off the coast, south-west of Kochi, beside the map and clear of it.
+const NARRATOR = { name: "makey", kind: "makey", at: [-0.34, 0, 0.3], yaw: 0.45 };
+const ON = {
+  cogA: onMap([-0.03, -0.1]), cogB: onMap([-0.03 + 0.11, -0.1]),
+  fan: onMap([-0.12, -0.34]), pan: onMap([-0.05, -0.2]), laptop: onMap([0.05, -0.06]), crank: onMap([0.17, 0.32]),
+  tent: onMap([KOCHI[0] + 0.06, KOCHI[1]]),
+};
+const lookAt = (p, dy = 0.02) => ({ at: [p[0], p[1] + dy, p[2]], world: true });
+
 export const STORYBOARDS = {
+  "02-kerala-already-makes": {
+    place: "text-top",
+    // Makey tells this one: each scene's sentence is set in a speech bubble whose tail points at its head.
+    bubble: "makey",
+    beats: [
+      {
+        means: "Makey, the maker robot, pops up to tell the story and waves hello; a bare paper map of Kerala drops in beside it: the place, before the word.",
+        cam: "push-in",
+        stage: {
+          actors: [NARRATOR],
+          props: [MAP],
+          do: [["drop", "kerala", "r1-0.1", { amount: 0.18 }]],
+          act: [["wave", "makey", "r0+0.2", { side: -1 }], ["look", "makey", "r2", lookAt([0.05, 0, -0.1])]],
+          frame: KERALA_FRAME,
+        },
+      },
+      {
+        means: "Kerala is picked out (a cyan ring) and two cogs drop onto the map and turn together on “making.”: it was already at work.",
+        cam: "orbit-l",
+        stage: {
+          actors: [{ ...NARRATOR, keep: true }],
+          props: [
+            { ...MAP, keep: true },
+            { name: "cogA", model: "cog", at: ON.cogA, scale: sz(0.47) },
+            { name: "cogB", model: "cog", at: ON.cogB, scale: sz(0.47) },
+          ],
+          do: [
+            ["drop", "cogA", "r1", { amount: 0.15 }], ["drop", "cogB", "r1+0.12", { amount: 0.15 }],
+            ["spin", "cogA", "r2", { axis: "y", rate: 0.3, dur: 0.6 }], ["spin", "cogB", "r2", { axis: "y", rate: -0.3, dur: 0.6 }],
+          ],
+          fx: [["ripple", "r0+0.1", { at: onMap([0.0, 0.0]), radius: sz(0.4), color: "#00AEEF", rings: 2, every: 0.6 }]],
+          act: [["look", "makey", "r1", lookAt(ON.cogA)]],
+          frame: KERALA_FRAME,
+        },
+      },
+      {
+        means: "One maker's object lands on the map with each line, north to south, and starts working as Makey turns to it: a fan whose blades spin (repair shops), a pan (kitchens), a laptop (campuses), a crank that lifts its arm (workshops).",
+        cam: "truck-l",
+        stage: {
+          actors: [{ ...NARRATOR, keep: true }],
+          props: [
+            { ...MAP, keep: true },
+            { name: "fan", model: "desk-fan", at: ON.fan, scale: sz(0.36), yaw: 0.3 },
+            { name: "pan", model: "frying-pan", at: ON.pan, scale: sz(0.4), yaw: 0.8 },
+            { name: "laptop", model: "laptop", at: ON.laptop, scale: sz(0.37), yaw: -0.2 },
+            { name: "crank", model: "beam-crank", at: ON.crank, scale: sz(0.32), yaw: -0.3 },
+          ],
+          do: [
+            ["drop", "fan", "r0-0.1", { amount: 0.15 }], ["spin", "fan.blades", "r0+0.5", { axis: "z", rate: 2.2 }],
+            ["drop", "pan", "r1-0.1", { amount: 0.15 }],
+            ["drop", "laptop", "r2-0.1", { amount: 0.15 }],
+            ["drop", "crank", "r3-0.1", { amount: 0.15 }],
+            ["spin", "crank.crank", "r3+0.4", { axis: "z", rate: -0.7, dur: 0.4 }], ["turn", "crank.arm", "r3+0.4", { axis: "z", amount: 0.55, dur: 1.4 }],
+          ],
+          act: [
+            ["look", "makey", "r0", lookAt(ON.fan, 0.05)], ["look", "makey", "r1", lookAt(ON.pan)],
+            ["look", "makey", "r2", lookAt(ON.laptop, 0.04)], ["look", "makey", "r3", lookAt(ON.crank, 0.05)],
+          ],
+          frame: KERALA_FRAME,
+        },
+      },
+      {
+        say: ["Now Kerala’s", "making gets", "a *stage.*"], why: "“Now it gets a stage” leans on the slide before it; on its own the beat needs its subject.",
+        means: "The makers keep working all over the map; on “stage.” the Faire's tent rises at Kochi (the one real position on the map) with a red ring, and Makey hops.",
+        cam: "pull-out",
+        stage: {
+          actors: [{ ...NARRATOR, keep: true }],
+          props: [
+            { ...MAP, keep: true },
+            { name: "fan", model: "desk-fan", keep: true }, { name: "pan", model: "frying-pan", keep: true },
+            { name: "laptop", model: "laptop", keep: true }, { name: "crank", model: "beam-crank", keep: true },
+            { name: "tent", model: "tent", at: ON.tent, scale: sz(0.095), yaw: -0.3 },
+          ],
+          do: [["rise", "tent", "r2-0.1", { dur: 0.6 }]],
+          fx: [["ripple", "r2+0.2", { at: onMap(KOCHI), radius: sz(0.2), color: "#ED1C24", rings: 3, every: 0.5 }]],
+          act: [["look", "makey", "r2", lookAt(ON.tent, 0.06)], ["hop", "makey", "r2+0.5"]],
+          frame: KERALA_FRAME,
+        },
+      },
+    ],
+  },
+
   "05-repair-is-making": {
     place: "model-top",
     beats: [
@@ -224,9 +330,6 @@ export const STORYBOARDS = {
   },
 
   // ── Wording rewrites for topics whose stages are still to be built (after the pilot is approved) ──
-  "02-kerala-already-makes": {
-    beats: [{}, {}, {}, { say: ["Now Kerala’s", "making gets", "a *stage.*"], why: "“Now it gets a stage” leans on the slide before it; on its own the beat needs its subject." }],
-  },
   "08-maker-stories": {
     beats: [{}, {}, { say: ["Maker Stories:", "*coming soon.*"], why: "Maker Stories isn't released yet (AGENTS.md); the slide's “Meet them in Maker Stories” would send people to nothing." }],
   },
@@ -311,3 +414,76 @@ export const WEAVE_HEROES = {
   ],
 };
 for (const [key, list] of Object.entries(WEAVE_HEROES)) list.forEach((weave, i) => { STORYBOARDS[key].beats[i].weave = weave; });
+
+// 20: the one-off "What makes Makey different" special. The three other robots hold a still pose (their head
+// shells are neutralised with accent "dark"; the red on their drive parts stays, by the standard), Makey makes,
+// falls and gets back up. Rendered only with MFK_SPECIALS=1.
+const S_LINE = (i) => along(i, 4, 0.3);
+const S_MAKEY = S_LINE(2);
+const S_MAKEY_ACTOR = { name: "makey", kind: "makey", at: S_MAKEY, yaw: -0.5, seed: 31 };
+const S_CRANK = [+(S_MAKEY[0] + 0.38).toFixed(3), 0, +(S_MAKEY[2] + 0.02).toFixed(3)];
+export const SPECIAL_STORYBOARDS = {
+  "20-what-makes-makey-different": {
+    place: "model-top",
+    beats: [
+      {
+        means: "The dog, the duck and the balancer hold a still mascot pose; Makey waves hello. The usual job.",
+        cam: "truck-l",
+        stage: {
+          actors: [
+            { name: "dog", kind: "dog", at: S_LINE(0), yaw: -0.62, accent: "dark", seed: 12 },
+            { name: "duck", kind: "duck", at: S_LINE(1), yaw: -0.62, accent: "dark", seed: 11 },
+            S_MAKEY_ACTOR,
+            { name: "balancer", kind: "balancer", at: S_LINE(3), yaw: -0.62, accent: "dark", seed: 13 },
+          ],
+          act: [["wave", "makey", "r1", { side: 1 }]],
+          frame: { at: [0, 0.14, 0] },
+        },
+      },
+      {
+        means: "Makey stands at a crank-driven machine: the red crank turns and the arm lifts. Makey makes.",
+        cam: "push-in",
+        stage: {
+          actors: [{ ...S_MAKEY_ACTOR, keep: true }],
+          props: [{ name: "crank", model: "beam-crank", at: S_CRANK, scale: 0.7, yaw: -0.35 }],
+          do: [
+            ["spin", "crank.crank", "r1", { axis: "z", rate: -0.7, dur: 0.4 }],
+            ["turn", "crank.arm", "r1", { axis: "z", amount: 0.55, dur: 1.4 }],
+          ],
+          act: [
+            ["look", "makey", "r0+0.1", lookAt(S_CRANK, 0.2)],
+            ["hop", "makey", "r1+1.1"],
+          ],
+          frame: { at: [+(S_MAKEY[0] + 0.08).toFixed(3), 0.16, +(S_MAKEY[2] - 0.01).toFixed(3)], view: 0.8 },
+        },
+      },
+      {
+        means: "On “falls.” Makey tumbles over and lands flat.",
+        cam: "crane-down",
+        stage: {
+          actors: [{ ...S_MAKEY_ACTOR, keep: true }],
+          act: [["tumble", "makey", "r1"]],
+          frame: { at: [S_MAKEY[0], 0.16, S_MAKEY[2]], view: 0.9 },
+        },
+      },
+      {
+        means: "Makey pushes itself up and gets back on its feet: it gets back up.",
+        cam: "orbit-r",
+        stage: {
+          actors: [{ ...S_MAKEY_ACTOR, keep: true }],
+          frame: { at: [S_MAKEY[0], 0.16, S_MAKEY[2]], view: 0.9 },
+        },
+      },
+      {
+        means: "Makey, back up and waving, with a red ring: it tries, falls and gets back up. That is the difference.",
+        cam: "pull-out",
+        stage: {
+          actors: [{ ...S_MAKEY_ACTOR, keep: true }],
+          act: [["wave", "makey", "r1", { side: 0 }]],
+          fx: [["ripple", "r1+0.15", { at: [S_MAKEY[0], 0.005, S_MAKEY[2]], radius: 0.16, color: "#ED1C24", rings: 2, every: 0.55 }]],
+          frame: { at: [S_MAKEY[0], 0.14, S_MAKEY[2]], view: 0.75 },
+        },
+      },
+    ],
+  },
+};

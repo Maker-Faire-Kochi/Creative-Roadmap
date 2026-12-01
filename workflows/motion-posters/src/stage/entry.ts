@@ -26,6 +26,7 @@ export interface StageOptions {
 let renderer: THREE.WebGLRenderer | null = null
 let inst: SceneInstance | null = null
 let cueSet: ((name: string, arg?: unknown) => string | null) | null = null
+let anchorOf: ((name: string, out: THREE.Vector3) => THREE.Vector3 | null) | null = null
 let size = { width: 1, height: 1, zoom: 0 }
 export let canvas: HTMLCanvasElement | null = null
 
@@ -45,6 +46,7 @@ export async function init(o: StageOptions) {
   const made = await SETS[o.set](ctx, o.opts ?? {})
   inst = made.inst
   cueSet = made.cue
+  anchorOf = made.anchor ?? null
   size = { width: o.width, height: o.height, zoom: Number(o.opts?.zoom ?? 0) }
   reframe(o.focus)
   renderer.compile(inst.scene, inst.camera)
@@ -81,19 +83,30 @@ export function cue(name: string, arg?: unknown): string | null {
 /**
  * Draws the scene. `move` is the beat's camera move and `s` the seconds since the beat began: the move is laid on
  * top of whatever camera the scene set this frame, then taken off again, so scenes that place their camera once
- * (and those that place it every frame) both see their own camera next time.
+ * (and those that place it every frame) both see their own camera next time. `anchor` names an actor whose head
+ * the speech bubble points at: its point is projected with the camera as drawn and returned in canvas pixels
+ * (null if the actor is not on stage).
  */
-export function render(move: Move = 'hold', s = 0) {
+export function render(move: Move = 'hold', s = 0, anchor?: string): { x: number, y: number } | null {
   inst!.frame(1)
   const cam = inst!.camera as THREE.PerspectiveCamera | THREE.OrthographicCamera
   const saved = { p: cam.position.clone(), q: cam.quaternion.clone(), zoom: cam.zoom }
   if (move !== 'hold') applyCamOffset(cam, moveOffset(move, s))
   renderer!.clear()
   renderer!.render(inst!.scene, cam)
+  let at: { x: number, y: number } | null = null
+  if (anchor && anchorOf) {
+    const p = anchorOf(anchor, new THREE.Vector3())
+    if (p) {
+      p.project(cam)
+      at = { x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height }
+    }
+  }
   cam.position.copy(saved.p)
   cam.quaternion.copy(saved.q)
   cam.zoom = saved.zoom
   cam.updateProjectionMatrix()
+  return at
 }
 
 export function dispose() {
@@ -102,4 +115,5 @@ export function dispose() {
   inst = null
   renderer = null
   cueSet = null
+  anchorOf = null
 }

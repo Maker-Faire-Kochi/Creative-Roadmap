@@ -1,12 +1,12 @@
 # Motion posters
 
-Renders one **motion poster per awareness topic**: 19 topics × post (1080×1350) and story (1080×1920), in six looks. Each poster is a short **story** (12–18 s, 30 fps, silent MP4) with **one beat per carousel slide**, then a COMING SOON sign-off.
+Renders one **motion poster per awareness topic**: 19 topics × post (1080×1350) and story (1080×1920), in six looks. Each poster is a short **story** (12–18 s, 30 fps, silent MP4) with **one beat per carousel slide**, then a COMING SOON sign-off. One-off specials, such as the Makey story below, are opt-in and leave the 19-topic run untouched.
 
 A beat has two layers:
 - **The sentence:** the slide's full sentence in the [Poster Studio](https://github.com/niyamax/maker-faire-kochi-poster-studio)'s letters, one carousel line per row, rows coming in at reading pace.
 - **The tableau:** 3D objects that act the sentence out as it is read. They come from three places:
   - CC0 models and the beam kit from [`design-system/`](../../design-system/README.md)
-  - the makerfaire.in actors (Makey, the people)
+  - the makerfaire.in actors (Makey, the duck, the dog, the balancer and the people)
   - where a scene is the subject, a makerfaire.in scene (the backwater, the electronics bench)
 
   On "Fixed a fan?" the fan's blades go back on and spin. On "The broken print." a printed cog cracks in two.
@@ -35,6 +35,8 @@ node src/render.mjs --look=general                # all topics with a stage
 node src/render.mjs --look=colour 05- 06- 12-     # filter by topic prefix
 node src/render.mjs --look=noise --place=model-top 06-   # force a placement
 npm run specimen:studio-sans                      # output/studio-sans-specimen.png
+npm run wording:makey-different                   # the one-off special's wording table
+npm run render:makey-different                    # the one-off special → output/motion-posters-general-makey-different/
 ```
 
 The looks are `general`, `noise`, `colour`, `noise-shift`, `weave` and `weave-plain` ([color-motion.md](../../design-system/color-motion.md)). Colour, Noise Shift and both Weaves are **exploratory**.
@@ -82,16 +84,25 @@ Per topic: `place` (`text-top` or `model-top`), then per beat:
 | `cam`, `tx` | The camera move that opens the beat; the colour transition (transition looks) |
 | `weave` | Weave only (set from `WEAVE_HEROES`): `{ cc0, beams }`, each one `prop` or `actor` with its `do`, `fx`, `act` (seconds after the pop) and `means`; optional `layout: "in-text" \| "band"` |
 | `stage.props` | `{ name, model, at, yaw, scale, keep }`, with a model from `design-system/3d/manifest.json` or a beam (`beam-gesture`, `beam-crank`, `beam-frame-s/m/l`, `beam-link`) |
-| `stage.actors` | `{ name, kind: "makey" or "person", variant, seed, at, yaw }` |
+| `stage.actors` | `{ name, kind: "makey" \| "duck" \| "dog" \| "balancer" \| "person", variant, seed, at, yaw, accent }` |
 | `stage.do` | `[motion, "prop" or "prop.part", time, params]` |
 | `stage.fx` | `[effect, time, params]`. Points may name props (`"@lamp+[0.1,0,0]"`) |
-| `stage.act` | `[action, actor, time]`: Makey tumble, wave, hop; people wave, clap, point |
+| `stage.act` | `[action, actor, time, options]`: Makey tumble, wave, hop, look (`{ at, world: true }` for a stage point); duck, dog and balancer tumble, hop and look; people wave, clap, point |
 | `stage.frame` | `{ at, view, yaw, pitch }` when the fitted framing isn't right |
+| `bubble` | Per topic: an actor's name. The sentence is said in a speech bubble whose tail points at that actor's head through every camera move; the end card's bubble is the sign-off Makey's. General look and `text-top` only |
 | `set`, `opts`, `shot`, `act` | Cut to a makerfaire.in scene instead |
 
 Times are seconds from the beat's start, or `"r1"` (when row 1 comes in), `"r1+0.3"`, or `"end-0.4"`. `END_STAGE` is the sign-off on every poster: Makey, the makerfaire.in robot, pops up and waves under COMING SOON (it was the beam kit's open gesture until 2026-11-02).
 
-**Status:** the pilot topics 05, 06 and 12 are staged. The other topics have their wording (and any rewrites) but no stage yet, and the renderer skips them with "no stage" until they are built.
+### One-off specials
+
+`SPECIALS` in `../../awareness-carousels/content/topics.mjs` and `SPECIAL_STORYBOARDS` in `content/storyboards.mjs` hold one-off posters that are **not** awareness topics. They are merged only with `MFK_SPECIALS=1`; without it the default 19-topic run, gallery and QA report are unchanged. The key keeps a numeric prefix so `topicNo` works, while `t.special` sends the footer to the plain `MAKEY` label rather than `20 / MAKEY`.
+
+**20 · What makes Makey different** (General, `model-top`, 2026-11-17) is five beats plus the sign-off, 16.2 s. The duck, dog and balancer hold a still pose with `accent: "dark"` (their head shells are neutral; the red on their drive parts stays, by [`STANDARD.md`](../../design-system/3d/STANDARD.md)); Makey waves, works a red crank, tumbles, gets up and waves again. It is not an awareness topic and has no speech bubble. `npm run wording:makey-different` writes its wording table; `npm run render:makey-different` writes `output/motion-posters-general-makey-different/`. It depicts no other event's mascot or any trademarked character: the other robots are makerfaire.in's own actors standing in for generic mascots.
+
+**21 · Make with Makey** (2026-11-29) was tried here as a five-beat sentence story and **rejected** by the user: too much text for a COMING SOON teaser. It was redone in the Poster Studio itself (headline MAKE WITH MAKEY, supporting text “Coming soon”, Makey as an Object cut-out, the studio's 8-second loop); the code was removed, and the rejected render is kept in `output/motion-posters-general-make-with-makey/`.
+
+**Status:** the pilot topics 05, 06 and 12 are staged, and 02 (Makey tells it in a speech bubble beside the Kerala map plate; General look; 2026-11-16, awaiting review). The one-off 20 is staged (General; rendered for review). The other topics have their wording (and any rewrites) but no stage yet, and the renderer skips them with "no stage" until they are built.
 
 ## QA (`qa-report.json`)
 
@@ -106,6 +117,8 @@ Times are seconds from the beat's start, or `"r1"` (when row 1 comes in), `"r1+0
 - `<topic>/post.mp4`, `story.mp4`, plus `post.png` and `story.png` (the cover: the first beat once settled).
 - `index.html`: the gallery, with each beat's sentence, ground, camera move and meaning.
 - `qa-report.json`.
+
+The one-off special writes to its own `MFK_OUT` folder, `output/motion-posters-general-makey-different/`, so the default 19-topic gallery is never mixed with it.
 
 ## Directions
 

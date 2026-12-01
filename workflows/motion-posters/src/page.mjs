@@ -21,6 +21,7 @@ const STEPS = 200; // simulation steps per second (the website's DT = 1/200)
 const IN = 0.45, OUT = 0.32, TX = 0.55, TX_LEAD = 0.15;
 let lastHole = null;
 const REACTION = 0.72; // how hard the letters give way to the object (the studio's default is 0.65)
+let head = null, lastHead = null;
 let plan, ctx, canvas, logos = {}, current = null, fired = new Set(), extent = null, rowsCache = new Map(), framed = -1, mask = null;
 /** Weave: each in-text beat's footprint, the room its object needs over its whole act (measure()). */
 let footprints = new Map();
@@ -466,7 +467,7 @@ async function step(i) {
   // Weave: every beat has its own hole or window; the scene re-frames its object into it.
   if (weave() && framed !== beat.index) { stage.reframe(focusOf(holeOf(beat))); framed = beat.index; }
   stage.advance(Math.floor(((i + 1) * STEPS) / plan.fps) - Math.floor((i * STEPS) / plan.fps));
-  stage.render(beat.cam, t - beat.camStart);
+  head = stage.render(beat.cam, t - beat.camStart, beat.bubble ?? undefined);
   return { t, beat };
 }
 
@@ -497,10 +498,57 @@ function guardTop(beat) {
   return Math.min(f.top, f.base - f.labelSize * 2.6) - AIR;
 }
 
+// ── Speech bubble ─────────────────────────────────────────────────────────────
+const BUBBLE_IN = 0.3, TAIL = 92, TAIL_GAP = 10;
+/**
+ * The narrator's speech bubble (storyboard `bubble`): a white rounded panel round the letters with an ink hairline
+ * outline and one tail that points down at the speaker's head, wherever the camera move puts it. It pops open from
+ * the tail's root as the first scene starts and stays open, so the letters never hang outside it while they swap;
+ * each new scene is a new line said, marked by a quick squeeze and bounce as its letters come in. With no head on
+ * stage (between speakers) it has no tail.
+ */
+const PULSE = 0.05, PULSE_S = 0.35;
+function drawBubble(beat, t) {
+  const b = plan.layout.bubble, g = plan.grounds[beat.ground];
+  const first = plan.beats.find((x) => x.bubble);
+  let k = backOut(clamp((t - (first.start - 0.06)) / BUBBLE_IN));
+  if (beat !== first) k *= 1 - PULSE * Math.sin(Math.PI * clamp((t - (beat.start - 0.2)) / PULSE_S));
+  if (k <= 0.01) return;
+  const bottom = b.y + b.h, r = b.r;
+  const cx = head ? clamp(head.x, b.x + r + TAIL / 2, b.x + b.w - r - TAIL / 2) : b.x + b.w / 2;
+  const tip = head && head.y > bottom + TAIL_GAP * 2 ? { x: head.x, y: head.y - TAIL_GAP } : null;
+  ctx.save();
+  ctx.translate(cx, bottom);
+  ctx.scale(k, k);
+  ctx.translate(-cx, -bottom);
+  ctx.beginPath();
+  ctx.moveTo(b.x + r, b.y);
+  ctx.arcTo(b.x + b.w, b.y, b.x + b.w, bottom, r);
+  ctx.arcTo(b.x + b.w, bottom, b.x, bottom, r);
+  if (tip) {
+    // The tail: a wedge from the bubble's lower edge, bowed a little toward the head.
+    ctx.lineTo(cx + TAIL / 2, bottom);
+    ctx.quadraticCurveTo(cx + TAIL * 0.12, bottom + (tip.y - bottom) * 0.45, tip.x, tip.y);
+    ctx.quadraticCurveTo(cx - TAIL * 0.3, bottom + (tip.y - bottom) * 0.35, cx - TAIL / 2, bottom);
+  }
+  ctx.arcTo(b.x, bottom, b.x, b.y, r);
+  ctx.arcTo(b.x, b.y, b.x + b.w, b.y, r);
+  ctx.closePath();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.lineWidth = 3 / Math.max(k, 0.3);
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = g.fg;
+  ctx.stroke();
+  ctx.restore();
+}
+
 /** Draws frame i and returns it as a PNG data URL. */
 export async function frame(i) {
   const { t, beat } = await step(i);
   drawGround(beat, t);
+  if (beat.bubble && plan.layout.bubble) drawBubble(beat, t);
+  lastHead = head;
   if (inText(beat)) {
     // As the studio draws a cut-out: the letters (making room for the object), then the object over them.
     drawPosterScene(ctx, letters(beat, t));
@@ -524,7 +572,7 @@ export async function frame(i) {
 export function stats() {
   const e = extent;
   extent = null;
-  return { letters: e };
+  return { letters: e, head: lastHead };
 }
 
 /** Luminance spread where the 3D sits (the window, or the hole): a blank (failed) stage reads near zero. */
