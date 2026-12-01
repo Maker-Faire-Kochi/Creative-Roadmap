@@ -110,11 +110,15 @@ def srt(cards, column, dst):
 
 def subtitles(folder):
     table = (folder / 'SUBTITLES.md').read_text(encoding='utf-8')
+    # subtitleLanguage "en" (live-action): the table's columns are "On screen (English) | Spoken", so the spoken
+    # words (`say`) are the last column and the English (`means`) the on-screen one.
+    english_on_screen = '| On screen (English) | Spoken |' in table
     cards = []
     for line in table.splitlines():
         m = re.match(r'^\|\s*\d+\s*\|\s*\d+\s*\|\s*([\d.]+)[–-]([\d.]+)\s*\|[^|]*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$', line)
         if m:
             say = re.sub(r'\s*/\s*', ' ', m[3]); means = re.sub(r'\s*\(part \d+\)$', '', m[4])
+            if english_on_screen: say, means = re.sub(r'\s*\(part \d+\)$', '', m[4]), re.sub(r'\s*/\s*', ' ', m[3])
             cards.append({'start': float(m[1]), 'end': float(m[2]), 'say': say, 'means': means})
     if not cards: raise SystemExit(f'{folder}/SUBTITLES.md: no subtitle rows')
     return cards
