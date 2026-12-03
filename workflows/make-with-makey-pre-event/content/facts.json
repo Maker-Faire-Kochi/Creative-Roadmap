@@ -1,0 +1,29 @@
+{
+  "$comment": "The facts this campaign may put on screen, each with the page of the organisers' event doc (Make with Makey: Online Build Sprint, 9 pages) it comes from. Every slide in tracks.mjs names the facts it carries, and the build refuses a fact that is not here. Only on-screen facts are listed: the repo is public, and the doc is not. What is held back is listed by kind in `held`, without its content.",
+  "doc": "Make with Makey: Online Build Sprint (the organisers' event doc, 9 pages; not in the repo)",
+  "status": "Exploratory: the user approves every on-screen fact before anything is released.",
+  "facts": {
+    "name": { "text": "The sprint is called Make with Makey.", "pages": [1] },
+    "free": { "text": "It is free.", "pages": [1] },
+    "online": { "text": "It is online (online-first).", "pages": [1, 7] },
+    "sprint": { "text": "It is a build sprint.", "pages": [1] },
+    "four-weeks": { "text": "It runs for four weeks.", "pages": [1, 2] },
+    "weekly-problem": { "text": "One real-world problem is released every week (one challenge drops each week).", "pages": [1, 2] },
+    "problems-here": { "text": "The problems matter here (four problems that matter here).", "pages": [1] },
+    "anyone": { "text": "Anyone can take part, from anywhere.", "pages": [1, 6] },
+    "solo-duo": { "text": "Solo or in a duo.", "pages": [1, 6] },
+    "build-doc-submit": { "text": "Participants build a solution, document it in the open and submit it.", "pages": [1] },
+    "finished": { "text": "The sprint looks for finished products people can actually use, properly documented.", "pages": [2] },
+    "open-knowledge": { "text": "Every accepted entry is a documented, reproducible build anyone can learn from.", "pages": [1] },
+    "showcase": { "text": "The best builds are showcased at Maker Faire Kochi.", "pages": [1] },
+    "build-days": { "text": "There are offline build days in Kochi and Calicut, for people who want to build together.", "pages": [1, 7] }
+  },
+  "held": [
+    { "what": "Every date: the sprint's own dates, the warm-up, the weekly releases, the deadline and the Maker Faire Kochi dates", "why": "The teaser rule (workflows/make-with-makey/README.md) and the repo rule: COMING SOON instead of a date. The event page and registration are not launched yet (doc p. 9)." },
+    { "what": "The challenge names and briefs", "why": "Unnamed until the user releases them (teaser rule). The doc's launch checklist still lists finalising the briefs (p. 9)." },
+    { "what": "Rewards, awards, prizes and coupons", "why": "The doc's launch checklist still lists confirming prizes and partners and producing the rewards (p. 9)." },
+    { "what": "Partners and named spaces", "why": "Same checklist item (p. 9). Kochi and Calicut are named as cities only." },
+    { "what": "The documentation template, the submission portal and how to register", "why": "The template section is marked as needing input, and the portal, template repo and registration are not launched (pp. 4, 9)." },
+    { "what": "Review times, rules detail and the judging rubric", "why": "Operational detail for the launch, not for pre-event awareness; it can change before launch." }
+  ]
+}

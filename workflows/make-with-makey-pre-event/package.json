@@ -1,0 +1,9 @@
+{
+  "name": "mfk-make-with-makey-pre-event",
+  "private": true,
+  "type": "module",
+  "description": "Maker Faire Kochi, Make with Makey pre-event campaign: four design tracks (narrative angles inside the brand), each rendered in the same four forms (feed carousel, story, print poster, wide banner), with layout QA, a critic packet and a side-by-side review page",
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

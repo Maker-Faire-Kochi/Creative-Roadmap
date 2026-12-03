@@ -1,0 +1,19 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/make-with-makey-pre-event makey-says-hi carousel",
+  "extra": "Build only: no critic round, no key frames, no video. Look at the renders, then report.",
+  "why": "One track's five-slide carousel: it exercises the facts check, the 3D stills (three Makey poses), the Studio Sans callout and CTA, the speech bubble, the Malayalam sign-off, QA and the review page, in under a minute.",
+  "commands": [
+    { "node": "workflows/make-with-makey-pre-event/src/build.mjs", "args": ["makey-says-hi", "carousel"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "timeoutMinutes": 10,
+  "stateAlso": ["workflows/awareness-carousels/src/studio-stills.mjs"],
+  "compare": {
+    "rules": []
+  },
+  "phase2": [
+    "Strict until two real runs are measured: the stills come from headless Chrome (canvas and font rasterising) and the 3D stage."
+  ]
+}
