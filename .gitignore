@@ -4,3 +4,6 @@ node_modules/
 # Generated artwork, schedules and screenshots (the repo is public): see workflows/README.md
 output/
 awareness-carousels-*/
+
+# Personal Claude Code settings (the skills in .claude/skills/ are tracked)
+.claude/settings.local.json
