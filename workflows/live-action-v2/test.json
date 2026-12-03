@@ -1,0 +1,26 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/live-action-v2 what-is-maker-faire",
+  "extra": "Build only: no snapshots, no preview, no MP4.",
+  "why": "The v2 story with three kinds of moment (logo, year, objects): every moment renderer runs.",
+  "commands": [
+    { "node": "workflows/live-action-v2/src/build.mjs", "args": ["what-is-maker-faire"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": [
+    "nov 1st week/kurian vids/C0002.MP4",
+    "nov 1st week/new motion posters/motion-posters-general/05-repair-is-making/story.mp4",
+    "~/.claude/skills/media-use/audio/assets/sfx"
+  ],
+  "sharedCaches": ["output/live-action-v2/_cache"],
+  "timeoutMinutes": 20,
+  "compare": {
+    "rules": []
+  },
+  "stateAlso": ["workflows/live-action/src"],
+  "phase2": [
+    "Measure the moment WebMs (VP9 with alpha) and the encoded MP4s between two builds; strict until then.",
+    "The photo cache stays shared (output/live-action-v2/_cache, sha256-checked): a cold cache would download the photos again. Decide whether a cold-cache run is wanted too."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/how-things-work laser-cutter",
+  "extra": "Build only: no snapshots, no preview, no render.",
+  "why": "The newest episode: voice cuts, captions, a machine module and the event end card.",
+  "commands": [
+    { "node": "workflows/how-things-work/src/build.mjs", "args": ["laser-cutter"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": [
+    "~/Downloads/IMG_4686.MOV", "~/Downloads/IMG_4687.MOV", "~/Downloads/IMG_4688.MOV", "~/Downloads/IMG_4689.MOV",
+    "~/Downloads/IMG_4690.MOV", "~/Downloads/IMG_4693.MOV", "~/Downloads/IMG_4694.MOV", "~/Downloads/IMG_4695.MOV",
+    "~/.claude/skills/media-use/audio/assets/sfx"
+  ],
+  "timeoutMinutes": 30,
+  "compare": {
+    "rules": []
+  },
+  "stateAlso": ["workflows/live-action/src"],
+  "phase2": [
+    "Measure voice.m4a (loudnorm-levelled cuts) and the footage MP4s between two builds; strict until then.",
+    "The clips are read from absolute paths in the spec's sources (the user's Downloads folder); the test can only run on this Mac."
+  ]
+}

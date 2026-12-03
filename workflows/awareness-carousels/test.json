@@ -1,0 +1,20 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/awareness-carousels general 05-",
+  "extra": "",
+  "why": "One topic in all five designs and both formats: the smallest request that renders every design. General is the selected look.",
+  "commands": [
+    { "node": "workflows/awareness-carousels/src/build.mjs", "args": ["--look=general", "05-"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "timeoutMinutes": 15,
+  "compare": {
+    "rules": [
+      { "glob": "build/qa-report.json", "rule": "json", "volatile": ["generated"], "why": "generated is the run's clock time; the renders and issues must match" }
+    ]
+  },
+  "phase2": [
+    "Confirm that two repro runs give byte-identical PNGs and strip JPGs (the two-agent fixtures did: 40 of 42 files byte-identical, the rest identical after dropping qa-report.json's generated). Image tolerance stays strict (no pixel may change) unless a run shows otherwise."
+  ]
+}

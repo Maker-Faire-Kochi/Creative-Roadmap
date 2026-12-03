@@ -1,0 +1,23 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/difference-reels event-types en edge",
+  "extra": "Build only: no snapshots, no preview, no MP4. The language (en) and voice (edge) are chosen in the request.",
+  "why": "The trial spec in English with the Edge voice the user picked for the trial.",
+  "commands": [
+    { "node": "workflows/difference-reels/src/build.mjs", "args": ["event-types", "--lang=en", "--voice=edge"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": ["~/.claude/skills/media-use/audio/assets/sfx"],
+  "sharedCaches": ["output/difference-reels/_cache"],
+  "network": "edge sends each uncached line to Microsoft's online voices (an unofficial endpoint); with the shared cache, lines voiced before are not sent again. Photos download once into the same cache.",
+  "timeoutMinutes": 20,
+  "compare": {
+    "rules": []
+  },
+  "stateAlso": ["workflows/live-action/src"],
+  "phase2": [
+    "Measure the voice clips and photos copied into the project between two builds; strict until then.",
+    "The cache is shared on purpose (the same lines are not sent to Microsoft twice). Decide whether a cold-cache run is wanted, which would test the voice service rather than the pipeline."
+  ]
+}

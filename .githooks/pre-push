@@ -1,0 +1,7 @@
+#!/bin/sh
+# Blocks a push when the workflow checks fail, or when a workflow, its skill or its test declaration changed
+# without a recorded passing run (tests/workflows/verified.json). Enable once per clone:
+#   git config core.hooksPath .githooks
+# Details: tests/workflows/README.md.
+root="$(git rev-parse --show-toplevel)" || exit 1
+exec node "$root/tests/workflows/wf.mjs" hook

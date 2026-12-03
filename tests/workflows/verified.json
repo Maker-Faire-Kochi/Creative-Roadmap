@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "note": "Written by tests/workflows/wf.mjs (repro, or compare --record) when a workflow passes. Don't edit by hand; see tests/workflows/README.md.",
+  "workflows": {
+    "awareness-carousels": {
+      "state": "sha256:84ef2a0075685867dcf202c980dd37e7a480dc2de63050f59809bb8183039ee9",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-03",
+      "summary": "out/: identical: 42 files, 42 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
+    },
+    "difference-reels": {
+      "state": "sha256:092d79c3d5e01c4005819b9c24ef9ba1761b69c2b2128adb4b7a751460b13040",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-03",
+      "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
+    },
+    "how-things-work": {
+      "state": "sha256:2f1c22c93dda435f07950d5f8237612674765bb20c2d15def06d02ce2be8877b",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-03",
+      "summary": "out/: identical: 42 files, 38 identical, 0 equivalent, 0 different, 4 ignored"
+    },
+    "instagram-scheduling": {
+      "state": "sha256:f287279071eff3a7746f5c26a9bf95c184af20ca1863efdc1615545033b37fb7",
+      "verdict": "equivalent",
+      "how": "two-agent",
+      "date": "2026-12-03",
+      "summary": "paper: 2 requests"
+    },
+    "live-action": {
+      "state": "sha256:58501dca7f0890fcfe4d481c8710b816faadfd7366fcebe1dedf5a4938076576",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-03",
+      "summary": "out/: identical: 19 files, 15 identical, 0 equivalent, 0 different, 4 ignored"
+    },
+    "live-action-v2": {
+      "state": "sha256:8d4a3581dd66e1ef514dea3322c5efddfee9d3cdecb7539a3bd9136d84372a42",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-03",
+      "summary": "out/: identical: 29 files, 25 identical, 0 equivalent, 0 different, 4 ignored"
+    },
+    "make-with-makey": {
+      "state": "sha256:f9a9ba32feb77cd48b03cb804db4db50629caa2ee5582b96fb5ac595d85059d7",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-03",
+      "summary": "out/: identical: 6 files, 6 identical, 0 equivalent, 0 different, 0 ignored"
+    },
+    "motion-posters": {
+      "state": "sha256:a7b4a0a278401a4d922d523523d555a32ee750623c807545e3c8143ea347e0f1",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-03",
+      "summary": "out/: identical: 7 files, 7 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
+    },
+    "social-scheduling": {
+      "state": "sha256:95f9364eb7f669dedc6803926b63a132b988e0f4c5bcfd98df06298a5b8358f6",
+      "verdict": "equivalent",
+      "how": "two-agent",
+      "date": "2026-12-03",
+      "summary": "paper: 2 requests"
+    }
+  }
+}
