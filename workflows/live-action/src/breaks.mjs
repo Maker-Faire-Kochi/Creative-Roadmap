@@ -14,15 +14,19 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { voiceBreaks, envelope, characterBreak } from "./voice.mjs";
+import { get, need, resolveInput } from "../../../config/mfk.mjs";
 
-export const WHISPER_MODEL = process.env.MFK_WHISPER_MODEL || path.join(os.homedir(), ".cache/hyperframes/whisper/models/ggml-large-v3.bin");
+export const WHISPER_MODEL = get("whisperModel"); // the machine config (workflows/README.md § Machine config)
 export const MANGLISH_PROMPT = "Ningal oru maker aanenkil, Kochiyil vech nadakkunna Maker Faire-il pankedukkan thalparyam undenkil, ee link-il register cheyyu.";
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
 const valued = new Set(["--transcript", "--max", "--rows"]);
-const file = args.find((a, i) => !a.startsWith("--") && !valued.has(args[i - 1]));
-if (!file) { console.error("usage: node src/breaks.mjs <clip> [--whisper] [--transcript t.json] [--max 2.6] [--rows 2] [--json]"); process.exit(2); }
+const arg = args.find((a, i) => !a.startsWith("--") && !valued.has(args[i - 1]));
+if (!arg) { console.error("usage: node src/breaks.mjs <clip> [--whisper] [--transcript t.json] [--max 2.6] [--rows 2] [--json]"); process.exit(2); }
+// A clip is a path (from the shell's working directory) or a name relative to the machine config's inputDirs.
+const clipFile = (c) => (fs.existsSync(c) ? path.resolve(c) : resolveInput(c, "clip"));
+const file = clipFile(arg);
 const MAX = Number(opt("max", 2.6)), ROWS = Number(opt("rows", 2));
 // The build's two-row rule: SUB maxW 760 px at the 48 px minimum (src/build.mjs) is 21 characters a row.
 const FIT = ROWS ? { rows: ROWS, perRow: 21 } : null;
@@ -38,7 +42,7 @@ function manglish(clip, start, end, tmp, id) {
 const r = voiceBreaks(file, { max: MAX });
 let cards = r.cards.map((c) => ({ ...c, say: "" }));
 if (args.includes("--whisper")) {
-  if (!fs.existsSync(WHISPER_MODEL)) { console.error(`whisper model missing: ${WHISPER_MODEL} (run npx hyperframes transcribe … --model large-v3 once, or set MFK_WHISPER_MODEL)`); process.exit(2); }
+  need("whisperModel", "whisper model (ggml-large-v3.bin: run npx hyperframes transcribe … --model large-v3 once)");
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mfk-breaks-"));
   cards.forEach((c, i) => { c.say = manglish(file, c.start, c.end, tmp, `s${i + 1}`); });
   fs.rmSync(tmp, { recursive: true, force: true });

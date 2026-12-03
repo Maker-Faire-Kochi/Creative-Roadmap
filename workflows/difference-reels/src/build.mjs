@@ -10,7 +10,6 @@
 // Output: $MFK_OUT (default output/difference-reels/<slug>/<lang>-<engine>/, git-ignored). Render only when asked.
 import fs from "node:fs";
 import path from "node:path";
-import os from "node:os";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
@@ -18,6 +17,7 @@ import { renderEndCard } from "../../live-action/src/end-card.mjs";
 import { plateFor } from "../../live-action-v2/src/photos.mjs";
 import { parseVoice, voiceLines } from "./voice.mjs";
 import { makeyStills } from "./makey.mjs";
+import { get, need, outDir, cacheDir, chromePath } from "../../../config/mfk.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(PKG, "../..");
@@ -48,7 +48,7 @@ const FACES = {
   ml: { family: "Noto Sans Malayalam MF", file: "guidelines/brand-guidelines/fonts/NotoSansMalayalam-variable.ttf", weight: 600, max: 50, min: 34, rows: 3, lineHeight: 1.5, upper: false },
 };
 const LABEL_FONT = "guidelines/brand-guidelines/fonts/IBMPlexMono-Medium.ttf", ANTON = FACES.en.file;
-const SFX_DIR = process.env.MFK_SFX_DIR || path.join(os.homedir(), ".claude/skills/media-use/audio/assets/sfx");
+const SFX_DIR = get("sfxDir"); // the machine config (workflows/README.md § Machine config)
 const SFX = {
   pop: { file: "pop.mp3", dur: 0.72, peak: 0.12 }, short: { file: "whoosh-short.mp3", dur: 0.575, peak: 0.175 },
   click: { file: "click-soft.mp3", dur: 0.3, peak: 0.02 },
@@ -74,8 +74,8 @@ if (CUT) {
 }
 let V;
 try { V = parseVoice(opt("voice"), spec, lang); } catch (e) { fail(e.message); }
-const CACHE = path.resolve(REPO, process.env.MFK_CACHE || "output/difference-reels/_cache");
-const OUT = path.resolve(REPO, process.env.MFK_OUT || `output/difference-reels/${slug}/${lang}-${V.engine}${CUT ? `-${CUT}` : ""}`);
+const CACHE = path.resolve(REPO, process.env.MFK_CACHE || cacheDir("difference-reels", "_cache"));
+const OUT = path.resolve(REPO, process.env.MFK_OUT || outDir("difference-reels", slug, `${lang}-${V.engine}${CUT ? `-${CUT}` : ""}`));
 if (!process.env.HYPERFRAMES_PYTHON && fs.existsSync(path.join(CACHE, "kokoro-venv/bin/python"))) process.env.HYPERFRAMES_PYTHON = path.join(CACHE, "kokoro-venv/bin/python");
 const wanted = opt("pairs")?.split(",") ?? spec.trial ?? spec.pairs.map((p) => p.id);
 const pairs = wanted.map((id) => spec.pairs.find((p) => p.id === id) ?? fail(`--pairs: no pair "${id}"`));
@@ -90,7 +90,8 @@ for (const p of pairs) {
     for (const id of pics) if (!PHOTOS[id]) fail(`${p.id}: photo "${id}" is not in content/photos.json`);
   }
 }
-for (const [what, f] of [["SFX library", SFX_DIR], ["caption font", path.join(REPO, FACES[lang].file)], ["label font", path.join(REPO, LABEL_FONT)]]) if (!fs.existsSync(f)) fail(`${what} missing: ${f}`);
+need("sfxDir", "SFX library");
+for (const [what, f] of [["caption font", path.join(REPO, FACES[lang].file)], ["label font", path.join(REPO, LABEL_FONT)]]) if (!fs.existsSync(f)) fail(`${what} missing: ${f}`);
 
 const probe = (file) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }));
 const r3 = (v) => Math.round(v * 1000) / 1000;
@@ -157,7 +158,7 @@ const end = END && await renderEndCard({ ground: spec.end?.ground ?? "red", seco
 
 // ── Captions: the largest size at which each line wraps into the box, measured in the real fonts (Chrome) ──
 const FACE = FACES[lang];
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const browser = await chromium.launch({ executablePath: chromePath() });
 const page = await browser.newPage();
 const ROUTES = { "/w/": path.join(REPO, "workflows/live-action/src/browser"), "/repo/": REPO };
 await page.route("http://mfk.local/**", (r) => {

@@ -55,7 +55,7 @@ These are how an episode is cut. Most were learned on EP 1 and EP 2; the date sa
 git submodule update --init                               # Poster Studio (opener letters)
 (cd ../live-action && npm install)                        # live-action modules: studio page, wrap, voice
 (cd ../../design-system && npm install && npm run build)  # build/ds3d.js: three + the 3D standard
-# whisper.cpp (brew install whisper-cpp) and ggml-large-v3.bin in ~/.cache/hyperframes/whisper/models/
+# whisper.cpp (brew install whisper-cpp) and ggml-large-v3.bin at the machine config's whisperModel (../README.md § Machine config)
 ```
 
 1. **Survey the clips.**
@@ -113,7 +113,7 @@ git submodule update --init                               # Poster Studio (opene
 |---|---|
 | `title`, `status` | The episode; its approval state and what is unverified |
 | `machine` | The module id in `src/machines/` |
-| `source` / `sources` | One clip (`source.src`, id `main`) or several: `{ id: path \| { src, videoEnd } }`. `videoEnd` is where a clip's picture turns black |
+| `source` / `sources` | One clip (`source.src`, id `main`) or several: `{ id: path \| { src, videoEnd } }`. `videoEnd` is where a clip's picture turns black. A path is the clip's name relative to the machine config's `inputDirs` ([§ Machine config](../README.md#machine-config)), e.g. `IMG_4693.MOV` |
 | `voice.keep` | `[[from, to], …]` (one source) or `[{ src, from, to }, …]`, clip seconds, back to back with 30 ms joins. Several sources are levelled together (loudnorm) |
 | `opener` | `text`, `seconds`, `loop`, `settings` (`pressure` sets the weight), `box` (`"4:5"`/`"3:4"`: letters inside that crop), `tag` |
 | `opener.tag` | `{ style: "stamp", text: "EP 2", size, anchor: [fx, fy], rotate, at, fill, color, edge? }` |

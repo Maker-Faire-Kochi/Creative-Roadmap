@@ -10,6 +10,7 @@ npm install for the QR check. Standard library only.
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -18,6 +19,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
+sys.path.insert(0, str(REPO / 'config'))
+import mfk  # noqa: E402 - the machine config (workflows/README.md § Machine config)
 RULES = json.loads((HERE / 'platforms.json').read_text())
 PLATFORMS = list(RULES['routes'])
 music_gain = 0.35  # a bed under silent kinetic type, not a soundtrack: about -9 dB
@@ -142,7 +145,8 @@ def slides(src):
 
 
 def build(item, platform, out):
-    kind, src, route = item['kind'], REPO / item['source'], RULES['routes'][platform][item['kind']]
+    # A source is an input named relative to the config's inputDirs, or output/… (the config's output root).
+    kind, src, route = item['kind'], mfk.resolve_input(item['source'], f"{item['code']} source"), RULES['routes'][platform][item['kind']]
     if out.exists(): shutil.rmtree(out)
     out.mkdir(parents=True)
     files, notes = [], []
@@ -165,7 +169,7 @@ def build(item, platform, out):
             if isinstance(audio, dict):
                 for k in ('file', 'title', 'artist', 'licence'):
                     if not audio.get(k): raise SystemExit(f'{item["code"]}: youtube_audio needs file, title, artist and licence (recorded for the credit)')
-                music = REPO / audio['file']
+                music = mfk.resolve_input(audio['file'], f"{item['code']} youtube_audio.file")
                 notes.append(f'Music: "{audio["title"]}" by {audio["artist"]} ({audio["licence"]}); credit it in the description')
             files = [out / 'short.mp4']
             video(src / 'story.mp4', files[0], music, RULES['media']['youtube']['shortMaxSeconds'])
@@ -201,7 +205,7 @@ def build(item, platform, out):
         if url not in found: raise SystemExit(f'{item["code"]}/{platform}: expected QR {url}, decoded {found or "none"}')
     manifest = {
         'code': item['code'], 'platform': platform, 'kind': kind, 'as': route['as'], 'source': item['source'],
-        'files': [{'path': str(f.relative_to(REPO)), 'sha256': sha(f), 'bytes': f.stat().st_size,
+        'files': [{'path': os.path.relpath(f, REPO), 'sha256': sha(f), 'bytes': f.stat().st_size,
                    **(probe(f) if f.suffix in ('.jpg', '.mp4') else {})} for f in files],
         'qr': found, 'notes': notes,
     }
@@ -212,7 +216,7 @@ def build(item, platform, out):
 def plan_paths(plan_file):
     plan = json.loads(Path(plan_file).read_text())
     slug = Path(plan_file).stem
-    return plan, REPO / 'output' / 'social' / slug
+    return plan, mfk.out_dir('social', slug)
 
 
 if __name__ == '__main__':

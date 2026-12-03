@@ -9,9 +9,9 @@
   ],
   "probes": [],
   "requires": [
-    "~/Downloads/IMG_4686.MOV", "~/Downloads/IMG_4687.MOV", "~/Downloads/IMG_4688.MOV", "~/Downloads/IMG_4689.MOV",
-    "~/Downloads/IMG_4690.MOV", "~/Downloads/IMG_4693.MOV", "~/Downloads/IMG_4694.MOV", "~/Downloads/IMG_4695.MOV",
-    "~/.claude/skills/media-use/audio/assets/sfx"
+    { "input": "IMG_4686.MOV" }, { "input": "IMG_4687.MOV" }, { "input": "IMG_4688.MOV" }, { "input": "IMG_4689.MOV" },
+    { "input": "IMG_4690.MOV" }, { "input": "IMG_4693.MOV" }, { "input": "IMG_4694.MOV" }, { "input": "IMG_4695.MOV" },
+    { "config": "sfxDir" }
   ],
   "timeoutMinutes": 30,
   "compare": {
@@ -20,6 +20,6 @@
   "stateAlso": ["workflows/live-action/src"],
   "phase2": [
     "Measure voice.m4a (loudnorm-levelled cuts) and the footage MP4s between two builds; strict until then.",
-    "The clips are read from absolute paths in the spec's sources (the user's Downloads folder); the test can only run on this Mac."
+    "The clips are read from the machine config's inputDirs (git-ignored footage): the test runs only on a computer that has them."
   ]
 }

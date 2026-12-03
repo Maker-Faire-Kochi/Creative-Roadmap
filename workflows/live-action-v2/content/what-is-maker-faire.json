@@ -11,7 +11,7 @@
     "loop": 4
   },
   "footage": {
-    "src": "nov 1st week/kurian vids/C0002.MP4",
+    "src": "kurian vids/C0002.MP4",
     "speaker": "Kurian",
     "language": "Malayalam with English stretches",
     "frame": {
@@ -78,7 +78,7 @@
     }
   ],
   "end": {
-    "from": "nov 1st week/new motion posters/motion-posters-general/05-repair-is-making/story.mp4",
+    "from": "new motion posters/motion-posters-general/05-repair-is-making/story.mp4",
     "label": "WHAT IS MAKER FAIRE"
   },
   "subtitles": [

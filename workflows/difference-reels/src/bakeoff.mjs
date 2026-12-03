@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { synthLine, prewarm } from "./voice.mjs";
+import { outDir, cacheDir } from "../../../config/mfk.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(PKG, "../..");
@@ -15,8 +16,8 @@ const args = process.argv.slice(2);
 const slug = args.find((a) => !a.startsWith("--")) ?? "event-types";
 const opt = (k) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const spec = JSON.parse(fs.readFileSync(path.join(PKG, "content", `${slug}.json`), "utf8"));
-const CACHE = path.resolve(REPO, process.env.MFK_CACHE || "output/difference-reels/_cache");
-const OUT = path.resolve(REPO, "output/difference-reels/_bakeoff", slug);
+const CACHE = path.resolve(REPO, process.env.MFK_CACHE || cacheDir("difference-reels", "_cache"));
+const OUT = outDir("difference-reels", "_bakeoff", slug);
 fs.mkdirSync(path.join(OUT, "audio"), { recursive: true });
 if (!process.env.HYPERFRAMES_PYTHON) {
   const py = path.join(CACHE, "kokoro-venv/bin/python");

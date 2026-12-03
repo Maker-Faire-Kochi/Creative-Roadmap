@@ -10,9 +10,10 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { REPO } from "../../live-action/src/studio-page.mjs";
+import { chromePath } from "../../../config/mfk.mjs";
 
 const DS = path.join(REPO, "design-system");
-const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
 const FPS = 30;
 export const DIGITS = { 0: "digit-0", 1: "digit-1", 2: "digit-2", 6: "digit-6" }; // the CC0 digits in the manifest
 export const PRESETS = { "desk-fan": "blades spin", "robot-arm": "works its joints", "beam-gesture": "the blue beam opens its joint (an open invitation)" };

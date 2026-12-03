@@ -36,7 +36,7 @@ Below, `<out>` is the output folder: `${CLAUDE_PROJECT_DIR}/output/awareness-car
 ## Before you start
 
 - `ls "${CLAUDE_PROJECT_DIR}/workflows/awareness-carousels/node_modules"`. If it is missing: `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/awareness-carousels" install`.
-- Google Chrome must be at the default macOS path, or `CHROME_PATH` set.
+- Google Chrome must be installed at the standard place, or the machine config's `chrome` must name it ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 - Studio track only: `workflows/motion-posters/vendor/poster-studio/src/scene.js` must exist (else `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`), and `workflows/motion-posters/build/stage.js` too unless `--plain` (else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`).
 - Read the topic's entries in `content/topics.mjs` (and `topics-ml.mjs` for `ml`) so you know what the slides say before judging them.
 

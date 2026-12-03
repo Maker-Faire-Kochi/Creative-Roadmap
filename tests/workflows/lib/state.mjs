@@ -1,17 +1,17 @@
 // A workflow's state hash, the tracked record of passing runs (verified.json), and the pre-push check.
 // The hash covers .claude/skills/<wf>/ and workflows/<wf>/ (its test.json included) minus STATE_EXCLUDE,
-// plus the declaration's `stateAlso` paths. Files are hashed as git blob ids and submodules by their commit,
+// plus the shared machine-config code (STATE_SHARED) and the declaration's `stateAlso` paths. Files are hashed as git blob ids and submodules by their commit,
 // so the hash of a working tree equals the hash of the commit that holds the same files.
 import fs from "node:fs";
 import path from "node:path";
 import { git, exists, readJSON, gitBlobSha, sha256, globMatch, today } from "./util.mjs";
-import { STATE_EXCLUDE } from "./policy.mjs";
+import { STATE_EXCLUDE, STATE_SHARED } from "./policy.mjs";
 import { listWorkflows } from "./declaration.mjs";
 
 export const VERIFIED = "tests/workflows/verified.json";
 
 function scope(root, wf, decl) {
-  const bases = [`.claude/skills/${wf}`, `workflows/${wf}`, ...((decl && decl.stateAlso) || [])];
+  const bases = [`.claude/skills/${wf}`, `workflows/${wf}`, ...STATE_SHARED, ...((decl && decl.stateAlso) || [])];
   return (p) => bases.some((b) => {
     if (!(p === b || p.startsWith(`${b}/`))) return false;
     if (!p.startsWith(`workflows/${wf}/`)) return true;
@@ -31,7 +31,7 @@ function declAt(root, wf, commit) {
 export function stateHash(root, wf, commit = null) {
   const decl = declAt(root, wf, commit);
   const inScope = scope(root, wf, decl);
-  const bases = [`.claude/skills/${wf}`, `workflows/${wf}`, ...((decl && decl.stateAlso) || [])];
+  const bases = [`.claude/skills/${wf}`, `workflows/${wf}`, ...STATE_SHARED, ...((decl && decl.stateAlso) || [])];
   const entries = [];
   if (commit) {
     const out = git(root, ["ls-tree", "-r", "--full-tree", commit, "--", ...bases], { allowFail: true }) || "";

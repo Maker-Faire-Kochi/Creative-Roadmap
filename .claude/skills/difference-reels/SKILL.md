@@ -38,7 +38,7 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; outside Cla
 - Dependencies, only where missing: `workflows/difference-reels/node_modules` (`npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/difference-reels" install`) and `workflows/live-action/node_modules` (`npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/live-action" install`; the end card comes from there).
 - Makey's stage: if `workflows/motion-posters/build/stage.js` is missing, run `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`, then `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`.
 - The chosen engine's tools: README § [Voices](../../../workflows/difference-reels/README.md#voices) (`uvx` for edge and gtts; the cache's Python environments for kokoro and parler; `npx hyperframes auth login` for HeyGen, done by the user).
-- Google Chrome, `ffmpeg`, and the SFX library (`~/.claude/skills/media-use/audio/assets/sfx/`, or `MFK_SFX_DIR`), which is not in the repo.
+- Google Chrome, `ffmpeg`, and the SFX library, which is not in the repo: the machine config's `sfxDir` ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 
 ## Steps
 

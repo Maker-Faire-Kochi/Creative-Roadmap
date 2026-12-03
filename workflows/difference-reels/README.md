@@ -37,7 +37,7 @@ git submodule update --init                                     # workflows/moti
 npm install                                                     # here: playwright-core
 ```
 
-You also need Google Chrome (`CHROME_PATH` overrides the default location), `ffmpeg`, the SFX library (`~/.claude/skills/media-use/audio/assets/sfx/`, or `MFK_SFX_DIR`), and the tools of the voice engine you use (see *Voices*).
+You also need Google Chrome, `ffmpeg`, the SFX library (the machine config's `sfxDir`; Chrome's location is its `chrome`: [§ Machine config](../README.md#machine-config)), and the tools of the voice engine you use (see *Voices*).
 
 ## Build, preview, render
 

@@ -3,19 +3,19 @@
   "status": "DRAFT v4 (2026-11-30: the rolling bed added; the first tool explanation cut; each topic 3D then real); was v3 (2026-11-30: the tool head modelled after the real one, more real footage; v1 and v2 saved in output/how-things-work/zund-cutter/versions/), built while the user was away. NOT approved. The speaker's Malayalam was machine-transcribed (whisper large-v3, chunked: English translation with timestamps, plus a Manglish romanisation); every `en` is a cleaned translation and every `spoken` a rough draft. A fluent speaker must check both, and the user must approve the English. The machine's identity is from the footage (ZÜND on the machine, ICC camera module) and research (KSUM's Kochi fab lab installed a Zünd G3 L 2500 in 2020); the 3D is an illustration.",
   "machine": "zund-cutter",
   "sources": {
-    "s4630": "/Users/mac/Downloads/IMG_4630.MOV",
-    "s4632": "/Users/mac/Downloads/IMG_4632.MOV",
-    "s4634": "/Users/mac/Downloads/IMG_4634.MOV",
-    "s4637": "/Users/mac/Downloads/IMG_4637.MOV",
-    "s4640": "/Users/mac/Downloads/IMG_4640.MOV",
-    "s4641": "/Users/mac/Downloads/IMG_4641.MOV",
-    "s4639": "/Users/mac/Downloads/IMG_4639.MOV",
-    "s4620": "/Users/mac/Downloads/IMG_4620.MOV",
-    "s4628": "/Users/mac/Downloads/IMG_4628.MOV",
-    "s4678": "/Users/mac/Downloads/IMG_4678.MOV",
-    "s4679": "/Users/mac/Downloads/IMG_4679.MOV"
+    "s4630": "IMG_4630.MOV",
+    "s4632": "IMG_4632.MOV",
+    "s4634": "IMG_4634.MOV",
+    "s4637": "IMG_4637.MOV",
+    "s4640": "IMG_4640.MOV",
+    "s4641": "IMG_4641.MOV",
+    "s4639": "IMG_4639.MOV",
+    "s4620": "IMG_4620.MOV",
+    "s4628": "IMG_4628.MOV",
+    "s4678": "IMG_4678.MOV",
+    "s4679": "IMG_4679.MOV"
   },
-  "sourcesNote": "Footage stays out of git (/Users/mac/Downloads, shot 2026-11-30 at a fab lab). Not used: IMG_1539 (EP 1's clip), the milling-machine clips (4621–4625; the speaker's milling comparison in 4633 was cut for length), 4629 (a first take of the intro), 4635 (a take of 4637), 4631 (0.4 s).",
+  "sourcesNote": "Footage stays out of git (the inputDirs footage folder, shot 2026-11-30 at a fab lab). Not used: IMG_1539 (EP 1's clip), the milling-machine clips (4621–4625; the speaker's milling comparison in 4633 was cut for length), 4629 (a first take of the intro), 4635 (a take of 4637), 4631 (0.4 s).",
   "voice": {
     "keep": [
       {

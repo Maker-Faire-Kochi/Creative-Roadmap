@@ -19,7 +19,7 @@ npm install                          # here: qrcode, jsqr, playwright-core
 
 You also need:
 - Google Chrome and `ffmpeg`;
-- the SFX library (as v1: `~/.claude/skills/media-use/audio/assets/sfx/`, or `MFK_SFX_DIR`);
+- the SFX library (as v1: the machine config's `sfxDir`, [§ Machine config](../README.md#machine-config)); clips and `end.from` are named relative to its `inputDirs`;
 - for photo cutouts, **macOS 14+ with `swiftc`** (Xcode command-line tools). Cutouts use Vision's subject lift, which works on objects; `hyperframes remove-background` only mattes people.
 
 ## Steps

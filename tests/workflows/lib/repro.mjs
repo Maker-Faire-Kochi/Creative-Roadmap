@@ -2,13 +2,15 @@
 // then compare them. Commands come only from the declaration (data, not shell), run without a shell, with a
 // scrubbed environment and, on macOS, under sandbox-exec: no writes to the repo's output/ outside the run
 // folder and the declared shared caches, none to .git or the automation Chrome profiles, no connections to
-// the automation Chromes, adb or the phone's paste page, and adb itself can't start.
+// the automation Chromes, adb or the phone's paste page, and adb itself can't start. Profiles, ports, the output
+// and cache roots and the inputs come from the machine config (config/), read as the commands will read it.
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { exists, expandHome, git, walk } from "./util.mjs";
+import { exists, git, walk } from "./util.mjs";
 import { loadDeclaration, invocation, paperScriptDirs, listWorkflows } from "./declaration.mjs";
-import { FORBIDDEN_SCRIPTS, FORBIDDEN_FLAGS, SCRUB_ENV, BLOCKED_PORTS, BLOCKED_HOME_WRITES } from "./policy.mjs";
+import { FORBIDDEN_SCRIPTS, FORBIDDEN_FLAGS, SCRUB_ENV, blockedPorts, blockedWrites } from "./policy.mjs";
+import { loadConfig, findInput } from "../../../config/mfk.mjs";
 import { compareWorkflowRun } from "./compare.mjs";
 import { stateHash, record } from "./state.mjs";
 
@@ -19,8 +21,28 @@ export function defaultScratch(root) {
   return path.join(root, "output", "workflow-tests", stamp);
 }
 
+// The machine config as the test commands will see it (their environment is scrubbed of MFK_* first).
+export const runConfig = (root) => loadConfig({ root, env: childEnv({}) });
+
+// A declared shared cache ("output/<x>") is <x> under the configured cache root.
+const cachePath = (cfg, c) => path.join(cfg.values.cacheRoot, c.replace(/^output\//, ""));
+
+// A `requires` entry that is missing, as a refusal; null when it is there. Entries: a repo-relative path,
+// {"config": "<key>"} (a configured path that must exist) or {"input": "<name>"} (looked up in inputDirs).
+export function missingRequirement(root, cfg, r) {
+  if (typeof r === "string") return exists(path.join(root, r)) ? null : `missing input: ${r}`;
+  if (r && r.config) {
+    if (cfg.errors[r.config]) return `missing input: ${cfg.errors[r.config]}`;
+    const v = cfg.values[r.config];
+    if (!v) return `missing input: config "${r.config}" is not set; set it in config/local.json (workflows/README.md § Machine config)`;
+    return exists(v) ? null : `missing input: ${v} (config "${r.config}", from ${cfg.source[r.config]}) does not exist`;
+  }
+  if (r && r.input) { const f = findInput(r.input, cfg); return f.error ? `missing input: ${f.error}` : null; }
+  return `missing input: ${JSON.stringify(r)} is not a path, {"config": key} or {"input": name}`;
+}
+
 // Everything that must hold before a single command starts. Returns a list of refusals.
-export function vet(root, wf, decl, scratch) {
+export function vet(root, wf, decl, scratch, cfg = runConfig(root)) {
   const no = [];
   if (decl.kind === "paper") return [`${wf} is declared paper-only (${decl.reason}). It is never executed in a test; use the two-agent paper run and \`compare\`.`];
   const paperDirs = paperScriptDirs(root, listWorkflows(root));
@@ -36,21 +58,21 @@ export function vet(root, wf, decl, scratch) {
   if (s.startsWith(root + path.sep) && !ignored) no.push(`the scratch folder ${path.relative(root, s)} is inside the repo but not git-ignored`);
   for (const forbidden of ["output/awareness-carousels", "output/make-with-makey"]) if (s.startsWith(path.join(root, forbidden) + path.sep) || s === path.join(root, forbidden)) no.push(`the scratch folder may not be inside ${forbidden}/ (approved or scheduled artwork)`);
   if (s.startsWith(outDir + path.sep) && !s.startsWith(path.join(outDir, "workflow-tests") + path.sep)) no.push("inside output/, scratch runs go under output/workflow-tests/");
-  for (const r of decl.requires || []) if (!exists(path.isAbsolute(expandHome(r)) ? expandHome(r) : path.join(root, r))) no.push(`missing input: ${r}`);
+  for (const r of decl.requires || []) { const m = missingRequirement(root, cfg, r); if (m) no.push(m); }
   return no;
 }
 
-function sandboxProfile(root, runDir, decl) {
+function sandboxProfile(root, runDir, decl, cfg) {
   const q = (p) => JSON.stringify(p);
   const real = (p) => { try { return fs.realpathSync(p); } catch { return p; } };
+  const both = (p) => [...new Set([p, real(p)])];
   const lines = ["(version 1)", "(allow default)"];
-  for (const r of new Set([root, real(root)])) {
-    lines.push(`(deny file-write* (subpath ${q(path.join(r, "output"))}))`, `(deny file-write* (subpath ${q(path.join(r, ".git"))}))`);
-  }
-  for (const d of new Set([runDir, real(runDir)])) lines.push(`(allow file-write* (subpath ${q(d)}))`);
-  for (const c of decl.sharedCaches || []) for (const r of new Set([root, real(root)])) lines.push(`(allow file-write* (subpath ${q(path.join(r, c))}))`);
-  for (const h of BLOCKED_HOME_WRITES) lines.push(`(deny file-write* (subpath ${q(path.join(process.env.HOME || "/nonexistent", h))}))`);
-  for (const p of BLOCKED_PORTS) lines.push(`(deny network-outbound (remote tcp "localhost:${p}"))`);
+  for (const r of both(root)) lines.push(`(deny file-write* (subpath ${q(path.join(r, ".git"))}))`);
+  for (const o of new Set([path.join(root, "output"), cfg.values.outputRoot, cfg.values.cacheRoot])) for (const d of both(o)) lines.push(`(deny file-write* (subpath ${q(d)}))`);
+  for (const d of both(runDir)) lines.push(`(allow file-write* (subpath ${q(d)}))`);
+  for (const c of decl.sharedCaches || []) for (const d of both(cachePath(cfg, c))) lines.push(`(allow file-write* (subpath ${q(d)}))`);
+  for (const h of blockedWrites(cfg)) for (const d of both(h)) lines.push(`(deny file-write* (subpath ${q(d)}))`);
+  for (const p of blockedPorts(cfg)) lines.push(`(deny network-outbound (remote tcp "localhost:${p}"))`);
   lines.push('(deny process-exec (regex #"/adb$"))');
   return lines.join("\n") + "\n";
 }
@@ -80,12 +102,12 @@ function runOne(root, inv, runDir, log, opts) {
   });
 }
 
-// Files written under output/ (outside the scratch root and the shared caches) since `since`.
-function strayWrites(root, scratch, decl, since, wf) {
-  const outDir = path.join(root, "output");
-  if (!exists(outDir)) return [];
-  const allow = [path.resolve(scratch), ...(decl.sharedCaches || []).map((c) => path.join(root, c))];
+// Files written under the output root (outside the scratch root and the shared caches) since `since`.
+function strayWrites(root, scratch, decl, since, wf, cfg) {
+  const allow = [path.resolve(scratch), ...(decl.sharedCaches || []).map((c) => cachePath(cfg, c))];
   const stray = [];
+  for (const outDir of new Set([path.join(root, "output"), cfg.values.outputRoot])) {
+  if (!exists(outDir)) continue;
   for (const e of fs.readdirSync(outDir)) {
     if (!e.startsWith(wf.split("-")[0])) continue; // only the workflow's own default folders; other sessions write elsewhere
     const base = path.join(outDir, e);
@@ -95,6 +117,7 @@ function strayWrites(root, scratch, decl, since, wf) {
       try { if (fs.statSync(f).mtimeMs >= since) stray.push(path.relative(root, f)); } catch {}
     }
   }
+  }
   return stray;
 }
 
@@ -102,7 +125,8 @@ export async function repro(root, wf, opts = {}) {
   const { decl, errors } = loadDeclaration(root, wf);
   if (errors.length) return { wf, verdict: null, error: errors.join("\n") };
   const scratch = path.resolve(opts.scratch || defaultScratch(root));
-  const refusals = vet(root, wf, decl, scratch);
+  const cfg = runConfig(root);
+  const refusals = vet(root, wf, decl, scratch, cfg);
   if (refusals.length) return { wf, verdict: null, refused: true, error: refusals.join("\n") };
   const runs = ["run-a", "run-b"].map((r) => path.join(scratch, r));
   const plan = runs.map((r) => decl.commands.map((c) => invocation(root, wf, c, r)));
@@ -126,7 +150,7 @@ export async function repro(root, wf, opts = {}) {
       let sandbox = null;
       if (sandboxed) {
         sandbox = path.join(wfDir, "sandbox.sb");
-        fs.writeFileSync(sandbox, sandboxProfile(root, runDir, decl));
+        fs.writeFileSync(sandbox, sandboxProfile(root, runDir, decl, cfg));
       }
       for (const inv of plan[i]) {
         process.stderr.write(`[${wf} ${path.basename(runDir)}] ${inv.display}\n`);
@@ -136,7 +160,7 @@ export async function repro(root, wf, opts = {}) {
     }
     // Under the sandbox such writes fail outright; without it, look for them (other sessions' writes to the same
     // default folders would show up here too, so this runs only when there is no sandbox).
-    const stray = sandboxed ? [] : strayWrites(root, scratch, decl, since, wf);
+    const stray = sandboxed ? [] : strayWrites(root, scratch, decl, since, wf, cfg);
     if (stray.length) return { wf, verdict: null, error: `the runs wrote outside the scratch folder:\n  ${stray.slice(0, 20).join("\n  ")}` };
     const after = stateHash(root, wf);
     const res = compareWorkflowRun(root, wf, decl, path.join(runs[0], wf), path.join(runs[1], wf), runs[0], runs[1], invocation);

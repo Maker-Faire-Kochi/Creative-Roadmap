@@ -3,7 +3,7 @@
 usage: python3 prepare.py [--plan plans/2026-10-08.json]
        python3 prepare.py --approve A4 C5 --basis "User: approved captions for A4, C5 on <date>"   # or: --approve all
 
-Environment: MFK_OUT = artwork folder (default: output/awareness-carousels at the repo root).
+Environment: MFK_OUT = artwork folder (default: awareness-carousels/ in the machine config's output root, output/).
 Reads  $MFK_OUT/captions.md and the topic folders; writes $MFK_OUT/scheduling/{schedule.json,inventory.json,calendar.md}.
 --approve records a caption approval. Only run it after the user has explicitly approved those captions.
 """
@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 from datetime import datetime
 from collections import Counter
 from datetime import date, timedelta
@@ -19,7 +20,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-ROOT = (REPO / os.environ.get('MFK_OUT', 'output/awareness-carousels')).resolve()  # artwork root
+sys.path.insert(0, str(REPO / 'config'))
+import mfk  # the machine config (workflows/README.md § Machine config)
+ROOT = (REPO / os.environ['MFK_OUT']).resolve() if os.environ.get('MFK_OUT') else mfk.out_dir('awareness-carousels')  # artwork root
 STATE = ROOT / 'scheduling'  # run state (ledger, uploads, screenshots): untracked, never commit
 STATE.mkdir(parents=True, exist_ok=True)
 STYLES = dict(zip('ABCDE', ['A-assembly', 'B-panorama', 'C-colour-blocks', 'D-board', 'E-signage']))

@@ -7,10 +7,11 @@ import { fileURLToPath } from "node:url";
 import { TOPICS, SPECIALS } from "../../awareness-carousels/content/topics.mjs";
 import { STORYBOARDS, SPECIAL_STORYBOARDS, END_SAY } from "../content/storyboards.mjs";
 import { beatRows, rowText, SETTABLE } from "./copy.mjs";
+import { outDir } from "../../../config/mfk.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(PKG, "../..");
-const out = path.resolve(REPO, process.env.MFK_WORDING || "output/motion-posters-wording.html");
+const out = path.resolve(REPO, process.env.MFK_WORDING || outDir("motion-posters-wording.html"));
 const WITH_SPECIALS = Boolean(process.env.MFK_SPECIALS);
 const ALL_TOPICS = WITH_SPECIALS ? { ...TOPICS, ...SPECIALS } : TOPICS;
 const ALL_STORYBOARDS = WITH_SPECIALS ? { ...STORYBOARDS, ...SPECIAL_STORYBOARDS } : STORYBOARDS;

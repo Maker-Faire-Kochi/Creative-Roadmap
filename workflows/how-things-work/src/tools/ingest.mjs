@@ -5,11 +5,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { REPO } from "../../../live-action/src/studio-page.mjs";
+import { REPO, outDir, resolveInput } from "../../../../config/mfk.mjs";
 
-const [slug, ...clips] = process.argv.slice(2);
-if (!slug || !clips.length) { console.error("usage: node src/tools/ingest.mjs <slug> <clip> [<clip> …]"); process.exit(2); }
-const OUT = path.join(REPO, "output/how-things-work", slug, "_ingest");
+const [slug, ...names] = process.argv.slice(2);
+if (!slug || !names.length) { console.error("usage: node src/tools/ingest.mjs <slug> <clip> [<clip> …]"); process.exit(2); }
+// A clip is a path (from the shell's working directory) or a name relative to the machine config's inputDirs.
+const clipFile = (c) => (fs.existsSync(c) ? path.resolve(c) : resolveInput(c, "clip"));
+const clips = names.map(clipFile);
+const OUT = outDir("how-things-work", slug, "_ingest");
 fs.mkdirSync(path.join(OUT, "strips"), { recursive: true });
 const probe = (f, args) => execFileSync("ffprobe", ["-v", "error", ...args, "-of", "json", f], { encoding: "utf8" });
 const rows = [];

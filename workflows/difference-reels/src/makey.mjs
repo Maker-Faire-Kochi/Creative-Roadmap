@@ -9,13 +9,14 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { cacheDir, chromePath } from "../../../config/mfk.mjs";
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(SRC, "../../..");
 const STAGE = path.join(REPO, "workflows/motion-posters/build");
 const DS = path.join(REPO, "design-system");
 const STILLS = path.join(REPO, "workflows/awareness-carousels/src");
-const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
 const SIZE = 1400; // px, the square canvas a still is drawn on before trimming
 
 // Near-frontal camera so Makey faces the viewer and the raised hand reads left or right.
@@ -85,7 +86,7 @@ export async function makeyStills({ cache, poses = POSES }) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const cache = path.resolve(REPO, process.env.MFK_CACHE || "output/difference-reels/_cache");
+  const cache = path.resolve(REPO, process.env.MFK_CACHE || cacheDir("difference-reels", "_cache"));
   const got = await makeyStills({ cache });
   for (const [k, f] of Object.entries(got)) console.log(`${k}: ${path.relative(REPO, f.file)} (${f.w}×${f.h}, feet ${f.feetX})`);
 }

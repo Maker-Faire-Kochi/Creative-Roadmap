@@ -16,7 +16,7 @@ cd workflows/awareness-carousels
 npm install                      # playwright-core only; rendering uses your installed Google Chrome
 ```
 
-Output goes to `$MFK_OUT` (default `output/awareness-carousels-<look>/`, git-ignored). `CHROME_PATH` overrides the Chrome binary. `output/awareness-carousels/` holds the earlier Open Workshop set that is already scheduled, so don't render into it.
+Output goes to `$MFK_OUT` (default `output/awareness-carousels-<look>/`, git-ignored). Chrome's location comes from the machine config ([§ Machine config](../README.md#machine-config)). `output/awareness-carousels/` holds the earlier Open Workshop set that is already scheduled, so don't render into it.
 
 ## Where things live
 

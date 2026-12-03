@@ -39,7 +39,7 @@ Read-only checks; set up only what is missing (README § Make a teaser lists the
 - `workflows/motion-posters/vendor/poster-studio/dist/index.html` exists. Else run `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`, then `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters/vendor/poster-studio" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters/vendor/poster-studio" run build`.
 - `workflows/motion-posters/build/stage.js` exists (Makey's 3D stage). Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`.
 - `node_modules` exists in `design-system/` and `workflows/make-with-makey/`. Else `npm --prefix "<that folder>" install`.
-- `ffmpeg` is on the PATH; Google Chrome is at the default macOS path or `CHROME_PATH` is set.
+- `ffmpeg` is on the PATH; Google Chrome is installed at the standard place, or the machine config's `chrome` names it ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 - Read `content/<slug>.json`, its `status` included, and README § The format.
 
 ## Steps

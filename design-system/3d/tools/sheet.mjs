@@ -6,9 +6,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { chromePath } from "../../../config/mfk.mjs";
 
 const DS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
 const args = process.argv.slice(2);
 const opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.split("=")[1] ?? d;
 const out = path.resolve(opt("out", "sheet.png")), cols = +opt("cols", 6), tile = +opt("tile", 320);

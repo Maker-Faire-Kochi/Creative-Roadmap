@@ -11,11 +11,11 @@
 // Output: $MFK_OUT (default output/how-things-work/<slug>/, git-ignored).
 import fs from "node:fs";
 import path from "node:path";
-import os from "node:os";
 import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { openStudioPage, REPO } from "../../live-action/src/studio-page.mjs";
 import { wrap } from "../../live-action/src/browser/wrap.mjs";
+import { get, need, outDir, resolveInput } from "../../../config/mfk.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HF = "hyperframes@0.8.229"; // as workflows/live-action: pinned
@@ -26,7 +26,7 @@ const OPENER = { margin: 44, bottomExtra: 40, rowGap: 0.16, inDur: 0.5, energy: 
 const FACE = { max: 70, min: 56, lineHeight: 1.08, family: "Anton MF", font: "guidelines/brand-guidelines/fonts/Anton-Regular.ttf" };
 const SUB = { maxW: 760, maxRows: 2, LEAD: 0.05, HOLD: 0.5, TAIL: 0.3 };
 const SAFE_BOTTOM = H * 0.1;
-const SFX_DIR = process.env.MFK_SFX_DIR || path.join(os.homedir(), ".claude/skills/media-use/audio/assets/sfx");
+const SFX_DIR = get("sfxDir"); // the machine config (workflows/README.md § Machine config)
 const SFX = { pop: { file: "pop.mp3", dur: 0.72 }, whoosh: { file: "whoosh.mp3", dur: 0.575 }, thud: { file: "impact-bass-1.mp3", dur: 1.2 }, click: { file: "click.mp3", dur: 0.36 } };
 const PLEX = "guidelines/brand-guidelines/fonts/IBMPlexMono-Medium.ttf";
 
@@ -48,18 +48,20 @@ const spec = vnames.reduce((s, v) => { const { append, ...o } = base.variants[v]
   return out; }, base);
 delete spec.variants;
 const name = vnames.length ? `${slug}-${vnames.join("-")}` : slug;
-const OUT = path.resolve(REPO, process.env.MFK_OUT || `output/how-things-work/${name}`);
+const OUT = path.resolve(REPO, process.env.MFK_OUT || outDir("how-things-work", name));
 const fromRepo = (p) => path.resolve(REPO, p);
 // Sources: `source` (one clip, id "main") and/or `sources: { id: path | { src, videoEnd } }`. Voice stretches,
-// cards, footage and insert shots name their clip by id (default: "main", or the only source).
+// cards, footage and insert shots name their clip by id (default: "main", or the only source). A path is the clip's
+// name relative to the machine config's inputDirs; a missing clip stops here, naming the key to set.
 const SOURCES = Object.fromEntries(Object.entries({ ...(spec.source ? { main: spec.source } : {}), ...(spec.sources ?? {}) })
-  .map(([id, v]) => [id, typeof v === "string" ? { src: fromRepo(v) } : { ...v, src: fromRepo(v.src) }]));
+  .map(([id, v]) => [id, typeof v === "string" ? { src: resolveInput(v, `source ${id}`) } : { ...v, src: resolveInput(v.src, `source ${id}`) }]));
 const DEF = spec.source ? "main" : Object.keys(SOURCES)[0];
 const srcOf = (id) => { const s = SOURCES[id ?? DEF]; if (!s) throw new Error(`no source "${id}"`); return s; };
 const MACHINE = path.join(PKG, "src/machines", `${spec.machine}.js`);
 const DS3D = path.join(REPO, "design-system/build/ds3d.js");
-for (const [what, p] of [...Object.entries(SOURCES).map(([id, s]) => [`source ${id}`, s.src]), ["machine", MACHINE], ["design-system/build/ds3d.js (cd design-system && npm run build)", DS3D], ...(spec.end.kind === "event" ? [["lockup", fromRepo(`brand/logo/official/MF_Kochi_Logo_${spec.end.lockup ?? "border"}.png`)]] : [["end.from", fromRepo(spec.end.from)]]), ["SFX", SFX_DIR]])
+for (const [what, p] of [...Object.entries(SOURCES).map(([id, s]) => [`source ${id}`, s.src]), ["machine", MACHINE], ["design-system/build/ds3d.js (cd design-system && npm run build)", DS3D], ...(spec.end.kind === "event" ? [["lockup", fromRepo(`brand/logo/official/MF_Kochi_Logo_${spec.end.lockup ?? "border"}.png`)]] : [["end.from", resolveInput(spec.end.from, "end.from")]])])
   if (!fs.existsSync(p)) { console.error(`${what} missing: ${p}`); process.exit(2); }
+need("sfxDir", "SFX");
 
 const r3 = (v) => Math.round(v * 1000) / 1000;
 // video clips start and last whole frames: a clip placed half a frame off the grid (68.75 s) showed one frame twice
@@ -158,7 +160,7 @@ const inserts = (spec.inserts ?? []).map((s, i) => { const id = `insert-${i + 1}
     const p = { id: `${id}-${k + 1}`, file: cut(`assets/${id}-${k + 1}.mp4`, sh.at, d, sh.src ?? DEF), start: fr(R(t)), dur: fr(d), src: sh.src, at: sh.at }; t = r3(t + d); return p; });
   if (t > v1 + 1e-3 || pieces.some((p) => p.dur <= 0)) throw new Error(`${id}: shots run past the insert`);
   return { ...s, id, pieces: overlap(pieces) }; });
-const endSrc = EVENT ? null : fromRepo(spec.end.from);
+const endSrc = EVENT ? null : resolveInput(spec.end.from, "end.from");
 // end.lockupWhite: the user's all-white version of the lockup (2026-11-28): the white ground goes transparent and
 // every coloured part (wordmark, border) turns white, keeping its antialiased edge. Made from the official file,
 // which stays untouched. A recorded deviation from "never recolour" (the user's call, in the spec's why).

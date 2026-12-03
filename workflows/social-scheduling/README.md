@@ -134,7 +134,7 @@ node schedule.mjs batch --plan plans/2026-11-pilot.json --platform linkedin --su
 
 ## Scheduling (browser drivers, supervised)
 
-The user chose to drive each platform's own scheduler from a dedicated Chrome profile (`~/.mfk-chrome-social`, port 9334), the way `meta.mjs` drives Meta Business Suite, always under supervision (2026-11-04).
+The user chose to drive each platform's own scheduler from a dedicated Chrome profile (the machine config's `automation.social` profile and port, [§ Machine config](../README.md#machine-config)), the way `meta.mjs` drives Meta Business Suite, always under supervision (2026-11-04).
 
 **The terms of all three platforms bar automated use of their websites.** The research names LinkedIn's §8.2 (bots that "create … posts"), X's "published interfaces" clause and YouTube's "any automated means" clause. The risk falls on the logged-in admin. To keep it small:
 - a person watches every run

@@ -12,24 +12,23 @@
 // Environment (account identifiers: keep them in your shell, never commit them):
 //   MFK_LINKEDIN_PAGE   the Page's numeric admin id (linkedin.com/company/<id>/admin)
 //   MFK_ACCOUNT_NAME    the name each composer must show (default "Maker Faire Kochi"); MFK_X_HANDLE (default makerfairekochi)
-//   CHROME_PATH         Chrome binary for `launch`
+// Chrome, the automation profile and its debugging port come from the machine config (automation.social;
+// workflows/README.md § Machine config).
 // The terms of all three platforms bar automated use of their websites (report §4). The user accepted that risk for
 // supervised runs: keep a person watching, keep the volume small, and stop on anything unexpected.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { outDir, chromePath, automation } from '../../config/mfk.mjs';
 import * as linkedin from './drivers/linkedin.mjs';
 import * as youtube from './drivers/youtube.mjs';
 import * as x from './drivers/x.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
-const PORT = 9334;
-const PROFILE = path.join(os.homedir(), '.mfk-chrome-social');
-const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const { port: PORT, profile: PROFILE } = automation('social');
 const DRIVERS = { linkedin, youtube, x };
 const HOSTS = { linkedin: 'linkedin.com', youtube: 'youtube.com', x: 'x.com' };
 const LEAD_MIN = { linkedin: 75, youtube: 20, x: 20 }; // LinkedIn schedules no sooner than 1 hour ahead
@@ -42,7 +41,7 @@ const positional = args.filter((a, i) => !a.startsWith('--') && !['--plan', '--p
 function planRoot() {
   const plan = opt('--plan');
   if (!plan) throw new Error('--plan plans/<name>.json is required');
-  return path.join(REPO, 'output', 'social', path.basename(plan, '.json'));
+  return outDir('social', path.basename(plan, '.json'));
 }
 const ledgerFile = () => path.join(planRoot(), 'ledger.json');
 const readLedger = () => JSON.parse(fs.readFileSync(ledgerFile(), 'utf8'));
@@ -123,7 +122,7 @@ async function runJob(job, submit) {
 if (cmd === 'launch') {
   fs.mkdirSync(PROFILE, { recursive: true });
   const urls = ['https://www.linkedin.com/', 'https://studio.youtube.com/', 'https://x.com/home'];
-  spawn(CHROME, [`--user-data-dir=${PROFILE}`, `--remote-debugging-port=${PORT}`, '--no-first-run', ...urls], { detached: true, stdio: 'ignore' }).unref();
+  spawn(chromePath(), [`--user-data-dir=${PROFILE}`, `--remote-debugging-port=${PORT}`, '--no-first-run', ...urls], { detached: true, stdio: 'ignore' }).unref();
   console.log(`Chrome automation profile launched (${PROFILE}). Log in to LinkedIn (a Page admin), YouTube Studio and X there.`);
 } else if (cmd === 'inspect') {
   const { browser, page } = await connect(positional[0]);

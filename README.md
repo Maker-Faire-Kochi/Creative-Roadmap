@@ -29,6 +29,10 @@ Campaign artwork follows the Maker Faire Kochi creative guidelines in [`guidelin
 
 This roadmap page keeps its own styling (Barlow Condensed + Inter, the MAKE palette per the [MAKE Style Guide](https://makerfaire.com/wp-content/uploads/2021/08/MAKE_Style-Guide-web.pdf)).
 
+## Workflows and machine config
+
+The campaign pipelines (carousels, motion posters, live-action stories, scheduling …) are in [`workflows/`](workflows/README.md). They name no place on any one computer: where output, caches and footage live, the SFX library, the Whisper model, Chrome and the automation profiles and ports come from one config, `config/defaults.json` (generic, tracked) overridden by your git-ignored `config/local.json` (copy [`config/local.example.json`](config/local.example.json)) and by environment variables. Keys and precedence: [workflows/README.md § Machine config](workflows/README.md#machine-config).
+
 ## Quick Start
 
 ```bash

@@ -38,8 +38,8 @@ There is no `package.json` here. The episode runs on `live-action`'s modules and
 - Submodules: `git -C "${CLAUDE_PROJECT_DIR}" submodule status`; a leading `-` means run `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
 - If `workflows/live-action/node_modules` is missing: `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/live-action" install`.
 - If `design-system/build/ds3d.js` is missing: `npm --prefix "${CLAUDE_PROJECT_DIR}/design-system" install`, then `npm --prefix "${CLAUDE_PROJECT_DIR}/design-system" run build`.
-- For ingest and transcribe: `ffmpeg`, `whisper-cli` and `ggml-large-v3.bin` in `~/.cache/hyperframes/whisper/models/` (`MFK_WHISPER_MODEL`).
-- The SFX library is not in the repo: `~/.claude/skills/media-use/audio/assets/sfx/`, or `MFK_SFX_DIR`.
+- For ingest and transcribe: `ffmpeg`, `whisper-cli` and `ggml-large-v3.bin` at the machine config's `whisperModel`.
+- The SFX library is not in the repo: the machine config's `sfxDir`. The spec's `sources` name clips relative to the config's `inputDirs` ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 
 ## Steps
 

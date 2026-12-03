@@ -48,7 +48,7 @@ Read-only checks first; set up only what is missing (README § Setup):
 - `workflows/motion-posters/node_modules` exists. Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" install`.
 - `workflows/motion-posters/build/stage.js` exists and is newer than any change to `src/stage/`, `design-system/3d/src` or the website pin. Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`.
 - 3D library: `node "${CLAUDE_PROJECT_DIR}/design-system/3d/fetch.mjs" --check` must pass (check only).
-- `ffmpeg` and `ffprobe` are on the PATH; Google Chrome is at the default macOS path or `CHROME_PATH` is set.
+- `ffmpeg` and `ffprobe` are on the PATH; Google Chrome is installed at the standard place, or the machine config's `chrome` names it ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 
 ## Steps
 

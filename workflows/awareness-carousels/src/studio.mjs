@@ -13,6 +13,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { outDir, chromePath } from "../../../config/mfk.mjs";
 import { TOPICS } from "../content/topics.mjs";
 import { TOPICS_ML } from "../content/topics-ml.mjs";
 import { STUDIO_ASSETS } from "../content/studio-assets.mjs";
@@ -23,7 +24,7 @@ const STUDIO = path.join(REPO, "workflows/motion-posters/vendor/poster-studio");
 const STAGE = path.join(REPO, "workflows/motion-posters/build");
 const DS = path.join(REPO, "design-system");
 const PLAIN = process.argv.includes("--plain");
-const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
 const ARGS = process.argv.slice(2);
 const ML = ARGS.includes("--lang=ml");
 // Colour tracks: red = white letters on red (the last slide on paper); white = red letters on paper (the last slide
@@ -31,7 +32,7 @@ const ML = ARGS.includes("--lang=ml");
 const TRACK = ARGS.find((a) => a.startsWith("--track="))?.slice(8) ?? "red";
 if (!["red", "white"].includes(TRACK)) { console.error("--track=red|white"); process.exit(2); }
 const only = ARGS.filter((a) => !a.startsWith("--"));
-const OUT = path.resolve(REPO, process.env.MFK_OUT || "output/awareness-carousels-studio");
+const OUT = path.resolve(REPO, process.env.MFK_OUT || outDir("awareness-carousels-studio"));
 const LANG_DIR = path.join(OUT, ML ? "ml" : "en", TRACK);
 if (!fs.existsSync(path.join(STUDIO, "src/scene.js"))) { console.error("Poster Studio missing: git submodule update --init (workflows/motion-posters/vendor/poster-studio)"); process.exit(2); }
 if (!PLAIN && !fs.existsSync(path.join(STAGE, "stage.js"))) { console.error("3D stage missing: cd workflows/motion-posters && npm install && npm run build:stage (or pass --plain)"); process.exit(2); }

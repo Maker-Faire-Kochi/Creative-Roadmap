@@ -33,8 +33,8 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; outside Cla
 
 - Submodules: `git -C "${CLAUDE_PROJECT_DIR}" submodule status`. A leading `-` means not initialised: `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
 - Dependencies: if `workflows/live-action/node_modules` is missing, `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/live-action" install`.
-- Tools: Google Chrome (or `CHROME_PATH`), `ffmpeg`/`ffprobe`; for `--whisper`, `whisper-cli` and the large-v3 model (README § [1. Find the phrase breaks](../../../workflows/live-action/README.md#1-find-the-phrase-breaks)).
-- The SFX library is not in the repo: `~/.claude/skills/media-use/audio/assets/sfx/`, or `MFK_SFX_DIR`.
+- Tools: Google Chrome (or the config's `chrome`), `ffmpeg`/`ffprobe`; for `--whisper`, `whisper-cli` and the large-v3 model (README § [1. Find the phrase breaks](../../../workflows/live-action/README.md#1-find-the-phrase-breaks)).
+- The SFX library is not in the repo: the machine config's `sfxDir`. Clips and `end.from` are named relative to the config's `inputDirs` ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 - Read the spec's `status` so you can report what is still awaiting review.
 
 ## Steps

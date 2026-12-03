@@ -58,7 +58,7 @@ Read [README § The flow](../../../workflows/social-scheduling/README.md#the-flo
      [--fluent '<reviewer>, <date>']
    ```
    `--fluent` only under gate 2; a job flagged for fluent review can't be scheduled without it.
-5. **Browser** (port 9334, profile `~/.mfk-chrome-social`): check `lsof -nP -iTCP:9334 -sTCP:LISTEN`; if nothing listens, `node "${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/schedule.mjs" launch`. The user logs in to LinkedIn (a Page admin), YouTube Studio and X; never type credentials.
+5. **Browser** (profile and port: the machine config's `automation.social`, [workflows/README.md § Machine config](../../../workflows/README.md#machine-config)): get the port with `node "${CLAUDE_PROJECT_DIR}/config/mfk.mjs" get automation.social.port` and check `lsof -nP -iTCP:<port> -sTCP:LISTEN`; if nothing listens, `node "${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/schedule.mjs" launch`. The user logs in to LinkedIn (a Page admin), YouTube Studio and X; never type credentials.
 6. **READY run** (LinkedIn needs `MFK_LINKEDIN_PAGE=<id>` inline or in the user's shell; gate 4 for YouTube Shorts):
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/schedule.mjs" run --plan "<absolute plan path>" <CODE:platform>

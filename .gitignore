@@ -5,5 +5,12 @@ node_modules/
 output/
 awareness-carousels-*/
 
+# This computer's machine config, and the default folder for footage and other outside inputs (workflows/README.md § Machine config)
+config/local.json
+input/
+
 # Personal Claude Code settings (the skills in .claude/skills/ are tracked)
 .claude/settings.local.json
+
+# Agent worktrees (per machine)
+.claude/worktrees/

@@ -11,6 +11,7 @@ import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { outDir, chromePath } from "../../../config/mfk.mjs";
 import { TOPICS, SPECIALS } from "../../awareness-carousels/content/topics.mjs";
 import { STORYBOARDS, SPECIAL_STORYBOARDS, END_SAY, END_STAGE } from "../content/storyboards.mjs";
 import { beatRows, rowText, wordCount, sentence, SETTABLE } from "./copy.mjs";
@@ -20,7 +21,7 @@ const REPO = path.resolve(PKG, "../..");
 const STUDIO = path.join(PKG, "vendor/poster-studio");
 const WEBSITE = path.join(PKG, "vendor/website");
 const DS = path.join(REPO, "design-system");
-const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
 
 // ── Looks and grounds (design-system/color-motion.md) ─────────────────────────
 const C = { paper: "#F6F6F3", ink: "#222222", red: "#ED1C24", cyan: "#00AEEF", yellow: "#FFE86C", blue: "#2B19D9", white: "#FFFFFF" };
@@ -138,7 +139,7 @@ if (only.length && !Object.keys(ALL_TOPICS).some((k) => only.some((o) => k.start
   console.error(`No topic matches ${only.join(" ")}${WITH_SPECIALS ? "" : " (one-off specials need MFK_SPECIALS=1)"}`);
   process.exit(2);
 }
-const OUT_DIR = path.resolve(REPO, process.env.MFK_OUT || `output/motion-posters-${lookArg}${placeArg ? `-${placeArg}` : ""}${LOOK.weave && HERO === "beams" ? "-beams" : ""}`);
+const OUT_DIR = path.resolve(REPO, process.env.MFK_OUT || outDir(`motion-posters-${lookArg}${placeArg ? `-${placeArg}` : ""}${LOOK.weave && HERO === "beams" ? "-beams" : ""}`));
 for (const [dir, file] of [[STUDIO, "src/scene.js"], [WEBSITE, "app/three/core/kit.ts"]])
   if (!fs.existsSync(path.join(dir, file))) { console.error(`${path.relative(PKG, dir)} missing: run git submodule update --init`); process.exit(2); }
 if (!fs.existsSync(path.join(PKG, "build/stage.js"))) { console.error("build/stage.js missing: run npm run build:stage"); process.exit(2); }

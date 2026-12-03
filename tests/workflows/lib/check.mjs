@@ -1,11 +1,12 @@
 // `check`: static checks of every workflow, its skill, its test declaration and the two indexes.
 // No network and no workflow runs; safe in a git hook.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { exists, isDir, readText, readJSON, run, git, globMatch } from "./util.mjs";
 import { parseFrontmatter, headings, scanInline, skillCommands, parseCommandLine } from "./markdown.mjs";
 import { listWorkflows, loadDeclaration } from "./declaration.mjs";
-import { SKILL_KEYS, EXTERNAL_FLAGS, PRIVACY_PATTERNS, PRIVACY_SCOPE } from "./policy.mjs";
+import { SKILL_KEYS, EXTERNAL_FLAGS, SCAN_PATTERNS, SCAN_SCOPE, SCAN_SKIP, SCAN_ALLOW } from "./policy.mjs";
 
 export function check(root, opts = {}) {
   const errors = [], warnings = [], notes = [];
@@ -45,18 +46,20 @@ export function check(root, opts = {}) {
     else notes.push("claude plugin validate --strict: passed");
   }
 
-  // Privacy scan of committed tooling, skills and docs.
-  for (const f of privacyFiles(root)) {
+  // Privacy and device-specific values in committed workflows, skills, tooling and docs.
+  const patterns = [...SCAN_PATTERNS, ...machinePatterns(root)];
+  for (const f of scanFiles(root)) {
     stats.privacyFiles++;
     const text = readText(path.join(root, f));
     text.split("\n").forEach((line, i) => {
-      for (const p of PRIVACY_PATTERNS) for (const m of line.matchAll(p.re)) {
+      for (const p of patterns) for (const m of line.matchAll(p.re)) {
         if (p.allow?.includes(m[0])) continue;
-        err(`${f}:${i + 1}`, `privacy: ${p.what} "${m[0]}"`);
+        if (SCAN_ALLOW.some((a) => a.file === f && a.what === p.what)) continue;
+        err(`${f}:${i + 1}`, `${p.what} "${m[0].trim()}": machine settings go in the config (workflows/README.md § Machine config)`);
       }
     });
   }
-  notes.push(`checked ${stats.links} relative links (${stats.anchors} with an anchor), ${stats.scripts} script invocations with ${stats.flags} flags, ${stats.npm} npm scripts, ${stats.proseFlags} flags named in prose, ${stats.privacyFiles} files for privacy`);
+  notes.push(`checked ${stats.links} relative links (${stats.anchors} with an anchor), ${stats.scripts} script invocations with ${stats.flags} flags, ${stats.npm} npm scripts, ${stats.proseFlags} flags named in prose, ${stats.privacyFiles} files for private or device-specific values`);
   return { errors, warnings, notes, workflows, skills };
 }
 
@@ -202,10 +205,28 @@ export function sourceWithImports(file, seen = new Set()) {
   return all;
 }
 
-function privacyFiles(root) {
-  let files;
+function scanFiles(root) {
   const listed = git(root, ["ls-files", "--cached", "--others", "--exclude-standard"], { allowFail: true });
-  files = listed ? listed.split("\n").filter(Boolean) : [];
-  return files.filter((f) => PRIVACY_SCOPE.some((s) => (s.includes("*") ? globMatch(s, f) : f === s || f.startsWith(`${s}/`))) && exists(path.join(root, f)) && !isBinary(path.join(root, f)));
+  const files = listed ? listed.split("\n").filter(Boolean) : [];
+  return files.filter((f) => SCAN_SCOPE.some((g) => (g.includes("/") ? globMatch(g, f) : f === g)) && !SCAN_SKIP.some((g) => globMatch(g, f)) && isFile(path.join(root, f)) && !isBinary(path.join(root, f)));
+}
+const isFile = (f) => { try { return fs.statSync(f).isFile(); } catch { return false; } };
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Patterns that depend on the computer the check runs on: its user's login name as a path segment, its own name,
+// and a path that starts in a top-level folder of the repo git doesn't track (a week's footage folder, say; not a
+// folder the scan covers, which is new source on its way in). On a fresh clone those don't exist, so they only catch
+// values copied from the machine that has them.
+export function machinePatterns(root) {
+  const out = [];
+  let user = "";
+  try { user = os.userInfo().username; } catch {}
+  if (user && user.length >= 2) out.push({ what: "user name in a path", re: new RegExp(`(?:^|[\\/])${escapeRe(user)}(?=[\\/])`, "g") });
+  const host = os.hostname().replace(/\.(local|lan|home)$/i, "");
+  if (host.length >= 4 && !/^(localhost|runner)$/i.test(host)) out.push({ what: "computer name", re: new RegExp(escapeRe(host), "gi") });
+  const untracked = (git(root, ["ls-files", "--others", "--exclude-standard", "--directory"], { allowFail: true }) || "").split("\n")
+    .filter((p) => /^[^/]+\/$/.test(p)).map((p) => p.slice(0, -1)).filter((d) => !SCAN_SCOPE.some((g) => g.split("/")[0] === d));
+  if (untracked.length) out.push({ what: "path into an untracked folder (name the input relative to the config's inputDirs)", re: new RegExp(`(?:^|[\\s"'\`(=:,[])(?:${untracked.map(escapeRe).join("|")})/`, "g") });
+  return out;
 }
 const isBinary = (f) => { const b = fs.readFileSync(f).subarray(0, 4096); return b.includes(0); };

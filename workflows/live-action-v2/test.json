@@ -9,9 +9,9 @@
   ],
   "probes": [],
   "requires": [
-    "nov 1st week/kurian vids/C0002.MP4",
-    "nov 1st week/new motion posters/motion-posters-general/05-repair-is-making/story.mp4",
-    "~/.claude/skills/media-use/audio/assets/sfx"
+    { "input": "kurian vids/C0002.MP4" },
+    { "input": "new motion posters/motion-posters-general/05-repair-is-making/story.mp4" },
+    { "config": "sfxDir" }
   ],
   "sharedCaches": ["output/live-action-v2/_cache"],
   "timeoutMinutes": 20,

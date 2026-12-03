@@ -3,16 +3,16 @@
   "status": "DRAFT v1 (2026-12-01), built while the user was away. NOT approved. Captions machine-transcribed (whisper large-v3, chunked: a timed English translation; its Manglish pass came out as English, so every `spoken` is a rough reconstruction), awaiting a fluent speaker and the user's approval of the English. The machine's identity is from the footage (\"Speedy 100\" and \"trotec\" on the front; he names it and the Super Fab Lab, Kochi) and research (Trotec manuals: 610 × 305 mm working area, sealed CO₂ source, the table moves in Z, the manual focus tool; fablabs.io and Fab Academy pages list a Trotec Speedy 100 at Super Fablab Kerala). No wattage is legible or sourced for this unit and the extractor's model plate isn't readable, so neither is named. The 3D is an illustration; the first mirror's place is inferred. One CTA (IMG_4695, workshops at Maker Faire) as the variant cta-workshop; its first 15.5 s (a false start and the event date) is cut.",
   "machine": "laser-cutter",
   "sources": {
-    "s4693": "/Users/mac/Downloads/IMG_4693.MOV",
-    "s4694": "/Users/mac/Downloads/IMG_4694.MOV",
-    "s4686": "/Users/mac/Downloads/IMG_4686.MOV",
-    "s4687": "/Users/mac/Downloads/IMG_4687.MOV",
-    "s4688": "/Users/mac/Downloads/IMG_4688.MOV",
-    "s4689": "/Users/mac/Downloads/IMG_4689.MOV",
-    "s4690": "/Users/mac/Downloads/IMG_4690.MOV",
-    "s4695": "/Users/mac/Downloads/IMG_4695.MOV"
+    "s4693": "IMG_4693.MOV",
+    "s4694": "IMG_4694.MOV",
+    "s4686": "IMG_4686.MOV",
+    "s4687": "IMG_4687.MOV",
+    "s4688": "IMG_4688.MOV",
+    "s4689": "IMG_4689.MOV",
+    "s4690": "IMG_4690.MOV",
+    "s4695": "IMG_4695.MOV"
   },
-  "sourcesNote": "Footage stays out of git (/Users/mac/Downloads, shot 2026-11-30 at the Super Fab Lab, Kochi). Used: 4693 (tour, 65 s), 4694 (open, load, focus, close; 38 s), B-roll 4686 (wide with the extractor), 4687 (Speedy 100 front), 4688 (bed and head), 4689 (keypad), 4690 (head and cable chain moving), and 4695 (CTA, variant only). Not used: 4691 and 4692 (the lid being lifted; covered by 4694's own footage).",
+  "sourcesNote": "Footage stays out of git (the inputDirs footage folder, shot 2026-11-30 at the Super Fab Lab, Kochi). Used: 4693 (tour, 65 s), 4694 (open, load, focus, close; 38 s), B-roll 4686 (wide with the extractor), 4687 (Speedy 100 front), 4688 (bed and head), 4689 (keypad), 4690 (head and cable chain moving), and 4695 (CTA, variant only). Not used: 4691 and 4692 (the lid being lifted; covered by 4694's own footage).",
   "voice": {
     "keep": [
       {

@@ -9,12 +9,13 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { chromePath } from "../../../config/mfk.mjs";
 import { REPO } from "./studio-page.mjs";
 import { END_STAGE } from "../../motion-posters/content/storyboards.mjs";
 
 const MP = path.join(REPO, "workflows/motion-posters");
 const DS = path.join(REPO, "design-system");
-const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
 const FPS = 30, WARM = 1.5;
 
 // From workflows/motion-posters/src/render.mjs (GROUNDS, LOGOS, FORMATS.story, PAD, LOOKS.general): keep in step.

@@ -3,14 +3,14 @@
   "status": "DRAFT v1 (2026-12-01), built while the user was away. NOT approved. Captions machine-transcribed, awaiting a fluent speaker and the user's approval: the speaker's Malayalam was transcribed with whisper large-v3 (chunked): every `en` is a cleaned translation; the romanisation pass came back mostly in English, so every `spoken` is whisper's rough record, not a Manglish transcript, and some are fragments (marked in `sure`). The machine is named from what he says (\"Roland's PCB milling machine\", Super Fab Lab Kochi), the panel in the footage (MODELING and SCANNING lamps, VIEW / UP / DOWN keys: the MDX-20/MDX-15 panel) and the Kochi Fab Academy pages (an MDX-20); the model plate isn't legible, so labels and captions don't name the model. The 3D is an illustration. Research: output/research/reports/PCB milling machine explained.md.",
   "machine": "pcb-mill",
   "sources": {
-    "s4680": "/Users/mac/Downloads/IMG_4680.MOV",
-    "s4681": "/Users/mac/Downloads/IMG_4681.MOV",
-    "s4682": "/Users/mac/Downloads/IMG_4682.MOV",
-    "s4683": "/Users/mac/Downloads/IMG_4683.MOV",
-    "s4684": "/Users/mac/Downloads/IMG_4684.MOV",
-    "s4685": "/Users/mac/Downloads/IMG_4685.MOV"
+    "s4680": "IMG_4680.MOV",
+    "s4681": "IMG_4681.MOV",
+    "s4682": "IMG_4682.MOV",
+    "s4683": "IMG_4683.MOV",
+    "s4684": "IMG_4684.MOV",
+    "s4685": "IMG_4685.MOV"
   },
-  "sourcesNote": "Footage stays out of git (/Users/mac/Downloads, shot 2026-11-30 at the Super Fab Lab, Kochi). Not used: 4680 16.5–29.2 s (his first, shorter explanation of the bits and a \"thank you\"), 4681 32.4–48.7 s (the bit change and the two processes said again, and a \"thank you\"), 4682 15.5–16.4 s (\"thank you\"), 4683 (kept as a spare: the machine from the front).",
+  "sourcesNote": "Footage stays out of git (the inputDirs footage folder, shot 2026-11-30 at the Super Fab Lab, Kochi). Not used: 4680 16.5–29.2 s (his first, shorter explanation of the bits and a \"thank you\"), 4681 32.4–48.7 s (the bit change and the two processes said again, and a \"thank you\"), 4682 15.5–16.4 s (\"thank you\"), 4683 (kept as a spare: the machine from the front).",
   "voice": {
     "keep": [
       {

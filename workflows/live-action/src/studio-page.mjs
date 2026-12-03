@@ -4,11 +4,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { chromePath } from "../../../config/mfk.mjs";
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(SRC, "../../..");
 export const STUDIO = path.join(REPO, "workflows/motion-posters/vendor/poster-studio");
-const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
 
 export async function openStudioPage() {
   if (!fs.existsSync(path.join(STUDIO, "src/scene.js"))) throw new Error("Poster Studio missing: run git submodule update --init (workflows/motion-posters/vendor/poster-studio)");

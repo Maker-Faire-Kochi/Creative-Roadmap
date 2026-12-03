@@ -67,6 +67,7 @@ A skill is only as good as what two agents do with it, so every workflow is test
 - **A pass is `identical` or `equivalent`.** Equivalent means within the declared tolerance, with the numbers shown. Nothing is pushed until the verdict is one of those two; the pre-push hook (`.githooks/pre-push`) blocks a changed workflow without one. Never push with `--no-verify`.
 - **Fix a `different` verdict where it starts.** If the agents ran different commands, the skill is unclear: fix the skill. If the same commands gave different files, fix the script. Loosen a tolerance or add a volatile field only with the numbers from real runs and the user's say.
 - **Never executed in a test:** scheduling, publishing, approvals, the phone, and final renders into `output/`. Scheduling workflows are declared `paper`: the two agents write down the commands and the gate where they stop, and `compare` checks those. The tool refuses the rest by itself; don't work around it.
+- **Nothing specific to one computer:** no home-folder path, user or computer name, app location, fixed port, device serial or path into an untracked folder in a workflow, spec, plan, skill, test or doc. Read such things from the machine config (`config/mfk.mjs`, `config/mfk.py`; your values go in the git-ignored `config/local.json`; see `workflows/README.md` § Machine config) and name inputs relative to its `inputDirs`. `check` fails otherwise.
 - **Commits are atomic:** the workflow change, its skill, its `test.json` and the updated `verified.json` go in together.
 
 ## Other context

@@ -33,7 +33,7 @@ Record changes here: a direction is selected, exploratory or rejected. Keep subs
 cd design-system
 npm install                 # three, esbuild, playwright-core (exact versions)
 node 3d/fetch.mjs           # reproduce 3d/models/ from the recorded sources and check hashes, licences, budgets
-npm run specimen            # build and serve the 3D specimen on http://localhost:4173
+npm run specimen            # build and serve the 3D specimen on http://localhost:<previewPort> (machine config, ../workflows/README.md § Machine config)
 npm run sheet -- --out=sheet.png --manifest      # a contact sheet of the library (or --beams, or any .glb files)
 ```
 

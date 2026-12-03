@@ -38,7 +38,7 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; outside Cla
   - `workflows/live-action-v2/node_modules`: `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/live-action-v2" install`
   - `design-system/build/ds3d.js`: `npm --prefix "${CLAUDE_PROJECT_DIR}/design-system" install`, then `npm --prefix "${CLAUDE_PROJECT_DIR}/design-system" run build`
 - Tools: Google Chrome, `ffmpeg`; for photo cutouts, macOS 14+ with `swiftc` (README § [Setup](../../../workflows/live-action-v2/README.md#setup)).
-- The SFX library is not in the repo: `~/.claude/skills/media-use/audio/assets/sfx/`, or `MFK_SFX_DIR`.
+- The SFX library is not in the repo: the machine config's `sfxDir`. Clips and `end.from` are named relative to the config's `inputDirs` ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 
 ## Steps
 

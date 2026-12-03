@@ -22,7 +22,7 @@ Schedules the awareness carousels (feed posts) on **Meta Business Suite** for **
 ```bash
 cd workflows/instagram-scheduling
 npm install                       # playwright-core; ffmpeg must also be installed
-node meta.mjs launch              # opens a separate Chrome profile (~/.mfk-chrome-meta, debugging port 9333)
+node meta.mjs launch              # opens a separate Chrome profile (the machine config's automation.meta profile and port)
 ```
 
 Log in to Meta Business Suite in that window and pick the MakerFaire Kochi business and the Instagram account. The agent needs this window because Chrome and Brave won't allow automation on your everyday profile. If the script reports it can't find the Meta ids, or the window shows a login page, log in again; the login does not always survive a Chrome restart.
@@ -159,7 +159,7 @@ Report the run as a table of time (IST) and reel, plus caption, tag, Trial, cove
 | `no Trial toggle` | Trial reels need a **public professional** account (about 200 followers for professional accounts) that is eligible for recommendations. On 2 Nov the toggle was missing after the app had updated itself, although the account had posted trials before. The user got it back on the phone. Ask the user to check rather than guessing; never post without Trial as a workaround |
 | `caption mismatch` | Autocorrect changed a word (e.g. "interestform" → "interest form"), or typing began before the field had focus. Clear the field and rerun. The script sends text in pieces that end at spaces, so a word is never split |
 | `non-ASCII character` | `adb input text` can't type Malayalam or emoji. Use `--paste` |
-| `caption mismatch` on a long caption | Gboard autocorrects typed words even with `--careful` ("inventor," → "inventory,", "SuperFabLab" → "Super Fab Lab"). Use `--paste`: the Mac serves a one-button page to the phone's Chrome over `adb reverse`, the script taps *Copy caption* and pastes into Instagram, then reads it back (5 Nov 2026). If the page shows `FAILED`, Chrome blocked the clipboard: open `localhost:8765` once by hand and allow it |
+| `caption mismatch` on a long caption | Gboard autocorrects typed words even with `--careful` ("inventor," → "inventory,", "SuperFabLab" → "Super Fab Lab"). Use `--paste`: the Mac serves a one-button page to the phone's Chrome over `adb reverse`, the script taps *Copy caption* and pastes into Instagram, then reads it back (5 Nov 2026). If the page shows `FAILED`, Chrome blocked the clipboard: open `localhost:<pastePort>` (the machine config's `phone.pastePort`) once by hand and allow it |
 | `the date picker shows the wrong day` / `the date row isn't …` | The picker pages by month (Next month); a day more than two months out isn't reached. Take a `shot` and set it by hand |
 | `less than 15 minutes` | As for the feed: ask the user for a new time |
 | Back closed Instagram / taps land on the wrong screen | The share screen scrolls, so positions move. Relaunch (`adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1`), take a `shot` and continue from what is on screen |

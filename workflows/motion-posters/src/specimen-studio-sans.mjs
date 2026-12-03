@@ -5,11 +5,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { outDir, chromePath } from "../../../config/mfk.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(PKG, "../..");
-const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const out = path.join(REPO, "output/studio-sans-specimen.png");
+const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
+const out = outDir("studio-sans-specimen.png");
 const ROOTS = { "/studio/": path.join(PKG, "vendor/poster-studio"), "/src/": path.join(PKG, "src"), "/build/": path.join(PKG, "build") };
 
 const browser = await chromium.launch({ executablePath: CHROME });

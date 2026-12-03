@@ -24,7 +24,8 @@ npm install                   # playwright-core; rendering uses your Google Chro
 
 You also need:
 - **A General-look motion poster story** for the end card. Any `story.mp4` from `workflows/motion-posters` (`--look=general`) works; the spec names it in `end.from`.
-- **The SFX library.** By default the build reads `~/.claude/skills/media-use/audio/assets/sfx/` (the HyperFrames media-use skill's bundled files, Pixabay licence, credits in its `CREDITS.md`). Set `MFK_SFX_DIR` to use another copy.
+- **The SFX library**: the HyperFrames media-use skill's bundled files (its `audio/assets/sfx/`, Pixabay licence, credits in its `CREDITS.md`). The build reads it from the machine config's `sfxDir` ([§ Machine config](../README.md#machine-config)).
+- **The footage and `end.from`** are named relative to the config's `inputDirs`, so a spec reads the same on every computer. A missing one stops the build and names the key to set.
 
 ## Steps
 
@@ -36,7 +37,7 @@ node src/breaks.mjs "<clip>" --whisper          # one proposed card per phrase, 
 
 - `breaks.mjs` measures the voice breaks from the audio. Workshop footage never falls silent, so the threshold sits between the clip's own noise floor and its speech level. Phrases over 2.6 s split at their deepest dip. `--json` prints the cards as spec entries.
 - **`--whisper` gives the words as spoken, in Manglish.** It cuts each card out and transcribes it alone with whisper.cpp `large-v3` in **English mode with a Manglish example prompt**. That romanises Kurian's Malayalam/English mix as he says it: "Super Fab Lab aanenkil, / Inger space aanenkil, allam actually Kochiyiil aana." Clean it by hand (names, doubled consonants: "Tinker", "ellam", "Kochiyil") and confirm with the person who knows the footage.
-  - Needs `whisper-cli` (Homebrew `whisper-cpp`) and the large-v3 model at `~/.cache/hyperframes/whisper/models/` (downloaded by `npx hyperframes transcribe … --model large-v3`; `MFK_WHISPER_MODEL` overrides).
+  - Needs `whisper-cli` (Homebrew `whisper-cpp`) and the large-v3 model (downloaded by `npx hyperframes transcribe … --model large-v3`), at the machine config's `whisperModel` ([§ Machine config](../README.md#machine-config)).
   - What doesn't work: Malayalam mode (`-l ml`, any model) returns an **English translation**. Hindi mode returns phonetic Devanagari (usable, but worse). A whole-clip run loses the card alignment. Parakeet doesn't cover Malayalam.
 - A very short card at the end of a phrase (under ~0.5 s) often comes back garbled: fold it into the card before.
 

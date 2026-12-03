@@ -7,19 +7,20 @@
 // usage: node src/tools/transcribe.mjs <slug> <clip> [<clip> …] [--prompt "<Manglish sample with the episode's words>"]
 // Out: output/how-things-work/<slug>/_ingest/transcript/<clip>.json and transcript.md (pauses, timed English, Manglish)
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { voiceBreaks } from "../../../live-action/src/voice.mjs";
-import { REPO } from "../../../live-action/src/studio-page.mjs";
+import { REPO, need, outDir, resolveInput } from "../../../../config/mfk.mjs";
 
 const args = process.argv.slice(2), pi = args.indexOf("--prompt");
 const prompt = pi >= 0 ? args.splice(pi, 2)[1] : "Ithu nammude machine aanu. Ithil nammakku cut cheyyam, design load cheyyam, ellam machine thanne cheyyum.";
-const [slug, ...clips] = args;
-if (!slug || !clips.length) { console.error("usage: node src/tools/transcribe.mjs <slug> <clip> [<clip> …] [--prompt \"…\"]"); process.exit(2); }
-const M = process.env.MFK_WHISPER_MODEL || path.join(os.homedir(), ".cache/hyperframes/whisper/models/ggml-large-v3.bin");
-if (!fs.existsSync(M)) { console.error(`whisper model missing: ${M} (download ggml-large-v3.bin from huggingface.co/ggerganov/whisper.cpp)`); process.exit(2); }
-const OUT = path.join(REPO, "output/how-things-work", slug, "_ingest/transcript");
+const [slug, ...names] = args;
+if (!slug || !names.length) { console.error("usage: node src/tools/transcribe.mjs <slug> <clip> [<clip> …] [--prompt \"…\"]"); process.exit(2); }
+// A clip is a path (from the shell's working directory) or a name relative to the machine config's inputDirs.
+const clipFile = (c) => (fs.existsSync(c) ? path.resolve(c) : resolveInput(c, "clip"));
+const clips = names.map(clipFile);
+const M = need("whisperModel", "whisper model (ggml-large-v3.bin from huggingface.co/ggerganov/whisper.cpp)"); // the machine config
+const OUT = outDir("how-things-work", slug, "_ingest/transcript");
 fs.mkdirSync(path.join(OUT, "wav"), { recursive: true });
 const run = (a) => { try { execFileSync("whisper-cli", ["-m", M, ...a, "-np"], { stdio: "ignore" }); } catch {} };
 const md = [`# ${slug}: transcript (machine, unchecked)\n`, "Times are seconds in the clip. EN is whisper's translation (meaning, not wording); MG is a rough Manglish romanisation. A fluent speaker checks before anything is released.\n"];

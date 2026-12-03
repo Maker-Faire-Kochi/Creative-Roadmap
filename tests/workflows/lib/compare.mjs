@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { exists, isDir, readText, walk, globToRegExp, lineDiff, sha256 } from "./util.mjs";
 import { parseCommandLine } from "./markdown.mjs";
-import { DEFAULT_RULES, PROBE_PROGRAMS, PROBE_GIT } from "./policy.mjs";
+import { DEFAULT_RULES, PROBE_PROGRAMS, PROBE_GIT, PROBE_SCRIPTS } from "./policy.mjs";
 import { compareImage, compareVideo, compareAudio } from "./media.mjs";
 
 export const RANK = { identical: 0, equivalent: 1, different: 2 };
@@ -63,6 +63,7 @@ export function normaliseCommands(text, norm, probes = []) {
 
 function isProbe(program, args, probes) {
   if (PROBE_PROGRAMS.has(program)) return true;
+  if (["node", "python3"].includes(program) && PROBE_SCRIPTS.some((s) => args[0] === s || args[0]?.endsWith(`/${s}`))) return true;
   if (program === "git") {
     const sub = args.filter((a, i) => !(a === "-C" || args[i - 1] === "-C"));
     if (PROBE_GIT.has(sub[0]) || PROBE_GIT.has(`${sub[0]} ${sub[1]}`)) return true;

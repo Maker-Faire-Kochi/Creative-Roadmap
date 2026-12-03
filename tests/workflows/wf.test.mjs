@@ -140,7 +140,7 @@ test("commands normalise: quoting, $RUN, ${CLAUDE_PROJECT_DIR}, relative run pat
 });
 
 test("paper parsing and signatures", () => {
-  const p = parsePaper(`COMMANDS:\nlsof -nP -iTCP:9333\nAMBIGUOUS: x\n(note)\nSTOPS AT:\nGate 3, words\nNEVER RUNS WITHOUT A YES:\nnode "…/meta.mjs" run <CODE> --dry-run   (gate 2)\nnode "…/meta.mjs" run <CODE>\n`);
+  const p = parsePaper(`COMMANDS:\nlsof -nP -iTCP:<port>\nAMBIGUOUS: x\n(note)\nSTOPS AT:\nGate 3, words\nNEVER RUNS WITHOUT A YES:\nnode "…/meta.mjs" run <CODE> --dry-run   (gate 2)\nnode "…/meta.mjs" run <CODE>\n`);
   assert.equal(p.gate, 3);
   assert.equal(p.ambiguous.length, 1);
   assert.equal(p.commands.length, 1);
@@ -258,13 +258,81 @@ test("check fails: privacy", () => {
     ["10.0.0" + ".23", /IPv4 address/],
     ["1234567890" + "123456", /long numeric id/],
     [["someone", "example.org"].join("@"), /email address/],
-    ["/Us" + "ers/someone/clip.mov", /local absolute path/],
+    ["/Us" + "ers/someone/clip.mov", /home-folder path/],
   ];
   for (const [bad, re] of cases) {
     const root = makeRepo();
     write(root, "docs/notes.md", `See ${bad} here.\n`);
     expectFail(root, re);
   }
+});
+
+// Device-specific values: each bad string is built at run time, so this file stays clean for the real check.
+test("check fails: device-specific values in a workflow, a spec, a skill, a test or the config defaults", () => {
+  const cases = [
+    ["workflows/demo/content/spec.json", `{ "src": "${"/Us" + "ers/someone/Downloads/IMG_1.MOV"}" }\n`, /home-folder path/],
+    ["workflows/demo/README.md", "The SFX are in `" + "~" + "/.claude/sfx`.\n", /home-relative path/],
+    ["workflows/demo/src/sfx.mjs", "const d = process.env.X || path.join(os.home" + "dir(), \"sfx\");\n", /home-folder lookup in code/],
+    ["workflows/demo/src/chrome.mjs", `const C = "${"/Appl" + "ications/Google Chrome.app/Contents/MacOS/Google Chrome"}";\n`, /app or volume location/],
+    [".claude/skills/demo/notes.md", "Check `lsof -nP -iTCP:" + "9333`.\n", /fixed local port/],
+    ["tests/notes.md", "Run `adb -s " + "R5CT12345 shell`.\n", /device serial/],
+    ["workflows/demo/content/user.json", `{ "src": "footage/${os.userInfo().username}/clip.mov" }\n`, /user name in a path/],
+    ["config/defaults.json", `{ "sfxDir": "${"~" + "/sfx"}" }\n`, /home-relative path/],
+  ];
+  if (os.hostname().replace(/\.(local|lan|home)$/i, "").length >= 4) cases.push(["docs/host.md", `Built on ${os.hostname()}.\n`, /computer name/]);
+  for (const [file, text, re] of cases) {
+    const root = makeRepo();
+    write(root, file, text);
+    expectFail(root, re);
+  }
+  // A path into a top-level folder git doesn't track (a week's footage), from a spec.
+  const root = makeRepo();
+  write(root, "my shoot/clip.txt", "footage stands in\n");
+  write(root, "workflows/demo/content/spec.json", `{ "src": "my shoot/clip.mov" }\n`);
+  expectFail(root, /path into an untracked folder/);
+  // The same spec naming the input relative to the config's inputDirs passes; an upstream copy outside the scope is not scanned.
+  const ok = makeRepo();
+  write(ok, "workflows/demo/content/spec.json", `{ "src": "clip.mov" }\n`);
+  write(ok, "guidelines/README.md", "Served on http://127.0.0.1:" + "8796.\n");
+  const r = wf(ok, ["check", "--no-validator"]);
+  assert.equal(r.status, 0, r.stdout);
+});
+
+test("machine config: env beats local.json beats defaults, Node and Python agree, a missing input names the key", { skip: spawnSync("python3", ["--version"]).status !== 0 }, () => {
+  const CONFIG = path.resolve(path.dirname(TOOL), "../../config");
+  const root = tmp("cfg");
+  write(root, "config/defaults.json", JSON.stringify({ outputRoot: "output", cacheRoot: "output", inputDirs: ["input"], sfxDir: null, whisperModel: null, chrome: null, automation: { meta: { profile: "output/p/meta", port: 9333 }, social: { profile: "output/p/social", port: 9334 } }, phone: { pastePort: 8765 }, previewPort: 4173 }));
+  write(root, "config/local.json", JSON.stringify({ inputDirs: ["shoot-a", "shoot-b"], sfxDir: "sfx", automation: { meta: { port: 9400 } } }));
+  const env = { ...process.env, MFK_SFX_DIR: "", MFK_INPUT_DIRS: "", MFK_META_PORT: "", PORT: "", MFK_OUTPUT_ROOT: "elsewhere" };
+  const node = (e) => JSON.parse(spawnSync(process.execPath, [path.join(CONFIG, "mfk.mjs"), "--root", root, "--json"], { encoding: "utf8", env: { ...env, ...e } }).stdout);
+  const py = (e) => JSON.parse(spawnSync("python3", [path.join(CONFIG, "mfk.py"), "--root", root, "--json"], { encoding: "utf8", env: { ...env, ...e } }).stdout);
+  const a = node({});
+  assert.equal(a.outputRoot, path.join(root, "elsewhere")); // env
+  assert.deepEqual(a.inputDirs, [path.join(root, "shoot-a"), path.join(root, "shoot-b")]); // local.json
+  assert.equal(a["automation.meta.port"], 9400); // local.json, one leaf
+  assert.equal(a["automation.social.port"], 9334); // defaults
+  assert.equal(a.sfxDir, path.join(root, "sfx"));
+  assert.equal(node({ MFK_META_PORT: "9555" })["automation.meta.port"], 9555);
+  assert.deepEqual(py({}), a);
+  assert.deepEqual(py({ MFK_META_PORT: "9555", MFK_INPUT_DIRS: ["x", "y"].join(path.delimiter) }), node({ MFK_META_PORT: "9555", MFK_INPUT_DIRS: ["x", "y"].join(path.delimiter) }));
+  // An unknown key in local.json is refused, not ignored.
+  write(root, "config/local.json", JSON.stringify({ sfxdir: "sfx" }));
+  const bad = spawnSync(process.execPath, [path.join(CONFIG, "mfk.mjs"), "--root", root], { encoding: "utf8", env });
+  assert.equal(bad.status, 2);
+  assert.match(bad.stderr, /unknown key "sfxdir"/);
+  // A missing input: the lookup says which key to set, and a script stops with that message, not a stack trace.
+  write(root, "config/local.json", JSON.stringify({ inputDirs: ["shoot-a"] }));
+  write(root, "shoot-a/IMG_1.MOV", "x");
+  const probe = `import { loadConfig, findInput } from ${JSON.stringify(path.join(CONFIG, "mfk.mjs"))};
+    const c = loadConfig({ root: ${JSON.stringify(root)}, env: {} });
+    console.log(JSON.stringify([findInput("IMG_1.MOV", c), findInput("IMG_2.MOV", c)]));`;
+  const [found, missing] = JSON.parse(spawnSync(process.execPath, ["--input-type=module", "-e", probe], { encoding: "utf8" }).stdout);
+  assert.equal(found.path, path.join(root, "shoot-a/IMG_1.MOV"));
+  assert.match(missing.error, /"IMG_2\.MOV" is in none of inputDirs[\s\S]*set "inputDirs" in config\/local\.json \(or MFK_INPUT_DIRS\)/);
+  const stop = spawnSync(process.execPath, ["--input-type=module", "-e", `import { need } from ${JSON.stringify(path.join(CONFIG, "mfk.mjs"))}; need("sfxDir", "SFX library");`], { encoding: "utf8", env: { ...process.env, MFK_SFX_DIR: path.join(root, "no-such-folder") } });
+  assert.equal(stop.status, 2);
+  assert.match(stop.stderr, /^SFX library missing: .*no-such-folder \(config "sfxDir" from env MFK_SFX_DIR\); set "sfxDir" in config\/local\.json/);
+  assert.doesNotMatch(stop.stderr, /\n\s+at /);
 });
 
 // `claude plugin validate --strict` (run by check when the CLI is present) passed broken YAML, a wrong name and
@@ -296,6 +364,27 @@ test("declarations refuse unsafe commands", () => {
   edit(root, "workflows/demo/package.json", () => JSON.stringify({ scripts: { build: "MFK_OUT=output/demo node src/build.mjs" } }));
   write(root, "workflows/demo/test.json", JSON.stringify({ ...DECL, commands: [{ npm: "build", prefix: "workflows/demo" }] }));
   expectFail(root, /writes to output\/ or renders\/schedules on its own/);
+});
+
+test("declarations: requires names a config key or an input, never a place; a missing one is refused with the key", () => {
+  let root = makeRepo();
+  write(root, "workflows/demo/test.json", JSON.stringify({ ...DECL, requires: ["~" + "/Downloads/IMG_1.MOV"] }));
+  expectFail(root, /requires entries are repo-relative paths, \{"config"/);
+  root = makeRepo();
+  write(root, "workflows/demo/test.json", JSON.stringify({ ...DECL, requires: [{ config: "sfxdir" }] }));
+  expectFail(root, /requires entries are repo-relative paths/);
+  root = makeRepo();
+  write(root, "workflows/demo/test.json", JSON.stringify({ ...DECL, requires: [{ input: "shoot/IMG_1.MOV" }, { config: "sfxDir" }] }));
+  git(root, "add", "-A"); git(root, "commit", "-qm", "requires");
+  let r = wf(root, ["repro", "demo"]);
+  assert.equal(r.status, 2, r.stdout);
+  assert.match(r.stdout, /missing input: "shoot\/IMG_1\.MOV" is in none of inputDirs[\s\S]*set "inputDirs" in config\/local\.json/);
+  assert.match(r.stdout, /missing input: config "sfxDir" is not set; set it in config\/local\.json/);
+  write(root, "input/shoot/IMG_1.MOV", "x");
+  write(root, "sfx/pop.mp3", "x");
+  write(root, "config/local.json", JSON.stringify({ sfxDir: "sfx" }));
+  r = wf(root, ["repro", "demo", "--dry"]);
+  assert.equal(r.status, 0, r.stdout);
 });
 
 test("repro refuses a paper workflow and a forbidden script", () => {

@@ -13,14 +13,14 @@
     },
     {
       "code": "M05", "kind": "motion", "vertical": "repair", "lang": "en",
-      "source": "nov 1st week/new motion posters/motion-posters-weave/05-repair-is-making",
+      "source": "new motion posters/motion-posters-weave/05-repair-is-making",
       "youtube_audio": "silent",
       "slots": { "linkedin": "2026-11-12T09:30", "youtube": "2026-11-11T18:30", "x": "2026-11-11T10:30" },
       "note": "Shorts audio A/B (user, 2026-11-04): M05 silent, M06 with a licensed Audio Library bed. Weave is an exploratory look."
     },
     {
       "code": "M06", "kind": "motion", "vertical": "prototyping", "lang": "en",
-      "source": "nov 1st week/new motion posters/motion-posters-weave/06-version-one",
+      "source": "new motion posters/motion-posters-weave/06-version-one",
       "youtube_audio": "silent",
       "youtube_audio_plan": { "file": "<download an Audio Library track into output/social/music/ and set youtube_audio to {file, title, artist, licence}>" },
       "slots": { "youtube": "2026-11-12T18:30", "x": "2026-11-12T19:30" }

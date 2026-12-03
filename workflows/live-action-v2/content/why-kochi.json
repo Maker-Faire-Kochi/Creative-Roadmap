@@ -18,7 +18,7 @@
   },
   "clips": [
     {
-      "src": "nov 1st week/kurian vids/C0003.MP4",
+      "src": "kurian vids/C0003.MP4",
       "speaker": "Kurian",
       "subtitles": [
         {
@@ -87,7 +87,7 @@
       "frameWhy": "Matched to the user's Studio framing of C0007 in Call for Volunteers (2026-11-03): the same face size (296 px wide) and face centre (510, 753) in the frame, from macOS Vision face detection on 7 frames of C0003 (median)."
     },
     {
-      "src": "nov 1st week/kurian vids/C0004.MP4",
+      "src": "kurian vids/C0004.MP4",
       "speaker": "Kurian",
       "subtitles": [
         {

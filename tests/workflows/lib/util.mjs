@@ -25,7 +25,6 @@ export const readText = (p) => fs.readFileSync(p, "utf8");
 export const readJSON = (p) => JSON.parse(readText(p));
 export const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 export const gitBlobSha = (buf) => crypto.createHash("sha1").update(`blob ${buf.length}\0`).update(buf).digest("hex");
-export const expandHome = (p) => (p.startsWith("~/") ? path.join(process.env.HOME || "", p.slice(2)) : p);
 
 // Every file under dir, as forward-slash paths relative to dir (symlinked files followed, symlinked dirs not).
 export function walk(dir, rel = "") {

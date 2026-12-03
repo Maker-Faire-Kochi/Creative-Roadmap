@@ -3,7 +3,7 @@
   "status": "EXPORTED by the user from Studio (2026-11-29); captions still machine-transcribed. DRAFT history (2026-11-27; the user liked the first render, then asked for the event end card, the HOW THINGS WORK opener and a grid variant), built while the user was away. NOT approved. (1) The spoken Malayalam was transcribed by machine (whisper large-v3 gives English or phonetic output for this clip, never clean Manglish); every card's `spoken` is a best guess and every `en` a translation of that guess. A fluent speaker must check both, and the user must approve the English wording. (2) Card 8 (\"one motor\") is the least certain: the speaker may say \"onno rando motor\" (one or two motors). (3) The machine's inside (one motor, V-belt, right-angle gearbox) is inferred from research, not documented: it is drawn and labelled as an illustration.",
   "machine": "coconut-scraper-grinder",
   "source": {
-    "src": "/Users/mac/Downloads/IMG_1539.MOV",
+    "src": "IMG_1539.MOV",
     "speaker": "unnamed (ask the user)",
     "language": "Malayalam",
     "note": "Footage stays out of git. 54.6 s, 1080×1920, 30 fps.",

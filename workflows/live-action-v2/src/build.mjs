@@ -9,10 +9,10 @@
 // Output: $MFK_OUT (default output/live-action-v2/<slug>/, git-ignored). Render only when a person asks for the MP4.
 import fs from "node:fs";
 import path from "node:path";
-import os from "node:os";
 import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import QRCode from "qrcode";
+import { get, need, outDir, cacheDir, resolveInput } from "../../../config/mfk.mjs";
 import { openStudioPage, REPO } from "../../live-action/src/studio-page.mjs";
 import { renderEndCard } from "../../live-action/src/end-card.mjs";
 import { envelope, characterBreak } from "../../live-action/src/voice.mjs";
@@ -41,7 +41,7 @@ const FACES = {
 const SAFE_BOTTOM = H * 0.1;
 // SFX: the HyperFrames media-use library (Pixabay licence, its CREDITS.md). `peak`: seconds from the file's start to
 // its loudest moment, so each effect is placed with its peak one frame after the picture.
-const SFX_DIR = process.env.MFK_SFX_DIR || path.join(os.homedir(), ".claude/skills/media-use/audio/assets/sfx");
+const SFX_DIR = get("sfxDir"); // the machine config (workflows/README.md § Machine config)
 const SFX = {
   pop: { file: "pop.mp3", dur: 0.72, peak: 0.12 }, whoosh: { file: "whoosh.mp3", dur: 0.575, peak: 0.16 },
   short: { file: "whoosh-short.mp3", dur: 0.575, peak: 0.175 }, cinematic: { file: "whoosh-cinematic.mp3", dur: 3.6, peak: 2.925 },
@@ -49,7 +49,7 @@ const SFX = {
 };
 const POP_VOLUMES = [0.5, 0.38, 0.42, 0.55];
 const LABEL_FONT = path.join(REPO, "guidelines/brand-guidelines/fonts/IBMPlexMono-Medium.ttf");
-const CACHE = path.resolve(REPO, process.env.MFK_CACHE || "output/live-action-v2/_cache");
+const CACHE = path.resolve(REPO, process.env.MFK_CACHE || cacheDir("live-action-v2", "_cache"));
 
 const args = process.argv.slice(2);
 const slug = args.find((a) => !a.startsWith("--"));
@@ -60,7 +60,7 @@ const spec = JSON.parse(fs.readFileSync(SPEC_FILE, "utf8"));
 const PHOTOS = JSON.parse(fs.readFileSync(path.join(PKG, "content/photos.json"), "utf8")).photos;
 const faceName = spec.subtitleFace ?? "anton", FACE = FACES[faceName];
 if (!FACE) { console.error(`subtitleFace: one of ${Object.keys(FACES).join(", ")}`); process.exit(2); }
-const OUT = path.resolve(REPO, process.env.MFK_OUT || `output/live-action-v2/${slug}`);
+const OUT = path.resolve(REPO, process.env.MFK_OUT || outDir("live-action-v2", slug));
 const fromRepo = (p) => path.resolve(REPO, p);
 const clips = spec.clips ?? [{ src: spec.footage.src, subtitles: spec.subtitles, speaker: spec.footage.speaker, frame: spec.footage.frame }];
 // subtitleLanguage "en": the cards set each card's `en` line; the spoken words stay as `spoken` (SUBTITLES.md).
@@ -76,9 +76,12 @@ const END_SEC = endSpec.seconds ?? (endSpec.kind === "cta" ? 6 : END);
 // end.transition "sweep" is still read).
 const TR = { between: spec.transitions?.between ?? "flash", end: spec.transitions?.end ?? endSpec.transition ?? "cut" };
 if (!["flash", "sweep"].includes(TR.between) || !["plate", "sweep", "cut"].includes(TR.end)) { console.error("transitions: between flash|sweep, end plate|sweep|cut"); process.exit(2); }
-const needs = [...clips.map((c, i) => [`clips[${i}].src`, fromRepo(c.src)]), ["SFX library", SFX_DIR], ["label font", LABEL_FONT]];
-if (endSpec.kind === "poster") needs.push(["end.from", fromRepo(endSpec.from)]);
-for (const [what, p] of needs) if (!fs.existsSync(p)) { console.error(`${what} missing: ${p}`); process.exit(2); }
+// Footage and end.from are named relative to the config's inputDirs; a missing one stops here, naming the key to set.
+const inputs = new Map(clips.map((c, i) => [c, resolveInput(c.src, `clips[${i}].src`)]));
+const fromInputs = (c) => inputs.get(c);
+need("sfxDir", "SFX library");
+if (!fs.existsSync(LABEL_FONT)) { console.error(`label font missing: ${LABEL_FONT}`); process.exit(2); }
+const endFile = endSpec.kind === "poster" ? resolveInput(endSpec.from, "end.from") : null;
 if (endSpec.kind === "cta" && !(endSpec.qr?.length >= 1 && endSpec.qr.length <= 2)) { console.error("end.qr: one or two { url, caption }"); process.exit(2); }
 
 const probe = (file) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }));
@@ -90,14 +93,14 @@ const flat = (say) => say.replace(/\s*\/\s*/g, " ");
 const openerSec = spec.opener.seconds ?? 3, rows = spec.opener.text.split("\n").length;
 const footageAt = r3(openerSec - WIPE);
 let run = 0;
-for (const [i, c] of clips.entries()) { c.n = i + 1; c.dur = r3(probe(fromRepo(c.src))); c.at = r3(run); run += c.dur; }
+for (const [i, c] of clips.entries()) { c.n = i + 1; c.dur = r3(probe(fromInputs(c))); c.at = r3(run); run += c.dur; }
 const footageDur = r3(run), endAt = r3(footageAt + footageDur);
 const endStart = TR.end === "plate" ? r3(endAt - EXIT) : endAt, total = r3(endStart + END_SEC);
 const subRows = spec.subtitleRows ?? SUB_ROWS;
 const fit = subRows ? { rows: subRows, perRow: Math.floor(SUB.maxW / (FACE.ch * FACE.min)), split: spec.subtitleSplit !== false } : null;
 if (subRows) SUB.maxRows = subRows;
 for (const clip of clips) {
-  const env = fit ? envelope(fromRepo(clip.src)) : null;
+  const env = fit ? envelope(fromInputs(clip)) : null;
   clip.cards = (clip.subtitles ?? []).flatMap((c) => characterBreak(c, env, fit));
 }
 const cards = clips.flatMap((clip) => clip.cards.map((c, i, all) => {
@@ -165,10 +168,10 @@ function encode(file, frames, frameAt) {
 }
 
 // ── Media: footage, end card, SFX, label font ───────────────────────────────
-for (const c of clips) fs.copyFileSync(fromRepo(c.src), path.join(OUT, `assets/footage-${c.n}.mp4`));
+for (const c of clips) fs.copyFileSync(fromInputs(c), path.join(OUT, `assets/footage-${c.n}.mp4`));
 const qrs = [];
 if (endSpec.kind === "poster") {
-  const endSrc = fromRepo(endSpec.from);
+  const endSrc = endFile;
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", String(probe(endSrc) - END), "-i", endSrc, "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", "-r", String(FPS), path.join(OUT, "assets/end.mp4")]);
 } else {
   const r = await renderEndCard({ ground: endSpec.ground ?? "blue", seconds: END_SEC, label: endSpec.label, out: path.join(OUT, "assets/end.mp4") });

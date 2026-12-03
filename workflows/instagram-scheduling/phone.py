@@ -13,14 +13,17 @@ so Meta Business Suite (meta.mjs) can't do this. Read README.md ("Trial reels fr
   python3 phone.py scheduled                   open Settings → Scheduled content and print what is booked
 
 The phone is the one in $MFK_ADB_SERIAL (or $ANDROID_SERIAL), IP:PORT from the phone's Wireless debugging screen. Keep it out of the repo.
-Screenshots and the ledger go to $MFK_PHONE_OUT (default output/trial-reels/): shots/, ledger.jsonl.
+Screenshots and the ledger go to $MFK_PHONE_OUT (default trial-reels/ in the machine config's output root): shots/, ledger.jsonl.
+The --paste page's port is the machine config's phone.pastePort (workflows/README.md § Machine config).
 Screen coordinates (swipes, the Back arrow, the cover strip) were measured on a 1216x2640 OnePlus (CPH2723) with
 Instagram 453; everything else is found by the app's view ids and checked after each step.
 """
 import argparse, datetime, hashlib, html, json, os, re, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
-OUT = os.path.abspath(os.path.join(REPO, os.environ.get("MFK_PHONE_OUT", "output/trial-reels")))
+sys.path.insert(0, os.path.join(REPO, "config"))
+import mfk  # the machine config
+OUT = os.path.abspath(os.path.join(REPO, os.environ["MFK_PHONE_OUT"])) if os.environ.get("MFK_PHONE_OUT") else str(mfk.out_dir("trial-reels"))
 SER = os.environ.get("MFK_ADB_SERIAL") or os.environ.get("ANDROID_SERIAL") or ""
 DIR = "/sdcard/Movies/MFK"
 
@@ -107,7 +110,7 @@ def type_caption(text, careful=False):
 # Android 16 has no shell command for the clipboard. So the Mac serves a one-button page to the phone's Chrome over
 # `adb reverse` (localhost is a secure context, so the Clipboard API works), the button is tapped (a real user
 # gesture), and the caption is pasted into Instagram with KEYCODE_PASTE, then read back as usual.
-PASTE_PORT = 8765
+PASTE_PORT = mfk.get("phone.pastePort")
 def clipboard_set(text):
     import http.server, threading
     page = ('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MFK caption</title>'
@@ -140,7 +143,7 @@ def clipboard_set(text):
 def cmd_connect(a):
     global SER
     if a.target: SER = a.target
-    if not SER: die("set MFK_ADB_SERIAL=IP:PORT (the address on the phone's Wireless debugging screen)")
+    if not SER: die("set MFK_ADB_SERIAL=<IP:PORT> (the address on the phone's Wireless debugging screen)")
     print(subprocess.run(["adb", "connect", SER], capture_output=True, text=True).stdout.strip())
     if f"{SER}\tdevice" not in subprocess.run(["adb", "devices"], capture_output=True, text=True).stdout:
         die("not connected. Pair first: phone → Developer options → Wireless debugging → Pair device with pairing "
@@ -326,5 +329,5 @@ c.add_argument("--name", default="", help="the reel's name for the ledger")
 c.add_argument("--submit", action="store_true"); c.set_defaults(f=cmd_reel)
 c = s.add_parser("scheduled"); c.set_defaults(f=cmd_scheduled)
 a = p.parse_args()
-if a.cmd != "connect" and not SER: die("set MFK_ADB_SERIAL=IP:PORT")
+if a.cmd != "connect" and not SER: die("set MFK_ADB_SERIAL=<IP:PORT>")
 a.f(a)

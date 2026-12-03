@@ -22,7 +22,7 @@ For every folder in `workflows/` (not `node_modules`), it fails when:
 - the body: 500 lines or more; `$ARGUMENTS` not exactly once; the first H2 not `Stop and ask (gates)`;
 - a relative link or `#anchor` doesn't resolve (anchors as GitHub makes them);
 - a script in a skill command doesn't exist, a `--flag` used with it isn't in its source (or a file it imports), an `npm --prefix … run <name>` script isn't in that `package.json`, or a flag named in prose isn't in any workflow script. `"…/meta.mjs"` resolves to the script of that name the skill gives in full;
-- privacy: an IP address, a 15+ digit id, an id assignment, a local absolute path or an email address in `.claude/`, `docs/`, `tests/workflows/`, `.githooks/` or any `test.json`.
+- private or device-specific values, in every text file under `workflows/`, `.claude/`, `design-system/`, `tests/`, `docs/`, `.githooks/`, `config/*.json` and the root `AGENTS.md`, `README.md` and `CLAUDE.md`: an IP address, a 15+ digit id, an id assignment, an email address, a home-folder or temp-folder path, a home-relative path (a leading tilde, `HOME`), a home-folder lookup in code, an app or volume location, a fixed local port, a device serial, and three that depend on the computer the check runs on: its user's login name as a path segment, its name, and a path into a top-level folder of the repo that git doesn't track. Machine settings belong in the config ([workflows/README.md § Machine config](../../workflows/README.md#machine-config)). The patterns and the short list of reviewed exceptions are in `lib/policy.mjs` (`SCAN_PATTERNS`, `SCAN_ALLOW`).
 
 It also runs `claude plugin validate .claude/skills --strict` when the CLI is on the PATH (`--no-validator` skips it). That validator passed broken YAML, a wrong `name` and an unknown key when tried on 2026-12-04, so the checks above are the ones that count.
 
@@ -38,8 +38,8 @@ The declaration lives with the workflow: a new workflow folder can't pass `check
 | `commands` | What the skill leads to for that request, in order. Each is data: `{"node": "<script>", "args": […], "outEnv": {…}}`, `{"python3": …}` or `{"npm": "<script>", "prefix": "workflows/<name>"}`. Scripts are repo-relative under `workflows/` or `design-system/` |
 | `outEnv` | Output variables, set by the tool inside the run folder: `"MFK_OUT": "out"`, or `{"path": "out/x.html", "repoRelative": true}` for a script that joins the value onto the repo root |
 | `probes` | Read-only commands the skill may run that don't count, e.g. `"design-system/3d/fetch.mjs --check"` |
-| `requires` | Inputs that must exist before a run (footage, the SFX library; `~/` allowed) |
-| `sharedCaches` | Folders under `output/` a run may write to (download and voice caches), with the reason in `phase2` or `network` |
+| `requires` | Inputs that must exist before a run: a repo-relative path, `{"config": "<key>"}` (a configured path such as `sfxDir`) or `{"input": "<name>"}` (looked up in the config's `inputDirs`). Never a place on one computer |
+| `sharedCaches` | Folders under `output/` a run may write to (download and voice caches), with the reason in `phase2` or `network`; `output/` here means the config's cache root |
 | `network` | What leaves the machine during a run |
 | `compare.rules` | Per-file rules ahead of the defaults: `{"glob", "rule", "volatile", "patterns", "tolerance", "why"}` |
 | `stateAlso` | Other paths whose change invalidates the record (e.g. `workflows/live-action/src` for v2) |
@@ -53,9 +53,9 @@ These hold in code (`lib/policy.mjs`, `lib/declaration.mjs`, `lib/repro.mjs`), n
 
 - `repro` refuses a `paper` workflow, and any script inside a paper workflow's folder.
 - A command is data, run without a shell: no pipes, no chaining, no `adb`, no inline env. `meta.mjs`, `schedule.mjs`, `phone.py` and `drivers/` are refused, and so are `--submit`, `--approve`, `--basis`, `--fluent`, `--render`, `--save`, `--ai-label`, `--paste`, `--story`, `--stories`.
-- Output goes only where the tool says: `MFK_OUT`, `MFK_WORDING`, `MFK_CACHE` and `MFK_PHONE_OUT` can only be set through `outEnv`, which must stay under the run folder; arguments and env values may not name `output/` or an absolute path; an npm script whose body writes to `output/`, sets `MFK_OUT` or renders is refused.
+- Output goes only where the tool says: `MFK_OUT`, `MFK_WORDING`, `MFK_CACHE`, `MFK_PHONE_OUT`, `MFK_OUTPUT_ROOT` and `MFK_CACHE_ROOT` can only be set through `outEnv`, which must stay under the run folder; arguments and env values may not name `output/` or an absolute path; an npm script whose body writes to `output/`, sets `MFK_OUT` or renders is refused.
 - Every `MFK_*`, `META_*`, `ANDROID_*`, `STUDIO_URL` and `HEADED` from the caller's shell is dropped, so no account id reaches a command.
-- On macOS every command runs under `sandbox-exec`: writes to the repo's `output/` (except the run folder and the declared caches), to `.git` and to the automation Chrome profiles fail, connections to ports 9333/9334 (automation Chromes), 5037 (adb) and 8765 (`phone.py`'s paste page) fail, and `adb` can't start. Without a sandbox, `repro` still fails a run that left new files in the workflow's default `output/` folders.
+- On macOS every command runs under `sandbox-exec`: writes to the repo's `output/` and the configured output and cache roots (except the run folder and the declared caches), to `.git` and to the automation Chrome profiles fail, connections to the automation Chromes' ports, adb's server (5037) and `phone.py`'s paste page fail, and `adb` can't start. The profiles, ports, roots and inputs are read from the machine config ([workflows/README.md § Machine config](../../workflows/README.md#machine-config)) as the commands will read it: `config/local.json` and the defaults, since the caller's `MFK_*` are dropped. Without a sandbox, `repro` still fails a run that left new files in the workflow's default output folders.
 - The scratch folder must be git-ignored (default `output/workflow-tests/<time>/`), never inside `output/awareness-carousels/` or `output/make-with-makey/`. Runs go one after the other under a lock, since some workflows share a working `build/` folder.
 
 ## What "the same" means
@@ -84,7 +84,7 @@ A file in only one run is `different`. A measure with no limit in the tolerance 
 
 `tests/workflows/verified.json` is tracked and holds, per workflow, the state hash, the verdict, how it was reached (`repro` or `two-agent`), the date and a one-line summary. No output, paths or names. `repro` writes it on `identical` or `equivalent`; `compare --record` does too, but only when both runs' `state.txt` (written by the brief's step 0) equals the current state, so a pass can't be recorded for files it didn't test.
 
-The state hash covers `.claude/skills/<name>/` and `workflows/<name>/` (its `test.json` included) plus `stateAlso`, without `content/`, `plans/` and `*.md`: slide copy, specs, plans and prose don't change whether a pipeline repeats, and `check` covers the prose links. Files are hashed as git blob ids and submodules by commit, so a working tree and the commit holding the same files hash alike.
+The state hash covers `.claude/skills/<name>/` and `workflows/<name>/` (its `test.json` included), the machine-config code every workflow runs (`config/mfk.mjs`, `config/mfk.py`, `config/defaults.json`; never `config/local.json`) plus `stateAlso`, without `content/`, `plans/` and `*.md`: slide copy, specs, plans and prose don't change whether a pipeline repeats, and `check` covers the prose links. Files are hashed as git blob ids and submodules by commit, so a working tree and the commit holding the same files hash alike.
 
 `.githooks/pre-push` runs `check`, then, for each pushed ref, finds the workflows whose state differs between the remote's commit and the pushed one (for a new branch, from the parent of the oldest commit no remote has) and blocks unless the pushed `verified.json` has a passing record for that exact state. Enable it once per clone:
 

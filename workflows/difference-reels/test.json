@@ -8,7 +8,7 @@
     { "node": "workflows/difference-reels/src/build.mjs", "args": ["event-types", "--lang=en", "--voice=edge"], "outEnv": { "MFK_OUT": "out" } }
   ],
   "probes": [],
-  "requires": ["~/.claude/skills/media-use/audio/assets/sfx"],
+  "requires": [{ "config": "sfxDir" }],
   "sharedCaches": ["output/difference-reels/_cache"],
   "network": "edge sends each uncached line to Microsoft's online voices (an unofficial endpoint); with the shared cache, lines voiced before are not sent again. Photos download once into the same cache.",
   "timeoutMinutes": 20,

@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { exists, readJSON, shQuote } from "./util.mjs";
 import { FORBIDDEN_SCRIPTS, FORBIDDEN_FLAGS, OUTPUT_ENV } from "./policy.mjs";
+import { KEYS } from "../../../config/mfk.mjs";
 
 const RUN_KEYS = ["$schema", "$comment", "kind", "typed", "extra", "why", "commands", "probes", "requires", "sharedCaches", "network", "timeoutMinutes", "compare", "stateAlso", "phase2"];
 const PAPER_KEYS = ["$schema", "$comment", "kind", "reason", "requests", "stateAlso", "phase2"];
@@ -82,7 +83,12 @@ export function validateDeclaration(root, wf, d) {
     }
     if (c.expectExit !== undefined && !(Array.isArray(c.expectExit) && c.expectExit.every(Number.isInteger))) e.push(`${at}: ${w}: expectExit must be a list of exit codes`);
   }
-  for (const p of d.sharedCaches || []) if (badPath(p) || !p.startsWith("output/")) e.push(`${at}: sharedCaches entries must be repo-relative folders under output/`);
+  for (const p of d.sharedCaches || []) if (badPath(p) || !p.startsWith("output/")) e.push(`${at}: sharedCaches entries must be folders under output/ (the configured cache root)`);
+  for (const r of d.requires || []) {
+    const ok = typeof r === "string" ? !badPath(r)
+      : r && typeof r === "object" && Object.keys(r).length === 1 && ((typeof r.config === "string" && r.config in KEYS && KEYS[r.config][1] === "path") || (typeof r.input === "string" && !badPath(r.input)));
+    if (!ok) e.push(`${at}: requires entries are repo-relative paths, {"config": "<path key>"} or {"input": "<name in inputDirs>"}, never a place on one computer (${JSON.stringify(r)})`);
+  }
   for (const r of d.compare?.rules || []) {
     if (!r.glob || !RULES.includes(r.rule)) e.push(`${at}: compare.rules entries need a glob and a rule (${RULES.join(", ")})`);
     if (r.rule === "ignore" && !r.why) e.push(`${at}: an ignore rule needs a "why" (${r.glob})`);
