@@ -1,6 +1,6 @@
 # Maker Faire Kochi 2027 — Creative Content Roadmap
 
-A single-page interactive roadmap that maps the entire content strategy for **Maker Faire Kochi 2027** (Jan 23–24, 2027). Built as a zero-dependency, responsive, printable HTML document with **Maker Stories** as the core editorial engine.
+A single-page interactive roadmap that maps the entire content strategy for **Maker Faire Kochi 2027** (5–6 February 2027). Built as a zero-dependency, responsive, printable HTML document with **Maker Stories** as the core editorial engine.
 
 ## What's Inside
 
