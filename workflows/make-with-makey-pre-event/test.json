@@ -8,6 +8,7 @@
     { "node": "workflows/make-with-makey-pre-event/src/build.mjs", "args": ["makey-says-hi", "carousel"], "outEnv": { "MFK_OUT": "out" } }
   ],
   "probes": [],
+  "requires": ["workflows/motion-posters/build/stage.js", "workflows/motion-posters/vendor/poster-studio/src/treatment.js"],
   "timeoutMinutes": 10,
   "stateAlso": ["workflows/awareness-carousels/src/studio-stills.mjs"],
   "compare": {

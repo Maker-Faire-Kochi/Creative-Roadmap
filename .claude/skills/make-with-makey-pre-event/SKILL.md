@@ -16,7 +16,7 @@ Say each track's direction in the report: `makey-says-hi`, `show-your-work` and 
 
 1. **Facts.** Every on-screen fact must be in `content/facts.json` with its page in the event doc. Dates, challenge names, rewards, prizes, partners, the registration link and the documentation template are held back (`facts.json` `held`). If a request needs one of them on screen, stop and ask; when the user releases it, add it to `facts.json` with its page first, then to the copy.
 2. **Copy changes.** Show the diff to `content/tracks.mjs` and get the user's yes before rendering a changed line. Studio Sans stays on the callout (MAKE WITH MAKEY) and the CTA (COMING SOON) only. Malayalam and Manglish wait for a fluent speaker's review before anything is released.
-3. **Selecting a track.** Only the user selects or rejects a track. Record their decision, with the date, in `content/tracks.mjs` (`status`) and in the README and TRACKS.md tables. Once a track is selected, build it to a scratch `MFK_OUT` first and ask before replacing `output/make-with-makey-pre-event/`.
+3. **Selecting a track.** Only the user selects or rejects a track. Record their decision, with the date, in `content/tracks.mjs` (`status`) and in the README and TRACKS.md tables. Once a track is selected, build it to a scratch `MFK_OUT` first and ask before replacing the default output folder (`make-with-makey-pre-event/` under the machine config's output root).
 4. **Video only when asked.** Add `--video` only when the user's message asks for video, a loop or an MP4. `--frames` (three stills) is the default way to show the story's motion.
 5. **QA fails.** If the build exits 1 or you see a problem QA can't (Makey mirrored or touching letters, the logo cropped or overlapped, a type role broken, weak hierarchy), stop. Report it with the file's path and propose a change to `content/tracks.mjs` or `src/compose.mjs`. Never hand over a failing render as finished.
 6. **Nothing is published.** This workflow makes artwork only. Captions and scheduling go through `instagram-scheduling` and `social-scheduling`, with the user's approval.
@@ -39,7 +39,7 @@ Read-only checks; set up only what is missing (README § Make the examples):
 - `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists. Else run `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
 - `workflows/motion-posters/build/stage.js` exists (the 3D stage). Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`.
 - `node_modules` exists in `workflows/make-with-makey-pre-event/`. Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event" install`.
-- `ffmpeg` is on the PATH (for `--video`); Google Chrome is at the default macOS path or `CHROME_PATH` is set.
+- `ffmpeg` is on the PATH (for `--video`); Google Chrome is installed at the standard place, or the machine config's `chrome` names it ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 - Read `TRACKS.md` for the tracks you are building and the `status` of each in `content/tracks.mjs`.
 
 ## Steps
@@ -49,8 +49,12 @@ Read-only checks; set up only what is missing (README § Make the examples):
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/build.mjs" <track|all> <form|all> [--frames] [--video]
    ```
-   It writes to `output/make-with-makey-pre-event/` unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root), prints `→ <file>` for each output and `QA <piece>: <problem>` for each failure, rewrites `qa.json` and the review page `index.html`, and exits 1 if any piece failed. It stops before rendering if a piece names a fact that isn't in `facts.json`, a track or form is unknown, or the Studio or the 3D stage is missing.
-3. **Look at every render yourself** (Read the PNGs at full size): the callout and CTA in Studio Sans and nothing else in it; the headline the first thing you read; Makey whole, not mirrored, clear of letters; the logo intact and clear; no dates or held facts; ഉടൻ വരുന്നു beside COMING SOON at the same height. Gate 5.
+   It writes to `make-with-makey-pre-event/` under the machine config's output root unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root), prints `→ <file>` for each output and `QA <piece>: <problem>` for each failure, rewrites `qa.json` and the review page `index.html`, and exits 1 if any piece failed. It stops before rendering (exit 1 or 2 with a message) if a piece names a fact that isn't in `facts.json`, a track or form is unknown, the Studio or the 3D stage is missing, or a machine-config value is wrong.
+
+   Run the command exactly as written: no pipe, no redirect, nothing chained before or after it. Its output is short. Your shell tool reports a non-zero exit code; if it reports none, the code was 0. Write the code down: 0 means every piece passed QA, 1 means a QA failure or a stopped build (gate 5), anything else is an error to report.
+
+   With `MFK_OUT` set, the 3D stills cache goes into `<MFK_OUT>/_cache/` too (one `.png` and one `.png.json` per still), so a run folder holds the renders, `qa.json`, `index.html` and `_cache/`.
+3. **Look at every render yourself** (Read each PNG at full size; `qa.json` has the build's own checks, and `index.html` is for the user, so you needn't open it). On every piece: nothing but MAKE WITH MAKEY and COMING SOON in Studio Sans; the headline the first thing you read; Makey whole, not mirrored, clear of letters; the logo intact and clear; no dates or held facts. Where they appear (in a carousel, the callout is on slide 1 and the sign-off on slide 5; the story, poster and banner carry both): MAKE WITH MAKEY in Studio Sans, and ഉടൻ വരുന്നു beside COMING SOON at the same height. Gate 5.
 4. **Critic round** (only with `critic`, or when the user asks to iterate on the design): run
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/critic.mjs" r<n>
@@ -63,7 +67,8 @@ Read-only checks; set up only what is missing (README § Make the examples):
 - What was built: tracks, forms, flags, and each track's direction and status.
 - The absolute path of every render and of `index.html`, and which ones you looked at.
 - QA: the build's result and anything you saw that QA didn't.
-- Every on-screen line that changed, and the facts each piece carries with their pages (the review page lists them).
+- The build's exit code.
+- Copy: on a build-only request nothing changes, so say "no copy changed"; after an edit, list each on-screen line you changed, before and after. Either way, the facts each piece carries with their pages (the review page lists them). Lines already in `content/tracks.mjs` that wait for the user's approval (README § Decisions waiting for the user) need no new yes to be built; name them in the report.
 - With a critic round: each track's score and the fixes taken and declined.
 
 ## Don't

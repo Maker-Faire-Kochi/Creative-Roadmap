@@ -11,6 +11,16 @@ Read the repo-root `AGENTS.md` first, then [TRACKS.md](TRACKS.md): the four trac
 | `make-some-noise` · Make some noise | Loud Design / Make Some Noise | Exploratory (agent, 2026-12-04) |
 | `problem-first` · Problem first | General | Exploratory (agent, 2026-12-04) |
 
+## Decisions waiting for the user
+
+Recorded 2026-12-04; nothing below is approved yet.
+- **Which track**, if any, goes forward. All four are exploratory.
+- **Held facts:** pre-event copy shows no dates and no challenge names (the doc's launch checklist still lists finalising the briefs and confirming prizes and partners, p. 9).
+- **On-screen facts** in `content/facts.json`, in particular the build days in Kochi and Calicut (pp. 1, 7).
+- **Voice lines** that are copy, not facts: "Hi, I’m Makey. Let’s build something real.", "Every week, I’ll bring you one real-world problem.", "You build it. You write it up. You share it.", "Come on your own, or bring a friend.", "Bring a friend.", "One drops every week."
+- **ഉടൻ വരുന്നു** on every sign-off: needs a fluent speaker's review.
+- **The four forms** (TRACKS.md § The forms).
+
 ## Rules this workflow enforces
 
 - **Studio Sans only on callouts and CTAs** (the user's standing rule). MAKE WITH MAKEY and COMING SOON are lettered by the Poster Studio's own engine; every other word is in its direction's faces (General: Anton, IBM Plex Mono; Noise: Dela Gothic One, Inter; Malayalam: Baloo Chettan 2). QA fails a page that breaks this.
@@ -25,13 +35,13 @@ git submodule update --init                                             # Poster
 (cd ../motion-posters && npm install && npm run build:stage)            # build/stage.js: the 3D stage
 npm install
 
-node src/build.mjs all all                         # every track, every form → output/make-with-makey-pre-event/
+node src/build.mjs all all                         # every track, every form → <outputRoot>/make-with-makey-pre-event/
 node src/build.mjs problem-first story --frames    # one track, one form; plus the story's three key frames
 node src/build.mjs makey-says-hi story --video     # the story's 8-second silent loop (only when video is asked for)
 node src/critic.mjs r1                             # the critic boards for a round (needs all four forms rendered)
 ```
 
-Machine-dependent values come from the environment and are read in one place, [`src/paths.mjs`](src/paths.mjs): `MFK_OUT` (default `output/make-with-makey-pre-event`), `MFK_CACHE` (the 3D stills, default `<MFK_OUT>/_cache`), `CHROME_PATH`, `MFK_POSTER_STUDIO` and `MFK_STAGE` (default: the motion posters' submodule and `build/`). A relative value resolves against the repo root.
+Everything that depends on the computer comes from the machine config ([`config/mfk.mjs`](../../config/mfk.mjs); [§ Machine config](../README.md#machine-config)), read in [`src/paths.mjs`](src/paths.mjs): the output root (default folder `make-with-makey-pre-event/` under it), the cache root and Chrome. `MFK_OUT` picks one run's folder and `MFK_CACHE` the 3D stills cache (default `<MFK_OUT>/_cache` when `MFK_OUT` is set, else `make-with-makey-pre-event/_cache` under the cache root); a relative value resolves against the repo root. The Poster Studio and the 3D stage are read from their places in the repo.
 
 Output (`MFK_OUT`):
 
@@ -47,6 +57,8 @@ Output (`MFK_OUT`):
 | `_cache/` | The 3D stills |
 
 The build exits 1 if any piece fails QA, after writing everything, so the failing piece can be looked at.
+
+**Repeatability.** The carousel, story (stills, key frames) and banner are byte-identical from run to run (the test declaration builds a carousel). The A4 poster is not quite: rendered at twice the page size, its downscaled 3D art varies by at most one colour level in a few thousand of its 26 million channel values between runs (SSIM 1.000; measured 2026-12-04). Compare posters by pixels with that tolerance, not with `cmp`.
 
 ## How it works
 

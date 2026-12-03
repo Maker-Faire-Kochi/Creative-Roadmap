@@ -52,7 +52,7 @@
       "summary": "out/: identical: 6 files, 6 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "make-with-makey-pre-event": {
-      "state": "sha256:44104fa329d2d7edbd6632074813ab8916402e16dad97d2a98324c6be35152b4",
+      "state": "sha256:bbbdf43d9d9f71fdfcbd8b5442cb530a2343098d9df6f94daa8c7405741e822a",
       "verdict": "identical",
       "how": "two-agent",
       "date": "2026-12-03",
