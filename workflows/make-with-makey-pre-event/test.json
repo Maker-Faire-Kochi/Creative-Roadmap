@@ -1,20 +1,34 @@
 {
   "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
   "kind": "run",
-  "typed": "/make-with-makey-pre-event makey-says-hi carousel",
+  "typed": "/make-with-makey-pre-event the-notice carousel,live",
   "extra": "Build only: no critic round, no key frames, no video. Look at the renders, then report.",
-  "why": "One track's five-slide carousel: it exercises the facts check, the 3D stills (three Makey poses), the Studio Sans callout and CTA, the speech bubble, the Malayalam sign-off, QA and the review page, in under a minute.",
+  "why": "One newer track in two forms: the facts check (including facts: [] for a placeholder), the 3D stills (the seal's Makey), the Studio Sans callout and CTA, the form fields, the Malayalam sign-off, the footage placeholder, subtitle card, lower third and moment, QA, and the guideline review page, in about a minute.",
   "commands": [
-    { "node": "workflows/make-with-makey-pre-event/src/build.mjs", "args": ["makey-says-hi", "carousel"], "outEnv": { "MFK_OUT": "out" } }
+    {
+      "node": "workflows/make-with-makey-pre-event/src/build.mjs",
+      "args": [
+        "the-notice",
+        "carousel,live"
+      ],
+      "outEnv": {
+        "MFK_OUT": "out"
+      }
+    }
   ],
   "probes": [],
-  "requires": ["workflows/motion-posters/build/stage.js", "workflows/motion-posters/vendor/poster-studio/src/treatment.js"],
+  "requires": [
+    "workflows/motion-posters/build/stage.js",
+    "workflows/motion-posters/vendor/poster-studio/src/treatment.js"
+  ],
   "timeoutMinutes": 10,
-  "stateAlso": ["workflows/awareness-carousels/src/studio-stills.mjs"],
+  "stateAlso": [
+    "workflows/awareness-carousels/src/studio-stills.mjs"
+  ],
   "compare": {
     "rules": []
   },
   "phase2": [
-    "Strict until two real runs are measured: the stills come from headless Chrome (canvas and font rasterising) and the 3D stage."
+    "Strict: the stills come from headless Chrome (canvas and font rasterising) and the 3D stage; the build runs Chrome with one raster thread, and repeated runs were byte-identical (2026-12-04)."
   ]
 }

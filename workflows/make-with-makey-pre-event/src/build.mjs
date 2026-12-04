@@ -1,10 +1,13 @@
 // Make with Makey, pre-event: renders a track's pieces in a form, runs layout QA on each, and rewrites the review page.
-// usage: node src/build.mjs <track|all> <form|all> [--frames] [--video]
-//   track  makey-says-hi | show-your-work | make-some-noise | problem-first | all     (content/tracks.mjs)
-//   form   carousel | story | poster | banner | all                                     (FORMS in content/tracks.mjs)
+// usage: node src/build.mjs <track|all> <form|all> [--frames] [--video]      (a comma list picks several)
+//   track  a track id from content/tracks.mjs (makey-says-hi … desk-to-faire), or all
+//   form   a form id from FORMS in content/tracks.mjs (carousel, story, live, beat, explainer, difference, cover, thumb,
+//          poster, banner, sticker, highlight, reminder), or all
 //   --frames  the story's three key frames of the Studio's 8-second letter loop, as stills
 //   --video   the story's 8-second silent loop as MP4 (ffmpeg); only when the user asks for video
-// Writes to MFK_OUT (src/paths.mjs): <track>/<track>-<form>[-NN].png, qa.json and index.html (the review page).
+// Writes to MFK_OUT (src/paths.mjs): <track>/<track>-<form>[-NN].png (the cover also -4x5.png, its grid crop), qa.json
+// and index.html (the review page: the guideline sheet over these renders).
+// A track may leave out an optional form (`skip` in tracks.mjs, with the reason); the build says so and moves on.
 // Exits 1 if any piece fails QA; the failing pieces are listed and still written so they can be looked at.
 import fs from "node:fs";
 import path from "node:path";
@@ -21,8 +24,9 @@ const flags = new Set(args.filter((a) => a.startsWith("--")));
 const [trackArg, formArg] = args.filter((a) => !a.startsWith("--"));
 for (const f of flags) if (!["--frames", "--video"].includes(f)) throw new Error(`unknown flag ${f}`);
 if (!trackArg || !formArg) throw new Error("usage: node src/build.mjs <track|all> <form|all> [--frames] [--video]");
-const tracks = trackArg === "all" ? Object.keys(TRACKS) : [trackArg];
-const forms = formArg === "all" ? Object.keys(FORMS) : [formArg];
+// A comma list picks several (e.g. the-drop,the-notice carousel,story).
+const tracks = trackArg === "all" ? Object.keys(TRACKS) : trackArg.split(",");
+const forms = formArg === "all" ? Object.keys(FORMS) : formArg.split(",");
 for (const t of tracks) if (!TRACKS[t]) throw new Error(`no track "${t}" (${Object.keys(TRACKS).join(", ")})`);
 for (const f of forms) if (!FORMS[f]) throw new Error(`no form "${f}" (${Object.keys(FORMS).join(", ")})`);
 if ((flags.has("--frames") || flags.has("--video")) && !forms.includes("story")) throw new Error("--frames and --video are for the story form");
@@ -30,25 +34,33 @@ if (!fs.existsSync(path.join(STUDIO, "src/treatment.js"))) throw new Error(`Post
 
 // Facts: every piece names the facts it carries, and each one must be in content/facts.json.
 const FACTS = JSON.parse(fs.readFileSync(path.join(ROOT, "content/facts.json"), "utf8")).facts;
-const pieces = (t, f) => { const c = TRACKS[t].copy[f]; return Array.isArray(c) ? c : [c]; };
+const pieces = (t, f) => {
+  const c = TRACKS[t].copy[f];
+  if (!c) { if (TRACKS[t].skip?.[f]) return []; throw new Error(`${t} has no ${f}, and no reason to leave it out (skip)`); }
+  return Array.isArray(c) ? c : [c];
+};
 for (const t of tracks) for (const f of forms) for (const p of pieces(t, f)) {
-  if (!p.facts?.length) throw new Error(`${t} ${f}: a piece names no facts`);
+  if (!Array.isArray(p.facts)) throw new Error(`${t} ${f}: a piece doesn't say which facts it carries (facts: [] for none)`);
   for (const id of p.facts) if (!FACTS[id]) throw new Error(`${t} ${f}: unknown fact "${id}" (content/facts.json)`);
 }
 
 const qaFile = path.join(OUT, "qa.json");
 const qaAll = fs.existsSync(qaFile) ? JSON.parse(fs.readFileSync(qaFile, "utf8")) : {};
 fs.mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch({ executablePath: CHROME, args: ["--force-color-profile=srgb", "--font-render-hinting=none"] });
+const browser = await chromium.launch({ executablePath: CHROME, args: ["--force-color-profile=srgb", "--font-render-hinting=none", "--num-raster-threads=1", "--disable-gpu-rasterization"] });
 let failed = 0;
 try {
   const needed = {};
-  for (const t of tracks) for (const f of forms) for (const p of pieces(t, f)) for (const id of [p.art, p.side].filter(Boolean)) needed[id] = art(id);
+  const artIds = (p) => [p.art, p.side, p.seal, p.route?.from, p.route?.to, p.route?.makey, p.left?.art, p.right?.art].filter(Boolean);
+  for (const t of tracks) for (const f of forms) for (const p of pieces(t, f)) for (const id of artIds(p)) needed[id] = art(id);
+  // The explainer's caption Makey in the bubble track.
+  if (forms.includes("explainer") && tracks.includes("makey-says-hi")) needed["makey-3q"] = art("makey-3q");
   const stills = await renderArt(browser, needed);
   const artUrl = (id) => `/art/${path.basename(stills[id].file)}`;
 
   for (const t of tracks) for (const f of forms) {
     const track = TRACKS[t], form = FORMS[f], list = pieces(t, f);
+    if (!list.length) { console.log(`· ${t} ${f}: left out (${TRACKS[t].skip[f]})`); continue; }
     const dir = path.join(OUT, t);
     fs.mkdirSync(dir, { recursive: true });
     const ctx = await browser.newContext({ viewport: { width: form.w, height: form.h }, deviceScaleFactor: form.scale });
@@ -71,8 +83,13 @@ try {
       await page.evaluate(async (fonts) => { window.B = await import("/src/browser.mjs"); await window.B.setup(0, fonts); }, rule.fontsLoaded);
       const problems = await page.evaluate((r) => window.B.qa(r), rule);
       const png = path.join(dir, `${name}.png`);
-      await page.screenshot({ path: png, clip: { x: 0, y: 0, width: form.w, height: form.h } });
+      await page.screenshot({ path: png, clip: { x: 0, y: 0, width: form.w, height: form.h }, omitBackground: !!form.transparent });
       const files = [rel(png)];
+      if (form.crop) {
+        const crop = path.join(dir, `${name}-4x5.png`);
+        await page.screenshot({ path: crop, clip: { x: 0, y: form.crop.y, width: form.w, height: form.crop.h } });
+        files.push(rel(crop));
+      }
       if (f === "story" && flags.has("--frames")) {
         for (const [k, s] of [2.0, 4.0, 6.0].entries()) {
           await page.evaluate((ph) => window.B.redraw(ph), s / 8);
