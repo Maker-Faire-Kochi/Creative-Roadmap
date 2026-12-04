@@ -22,21 +22,25 @@ const TOOL_ARMS = [-0.9, 0.15, -1.1, 0, 0, -0.9, 0.15, -1.1, 0, 0];
 const ART = {
   // Makey with a spanner (left hand) and a screwdriver (right hand), forearms up: Make with Makey.
   "makey-tools": { actors: [{ name: "makey", kind: "makey", yaw: -0.3, arms: TOOL_ARMS, hold: [{ prop: "sp", hand: "left", offset: [0, -0.03, 0.01] }, { prop: "sd", hand: "right", offset: [0, -0.025, 0.01] }] }], props: [{ name: "sp", model: "tool-spanner" }, { name: "sd", model: "tool-screwdriver" }], act: [["look", "makey", 0, { at: [0, 0.3, 3], world: true }]], frame: { yaw: -0.3, pitch: 0.12 }, t: 0.8 },
+  // The same Makey from a low three-quarter angle (a cover shot).
+  "makey-tools-low": { actors: [{ name: "makey", kind: "makey", yaw: -0.75, arms: TOOL_ARMS, hold: [{ prop: "sp", hand: "left", offset: [0, -0.03, 0.01] }, { prop: "sd", hand: "right", offset: [0, -0.025, 0.01] }] }], props: [{ name: "sp", model: "tool-spanner" }, { name: "sd", model: "tool-screwdriver" }], act: [["look", "makey", 0, { at: [0.6, 0.5, 3], world: true }]], frame: { yaw: -0.75, pitch: -0.08 }, t: 0.8 },
+  // Makey at work: the screwdriver down on a circuit board in front of him (the tools in use).
+  "makey-fix": { actors: [{ name: "makey", kind: "makey", yaw: -0.3, arms: [-0.9, 0.15, -1.1, 0, 0, -0.55, 0.05, -0.25, 0, 0], hold: [{ prop: "sp", hand: "left", offset: [0, -0.03, 0.01] }, { prop: "sd", hand: "right", offset: [0, -0.06, 0.012] }] }], props: [{ name: "sp", model: "tool-spanner" }, { name: "sd", model: "tool-screwdriver" }, { name: "board", model: "circuit-board", at: [0.03, 0, 0.13], yaw: -0.3, scale: 0.6 }], act: [["look", "makey", 0, { at: [0.03, 0, 0.13], world: true }]], frame: { yaw: -0.3, pitch: 0.35 }, t: 0.8 },
+  // Makey turning a bolt on a cog with the spanner (the tools in use).
+  "makey-bolt": { actors: [{ name: "makey", kind: "makey", yaw: -0.3, arms: [-0.55, 0.05, -0.25, 0, 0, -0.9, 0.15, -1.1, 0, 0], hold: [{ prop: "sp", hand: "left", offset: [0, -0.07, 0.012] }, { prop: "sd", hand: "right", offset: [0, -0.025, 0.01] }] }], props: [{ name: "sp", model: "tool-spanner" }, { name: "sd", model: "tool-screwdriver" }, { name: "cog", model: "cog", at: [-0.05, 0, 0.13], yaw: -0.2, scale: 0.7 }], act: [["look", "makey", 0, { at: [-0.05, 0, 0.13], world: true }]], frame: { yaw: -0.3, pitch: 0.35 }, t: 0.8 },
+  // A breadboard against a finished thing: the circuit board beside a whole desk fan.
+  "board-vs-fan": { props: [{ name: "board", model: "circuit-board", at: [-0.16, 0, 0.05], yaw: -0.4 }, { name: "fan", model: "desk-fan", at: [0.12, 0, 0], yaw: -1.2 }] },
   "makey-wave": { actors: [{ name: "makey", kind: "makey", yaw: -0.3 }], act: [["wave", "makey", 0.1, { side: 1 }], ["look", "makey", 0, { at: [0, 0.3, 3], world: true }]], frame: { yaw: -0.3, pitch: 0.12 }, t: 0.75, fill: 1.4 },
   // The magazine: an open book, Makey at it, looking in.
   "makey-mag": { props: [{ name: "mag", model: "open-book", at: [0.06, 0, 0], yaw: -0.4 }], actors: [{ name: "makey", kind: "makey", at: [-0.22, 0, 0.08], yaw: 0.3 }], act: [["look", "makey", 0, { at: [0.06, 0.02, 0], world: true }]], t: 0.8 },
   "makey-trio": { actors: [0, 1, 2].map((k) => ({ name: `k${k}`, kind: "makey", at: along(k, 3, 0.3), yaw: -0.4 - 0.15 * k, seed: 40 + k })), act: [["hop", "k2", 0.1], ["wave", "k0", 0.1, { side: 1 }]], t: 0.55 },
-  "makey-hop": { actors: [{ name: "makey", kind: "makey", yaw: -0.35 }], act: [["hop", "makey", 0.1]], t: 0.55, fill: 1.4 },
   "makey-duo": { actors: [{ name: "a", kind: "makey", at: along(0, 2, 0.32), yaw: -0.5, seed: 31 }, { name: "b", kind: "makey", at: along(1, 2, 0.32), yaw: -0.7, seed: 32 }], act: [["hop", "a", 0.1], ["wave", "b", 0.1, { side: 1 }]], t: 0.55 },
   "makey-book": { actors: [{ name: "makey", kind: "makey", yaw: -0.3, hold: { prop: "book", hand: "both", offset: [0, 0.01, 0.05] } }], props: [{ name: "book", model: "open-book", scale: 0.75 }], act: [["look", "makey", 0, { at: [0, 0.3, 3], world: true }]], frame: { yaw: -0.3, pitch: 0.3 }, t: 0.8 },
   // The Kerala plate (Natural Earth, public domain), seen from above, north up, the plate mid grey so it reads on the paper window: Makey waving at Kochi (the faire), or
   // Makeys standing along the state (spaces across Kerala: illustrative positions, never named places).
   "kerala-kochi": { props: [{ name: "kerala", model: "map-kerala" }], do: [["recolor", "kerala.plate", 0, { key: "mid", dur: 0.01 }]], actors: [{ name: "makey", kind: "makey", at: [0.031, 0.03, 0.134], yaw: -0.2 }], act: [["wave", "makey", 0.1, { side: 1 }]], frame: { yaw: 0, pitch: 0.95 }, t: 0.75 },
   "kerala-spaces": { props: [{ name: "kerala", model: "map-kerala" }], do: [["recolor", "kerala.plate", 0, { key: "mid", dur: 0.01 }]], actors: [[-0.04, -0.34], [0.03, 0.0], [0.15, 0.34]].map(([x, z], k) => ({ name: `sp${k}`, kind: "makey", at: [x, 0.03, z], yaw: -0.2, seed: 50 + k })), frame: { yaw: 0, pitch: 0.95 }, t: 0.6 },
-  "laptop-board": { props: [{ name: "laptop", model: "laptop", at: [-0.14, 0, 0], yaw: -0.5 }, { name: "board", model: "circuit-board", at: [0.16, 0, 0.06], yaw: -0.4 }] },
-  "four-cogs": { props: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], k) => ({ name: `cog${k}`, model: "cog", at: [x * 0.13, 0, z * 0.13], yaw: -0.4 + 0.2 * k })) },
-  // A desk fan, whole and neutral: a finished thing people can use.
-  "fan": { props: [{ name: "fan", model: "desk-fan", yaw: -1.2 }] },
+  "four-cogs": { frame: { yaw: -0.3, pitch: 1.0 }, props: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], k) => ({ name: `cog${k}`, model: "cog", at: [x * 0.13, 0, z * 0.13], yaw: -0.4 + 0.2 * k })) },
 };
 export const art = (id) => { if (!ART[id]) throw new Error(`no art "${id}"`); const { parts, ...spec } = ART[id]; return spec; };
 export const artParts = (id) => ART[id]?.parts || {};
@@ -56,11 +60,11 @@ export const PIECES = {
     n: 1, name: "Who is Makey", ...LOOK,
     copy: {
       carousel: [
-        { kind: "cover", callout: "WHO IS\nMAKEY?", art: "makey-tools", facts: [] },
-        { kind: "point", head: "Makey is Maker Faire’s robot *mascot.*", art: "makey-wave", facts: ["makey-mascot"] },
-        { kind: "point", head: "It began in 2009 in *Make:* magazine.", art: "makey-mag", facts: ["makey-2009"] },
-        { kind: "point", head: "Kids built their own. Makers *everywhere* still do.", art: "makey-trio", facts: ["makey-kids", "makey-everywhere"] },
-        { kind: "point", head: "In Kochi, Makey *makes.*", art: "makey-tools", facts: ["makey-kochi"] },
+        { kind: "cover", callout: "WHO IS\nMAKEY?", art: "makey-tools", shot: { fill: 1.55, ay: 0 }, facts: [] },
+        { kind: "point", head: "Makey is Maker Faire’s robot *mascot.*", art: "makey-wave", shot: { fill: 1.05 }, facts: ["makey-mascot"] },
+        { kind: "point", head: "It began in 2009 in *Make:* magazine.", art: "makey-mag", shot: { fill: 1.2, ax: 0.35 }, facts: ["makey-2009"] },
+        { kind: "point", head: "Kids built their own. Makers *everywhere* still do.", art: "makey-trio", shot: { fill: 1.12 }, facts: ["makey-kids", "makey-everywhere"] },
+        { kind: "point", head: "In Kochi, Makey *makes.*", art: "makey-bolt", shot: { fill: 1.35, ay: 0.2 }, facts: ["makey-kochi"] },
         { kind: "cta", cta: CS, ml: ML, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
       ],
     },
@@ -69,10 +73,10 @@ export const PIECES = {
     n: 2, name: "Make with Makey: stay tuned", ...LOOK,
     copy: {
       carousel: [
-        { kind: "cover", callout: MWM, art: "makey-tools", facts: ["name"] },
-        { kind: "point", head: "A pre-event of *Maker Faire Kochi.*", art: "kerala-kochi", facts: ["pre-event"] },
-        { kind: "point", head: "With maker spaces across *Kerala.*", art: "kerala-spaces", facts: ["partner-spaces"] },
-        { kind: "point", head: "A build sprint. Starts *15 December.*", art: "makey-hop", facts: ["sprint", "start-date"] },
+        { kind: "cover", callout: MWM, art: "makey-tools-low", shot: { fill: 0.98 }, facts: ["name"] },
+        { kind: "point", head: "A pre-event of *Maker Faire Kochi.*", art: "kerala-kochi", shot: { fill: 1.3, ay: 0.55, floor: 0 }, facts: ["pre-event"] },
+        { kind: "point", head: "With maker spaces across *Kerala.*", art: "kerala-spaces", shot: { fill: 1.3, ay: 0.4, floor: 0 }, facts: ["partner-spaces"] },
+        { kind: "point", head: "A build sprint. Starts *15 December.*", art: "makey-fix", shot: { fill: 1.35, ay: 0.2 }, facts: ["sprint", "start-date"] },
         { kind: "cta", cta: ST, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
       ],
     },
@@ -81,13 +85,13 @@ export const PIECES = {
     n: 3, name: "Make with Makey: what it is", ...LOOK,
     copy: {
       carousel: [
-        { kind: "cover", callout: MWM, art: "makey-tools", facts: ["name"] },
-        { kind: "point", head: "Online. Hardware and *software.*", art: "laptop-board", facts: ["online", "hw-sw"] },
-        { kind: "point", head: "Four *weeks.* Four challenges.", art: "four-cogs", facts: ["four-weeks", "four-challenges"] },
-        { kind: "point", head: "Not a breadboard demo. Something people can *use.*", art: "fan", facts: ["usable"] },
-        { kind: "point", head: "Documented, so anyone can *build it again.*", art: "makey-book", facts: ["reproducible"] },
-        { kind: "point", head: "Free. Solo or in a *duo.*", art: "makey-duo", facts: ["free", "solo-duo"] },
-        { kind: "point", head: "The best builds are *showcased* at Maker Faire Kochi.", art: "kerala-kochi", facts: ["showcase"] },
+        { kind: "cover", callout: MWM, art: "makey-tools", shot: { fill: 1.9, ay: 0.08 }, facts: ["name"] },
+        { kind: "point", head: "Online. Hardware and *software.*", art: "makey-fix", shot: { fill: 1.6, ay: 0.45 }, facts: ["online", "hw-sw"] },
+        { kind: "point", head: "Four *weeks.* Four challenges.", art: "four-cogs", shot: { fill: 1.15, ay: 0.5, floor: 0 }, facts: ["four-weeks", "four-challenges"] },
+        { kind: "point", head: "Not a breadboard demo. Something people can *use.*", art: "board-vs-fan", shot: { fill: 1.05 }, facts: ["usable"] },
+        { kind: "point", head: "Documented, so anyone can *build it again.*", art: "makey-book", shot: { fill: 1.5, ay: 0 }, facts: ["reproducible"] },
+        { kind: "point", head: "Free. Solo or in a *duo.*", art: "makey-duo", shot: { fill: 1.15 }, facts: ["free", "solo-duo"] },
+        { kind: "point", head: "The best builds are *showcased* at Maker Faire Kochi.", art: "kerala-kochi", shot: { fill: 1.3, ay: 0.55, floor: 0 }, facts: ["showcase"] },
         { kind: "cta", cta: ST, body: "Starts 15 December.", art: "makey-tools", facts: ["start-date"] },
       ],
     },

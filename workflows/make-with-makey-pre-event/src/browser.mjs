@@ -130,7 +130,13 @@ function placeArt(img) {
 export function qa(rules) {
   const problems = [], W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
   const els = [...document.querySelectorAll("[data-qa]")];
-  const box = (el) => el.getBoundingClientRect();
+  // Art cropped by its window counts as what the window shows.
+  const box = (el) => {
+    const r = el.getBoundingClientRect(), w = el.dataset.qa === "art" && el.closest("[data-window]");
+    if (!w) return r;
+    const c = w.getBoundingClientRect(), x = Math.max(r.left, c.left), y = Math.max(r.top, c.top);
+    return new DOMRect(x, y, Math.min(r.right, c.right) - x, Math.min(r.bottom, c.bottom) - y);
+  };
   const name = (el) => `${el.dataset.qa}${el.id ? `#${el.id}` : ""}`;
   for (const el of els) {
     const r = box(el), role = el.dataset.qa;

@@ -78,11 +78,14 @@ export function signoff(t, s, { maxh, plate = t.colours.cta.plate, fg = t.colour
   return `<div class="row" style="align-items:center;gap:${gap}px;flex:none;align-self:flex-start;padding:${plate ? `${pad}px ${Math.round(pad * 1.3)}px` : 0};background:${plate || "transparent"}${width ? `;width:${width}px` : ""};${style}"><div class="box" style="width:${Math.round(maxh * 1.2)}px;flex:none"><canvas data-qa="cta" id="cta" data-studio="${esc(s.cta)}" data-fg="${fg}" data-maxh="${maxh}" data-tall="${t.tall}"></canvas></div>${ml}</div>`;
 }
 
-/** An illustration in a paper window, labelled as one. */
-export function windowArt(t, art, A, { tag = 18, style = "", fill = 0.94, id = "art" } = {}) {
-  // The art keeps clear of its tag: it sits in the window above the tag's line. A still with a marked fault (the
-  // fan's red blades) gets a red ring and a THE PROBLEM tag on a leader: the problem is shown, not implied.
-  const fault = artParts(art).fault, fs = Math.round(tag * 1.5);
+/** An illustration in a paper window, labelled as one. The subject fills the window (shot.fill, relative to the
+ *  window, may be over 1: the window edge crops it) and stands on a plain surface plane (a slightly darker paper
+ *  band with an ink hairline): the 3D standard has no shadows, so the floor gives the ground. A still with a marked
+ *  fault gets a red ring and a THE PROBLEM tag on a leader. */
+export function windowArt(t, art, A, { tag = 18, style = "", fill = 0.94, id = "art", shot = {} } = {}) {
+  const fault = artParts(art).fault, fs = Math.round(tag * 1.5), floor = shot.floor ?? 0.16;
   const tagF = fault ? `<svg class="leaders" data-leaders data-clamp-y="1" data-colour="${t.colours.accent}" data-pad="${tag}" data-ring="${Math.round(tag * 2.6)}"></svg><div class="lbl" data-qa="label" data-qa-with="${id}" id="${id}-fault" data-anchor="${id}" data-ax="${fault[0]}" data-ay="${fault[1]}" data-dx="${Math.round(fs * 6)}" data-dy="${-Math.round(fs * 2.6)}" style="font-size:${fs}px;height:${Math.round(fs * 1.6)}px;line-height:${Math.round(fs * 1.45)}px;padding:0 ${Math.round(fs * 0.45)}px;background:#fff;color:${t.colours.accent};border:3px solid ${t.colours.accent}">The problem</div>` : "";
-  return `<div class="grow window" style="${style}"><div style="position:absolute;left:0;right:0;top:${Math.round(tag * 0.8)}px;bottom:${Math.round(tag * 2.2)}px">${H.art(A(art), { ax: 0.5, ay: 0.62, fill, id })}</div>${H.tag("Illustration", tag, `left:${tag}px;bottom:${Math.round(tag * 0.8)}px;color:${t.colours.text}`, `${id}-tag`)}${tagF}</div>`;
+  const plane = floor ? `<div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(floor * 100)}%;background:#E8E7E1;border-top:3px solid #222"></div>` : "";
+  // The subject's box: from the top to just below the floor line, so its base sits on the plane.
+  return `<div class="grow window" data-window style="overflow:hidden;margin-bottom:10px;${style}">${plane}<div style="position:absolute;left:0;right:0;top:0;bottom:${Math.round((floor ? floor - 0.05 : 0) * 100)}%">${H.art(A(art), { ax: shot.ax ?? 0.5, ay: shot.ay ?? 1, fill: shot.fill ?? fill, id })}</div>${H.tag("Illustration", tag, `left:${tag}px;bottom:${Math.round(tag * 0.8)}px;color:${t.colours.text};background:#E8E7E1;padding:2px 4px;height:auto`, `${id}-tag`).replace('data-qa="label"', `data-qa="label" data-qa-with="${id}"`)}${tagF}</div>`;
 }
