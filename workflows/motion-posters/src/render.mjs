@@ -269,7 +269,7 @@ function timeline(key, look = LOOK) {
   if (beats.length && (seconds < minS - 0.01 || seconds > maxS + 0.01)) issues.push(`${seconds.toFixed(1)} s, outside ${minS}–${maxS} s`);
   const label = t.special ? t.label.toUpperCase() : `${key.slice(0, 2)} / ${t.label.toUpperCase()}`;
   // A special may set its own footer line (its call to action may not be COMING SOON).
-  return { beats, seconds, issues, place, bubble: Boolean(sb.bubble), label, signoff: t.signoff };
+  return { beats, seconds, issues, place, bubble: Boolean(sb.bubble), label, signoff: t.signoff, footerText: t.footerText };
 }
 
 /**
@@ -386,7 +386,7 @@ for (const key of Object.keys(ALL_TOPICS)) {
     });
     const plan = {
       width: F.w, height: F.h, fps: FPS, warm: WARM, layout: L, look: { ...LOOK, grounds: undefined }, fonts: LOOK.fonts, grounds: GROUNDS, beats: holed,
-      maxRows: MAX_ROWS, label: story.label, signoff: story.signoff ?? "MAKER FAIRE KOCHI · COMING SOON", logos: LOGOS,
+      maxRows: MAX_ROWS, label: story.label, signoff: story.signoff ?? "MAKER FAIRE KOCHI · COMING SOON", footerText: story.footerText, logos: LOGOS,
     };
     await page.evaluate((p) => window.poster.init(p), plan);
     // Weave: measure every in-text object's footprint first (a 3D-only pass), so the letters make room once.

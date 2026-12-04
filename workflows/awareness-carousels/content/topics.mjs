@@ -790,6 +790,7 @@ export const SPECIALS = {
   "22-who-is-makey": {
     "special": true,
     "signoff": "MAKER FAIRE KOCHI",
+    "footerText": false,
     "label": "Makey",
     "chapter": "Who is Makey?",
     "question": "Who is Makey, the robot in the Make with Makey teasers?",
@@ -834,6 +835,7 @@ export const SPECIALS = {
   "23-make-with-makey-stay-tuned": {
     "special": true,
     "signoff": "MAKER FAIRE KOCHI",
+    "footerText": false,
     "label": "Make with Makey",
     "chapter": "Stay tuned",
     "question": "What is coming before Maker Faire Kochi?",
@@ -873,6 +875,7 @@ export const SPECIALS = {
   "24-make-with-makey-explainer": {
     "special": true,
     "signoff": "MAKER FAIRE KOCHI",
+    "footerText": false,
     "label": "Make with Makey",
     "chapter": "What it is",
     "question": "What is Make with Makey?",
@@ -924,6 +927,7 @@ export const SPECIALS = {
   "25-make-with-makey-hook": {
     "special": true,
     "signoff": "MAKER FAIRE KOCHI",
+    "footerText": false,
     "label": "Make with Makey",
     "chapter": "Hook",
     "question": "Who is that robot, and what is Make with Makey?",

@@ -59,7 +59,7 @@
       "summary": "out/: identical: 21 files, 21 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "motion-posters": {
-      "state": "sha256:21db2241136a7bd3b3e0cd0be85eb5043bd291274a8aad18930b42e1b9f94a39",
+      "state": "sha256:5dc47255d411421902716a61d52b9039cfe4019a8f9395c6cb7bf51ccae698d9",
       "verdict": "identical",
       "how": "repro",
       "date": "2026-12-04",

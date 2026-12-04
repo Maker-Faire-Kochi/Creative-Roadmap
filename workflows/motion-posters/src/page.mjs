@@ -397,8 +397,11 @@ function footer(groundName, beat) {
   ctx.textAlign = "right";
   ctx.font = `${plan.look.labelWeight} ${f.labelSize}px "${plan.look.labelFamily}"`;
   const right = plan.width - f.pad, base = f.base;
-  ctx.fillText(plan.label, right, base - f.labelSize * 1.45);
-  ctx.fillText(plan.signoff, right, base);
+  // A special may drop the small two-line label beside the lockup (topics.mjs `footerText: false`).
+  if (plan.footerText !== false) {
+    ctx.fillText(plan.label, right, base - f.labelSize * 1.45);
+    ctx.fillText(plan.signoff, right, base);
+  }
   ctx.restore();
 }
 
