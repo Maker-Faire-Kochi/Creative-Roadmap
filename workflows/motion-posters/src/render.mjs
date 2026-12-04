@@ -211,7 +211,7 @@ function timeline(key, look = LOOK) {
       rows: rows.map((r, ri) => ({ ...r, t: start + rel[ri] * f })),
       // A beat may name its own ground and face (a special's callout opener: Studio Sans, white on red).
       ground: b.ground ?? (i === t.slides.length - 1 ? g.payoff : g.beats[i % g.beats.length]), font: b.font ?? t.font ?? null,
-      tx: b.tx ?? TX_ORDER[(i + topicNo) % TX_ORDER.length], stage: b.stage, cues: [], cut: CUT,
+      tx: b.tx ?? TX_ORDER[(i + topicNo) % TX_ORDER.length], stage: b.stage, cues: [], cut: CUT, flip: Boolean(b.flip),
       bubble: sb.bubble ?? null,
     };
     if (look.weave) {
@@ -240,7 +240,7 @@ function timeline(key, look = LOOK) {
     // Weave: COMING SOON is set first, then Makey pops up in the middle of it and waves.
     stage: sb.end?.stage ?? (look.weave ? { ...END_STAGE, do: END_STAGE.do.map(([m, w, tt, p]) => [m, w, tt + 0.7, p]), act: END_STAGE.act.map(([a, w, tt, o]) => [a, w, tt + 0.5, o]) } : END_STAGE),
     rows: beatRows({ lines: sb.end?.say ?? [END_SAY] }).map((r) => ({ ...r, t: clock + (look.shift ? 0.3 : 0.12) })),
-    ground: sb.end?.ground ?? g.end, tx: "iris", txDir: [1, 0], cues: [], last: true, cut: CUT, pop: clock + 0.75, exit: Infinity,
+    ground: sb.end?.ground ?? g.end, flip: Boolean(sb.end?.flip), tx: "iris", txDir: [1, 0], cues: [], last: true, cut: CUT, pop: clock + 0.75, exit: Infinity,
     // A bubble poster's sign-off is said by the sign-off Makey.
     bubble: sb.bubble ? END_STAGE.actors[0].name : null,
     ...(look.weave ? { mode: "band", place: nextPlace() } : {}),
@@ -373,6 +373,9 @@ for (const key of Object.keys(ALL_TOPICS)) {
   // MFK_FORMATS=post (or story): render one format only, for a quicker look.
   for (const fmt of Object.keys(FORMATS).filter((f) => !process.env.MFK_FORMATS || process.env.MFK_FORMATS.split(",").includes(f))) {
     const F = FORMATS[fmt], L = layout(fmt, story.place, story.bubble), frames = Math.round(story.seconds * FPS), issues = [];
+    // Beats with flip: true (and a flipped end card) take the other placement's rectangles, so the lettering
+    // changes place with the text; the camera's move carries the swap.
+    if (!LOOK.weave && story.beats.some((b) => b.flip)) { const o = layout(fmt, story.place === "model-top" ? "text-top" : "model-top"); L.alt = { type: o.type, window: o.window }; }
     // Weave: each beat's hole in pixels, inside the type area it sits in.
     const holed = story.beats.map((b) => {
       if (!LOOK.weave || b.mode !== "in-text") return b;
@@ -399,7 +402,7 @@ for (const key of Object.keys(ALL_TOPICS)) {
       if (KEYFRAMES.has(i)) fs.writeFileSync(path.join(dir, `${fmt}-beat-${String(KEYFRAMES.get(i)).padStart(2, "0")}.png`), buf);
       const s = await page.evaluate(() => window.poster.stats());
       const now = holed.find((b) => i / FPS < b.end) ?? holed.at(-1);
-      const band = L.mode !== "weave" || now.mode !== "band" ? L.type : now.last ? L.bands[now.place].endType : L.bands[now.place].type, e = s.letters;
+      const band = L.mode !== "weave" || now.mode !== "band" ? (now.flip && L.alt ? L.alt.type : L.type) : now.last ? L.bands[now.place].endType : L.bands[now.place].type, e = s.letters;
       if (e && (e.x0 < band.x - 6 || e.x1 > band.x + band.w + 6 || e.y0 < band.y - 6 || e.y1 > band.y + band.h + 6))
         issues.push(`letters leave their band at ${(i / FPS).toFixed(1)} s`);
       if (checks.has(i)) {

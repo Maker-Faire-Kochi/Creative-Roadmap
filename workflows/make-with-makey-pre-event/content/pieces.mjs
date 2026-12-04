@@ -6,6 +6,8 @@
 //
 // Every slide names the facts it carries (ids from facts.json). Studio Sans (the Poster Studio's letters) sets only
 // `callout` and `cta`; everything else is Anton and IBM Plex Mono. `*word*` marks the one red word of a statement.
+// `flip: true`: the picture first, the words below (the cover's callout, the CTA at the bottom); the order follows
+// the content, no two inside slides in a row alike (the user, 2026-12-05: "sometimes text on top, sometimes bottom").
 // Status: draft for review; every line awaits the user's approval.
 
 const MWM = "MAKE WITH\nMAKEY", CS = "COMING\nSOON", ML = "ഉടൻ\nവരുന്നു", ST = "STAY\nTUNED";
@@ -60,11 +62,11 @@ export const PIECES = {
     n: 1, name: "Who is Makey", ...LOOK,
     copy: {
       carousel: [
-        { kind: "cover", callout: "WHO IS\nMAKEY?", art: "makey-tools", shot: { fill: 1.55, ay: 0 }, facts: [] },
+        { kind: "cover", callout: "WHO IS\nMAKEY?", art: "makey-tools", flip: true, shot: { fill: 1.55, ay: 0 }, facts: [] },
         { kind: "point", head: "Makey is Maker Faire’s robot *mascot.*", art: "makey-wave", shot: { fill: 1.05 }, facts: ["makey-mascot"] },
-        { kind: "point", head: "It began in 2009 in *Make:* magazine.", art: "makey-mag", shot: { fill: 1.2, ax: 0.35 }, facts: ["makey-2009"] },
+        { kind: "point", head: "It began in 2009 in *Make:* magazine.", art: "makey-mag", flip: true, shot: { fill: 1.2, ax: 0.35 }, facts: ["makey-2009"] },
         { kind: "point", head: "Kids built their own. Makers *everywhere* still do.", art: "makey-trio", shot: { fill: 1.12 }, facts: ["makey-kids", "makey-everywhere"] },
-        { kind: "point", head: "In Kochi, Makey *makes.*", art: "makey-bolt", shot: { fill: 1.35, ay: 0.2 }, facts: ["makey-kochi"] },
+        { kind: "point", head: "In Kochi, Makey *makes.*", art: "makey-bolt", flip: true, shot: { fill: 1.35, ay: 0.2 }, facts: ["makey-kochi"] },
         { kind: "cta", cta: CS, ml: ML, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
       ],
     },
@@ -75,9 +77,9 @@ export const PIECES = {
       carousel: [
         { kind: "cover", callout: MWM, art: "makey-tools-low", shot: { fill: 0.98 }, facts: ["name"] },
         { kind: "point", head: "A pre-event of *Maker Faire Kochi.*", art: "kerala-kochi", shot: { fill: 1.3, ay: 0.55, floor: 0 }, facts: ["pre-event"] },
-        { kind: "point", head: "With maker spaces across *Kerala.*", art: "kerala-spaces", shot: { fill: 1.3, ay: 0.4, floor: 0 }, facts: ["partner-spaces"] },
+        { kind: "point", head: "With maker spaces across *Kerala.*", art: "kerala-spaces", flip: true, shot: { fill: 1.3, ay: 0.4, floor: 0 }, facts: ["partner-spaces"] },
         { kind: "point", head: "A build sprint. Starts *15 December.*", art: "makey-fix", shot: { fill: 1.35, ay: 0.2 }, facts: ["sprint", "start-date"] },
-        { kind: "cta", cta: ST, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
+        { flip: true, kind: "cta", cta: ST, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
       ],
     },
   },
@@ -85,12 +87,12 @@ export const PIECES = {
     n: 3, name: "Make with Makey: what it is", ...LOOK,
     copy: {
       carousel: [
-        { kind: "cover", callout: MWM, art: "makey-tools", shot: { fill: 1.9, ay: 0.08 }, facts: ["name"] },
-        { kind: "point", head: "Online. Hardware and *software.*", art: "makey-fix", shot: { fill: 1.6, ay: 0.45 }, facts: ["online", "hw-sw"] },
+        { kind: "cover", callout: MWM, art: "makey-tools", shot: { fill: 1.9, ay: 0.08 }, flip: true, facts: ["name"] },
+        { kind: "point", head: "Online. Hardware and *software.*", art: "makey-fix", flip: true, shot: { fill: 1.6, ay: 0.45 }, facts: ["online", "hw-sw"] },
         { kind: "point", head: "Four *weeks.* Four challenges.", art: "four-cogs", shot: { fill: 1.15, ay: 0.5, floor: 0 }, facts: ["four-weeks", "four-challenges"] },
-        { kind: "point", head: "Not a breadboard demo. Something people can *use.*", art: "board-vs-fan", shot: { fill: 1.05 }, facts: ["usable"] },
+        { kind: "point", head: "Not a breadboard demo. Something people can *use.*", art: "board-vs-fan", flip: true, shot: { fill: 1.05 }, facts: ["usable"] },
         { kind: "point", head: "Documented, so anyone can *build it again.*", art: "makey-book", shot: { fill: 1.5, ay: 0 }, facts: ["reproducible"] },
-        { kind: "point", head: "Free. Solo or in a *duo.*", art: "makey-duo", shot: { fill: 1.15 }, facts: ["free", "solo-duo"] },
+        { kind: "point", head: "Free. Solo or in a *duo.*", art: "makey-duo", flip: true, shot: { fill: 1.15 }, facts: ["free", "solo-duo"] },
         { kind: "point", head: "The best builds are *showcased* at Maker Faire Kochi.", art: "kerala-kochi", shot: { fill: 1.3, ay: 0.55, floor: 0 }, facts: ["showcase"] },
         { kind: "cta", cta: ST, body: "Starts 15 December.", art: "makey-tools", facts: ["start-date"] },
       ],

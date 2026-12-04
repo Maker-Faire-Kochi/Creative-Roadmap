@@ -589,3 +589,17 @@ export const SPECIAL_STORYBOARDS = {
     end: { say: ["STAY TUNED"], ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
   },
 };
+
+// 22–25: where the lettering sits, beat by beat (2026-12-05, the user: "sometimes text on top, sometimes bottom").
+// These posters place the object on top (model-top); a flipped beat sets its text on top and its object below, so
+// the lettering changes place when the text changes. No two beats in a row share an arrangement; the end card too.
+const FLIPS = {
+  "22-who-is-makey": [[0, 2, 4], false],
+  "23-make-with-makey-stay-tuned": [[1, 3], false],
+  "24-make-with-makey-explainer": [[0, 2, 4], true],
+  "25-make-with-makey-hook": [[1, 3, 5], false],
+};
+for (const [key, [beats, end]] of Object.entries(FLIPS)) {
+  for (const i of beats) SPECIAL_STORYBOARDS[key].beats[i].flip = true;
+  SPECIAL_STORYBOARDS[key].end.flip = end;
+}

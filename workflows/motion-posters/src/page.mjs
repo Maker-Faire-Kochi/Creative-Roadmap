@@ -62,9 +62,10 @@ const inText = (beat) => weave() && beat.mode === "in-text";
 /** A Weave band beat's rectangles: the type, the window and the end card's lockup, by placement. */
 const bandOf = (beat) => plan.layout.bands[beat.place];
 /** Where the beat's 3D sits, in pixels: the window (band looks and Weave band beats) or its hole in the text. */
-const holeOf = (beat) => (!weave() ? plan.layout.window : inText(beat) ? beat.hole : beat.last ? bandOf(beat).endWindow : bandOf(beat).window);
+// A flipped beat (non-Weave) swaps to the other placement: text where the object was, the object where the text was.
+const holeOf = (beat) => (!weave() ? (beat.flip ? plan.layout.alt.window : plan.layout.window) : inText(beat) ? beat.hole : beat.last ? bandOf(beat).endWindow : bandOf(beat).window);
 /** Where the beat's letters go. */
-const typeOf = (beat) => (!weave() ? plan.layout.type : inText(beat) ? plan.layout.type : beat.last ? bandOf(beat).endType : bandOf(beat).type);
+const typeOf = (beat) => (!weave() ? (beat.flip ? plan.layout.alt.type : plan.layout.type) : inText(beat) ? plan.layout.type : beat.last ? bandOf(beat).endType : bandOf(beat).type);
 const focusOf = (r) => [r.x / plan.width, (r.x + r.w) / plan.width, r.y / plan.height, (r.y + r.h) / plan.height];
 
 /** A beat's set and options come as one key (render.mjs): a new key means a new stage, a cut. */
@@ -467,7 +468,7 @@ async function step(i) {
     if (t >= c.t && !fired.has(id)) { fired.add(id); stage.cue(c.name, c.arg); }
   }
   // Weave: every beat has its own hole or window; the scene re-frames its object into it.
-  if (weave() && framed !== beat.index) { stage.reframe(focusOf(holeOf(beat))); framed = beat.index; }
+  if ((weave() || plan.layout.alt) && framed !== beat.index) { stage.reframe(focusOf(holeOf(beat))); framed = beat.index; }
   stage.advance(Math.floor(((i + 1) * STEPS) / plan.fps) - Math.floor((i * STEPS) / plan.fps));
   head = stage.render(beat.cam, t - beat.camStart, beat.bubble ?? undefined);
   return { t, beat };
