@@ -21,6 +21,7 @@ type V3 = [number, number, number]
 export interface PropSpec { name: string, model: string, at?: V3, yaw?: number, scale?: number, keep?: boolean }
 /** Makey holds a prop: each frame the prop's base sits at the hand(s) (both: between them), plus offset (m). */
 export interface HoldSpec { prop: string, hand?: 'left' | 'right' | 'both', offset?: V3 }
+// A Makey may hold one prop, or one in each hand (an array of holds: e.g. a spanner left, a screwdriver right).
 /**
  * Makey's arms held in a pose: ten joint values, left arm then right, each [shoulder pitch, shoulder roll, elbow x,
  * elbow z, wrist] in radians (the gait's own Arm5 order; pitch negative brings the arm forward, roll positive out to
@@ -32,7 +33,7 @@ export interface ActorSpec {
   kind: 'makey' | 'duck' | 'dog' | 'balancer' | 'person',
   variant?: string, seed?: number, at?: V3, yaw?: number, keep?: boolean,
   look?: Record<string, unknown>, accent?: boolean | 'red' | 'cyan' | 'accent' | 'dark',
-  hold?: HoldSpec, arms?: ArmPose,
+  hold?: HoldSpec | HoldSpec[], arms?: ArmPose,
 }
 export interface BeatSpec {
   start: number
@@ -245,20 +246,22 @@ export default async function create(ctx: SceneContext, opts: { beats: BeatSpec[
   for (const beat of opts.beats) for (const s of beat.actors ?? []) {
     if (!s.hold) continue
     if (s.kind !== 'makey') throw new Error(`"${s.name}" (${s.kind}) cannot hold a prop; only Makey has wrists`)
-    const actor = things.get(s.name)!, prop = things.get(s.hold.prop)
-    if (!prop || !prop.model) throw new Error(`${s.name} holds "${s.hold.prop}", which is not a prop on stage`)
-    const wrists: THREE.Object3D[] = []
-    actor.root.traverse(o => { if (o.name === 'wrist') wrists.push(o) })
-    const hand = s.hold.hand ?? 'both'
-    const use = hand === 'both' ? wrists : [wrists[hand === 'left' ? 0 : 1]!]
-    if (!use.length || use.some(w => !w)) throw new Error(`${s.name} has no wrist to hold with`)
-    const off = new THREE.Vector3(...(s.hold.offset ?? [0, 0, 0])), p = new THREE.Vector3()
-    holds.push(() => {
-      actor.root.updateMatrixWorld(true)
-      const at = new THREE.Vector3()
-      for (const w of use) at.add(w.getWorldPosition(p))
-      prop.root.position.copy(at.divideScalar(use.length).add(off))
-    })
+    for (const h of Array.isArray(s.hold) ? s.hold : [s.hold]) {
+      const actor = things.get(s.name)!, prop = things.get(h.prop)
+      if (!prop || !prop.model) throw new Error(`${s.name} holds "${h.prop}", which is not a prop on stage`)
+      const wrists: THREE.Object3D[] = []
+      actor.root.traverse(o => { if (o.name === 'wrist') wrists.push(o) })
+      const hand = h.hand ?? 'both'
+      const use = hand === 'both' ? wrists : [wrists[hand === 'left' ? 0 : 1]!]
+      if (!use.length || use.some(w => !w)) throw new Error(`${s.name} has no wrist to hold with`)
+      const off = new THREE.Vector3(...(h.offset ?? [0, 0, 0])), p = new THREE.Vector3()
+      holds.push(() => {
+        actor.root.updateMatrixWorld(true)
+        const at = new THREE.Vector3()
+        for (const w of use) at.add(w.getWorldPosition(p))
+        prop.root.position.copy(at.divideScalar(use.length).add(off))
+      })
+    }
   }
 
   // The framing per beat: given, or fitted round the beat's things at rest.

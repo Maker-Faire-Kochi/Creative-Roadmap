@@ -1,89 +1,69 @@
 ---
 name: make-with-makey-pre-event
-description: "Renders the Make with Makey pre-event design guidelines: four design tracks (Makey says hi, Show your work, Problem first, Your questions), each with a snippet of every content type (carousel, story, live-action frames, motion beat, explainer, difference frame, video cover, thumbnail, A4 poster, banner, sticker, highlight cover, story reminder), with layout QA, a guideline review page, a shareable package and an optional critic round. Use when the user asks to build, compare, change, share or critique a pre-event track or content type for the Make with Makey sprint."
-argument-hint: "[track|all] [form|all] [frames] [video] [critic] [share]"
+description: "Builds the Make with Makey pre-event campaign in its one look (Poster Studio callout and CTA, the media team's red frame with one 3D illustration and one statement inside): the Who is Makey, Stay tuned and What it is carousels, and gathers them with the motion posters (motion-posters specials 22–25) and the Coming soon callout (make-with-makey spec coming-soon-tools) on one review page and one shareable file. Use when the user asks to build, change, share or critique a pre-event piece for the Make with Makey sprint."
+argument-hint: "[piece|all] [share] [critic]"
 disable-model-invocation: true
 ---
 # Make with Makey, pre-event
 
 Request (may be empty): $ARGUMENTS
 
-Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook, the reference for every detail: [workflows/make-with-makey-pre-event/README.md](../../../workflows/make-with-makey-pre-event/README.md). The tracks' guidelines: [TRACKS.md](../../../workflows/make-with-makey-pre-event/TRACKS.md). `AGENTS.md` wins if anything here disagrees.
+Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook, the reference for every detail: [workflows/make-with-makey-pre-event/README.md](../../../workflows/make-with-makey-pre-event/README.md). `AGENTS.md` wins if anything here disagrees.
 
-Say each track's direction in the report: all four (`makey-says-hi`, `show-your-work`, `problem-first`, `your-questions`) are **General**. All four are **exploratory** until the user picks one. Make some noise, The drop, The notice and Desk to faire were rejected by the user (2026-12-04): if asked for one of them, say so and stop; they are in git history only.
+One look, General direction, status **draft for review**. The design-track exploration is over (the brand lead's decision, 2026-12-04); if asked for a track, say so and stop.
 
 ## Stop and ask (gates)
 
-1. **Facts.** Every on-screen fact must be in `content/facts.json` with its page in the event doc. Dates, challenge names, rewards, prizes, partners, the registration link and the documentation template are held back (`facts.json` `held`). If a request needs one of them on screen, stop and ask; when the user releases it, add it to `facts.json` with its page first, then to the copy.
-2. **Copy changes.** Show the diff to `content/tracks.mjs` and get the user's yes before rendering a changed line. Studio Sans stays on the callout (MAKE WITH MAKEY) and the CTA (COMING SOON) only. Malayalam and Manglish wait for a fluent speaker's review before anything is released.
-3. **Selecting a track.** Only the user selects or rejects a track. Record their decision, with the date, in `content/tracks.mjs` (`status`) and in the README and TRACKS.md tables. Once a track is selected, build it to a scratch `MFK_OUT` first and ask before replacing the default output folder (`make-with-makey-pre-event/` under the machine config's output root).
-4. **Video only when asked.** Add `--video` only when the user's message asks for video, a loop or an MP4. `--frames` (three stills) is the default way to show the story's motion.
-5. **QA fails.** If the build exits 1 or you see a problem QA can't (Makey mirrored or touching letters, the logo cropped or overlapped, a type role broken, weak hierarchy), stop. Report it with the file's path and propose a change to `content/tracks.mjs` or `src/compose.mjs`. Never hand over a failing render as finished.
-6. **Nothing is published.** This workflow makes artwork only. Captions and scheduling go through `instagram-scheduling` and `social-scheduling`, with the user's approval.
+1. **Facts.** Every on-screen fact must be in `content/facts.json` with its doc page or its source. One date only (the 15 December start); challenge names, prizes, named partners and other dates are held back. If a request needs one, stop and ask; when the user releases it, add it to `facts.json` with its source first.
+2. **Copy changes.** Show the diff to `content/pieces.mjs` (or the specials in `workflows/awareness-carousels/content/topics.mjs`) and get the user's yes before rendering a changed line. Studio Sans stays on callouts and CTAs only. Malayalam waits for a fluent speaker.
+3. **Video only when asked.** Rendering the motion posters or the callout loop is a video render; do it only when the user's message asks for video, a motion poster or an MP4.
+4. **QA fails.** If the build exits 1 or you see a problem QA can't (Makey mirrored or touching letters, the logo cropped or overlapped, a statement unreadable), stop and report it with the file's path and a proposed change.
+5. **Nothing is published.** This workflow makes artwork and a share file only; uploading, captions and scheduling are the user's call (`instagram-scheduling`, `social-scheduling`).
 
 ## Arguments
 
 | Typed | Becomes |
 |---|---|
-| a track id, or `all` | The first positional argument. Track ids: `makey-says-hi`, `show-your-work`, `problem-first`, `your-questions`. Several: a comma list without spaces |
-| a form, or `all` | The second positional argument: `carousel`, `story`, `live`, `beat`, `explainer`, `difference`, `cover`, `thumb`, `poster`, `banner`, `sticker`, `highlight`, `reminder`. Several: a comma list without spaces |
-| nothing | `all all` (every track, every form) |
-| one of the two only | The other is `all` |
-| `frames` | `--frames` (the story's three key frames). Needs the story form in the request (`story` or `all`) |
-| `video` | `--video` (the story's 8-second loop). Gate 4 |
-| `critic` | After the build, a critic round (step 4). Needs every form rendered for every track |
-| `share` | After the build, the shareable package (step 5). Packs whatever is rendered |
+| a piece id, or `all` | The build's argument: `who-is-makey`, `stay-tuned`, `explainer` (a comma list picks several) |
+| nothing | `all` |
+| `share` | After the build, the share file (step 4) |
+| `critic` | After the build, a critic round (step 5) |
 
 ## Before you start
 
-Read-only checks; set up only what is missing (README § Make the examples):
-- `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists. Else run `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
-- `workflows/motion-posters/build/stage.js` exists (the 3D stage). Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`.
+Read-only checks; set up only what is missing (README § Make the campaign):
+- `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists. Else `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
+- `workflows/motion-posters/build/stage.js` exists. Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`.
 - `node_modules` exists in `workflows/make-with-makey-pre-event/`. Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event" install`.
-- `ffmpeg` is on the PATH (for `--video`); Google Chrome is installed at the standard place, or the machine config's `chrome` names it ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
-- Read `TRACKS.md` for the tracks you are building and the `status` of each in `content/tracks.mjs`.
-- One headless Chrome at a time: run the build, the critic boards and the share package one after another, never in parallel.
 
 ## Steps
 
-1. **Edit** `content/tracks.mjs` or `content/facts.json` only when asked. Gates 1 and 2. After any edit to `content/tracks.mjs`, regenerate the written guidelines: `node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/tracks-md.mjs"` (never edit `TRACKS.md` by hand).
-2. **Build:**
+1. **Edit** `content/pieces.mjs` or `content/facts.json` only when asked. Gates 1 and 2.
+2. **Build the carousels:**
    ```bash
-   node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/build.mjs" <track|all> <form|all> [--frames] [--video]
+   node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/build.mjs" <piece|all>
    ```
-   It writes to `make-with-makey-pre-event/` under the machine config's output root unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root), prints `→ <file>` for each output, `· <track> <form>: left out (<reason>)` for a form a track leaves out, and `QA <piece>: <problem>` for each failure, rewrites `qa.json` and the review page `index.html` (the guideline page), and exits 1 if any piece failed. It stops before rendering (exit 1 or 2 with a message) if a piece names a fact that isn't in `facts.json`, a track or form is unknown, the Studio or the 3D stage is missing, or a machine-config value is wrong.
-
-   Run the command exactly as written: no pipe, no redirect, nothing chained before or after it. Its output is short. Your shell tool reports a non-zero exit code; if it reports none, the code was 0. Write the code down: 0 means every piece passed QA, 1 means a QA failure or a stopped build (gate 5), anything else is an error to report.
-
-   With `MFK_OUT` set, the 3D stills cache goes into `<MFK_OUT>/_cache/` too (one `.png` and one `.png.json` per still), so a run folder holds the renders, `qa.json`, `index.html` and `_cache/`.
-3. **Look at every render yourself** (Read each PNG at full size; `qa.json` has the build's own checks, and `index.html` is for the user, so you needn't open it). On every piece: nothing but MAKE WITH MAKEY and COMING SOON in Studio Sans; the headline the first thing you read; Makey whole (the highlight cover crops him to head and chest on purpose), not mirrored, clear of letters; the logo intact and clear; no dates or held facts; live-action frames show only the grey footage placeholder, never a person. Where they appear (in a carousel, the callout is on slide 1 and the sign-off on slide 5; the story, poster and banner carry both): MAKE WITH MAKEY in Studio Sans, and ഉടൻ വരുന്നു beside COMING SOON at the same height. Gate 5.
-4. **Critic round** (only with `critic`, or when the user asks to iterate on the design): run
-   ```bash
-   node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/critic.mjs" r<n>
-   ```
-   then give each track's board (`critique/r<n>/<track>.png`) and `critique/r<n>/prompt.md` to its own fresh sub-agent, with nothing else (no code, no copy file, no earlier critique). Save each answer as `critique/r<n>/<track>.md` and its score in `critique/scores.json`. Apply the fixes that keep the track on-brand and distinct, list the ones you decline with the reason, re-render, and stop at 9/10 for every track or after two rounds (README § The loop).
-5. **Share package** (only with `share`, or when the user asks for something to share): after the build, run
+   It writes to `make-with-makey-campaign/carousels/` under the machine config's output root unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root), prints `→ <file>` for each slide and `QA <slide>: <problem>` for each failure, rewrites `qa.json` and the campaign's review page (one folder up), and exits 1 if any slide failed. Run the command exactly as written: no pipe, no redirect, nothing chained. Write the exit code down: 0 passed, 1 a QA failure or a stopped build (gate 4).
+3. **Look at every slide yourself** (Read each PNG at full size). Studio Sans only on the cover callout and the last slide's CTA; the statement the first thing you read; Makey whole, not mirrored, clear of letters, holding his tools where he makes; the logo intact; one date at most.
+4. **Share file** (only with `share`):
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/share.mjs"
    ```
-   It writes `share/index.html` with `share/assets/`, and `share/single.html` (self-contained), prints their sizes, and stops if either holds a local path. Uploading or publishing it is the user's call (gate 6).
+   It packs whatever is rendered in the campaign folder into `share/single.html` and prints its size.
+5. **Critic round** (only with `critic`): `node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/critic.mjs" c<n>`, then give each board (`critique/c<n>/<section>.png`) and `critique/c<n>/prompt.md` to its own fresh sub-agent with nothing else. Save each answer next to its board. Stop when two rounds bring no gain.
 6. **Report.**
 
 ## Report
 
-- What was built: tracks, forms, flags, and each track's direction and status.
-- The absolute path of every render and of `index.html`, and which ones you looked at.
-- QA: the build's result and anything you saw that QA didn't.
-- The build's exit code.
-- Copy: on a build-only request nothing changes, so say "no copy changed"; after an edit, list each on-screen line you changed, before and after. Either way, the facts each piece carries with their pages (the review page lists them). Lines already in `content/tracks.mjs` that wait for the user's approval (README § Decisions waiting for the user) need no new yes to be built; name them in the report.
-- With a critic round: each track's score and the fixes taken and declined.
-- With `share`: the absolute paths and sizes of `share/index.html` (with `assets/`) and `share/single.html`.
+- What was built, and the absolute path of every render, the review page and (with `share`) the share file with its size.
+- QA: the build's exit code and anything you saw that QA didn't.
+- Copy: "no copy changed" on a build-only request; after an edit, each changed line before and after, and the facts each slide carries with their sources.
+- With a critic round: each section's score and the fixes taken and declined.
 
 ## Don't
 
-- Don't set any word but MAKE WITH MAKEY and COMING SOON in Studio Sans.
+- Don't set any word but the callouts and CTAs in Studio Sans.
 - Don't hand-edit a render or the review page; change `content/` or `src/` and rebuild.
-- Don't add dates, challenge names, rewards, prizes, partners, venues or links that aren't released.
+- Don't add dates, challenge names, prizes, named partners or links that aren't released.
 - Don't use photographs, or present a 3D object as a real build.
 - Don't recolour, crop, overlap or rebuild the logo, and don't mirror Makey.
-- Don't change the Poster Studio submodule, the motion posters' stage or the teaser workflow `make-with-makey` to fix a piece here.

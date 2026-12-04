@@ -52,17 +52,17 @@
       "summary": "out/: identical: 6 files, 6 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "make-with-makey-pre-event": {
-      "state": "sha256:3f18231397e74ec1363995e76344c2fbe307f39882c2389af3beed10520a66e1",
+      "state": "sha256:f7daffa12e5a93202208e1b60c6a1f7648d0f50bf09f48349f8e30c19d37a1ec",
       "verdict": "identical",
       "how": "repro",
       "date": "2026-12-04",
-      "summary": "out/: identical: 21 files, 21 identical, 0 equivalent, 0 different, 0 ignored"
+      "summary": "out/: identical: 19 files, 19 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "motion-posters": {
-      "state": "sha256:2b16af99ee4a35609336fd5a3267ac4d3e55e8329dcb297d18dd223e755ebbb7",
+      "state": "sha256:2ec35e32abfcfebf87fd8c16c44a05400ba40c3a16529107f17edb7a622c6680",
       "verdict": "identical",
       "how": "repro",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "summary": "out/: identical: 7 files, 7 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
     "social-scheduling": {

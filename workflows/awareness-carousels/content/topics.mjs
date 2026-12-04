@@ -744,7 +744,9 @@ export const TOPICS = {
 };
 
 // One-off motion-poster specials. These are not awareness carousel topics and are not part of TOPICS: they render
-// only with MFK_SPECIALS=1 (see workflows/motion-posters/README.md).
+// only with MFK_SPECIALS=1 (see workflows/motion-posters/README.md). 22–25 are the Make with Makey pre-event pieces
+// (2026-12-04): `font: "anton"` sets their insides in Anton; their callout beats (font "original") and end cards
+// stay in Studio Sans; `seconds` is their own length range. Copy awaits the user's approval.
 export const SPECIALS = {
   "20-what-makes-makey-different": {
     "special": true,
@@ -781,6 +783,188 @@ export const SPECIALS = {
           "That’s what",
           "makes Makey",
           "*different.*"
+        ]
+      }
+    ]
+  },
+  "22-who-is-makey": {
+    "special": true,
+    "signoff": "MAKER FAIRE KOCHI",
+    "label": "Makey",
+    "chapter": "Who is Makey?",
+    "question": "Who is Makey, the robot in the Make with Makey teasers?",
+    "font": "anton",
+    "seconds": [
+      14,
+      22
+    ],
+    "slides": [
+      {
+        "lines": [
+          "WHO IS",
+          "MAKEY?"
+        ]
+      },
+      {
+        "lines": [
+          "Makey is Maker Faire’s",
+          "robot *mascot.*"
+        ]
+      },
+      {
+        "lines": [
+          "It began in 2009",
+          "in *Make:* magazine."
+        ]
+      },
+      {
+        "lines": [
+          "Kids built their own.",
+          "Makers *everywhere* still do."
+        ]
+      },
+      {
+        "lines": [
+          "In Kochi,",
+          "Makey *makes.*"
+        ]
+      }
+    ]
+  },
+  "23-make-with-makey-stay-tuned": {
+    "special": true,
+    "signoff": "MAKER FAIRE KOCHI",
+    "label": "Make with Makey",
+    "chapter": "Stay tuned",
+    "question": "What is coming before Maker Faire Kochi?",
+    "font": "anton",
+    "seconds": [
+      12,
+      18
+    ],
+    "slides": [
+      {
+        "lines": [
+          "MAKE WITH",
+          "MAKEY"
+        ]
+      },
+      {
+        "lines": [
+          "Ahead of",
+          "*Maker Faire Kochi.*"
+        ]
+      },
+      {
+        "lines": [
+          "With maker spaces",
+          "across *Kerala.*"
+        ]
+      },
+      {
+        "lines": [
+          "A build sprint.",
+          "Starts *15 December.*"
+        ]
+      }
+    ]
+  },
+  "24-make-with-makey-explainer": {
+    "special": true,
+    "signoff": "MAKER FAIRE KOCHI",
+    "label": "Make with Makey",
+    "chapter": "What it is",
+    "question": "What is Make with Makey?",
+    "font": "anton",
+    "seconds": [
+      16,
+      24
+    ],
+    "slides": [
+      {
+        "lines": [
+          "MAKE WITH",
+          "MAKEY"
+        ]
+      },
+      {
+        "lines": [
+          "Online.",
+          "Hardware and *software.*"
+        ]
+      },
+      {
+        "lines": [
+          "Four *weeks.*",
+          "Four challenges."
+        ]
+      },
+      {
+        "lines": [
+          "Not a breadboard demo.",
+          "Something people can *use.*"
+        ]
+      },
+      {
+        "lines": [
+          "Documented, so anyone",
+          "can *build it again.*"
+        ]
+      },
+      {
+        "lines": [
+          "Free. Solo",
+          "or in a *duo.*"
+        ]
+      }
+    ]
+  },
+  "25-make-with-makey-hook": {
+    "special": true,
+    "signoff": "MAKER FAIRE KOCHI",
+    "label": "Make with Makey",
+    "chapter": "Hook",
+    "question": "Who is that robot, and what is Make with Makey?",
+    "font": "anton",
+    "seconds": [
+      18,
+      26
+    ],
+    "slides": [
+      {
+        "lines": [
+          "Wait.",
+          "*Who’s this?*"
+        ]
+      },
+      {
+        "lines": [
+          "This is *Makey,*",
+          "Maker Faire’s mascot."
+        ]
+      },
+      {
+        "lines": [
+          "MAKE WITH",
+          "MAKEY"
+        ]
+      },
+      {
+        "lines": [
+          "Online. Four weeks.",
+          "Four challenges."
+        ]
+      },
+      {
+        "lines": [
+          "Starts *15 December,*",
+          "with spaces across Kerala."
+        ]
+      },
+      {
+        "lines": [
+          "Free. Solo",
+          "or in a *duo.*"
         ]
       }
     ]

@@ -422,6 +422,19 @@ const S_LINE = (i) => along(i, 4, 0.3);
 const S_MAKEY = S_LINE(2);
 const S_MAKEY_ACTOR = { name: "makey", kind: "makey", at: S_MAKEY, yaw: -0.5, seed: 31 };
 const S_CRANK = [+(S_MAKEY[0] + 0.38).toFixed(3), 0, +(S_MAKEY[2] + 0.02).toFixed(3)];
+// Makey with his tools (22–25): a spanner in his left hand, a screwdriver in his right, forearms raised so both
+// stand up out of his fists. The tools are props that follow his wrists (tableau `hold`).
+const TOOL_ARMS = [-0.9, 0.15, -1.1, 0, 0, -0.9, 0.15, -1.1, 0, 0];
+const toolMakey = (name, at, yaw) => ({
+  actors: [{ name, kind: "makey", at, yaw, arms: TOOL_ARMS, hold: [{ prop: `${name}-sp`, hand: "left", offset: [0, -0.03, 0.01] }, { prop: `${name}-sd`, hand: "right", offset: [0, -0.025, 0.01] }] }],
+  props: [{ name: `${name}-sp`, model: "tool-spanner", at }, { name: `${name}-sd`, model: "tool-screwdriver", at }],
+});
+// Four cogs, two by two: four weeks, four challenges (none named).
+const COGS = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], k) => ({ name: `cog${k}`, model: "cog", at: [x * 0.13, 0, z * 0.13], yaw: -0.4 + 0.2 * k }));
+const MK_FRAME = { at: [0, 0.15, 0], view: 0.4 };
+// Makeys along the state on the Kerala plate: "spaces across Kerala", illustrative positions, never named places.
+const SPACES = [[-0.04, -0.34], [0.03, 0.0], [0.15, 0.34]].map(([x, z], k) => ({ name: `sp${k}`, kind: "makey", at: onMap([x, z]), yaw: -0.2, seed: 50 + k }));
+
 export const SPECIAL_STORYBOARDS = {
   "20-what-makes-makey-different": {
     place: "model-top",
@@ -485,5 +498,82 @@ export const SPECIAL_STORYBOARDS = {
         },
       },
     ],
+  },
+  // 22–25: the Make with Makey pre-event pieces (2026-12-04). Insides in Anton (topics.mjs `font`), the callout beat
+  // and the end card in Studio Sans on red. Makey holds a spanner and a screwdriver (design-system beam kit,
+  // tool-spanner and tool-screwdriver: our own geometry) wherever he makes.
+  "22-who-is-makey": {
+    place: "model-top",
+    beats: [
+      { means: "The callout: WHO IS MAKEY? in Studio Sans on red; Makey, tools in hand, hops.", font: "original", ground: "red", cam: "push-in",
+        stage: { ...toolMakey("m0", [0, 0, 0], -0.3), act: [["hop", "m0", "r1"]], frame: MK_FRAME } },
+      { means: "Makey waves: the mascot says hello.", cam: "orbit-l",
+        stage: { actors: [{ name: "m1", kind: "makey", at: [0, 0, 0], yaw: -0.3 }], act: [["wave", "m1", "r0+0.2", { side: 1 }]], frame: MK_FRAME } },
+      { means: "The magazine: an open book; Makey stands at it and looks in. Make: magazine, 2009.", cam: "crane-down",
+        stage: { props: [{ name: "mag", model: "open-book", at: [0.06, 0, 0], yaw: -0.4 }], actors: [{ name: "m2", kind: "makey", at: [-0.22, 0, 0.08], yaw: 0.3 }],
+          act: [["look", "m2", "r0", lookAt([0.06, 0, 0], 0.02)]], frame: { at: [-0.06, 0.09, 0.03], view: 0.55 } } },
+      { means: "Three Makeys pop up one after another: kids built their own, makers everywhere still do.", cam: "truck-r",
+        stage: { actors: [0, 1, 2].map((k) => ({ name: `k${k}`, kind: "makey", at: along(k, 3, 0.3), yaw: -0.4 - 0.15 * k, seed: 40 + k })),
+          do: [0, 1, 2].map((k) => ["pop", `k${k}`, `r${Math.min(k, 1)}+${(0.35 * k).toFixed(2)}`, { dur: 0.4 }]),
+          act: [["hop", "k2", "r1+0.9"]], frame: { at: [0, 0.14, 0], view: 0.7 } } },
+      { means: "Makey with a spanner and a screwdriver: in Kochi, Makey makes.", cam: "push-in",
+        stage: { ...toolMakey("m4", [0, 0, 0], -0.3), act: [["hop", "m4", "r1"]], frame: MK_FRAME } },
+    ],
+    end: { say: ["COMING SOON"], ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
+  },
+  "23-make-with-makey-stay-tuned": {
+    place: "model-top",
+    beats: [
+      { means: "The callout: MAKE WITH MAKEY in Studio Sans on red; Makey, tools in hand.", font: "original", ground: "red", cam: "push-in",
+        stage: { ...toolMakey("m0", [0, 0, 0], -0.3), act: [["hop", "m0", "r1"]], frame: MK_FRAME } },
+      { means: "The Kerala plate; Makey pops up at Kochi and waves: a pre-event of Maker Faire Kochi.", cam: "crane-down",
+        stage: { props: [MAP], actors: [{ name: "kmk", kind: "makey", at: onMap(KOCHI), yaw: -0.2 }], do: [["recolor", "kerala.plate", 0, { key: "mid", dur: 0.01 }], ["pop", "kmk", "r1", { dur: 0.4 }]], act: [["wave", "kmk", "r1+0.4", { side: 1 }]], frame: KERALA_FRAME } },
+      { means: "Makeys pop up along the state on the same plate: maker spaces across Kerala (illustrative, not places).", cam: "orbit-r",
+        stage: { props: [{ ...MAP, keep: true }], actors: SPACES, do: SPACES.map((a, k) => ["pop", a.name, `r1+${(0.25 * k).toFixed(2)}`, { dur: 0.4 }]), frame: KERALA_FRAME } },
+      { means: "Makey with his tools hops: a build sprint, starting 15 December.", cam: "push-in",
+        stage: { ...toolMakey("m3", [0, 0, 0], -0.3), act: [["hop", "m3", "r1"]], frame: MK_FRAME } },
+    ],
+    end: { say: ["STAY TUNED"], ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
+  },
+  "24-make-with-makey-explainer": {
+    place: "model-top",
+    beats: [
+      { means: "The callout: MAKE WITH MAKEY in Studio Sans on red; Makey, tools in hand.", font: "original", ground: "red", cam: "push-in",
+        stage: { ...toolMakey("m0", [0, 0, 0], -0.3), act: [["hop", "m0", "r1"]], frame: MK_FRAME } },
+      { means: "A laptop and a circuit board: online, hardware and software.", cam: "orbit-l",
+        stage: { props: [{ name: "laptop", model: "laptop", at: [-0.14, 0, 0], yaw: -0.5 }, { name: "board", model: "circuit-board", at: [0.16, 0, 0.06], yaw: -0.4 }], frame: { at: [0, 0.06, 0.03], view: 0.6 } } },
+      { means: "Four cogs pop up one after another: four weeks, four challenges (none named).", cam: "truck-l",
+        stage: { props: COGS,
+          do: [0, 1, 2, 3].map((k) => ["pop", `cog${k}`, `r1+${(0.22 * k).toFixed(2)}`, { dur: 0.35 }]), frame: { at: [0, 0.04, 0], view: 0.55 } } },
+      { means: "A desk fan running: not a demo, something people can use.", cam: "push-in",
+        stage: { props: [{ name: "fan", model: "desk-fan", at: [0, 0, 0], yaw: -1.2 }], do: [["spin", "fan.blades", "r1+0.4", { speed: 8 }]], frame: { at: [0, 0.14, 0], view: 0.55 } } },
+      { means: "Makey holds the open book: documented, so anyone can build it again.", cam: "orbit-r",
+        stage: { actors: [{ name: "mb", kind: "makey", at: [0, 0, 0], yaw: -0.3, hold: { prop: "bk", hand: "both", offset: [0, 0.01, 0.05] } }], props: [{ name: "bk", model: "open-book", scale: 0.75 }],
+          act: [["look", "mb", 0, { at: [0, 0.3, 3], world: true }]], frame: MK_FRAME } },
+      { means: "Two Makeys: free, solo or in a duo.", cam: "pull-out",
+        stage: { actors: [{ name: "d0", kind: "makey", at: along(0, 2, 0.32), yaw: -0.5, seed: 31 }, { name: "d1", kind: "makey", at: along(1, 2, 0.32), yaw: -0.7, seed: 32 }],
+          act: [["hop", "d0", "r1"], ["wave", "d1", "r1+0.3", { side: 1 }]], frame: { at: [0, 0.14, 0], view: 0.7 } } },
+    ],
+    end: { say: ["STAY TUNED"], ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
+  },
+  "25-make-with-makey-hook": {
+    place: "model-top",
+    beats: [
+      { means: "The hook: Makey drops into the frame out of nowhere and looks at the viewer.", cam: "push-in",
+        stage: { actors: [{ name: "hk", kind: "makey", at: [0, 0, 0], yaw: -0.3 }], do: [["drop", "hk", 0.15, { dur: 0.5 }]], act: [["look", "hk", 0.7, { at: [0, 0.3, 3], world: true }]], frame: MK_FRAME } },
+      { means: "Makey waves: this is Makey, Maker Faire's mascot.", cam: "orbit-l",
+        stage: { actors: [{ name: "hk", kind: "makey", at: [0, 0, 0], yaw: -0.3, keep: true }], act: [["wave", "hk", "r0+0.2", { side: 1 }]], frame: MK_FRAME } },
+      { means: "The callout: MAKE WITH MAKEY in Studio Sans on red; Makey now holds his tools.", font: "original", ground: "red", cam: "push-in",
+        stage: { ...toolMakey("m2", [0, 0, 0], -0.3), act: [["hop", "m2", "r1"]], frame: MK_FRAME } },
+      { means: "Four cogs pop up: online, four weeks, four challenges (none named).", cam: "truck-l",
+        stage: { props: COGS,
+          do: [0, 1, 2, 3].map((k) => ["pop", `cog${k}`, `r1+${(0.22 * k).toFixed(2)}`, { dur: 0.35 }]), frame: { at: [0, 0.04, 0], view: 0.55 } } },
+      { means: "The Kerala plate with Makeys along the state: from 15 December, with spaces across Kerala.", cam: "crane-down",
+        stage: { props: [MAP], actors: SPACES, do: [["recolor", "kerala.plate", 0, { key: "mid", dur: 0.01 }], ...SPACES.map((a, k) => ["pop", a.name, `r0+${(0.25 * k).toFixed(2)}`, { dur: 0.4 }])], frame: KERALA_FRAME } },
+      { means: "Two Makeys: free, solo or in a duo.", cam: "pull-out",
+        stage: { actors: [{ name: "d0", kind: "makey", at: along(0, 2, 0.32), yaw: -0.5, seed: 31 }, { name: "d1", kind: "makey", at: along(1, 2, 0.32), yaw: -0.7, seed: 32 }],
+          act: [["hop", "d0", "r1"], ["wave", "d1", "r1+0.3", { side: 1 }]], frame: { at: [0, 0.14, 0], view: 0.7 } } },
+    ],
+    end: { say: ["STAY TUNED"], ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
   },
 };

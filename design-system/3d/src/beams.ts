@@ -217,6 +217,65 @@ export const BEAMS: Record<string, { title: string, uses: string, build(m: Mater
       return finish('beam-clapper', b)
     },
   },
+  // Hand tools for Makey (make with Makey): our own geometry in the kit's language, at real size. Each stands
+  // upright, its grip at the bottom, so a held tool (tableau actor `hold`) rises out of the hand.
+  'tool-spanner': {
+    title: 'Spanner: a flat steel open-end spanner, ring end down, about 13 cm',
+    uses: 'Making, fixing: Makey holds it in one hand (with the screwdriver in the other).',
+    build(m) {
+      const b: Built = { root: new THREE.Group(), parts: {}, meshes: [] }
+      const L = 0.1, w = 0.0058, T = 0.004, R = 0.016, a = 0.0062, ring = 0.0125
+      const s = new THREE.Shape()
+      // The open jaw at the top (x = L), opening upward along +x before the tool is stood up.
+      const t0 = Math.asin(a / R), jx = L - 0.003
+      s.moveTo(L + Math.cos(t0) * R, a)
+      s.absarc(L, 0, R, t0, Math.PI * 2 - t0, false)
+      s.lineTo(jx, -a); s.lineTo(jx, a); s.closePath()
+      const head = new THREE.ExtrudeGeometry(s, { depth: T, bevelEnabled: false, curveSegments: 24 })
+      // The shank, and the ring end at the bottom with a hexagonal hole.
+      const shank = new THREE.Shape()
+      shank.moveTo(0, -w); shank.lineTo(L - R * 0.6, -w * 1.25); shank.lineTo(L - R * 0.6, w * 1.25); shank.lineTo(0, w); shank.closePath()
+      const shankGeo = new THREE.ExtrudeGeometry(shank, { depth: T * 0.9, bevelEnabled: false }).translate(0, 0, T * 0.05)
+      const r = new THREE.Shape(), hex = new THREE.Path()
+      r.absarc(0, 0, ring, 0, Math.PI * 2, false)
+      for (let i = 0; i <= 6; i++) { const q = (i / 6) * Math.PI * 2; const px = Math.cos(q) * ring * 0.5, py = Math.sin(q) * ring * 0.5; if (i) hex.lineTo(px, py); else hex.moveTo(px, py) }
+      r.holes.push(hex)
+      const ringGeo = new THREE.ExtrudeGeometry(r, { depth: T, bevelEnabled: false, curveSegments: 24 })
+      const tool = new THREE.Group()
+      tool.name = 'spanner'
+      for (const [geo, part] of [[head, 'head'], [shankGeo, 'shank'], [ringGeo, 'ring']] as const) {
+        const mesh = new THREE.Mesh(geo, m.face.metal)
+        tool.add(mesh, edgesFor(geo, m, 20))
+        b.meshes.push({ mesh, key: 'metal', part })
+      }
+      tool.rotation.z = Math.PI / 2 // stand it up: ring at the bottom, the jaw at the top
+      b.root.add(tool)
+      b.parts.spanner = tool
+      return finish('tool-spanner', b)
+    },
+  },
+  'tool-screwdriver': {
+    title: 'Screwdriver: an ink grip, a steel shaft and a flat tip, about 12 cm',
+    uses: 'Making, fixing: Makey holds it in one hand (with the spanner in the other).',
+    build(m) {
+      const b: Built = { root: new THREE.Group(), parts: {}, meshes: [] }
+      const grip = new THREE.CylinderGeometry(0.0105, 0.0115, 0.05, 6).translate(0, 0.025, 0)
+      const collar = new THREE.CylinderGeometry(0.006, 0.0095, 0.008, 18).translate(0, 0.054, 0)
+      const shaft = new THREE.CylinderGeometry(0.0028, 0.0028, 0.058, 14).translate(0, 0.087, 0)
+      const tip = new THREE.BoxGeometry(0.0062, 0.008, 0.0016).translate(0, 0.12, 0)
+      const tool = new THREE.Group()
+      tool.name = 'screwdriver'
+      for (const [geo, key, part] of [[grip, 'dark', 'grip'], [collar, 'metal', 'shaft'], [shaft, 'metal', 'shaft'], [tip, 'metal', 'shaft']] as const) {
+        const mesh = new THREE.Mesh(geo, m.face[key])
+        tool.add(mesh)
+        if (key !== 'dark') tool.add(edgesFor(geo, m, 30))
+        b.meshes.push({ mesh, key, part })
+      }
+      b.root.add(tool)
+      b.parts.screwdriver = tool
+      return finish('tool-screwdriver', b)
+    },
+  },
   'beam-link': {
     title: 'A single beam, 4 pitches (a connection)',
     uses: 'A connection: the beam swings across and pins two things together.',

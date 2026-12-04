@@ -1,0 +1,108 @@
+{
+  "slug": "coming-soon-tools",
+  "status": "draft for review (agent, 2026-12-04): the selected teaser with Makey holding a spanner and a screwdriver",
+  "direction": "General: Poster Studio callout, Air treatment, white on maker red",
+  "headline": "MAKE WITH\nMAKEY",
+  "detail": "",
+  "block": "Coming soon",
+  "studio": {
+    "direction": "air",
+    "palette": "maker-red",
+    "detailSize": 220
+  },
+  "makey": {
+    "size": 2800,
+    "cutoutSize": 100,
+    "reaction": 65,
+    "pose": {
+      "actors": [
+        {
+          "name": "makey",
+          "kind": "makey",
+          "yaw": -0.3,
+          "arms": [
+            -0.9,
+            0.15,
+            -1.1,
+            0,
+            0,
+            -0.9,
+            0.15,
+            -1.1,
+            0,
+            0
+          ],
+          "hold": [
+            {
+              "prop": "sp",
+              "hand": "left",
+              "offset": [
+                0,
+                -0.03,
+                0.01
+              ]
+            },
+            {
+              "prop": "sd",
+              "hand": "right",
+              "offset": [
+                0,
+                -0.025,
+                0.01
+              ]
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "sp",
+          "model": "tool-spanner"
+        },
+        {
+          "name": "sd",
+          "model": "tool-screwdriver"
+        }
+      ],
+      "act": [
+        [
+          "look",
+          "makey",
+          0,
+          {
+            "at": [
+              0,
+              0.3,
+              3
+            ],
+            "world": true
+          }
+        ]
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.12
+      },
+      "t": 0.8,
+      "fill": 1.4
+    }
+  },
+  "formats": {
+    "post": {
+      "studio": "poster",
+      "cutout": {
+        "cx": 0.79,
+        "cy": 0.81,
+        "w": 0.29
+      }
+    },
+    "story": {
+      "studio": "story",
+      "cutout": {
+        "cx": 0.77,
+        "cy": 0.8,
+        "w": 0.38
+      }
+    }
+  }
+}

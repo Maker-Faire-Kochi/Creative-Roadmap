@@ -72,3 +72,11 @@ Output:
 | `status` | Selected, exploratory or rejected, with who decided and when |
 
 Change the spec and rebuild; never edit an output by hand. After a change, look at both stills: the block must sit clear of the logo and Makey clear of the letters.
+
+## Coming soon, with tools (draft, 2026-12-04)
+
+`content/coming-soon-tools.json` is the selected teaser with one change: Makey holds a spanner and a screwdriver (beam-kit geometry, `design-system/3d/STANDARD.md`), larger in the free space, so *make* reads. It is part of the pre-event campaign ([make-with-makey-pre-event](../make-with-makey-pre-event/README.md)); the selected `coming-soon` stays as it is.
+
+```bash
+MFK_OUT=output/make-with-makey-campaign/teaser node src/build.mjs coming-soon-tools --video
+```

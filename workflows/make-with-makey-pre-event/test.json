@@ -1,18 +1,17 @@
 {
   "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
   "kind": "run",
-  "typed": "/make-with-makey-pre-event your-questions carousel,live",
-  "extra": "Build only: no critic round, no key frames, no video. Look at the renders, then report.",
-  "why": "One track in two forms: the facts check (including facts: [] for a placeholder), the 3D stills (Makey's poses), the Studio Sans callout and CTA, the split question layout, the Malayalam sign-off, the footage placeholder, subtitle card, lower third and moment, QA, and the guideline review page, in about a minute.",
+  "typed": "/make-with-makey-pre-event who-is-makey",
+  "extra": "Build only: no share file, no critic round, no video. Look at the slides, then report.",
+  "why": "One carousel: the facts check (with Makey sources), the 3D stills (Makey with his spanner and screwdriver, the magazine, three Makeys), the Studio Sans callout and CTA, the frame and window, the Malayalam sign-off, QA and the campaign review page, in about a minute.",
   "commands": [
     {
       "node": "workflows/make-with-makey-pre-event/src/build.mjs",
       "args": [
-        "your-questions",
-        "carousel,live"
+        "who-is-makey"
       ],
       "outEnv": {
-        "MFK_OUT": "out"
+        "MFK_OUT": "out/carousels"
       }
     }
   ],
@@ -23,7 +22,9 @@
   ],
   "timeoutMinutes": 10,
   "stateAlso": [
-    "workflows/awareness-carousels/src/studio-stills.mjs"
+    "workflows/awareness-carousels/src/studio-stills.mjs",
+    "workflows/motion-posters/src/stage",
+    "design-system/3d/src"
   ],
   "compare": {
     "rules": []

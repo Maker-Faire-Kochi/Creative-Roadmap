@@ -37,7 +37,10 @@ node src/render.mjs --look=noise --place=model-top 06-   # force a placement
 npm run specimen:studio-sans                      # output/studio-sans-specimen.png
 npm run wording:makey-different                   # the one-off special's wording table
 npm run render:makey-different                    # the one-off special → output/motion-posters-general-makey-different/
+npm run render:make-with-makey                    # specials 22–25 (Make with Makey pre-event) → output/make-with-makey-campaign/motion/
 ```
+
+**Make with Makey specials (22–25, 2026-12-04).** Who is Makey, Stay tuned, What it is and the Hook reel of the pre-event campaign (`workflows/make-with-makey-pre-event/` gathers them). A special may set `font: "anton"` in `topics.mjs` (its insides lettered in Anton by the same Studio engine), `font: "original"` and `ground: "red"` on one beat (its callout, in Studio Sans, white on red), its own length range (`seconds`), and its own end card in the storyboard (`end: { say, ground, stage }`: the call to action stays in Studio Sans). Makey holds a spanner and a screwdriver there (`hold` as a list of two, an `arms` pose; the tools are beam-kit geometry). `MFK_KEYFRAMES=1` also writes one still per beat (`<format>-beat-NN.png`) for review boards; `MFK_FORMATS=post` renders one format only.
 
 The looks are `general`, `noise`, `colour`, `noise-shift`, `weave` and `weave-plain` ([color-motion.md](../../design-system/color-motion.md)). Colour, Noise Shift and both Weaves are **exploratory**.
 

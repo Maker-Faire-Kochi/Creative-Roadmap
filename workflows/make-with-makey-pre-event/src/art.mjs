@@ -9,7 +9,7 @@ import { STAGE, STILLS, DS, CACHE, rel } from "./paths.mjs";
 
 const SIZE = 1800; // the stage canvas (square); the still is trimmed to the drawing
 
-/** stills: { id: spec } (content/tracks.mjs `art`) → { id: { file, w, h } } */
+/** stills: { id: spec } (content/pieces.mjs `art`) → { id: { file, w, h } } */
 export async function renderArt(browser, stills) {
   const stageJs = path.join(STAGE, "stage.js");
   if (!fs.existsSync(stageJs)) throw new Error(`3D stage missing (${rel(stageJs)}): (cd workflows/motion-posters && npm install && npm run build:stage)`);

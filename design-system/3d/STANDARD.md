@@ -91,5 +91,7 @@ The guidelines' illustration language, built in code:
 | `beam-frame-s` / `-m` / `-l` | `side0`–`side3` | One vocabulary at many sizes |
 | `beam-link` | `swing` | A connection that pins two things together |
 | `beam-clapper` | `clapper` | Filming, the media team: a paper slate and two striped ink sticks on one pin, the top one open. Makey can hold it (tableau actor `hold`) |
+| `tool-spanner` | `spanner` | Making, fixing: a flat steel open-end spanner (ring end down, about 13 cm). Makey holds it in his left hand |
+| `tool-screwdriver` | `screwdriver` | Making, fixing: an ink grip, a steel shaft and a flat tip (about 12 cm). Makey holds it in his right hand |
 
-The kit is our own work and procedural (no file). The library serves it beside the CC0 models.
+The kit is our own work and procedural (no file). The library serves it beside the CC0 models. The two hand tools (2026-12-04) are in the kit, not the CC0 library: our own geometry, so no licence or hash to record. A Makey can hold one in each hand (tableau actor `hold` as a list, with an `arms` pose that raises the forearms).

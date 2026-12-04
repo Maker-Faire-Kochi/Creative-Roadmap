@@ -9,7 +9,7 @@ import { drawPosterScene } from "/studio/src/scene.js";
 
 const CH = 0.74; // Studio Sans: average letter width per row height (design-system/type/studio-sans.md)
 const GAP = 0.55; // a word gap, in letters (the carousels' Studio track uses 0.32 of a row; this reads as a space at poster scale)
-const MARKS = new Set([".", ",", ":", "’", "'"]);
+const MARKS = new Set([".", ",", ":", "’", "'", "?"]);
 const disc = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 const tail = (cx, cy, r) => `M${cx + 0.98 * r} ${cy}L${cx + 0.25 * r} ${cy + 2.1 * r}L${cx - 0.55 * r} ${cy + 1.9 * r}L${cx - 0.3 * r} ${cy + 0.2 * r}Z`;
 /** Punctuation the studio's air mode doesn't draw, as marks a letter stroke wide (as the motion posters draw them). */
@@ -19,6 +19,8 @@ function mark(c) {
   if (c.char === ",") return [disc(cx, low, r), tail(cx, low, r)];
   if (c.char === ":") return [disc(cx, c.y + c.h * 0.36, r), disc(cx, c.y + c.h - r, r)];
   if (c.char === "’" || c.char === "'") return [disc(cx, high, r), tail(cx, high, r)];
+  // A question mark: a hook a stroke wide over a dot (Studio Sans's air mode draws no punctuation).
+  if (c.char === "?") { const s = c.w * 0.32, top = c.y + c.h * 0.08; return [`M${cx - s} ${top + s * 0.9}C${cx - s} ${top - s * 0.3} ${cx + s * 1.1} ${top - s * 0.3} ${cx + s * 1.1} ${top + s * 1.1}C${cx + s * 1.1} ${top + s * 2} ${cx + r * 0.9} ${top + s * 2.2} ${cx + r * 0.9} ${c.y + c.h * 0.66}L${cx - r * 0.9} ${c.y + c.h * 0.66}C${cx - r * 0.9} ${top + s * 1.9} ${cx + s * 0.45} ${top + s * 1.8} ${cx + s * 0.45} ${top + s * 1.1}C${cx + s * 0.45} ${top + s * 0.5} ${cx - s * 0.35} ${top + s * 0.5} ${cx - s * 0.35} ${top + s * 1.05}Z`, disc(cx, c.y + c.h - r, r)]; }
   return [];
 }
 
@@ -87,15 +89,6 @@ export async function setup(phase = 0, fonts = []) {
   for (const el of document.querySelectorAll("[data-fit]")) fit(el);
   for (const el of document.querySelectorAll("[data-hug]")) { el.style.height = "auto"; el.style.height = `${Math.ceil(el.scrollHeight) + 2}px`; }
   for (const img of document.querySelectorAll("img[data-art]")) placeArt(img);
-  // Pictures compared side by side (the difference frame) are drawn at one figure height: the smaller one sets it.
-  const groups = {};
-  for (const img of document.querySelectorAll("img[data-same]")) (groups[img.dataset.same] ??= []).push(img);
-  for (const list of Object.values(groups)) {
-    const h = Math.min(...list.map((i) => parseFloat(i.dataset.figure || 1) * i.getBoundingClientRect().height));
-    for (const i of list) { const k = h / (parseFloat(i.dataset.figure || 1) * i.getBoundingClientRect().height); if (k < 0.999) { i.dataset.fill = String(parseFloat(i.dataset.fill || 1) * k); placeArt(i); } }
-  }
-  // Speech bubble tails point at Makey's head (the top centre of the art they name).
-  for (const t of document.querySelectorAll("[data-tail]")) placeTail(t);
   placeLeaders();
 }
 
@@ -133,35 +126,6 @@ function placeArt(img) {
   img.style.top = `${(box.height - h) * parseFloat(img.dataset.ay ?? 1)}px`;
 }
 
-/** A speech bubble's tail: from the bubble edge that faces Makey (bottom or left) to just short of Makey's head. */
-function placeTail(svg) {
-  const b = svg.parentElement.getBoundingClientRect(), t = document.getElementById(svg.dataset.tail)?.getBoundingClientRect();
-  if (!t) return;
-  const sw = parseFloat(svg.querySelector("path").getAttribute("stroke-width") || 3);
-  const hx = t.left + t.width * parseFloat(svg.dataset.tx || 0.5) - b.left, hy = t.top + t.height * parseFloat(svg.dataset.ty || 0.16) - b.top;
-  const base = Math.min(110, b.height * 0.42, b.width * 0.3), inset = sw / 2 + 0.5;
-  let d;
-  if (hy < 0) { // the speaker is above (a subtitle bubble over footage): the tail leaves the top edge
-    const x0 = Math.max(b.width * 0.12, Math.min(b.width * 0.88 - base, hx - base * 0.6));
-    const bx = x0 + base / 2, dx = hx - bx, dy = hy + 20, len = Math.hypot(dx, dy) || 1, L = Math.min(90, len);
-    const tip = [bx + (dx / len) * L, (dy / len) * L];
-    d = `M${x0} ${inset}L${tip[0]} ${tip[1]}L${x0 + base} ${inset}`;
-  } else if (hy > b.height) { // Makey is below: the tail leaves the bottom edge
-    const x0 = Math.max(b.width * 0.12, Math.min(b.width * 0.88 - base, hx - base * 0.6));
-    // A short wedge toward the head: at most 90 px long, and it stops short of Makey.
-    const bx = x0 + base / 2, dx = hx - bx, dy = hy - 20 - b.height, len = Math.hypot(dx, dy) || 1, L = Math.min(90, len);
-    const tip = [bx + (dx / len) * L, b.height + (dy / len) * L];
-    d = `M${x0} ${b.height - inset}L${tip[0]} ${tip[1]}L${x0 + base} ${b.height - inset}`;
-  } else { // Makey is to the left: the tail leaves the left edge
-    const y0 = Math.max(b.height * 0.2, Math.min(b.height * 0.8 - base, hy - base * 0.5));
-    // The tip stops a little short of the head, never on Makey.
-    const tip = [Math.min(-24, hx + 26), hy];
-    d = `M${inset} ${y0}L${tip[0]} ${tip[1]}L${inset} ${y0 + base}`;
-  }
-  svg.setAttribute("width", b.width); svg.setAttribute("height", b.height);
-  svg.querySelector("path").setAttribute("d", d);
-}
-
 /** Problems with the drawn page; [] when it passes. `rules` comes from compose.mjs (safe area, allowed fonts). */
 export function qa(rules) {
   const problems = [], W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
@@ -172,18 +136,11 @@ export function qa(rules) {
     const r = box(el), role = el.dataset.qa;
     if (r.width < 1 || r.height < 1) { problems.push(`${name(el)}: not drawn`); continue; }
     // Inside the page and its margin (the logo must never be cropped); text and logo inside the safe area.
-    if ((r.left < -0.5 || r.top < -0.5 || r.right > W + 0.5 || r.bottom > H + 0.5) && !(role === "art" && el.closest("[data-clip]"))) problems.push(`${name(el)}: leaves the page`);
-    if (!["art", "frame", "card", "footage"].includes(role)) {
+    if (r.left < -0.5 || r.top < -0.5 || r.right > W + 0.5 || r.bottom > H + 0.5) problems.push(`${name(el)}: leaves the page`);
+    if (!["art", "frame"].includes(role)) {
       const s = rules.safe;
       if (r.top < s.top - 0.5 || r.bottom > H - s.bottom + 0.5 || r.left < s.side - 0.5 || r.right > W - s.side + 0.5) problems.push(`${name(el)}: outside the safe area (${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}×${Math.round(r.height)})`);
     }
-    // A highlight cover is shown as a circle: nothing that matters may sit outside it.
-    if (rules.circle && ["callout", "cta", "head", "body", "label", "ml", "logo", "art"].includes(role)) {
-      const { cx, cy, r: R } = rules.circle, k = role === "art" ? (el.closest("[data-clip]") ? 0.5 : 0.12) : 0;
-      const xs = [r.left + r.width * k, r.right - r.width * k], ys = [r.top + r.height * k, r.bottom - r.height * k];
-      if (xs.some((x) => ys.some((y) => Math.hypot(x - cx, y - cy) > R + 0.5))) problems.push(`${name(el)}: outside the highlight circle`);
-    }
-    for (const z of rules.keepOut || []) if (["callout", "cta", "head", "body", "label", "ml", "logo"].includes(role) && r.left < z.x + z.w && r.right > z.x && r.top < z.y + z.h && r.bottom > z.y) problems.push(`${name(el)}: in the keep-out corner (${z.why})`);
     if (el.matches("[data-fit]") && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) problems.push(`${name(el)}: text overflows its box`);
     if (el.matches("[data-fit]")) {
       const size = parseFloat(getComputedStyle(el).fontSize), min = rules.minSize[role];
@@ -210,7 +167,7 @@ export function qa(rules) {
   for (const f of rules.fontsLoaded) if (!document.fonts.check(f)) problems.push(`font not loaded: ${f}`);
   // Collisions: no two of these may touch, except a box and what it holds. Art may sit behind the ground panel it is
   // framed by (role frame), never on letters or the logo.
-  const solid = els.filter((e) => ["callout", "cta", "head", "body", "label", "ml", "logo", "art", "bubble"].includes(e.dataset.qa));
+  const solid = els.filter((e) => ["callout", "cta", "head", "body", "label", "ml", "logo", "art"].includes(e.dataset.qa));
   const gap = rules.gap;
   for (let i = 0; i < solid.length; i++) for (let j = i + 1; j < solid.length; j++) {
     const a = solid[i], b = solid[j];

@@ -84,10 +84,12 @@ async function useSet(beat, t) {
  * band's height and its widest row allow; rows set from the band's top, ragged right. Carousel lines are the
  * rows, re-broken where a long line would keep the type small.
  */
+const FONT_WIDTH = { original: 0.74, anton: 0.5, dela: 0.9 };
 function layoutRows(beat) {
   if (rowsCache.has(beat.index)) return rowsCache.get(beat.index);
   if (inText(beat)) return layoutWeave(beat);
-  const r = typeOf(beat), CH = plan.look.charWidth, GAP = 0.3, LEAD = 0.16;
+  // A beat may letter in another face than the look's (a special's Anton insides): its own letter width.
+  const r = typeOf(beat), CH = FONT_WIDTH[beat.font] ?? plan.look.charWidth, GAP = 0.3, LEAD = 0.16;
   const weight = (row) => (row.stat ? 1.7 : 1);
   const units = (row) => row.words.reduce((n, w) => n + w.text.length * CH, 0) + GAP * (row.words.length - 1);
   const size = (rows) => {
@@ -308,7 +310,7 @@ function letters(beat, t) {
     const n = row.words.reduce((k, w) => k + w.text.length, 0);
     let index = 0;
     for (const w of row.words) {
-      const L = layoutTreatment(w.text, w.rect, "air", phase, 1, { font: look.studioFont, layout: "stack" }, "smooth");
+      const L = layoutTreatment(w.text, w.rect, "air", phase, 1, { font: beat.font ?? look.studioFont, layout: "stack" }, "smooth");
       L.cells = L.cells.filter((cell) => {
         const d = ((index + cell.index) / Math.max(1, n - 1)) * 0.25;
         const s = Math.min(backOut(clamp((t - row.t - d) / IN)), easeOut(clamp(out - d * 0.5)));
@@ -343,7 +345,7 @@ function letters(beat, t) {
   for (const { w, row, L } of words) {
     // Punctuation is set here, not by the studio: Studio Sans draws nothing for a full stop or a colon in its air
     // mode, and the font outlines (Dela) stretch a mark to the full row height ("THAT’S" reads "THATIS").
-    const dots = L.cells.filter((c) => (look.studioFont === "original" ? STUDIO_MARKS : MARKS).has(c.char));
+    const dots = L.cells.filter((c) => ((beat.font ?? look.studioFont) === "original" ? STUDIO_MARKS : MARKS).has(c.char));
     if (dots.length) L.cells = L.cells.filter((c) => !dots.includes(c));
     for (const lr of L.rows) lr.cells = L.cells.filter((c) => c.row === lr.index);
     const shown = [...L.cells, ...dots];
@@ -360,7 +362,7 @@ function letters(beat, t) {
     const colors = { fg: plate ? g.bg : w.accent ? g.accent : g.fg, bg: plate ? g.fg : g.bg };
     artwork.push({ L, rect: w.rect, colors });
     for (const c of dots) for (const d of mark(c, look.markScale)) artwork.push({ d, colors });
-    if (look.studioFont === "original") for (const c of L.cells.filter((cell) => STUDIO_DOTTED.has(cell.char))) for (const d of mark(c)) artwork.push({ d, colors });
+    if ((beat.font ?? look.studioFont) === "original") for (const c of L.cells.filter((cell) => STUDIO_DOTTED.has(cell.char))) for (const d of mark(c)) artwork.push({ d, colors });
     if (w.struck) {
       const k = easeOut(clamp((t - row.t - 0.55) / 0.35)) * Math.min(1, out * 2);
       if (k > 0) strikes.push({ box, k, th: Math.max(8, (box.y1 - box.y0) * 0.09), cy: box.y0 + (box.y1 - box.y0) * 0.52 });
