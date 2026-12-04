@@ -37,7 +37,7 @@ const browser = await chromium.launch({ executablePath: CHROME, args: ["--force-
 let failed = 0;
 try {
   const needed = {};
-  for (const p of pieces) for (const s of PIECES[p].copy.carousel) needed[s.art] = art(s.art);
+  for (const p of pieces) for (const s of PIECES[p].copy.carousel) if (s.art) needed[s.art] = art(s.art);
   const stills = await renderArt(browser, needed);
   const artUrl = (id) => `/art/${path.basename(stills[id].file)}`;
 
@@ -65,7 +65,9 @@ try {
       const problems = await page.evaluate((r) => window.B.qa(r), rule);
       const png = path.join(dir, `${name}.png`);
       await page.screenshot({ path: png, clip: { x: 0, y: 0, width: form.w, height: form.h } });
-      qaAll[name] = { piece: p, slide: i + 1, problems, facts: slide.facts };
+      // A text-only callout's share of the red field (the frame's inside), for the record.
+      const fill = await page.evaluate(() => { const c = document.querySelector("canvas[data-fill-min]"), f = document.querySelector("[data-qa=frame]"); if (!c || !f) return undefined; const r = c.getBoundingClientRect(), q = f.getBoundingClientRect(); return { width: +(r.width / q.width).toFixed(3), height: +(r.height / q.height).toFixed(3) }; });
+      qaAll[name] = { piece: p, slide: i + 1, problems, facts: slide.facts, ...(fill ? { calloutFill: fill } : {}) };
       console.log("→", rel(png));
       if (problems.length) { failed++; for (const x of problems) console.error(`  QA ${name}: ${x}`); }
     }

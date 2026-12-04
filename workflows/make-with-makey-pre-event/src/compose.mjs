@@ -15,7 +15,12 @@ function slide(t, f, s, A) {
   // empty spacer keeps the words a full gap clear of the logo strip (QA measures both orders the same way).
   const logoRow = (left, variant) => `<div class="row" style="align-items:flex-end;justify-content:space-between;gap:40px;flex:none">${left}${H.logo(variant, L[variant])}</div>`;
   let inner;
-  if (s.kind === "cover") {
+  if (s.kind === "cover" && s.textOnly) {
+    // A text-only callout: the Studio letters as large as they go, edge to edge on the red field, then the lockup.
+    // QA checks that it fills the column (data-fill-min) and stays clear of the logo.
+    const callout = H.callout(t, s.callout, { maxh: f.h - 2 * P - L.border - 60, width: W }).replace("<canvas ", '<canvas data-fill-min="0.9" ').replace(`data-tall="${t.tall}"`, 'data-tall="1.42"');
+    inner = `${callout}<div class="grow"></div><div style="height:0;flex:none"></div>${logoRow("<div></div>", "border")}`;
+  } else if (s.kind === "cover") {
     // The callout across the top (or the bottom), Makey in the window.
     const callout = H.callout(t, s.callout, { maxh: f.h * 0.42, width: W - cut * 0.25 });
     const win = windowArt(t, s.art, A, { tag: 20, style: s.flip ? "" : "margin-top:8px", fill: 0.96, shot: s.shot });

@@ -10,7 +10,9 @@
 // the content, no two inside slides in a row alike (the user, 2026-12-05: "sometimes text on top, sometimes bottom").
 // Status: draft for review; every line awaits the user's approval.
 
-const MWM = "MAKE WITH\nMAKEY", CS = "COMING\nSOON", ML = "ഉടൻ\nവരുന്നു", ST = "STAY\nTUNED";
+// A text-only callout (the user, 2026-12-05: callouts are text only, Who is Makey apart): three rows filling the field.
+const MWM3 = "MAKE\nWITH\nMAKEY";
+const CS = "COMING\nSOON", ML = "ഉടൻ\nവരുന്നു", ST = "STAY\nTUNED";
 
 /** The one form: the feed carousel, 1080×1350. */
 export const FORMS = {
@@ -24,8 +26,6 @@ const TOOL_ARMS = [-0.9, 0.15, -1.1, 0, 0, -0.9, 0.15, -1.1, 0, 0];
 const ART = {
   // Makey with a spanner (left hand) and a screwdriver (right hand), forearms up: Make with Makey.
   "makey-tools": { actors: [{ name: "makey", kind: "makey", yaw: -0.3, arms: TOOL_ARMS, hold: [{ prop: "sp", hand: "left", offset: [0, -0.03, 0.01] }, { prop: "sd", hand: "right", offset: [0, -0.025, 0.01] }] }], props: [{ name: "sp", model: "tool-spanner" }, { name: "sd", model: "tool-screwdriver" }], act: [["look", "makey", 0, { at: [0, 0.3, 3], world: true }]], frame: { yaw: -0.3, pitch: 0.12 }, t: 0.8 },
-  // The same Makey from a low three-quarter angle (a cover shot).
-  "makey-tools-low": { actors: [{ name: "makey", kind: "makey", yaw: -0.75, arms: TOOL_ARMS, hold: [{ prop: "sp", hand: "left", offset: [0, -0.03, 0.01] }, { prop: "sd", hand: "right", offset: [0, -0.025, 0.01] }] }], props: [{ name: "sp", model: "tool-spanner" }, { name: "sd", model: "tool-screwdriver" }], act: [["look", "makey", 0, { at: [0.6, 0.5, 3], world: true }]], frame: { yaw: -0.75, pitch: -0.08 }, t: 0.8 },
   // Makey at work: the screwdriver down on a circuit board in front of him (the tools in use).
   "makey-fix": { actors: [{ name: "makey", kind: "makey", yaw: -0.3, arms: [-0.9, 0.15, -1.1, 0, 0, -0.55, 0.05, -0.25, 0, 0], hold: [{ prop: "sp", hand: "left", offset: [0, -0.03, 0.01] }, { prop: "sd", hand: "right", offset: [0, -0.06, 0.012] }] }], props: [{ name: "sp", model: "tool-spanner" }, { name: "sd", model: "tool-screwdriver" }, { name: "board", model: "circuit-board", at: [0.03, 0, 0.13], yaw: -0.3, scale: 0.6 }], act: [["look", "makey", 0, { at: [0.03, 0, 0.13], world: true }]], frame: { yaw: -0.3, pitch: 0.35 }, t: 0.8 },
   // Makey turning a bolt on a cog with the spanner (the tools in use).
@@ -75,7 +75,7 @@ export const PIECES = {
     n: 2, name: "Make with Makey: stay tuned", ...LOOK,
     copy: {
       carousel: [
-        { kind: "cover", callout: MWM, art: "makey-tools-low", shot: { fill: 0.98 }, facts: ["name"] },
+        { kind: "cover", callout: MWM3, textOnly: true, facts: ["name"] },
         { kind: "point", head: "A pre-event of *Maker Faire Kochi.*", art: "kerala-kochi", shot: { fill: 1.3, ay: 0.55, floor: 0 }, facts: ["pre-event"] },
         { kind: "point", head: "With maker spaces across *Kerala.*", art: "kerala-spaces", flip: true, shot: { fill: 1.3, ay: 0.4, floor: 0 }, facts: ["partner-spaces"] },
         { kind: "point", head: "A build sprint. Starts *15 December.*", art: "makey-fix", shot: { fill: 1.35, ay: 0.2 }, facts: ["sprint", "start-date"] },
@@ -87,7 +87,7 @@ export const PIECES = {
     n: 3, name: "Make with Makey: what it is", ...LOOK,
     copy: {
       carousel: [
-        { kind: "cover", callout: MWM, art: "makey-tools", shot: { fill: 1.9, ay: 0.08 }, flip: true, facts: ["name"] },
+        { kind: "cover", callout: MWM3, textOnly: true, facts: ["name"] },
         { kind: "point", head: "Online. Hardware and *software.*", art: "makey-fix", flip: true, shot: { fill: 1.6, ay: 0.45 }, facts: ["online", "hw-sw"] },
         { kind: "point", head: "Four *weeks.* Four challenges.", art: "four-cogs", shot: { fill: 1.15, ay: 0.5, floor: 0 }, facts: ["four-weeks", "four-challenges"] },
         { kind: "point", head: "Not a breadboard demo. Something people can *use.*", art: "board-vs-fan", flip: true, shot: { fill: 1.05 }, facts: ["usable"] },

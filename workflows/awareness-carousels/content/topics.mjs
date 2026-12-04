@@ -845,7 +845,8 @@ export const SPECIALS = {
     "slides": [
       {
         "lines": [
-          "MAKE WITH",
+          "MAKE",
+          "WITH",
           "MAKEY"
         ]
       },
@@ -883,7 +884,8 @@ export const SPECIALS = {
     "slides": [
       {
         "lines": [
-          "MAKE WITH",
+          "MAKE",
+          "WITH",
           "MAKEY"
         ]
       },
@@ -945,7 +947,8 @@ export const SPECIALS = {
       },
       {
         "lines": [
-          "MAKE WITH",
+          "MAKE",
+          "WITH",
           "MAKEY"
         ]
       },

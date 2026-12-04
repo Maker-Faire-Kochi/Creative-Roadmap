@@ -211,7 +211,7 @@ function timeline(key, look = LOOK) {
       rows: rows.map((r, ri) => ({ ...r, t: start + rel[ri] * f })),
       // A beat may name its own ground and face (a special's callout opener: Studio Sans, white on red).
       ground: b.ground ?? (i === t.slides.length - 1 ? g.payoff : g.beats[i % g.beats.length]), font: b.font ?? t.font ?? null,
-      tx: b.tx ?? TX_ORDER[(i + topicNo) % TX_ORDER.length], stage: b.stage, cues: [], cut: CUT, flip: Boolean(b.flip),
+      tx: b.tx ?? TX_ORDER[(i + topicNo) % TX_ORDER.length], stage: b.stage, cues: [], cut: CUT, flip: Boolean(b.flip), full: Boolean(b.full),
       bubble: sb.bubble ?? null,
     };
     if (look.weave) {
@@ -376,6 +376,8 @@ for (const key of Object.keys(ALL_TOPICS)) {
     // Beats with flip: true (and a flipped end card) take the other placement's rectangles, so the lettering
     // changes place with the text; the camera's move carries the swap.
     if (!LOOK.weave && story.beats.some((b) => b.flip)) { const o = layout(fmt, story.place === "model-top" ? "text-top" : "model-top"); L.alt = { type: o.type, window: o.window }; }
+    // A full beat (full: true, a text-only callout) letters over the type and the window together.
+    if (!LOOK.weave) { const a = L.type, b = L.window, y = Math.min(a.y, b.y); L.full = { x: a.x, y, w: a.w, h: Math.max(a.y + a.h, b.y + b.h) - y }; }
     // Weave: each beat's hole in pixels, inside the type area it sits in.
     const holed = story.beats.map((b) => {
       if (!LOOK.weave || b.mode !== "in-text") return b;
@@ -394,7 +396,8 @@ for (const key of Object.keys(ALL_TOPICS)) {
     const b0 = story.beats[0], cover = Math.round((b0.end - OUT - 0.3) * FPS);
     // The 3D is checked once per beat while it is on: late in the beat, or mid-act for a Weave hero.
     const KEYFRAMES = new Map(process.env.MFK_KEYFRAMES ? story.beats.map((b, k) => [Math.round((b.last ? b.end - 0.4 : b.end - OUT - 0.3) * FPS), k + 1]) : []);
-    const checks = new Map(story.beats.map((b) => [Math.round((b.pop !== undefined ? Math.min(b.pop + 1.0, b.end - 0.2) : b.end - OUT - 0.1) * FPS), b]));
+    // (A full beat is text only: it has no 3D to check; its letters are still checked against the field.)
+    const checks = new Map(story.beats.filter((b) => !b.full).map((b) => [Math.round((b.pop !== undefined ? Math.min(b.pop + 1.0, b.end - 0.2) : b.end - OUT - 0.1) * FPS), b]));
     for (let i = 0; i < frames; i++) {
       const buf = png(await page.evaluate((n) => window.poster.frame(n), i));
       if (i === cover) fs.writeFileSync(path.join(dir, `${fmt}.png`), buf);
@@ -402,7 +405,7 @@ for (const key of Object.keys(ALL_TOPICS)) {
       if (KEYFRAMES.has(i)) fs.writeFileSync(path.join(dir, `${fmt}-beat-${String(KEYFRAMES.get(i)).padStart(2, "0")}.png`), buf);
       const s = await page.evaluate(() => window.poster.stats());
       const now = holed.find((b) => i / FPS < b.end) ?? holed.at(-1);
-      const band = L.mode !== "weave" || now.mode !== "band" ? (now.flip && L.alt ? L.alt.type : L.type) : now.last ? L.bands[now.place].endType : L.bands[now.place].type, e = s.letters;
+      const band = L.mode !== "weave" || now.mode !== "band" ? (now.full ? L.full : now.flip && L.alt ? L.alt.type : L.type) : now.last ? L.bands[now.place].endType : L.bands[now.place].type, e = s.letters;
       if (e && (e.x0 < band.x - 6 || e.x1 > band.x + band.w + 6 || e.y0 < band.y - 6 || e.y1 > band.y + band.h + 6))
         issues.push(`letters leave their band at ${(i / FPS).toFixed(1)} s`);
       if (checks.has(i)) {

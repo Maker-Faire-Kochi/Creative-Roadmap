@@ -147,6 +147,8 @@ export function qa(rules) {
       const s = rules.safe;
       if (r.top < s.top - 0.5 || r.bottom > H - s.bottom + 0.5 || r.left < s.side - 0.5 || r.right > W - s.side + 0.5) problems.push(`${name(el)}: outside the safe area (${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}×${Math.round(r.height)})`);
     }
+    // A text-only callout must fill its column, not sit small in the field.
+    if (el.dataset.fillMin && r.width < parseFloat(el.dataset.fillMin) * (W - 2 * rules.safe.side)) problems.push(`${name(el)}: fills ${Math.round((100 * r.width) / (W - 2 * rules.safe.side))}% of the column, under ${Math.round(parseFloat(el.dataset.fillMin) * 100)}%`);
     if (el.matches("[data-fit]") && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) problems.push(`${name(el)}: text overflows its box`);
     if (el.matches("[data-fit]")) {
       const size = parseFloat(getComputedStyle(el).fontSize), min = rules.minSize[role];

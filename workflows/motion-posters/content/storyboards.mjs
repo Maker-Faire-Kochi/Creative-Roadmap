@@ -536,8 +536,8 @@ export const SPECIAL_STORYBOARDS = {
   "23-make-with-makey-stay-tuned": {
     place: "model-top",
     beats: [
-      { means: "The callout: MAKE WITH MAKEY in Studio Sans on red; Makey, tools in hand.", font: "original", ground: "red", cam: "push-in",
-        stage: { ...toolMakey("m0", [0, 0, 0], -0.3), act: [["hop", "m0", "r1"]], frame: MK_FRAME } },
+      { means: "The callout, text only: MAKE WITH MAKEY in Studio Sans filling the red field (the user: callouts are text only); the Studio's letter loop carries the beat, the 3D enters on the next.", font: "original", ground: "red", full: true, cam: "push-in",
+        stage: { actors: [], props: [], frame: { at: [0, 0.1, 0], view: 0.5 } } },
       { means: "The Kerala plate; Makey pops up at Kochi and waves: a pre-event of Maker Faire Kochi.", cam: "crane-down",
         stage: { props: [MAP], actors: [{ name: "kmk", kind: "makey", at: onMap(KOCHI), yaw: -0.2 }], do: [["recolor", "kerala.plate", 0, { key: "mid", dur: 0.01 }], ["pop", "kmk", "r1", { dur: 0.4 }]], act: [["wave", "kmk", "r1+0.4", { side: 1 }]], frame: KERALA_FRAME } },
       { means: "Makeys pop up along the state on the same plate: maker spaces across Kerala (illustrative, not places).", cam: "orbit-r",
@@ -550,8 +550,8 @@ export const SPECIAL_STORYBOARDS = {
   "24-make-with-makey-explainer": {
     place: "model-top",
     beats: [
-      { means: "The callout: MAKE WITH MAKEY in Studio Sans on red; Makey, tools in hand.", font: "original", ground: "red", cam: "push-in",
-        stage: { ...toolMakey("m0", [0, 0, 0], -0.3), act: [["hop", "m0", "r1"]], frame: MK_FRAME } },
+      { means: "The callout, text only: MAKE WITH MAKEY in Studio Sans filling the red field (the user: callouts are text only); the Studio's letter loop carries the beat, the 3D enters on the next.", font: "original", ground: "red", full: true, cam: "push-in",
+        stage: { actors: [], props: [], frame: { at: [0, 0.1, 0], view: 0.5 } } },
       { means: "Makey at a circuit board with his screwdriver: online, hardware and software.", cam: "orbit-l",
         stage: workMakey("m1", "fix") },
       { means: "Four cogs pop up one after another: four weeks, four challenges (none named).", cam: "truck-l",
@@ -575,8 +575,8 @@ export const SPECIAL_STORYBOARDS = {
         stage: { actors: [{ name: "hk", kind: "makey", at: [0, 0, 0], yaw: -0.3 }], do: [["drop", "hk", 0.3, { dur: 0.45 }]], act: [["look", "hk", 0.8, { at: [0, 0.3, 3], world: true }]], frame: { at: [0, 0.11, 0], view: 0.3 } } },
       { means: "Makey waves: this is Makey, Maker Faire's mascot.", cam: "orbit-l",
         stage: { actors: [{ name: "hk", kind: "makey", at: [0, 0, 0], yaw: -0.3, keep: true }], act: [["wave", "hk", "r0+0.2", { side: 1 }]], frame: MK_FRAME } },
-      { means: "The callout: MAKE WITH MAKEY in Studio Sans on red; Makey now holds his tools.", font: "original", ground: "red", cam: "push-in",
-        stage: { ...toolMakey("m2", [0, 0, 0], -0.3), act: [["hop", "m2", "r1"]], frame: MK_FRAME } },
+      { means: "The callout, text only: MAKE WITH MAKEY in Studio Sans filling the red field (the user: callouts are text only); the Studio's letter loop carries the beat, the 3D enters on the next.", font: "original", ground: "red", full: true, cam: "push-in",
+        stage: { actors: [], props: [], frame: { at: [0, 0.1, 0], view: 0.5 } } },
       { means: "Four cogs pop up: online, four weeks, four challenges (none named).", cam: "truck-l",
         stage: { props: COGS,
           do: [0, 1, 2, 3].map((k) => ["pop", `cog${k}`, `r1+${(0.22 * k).toFixed(2)}`, { dur: 0.35 }]), frame: { at: [0, 0.03, 0], view: 0.7, pitch: 1.0 } } },
@@ -597,7 +597,7 @@ const FLIPS = {
   "22-who-is-makey": [[0, 2, 4], false],
   "23-make-with-makey-stay-tuned": [[1, 3], false],
   "24-make-with-makey-explainer": [[0, 2, 4], true],
-  "25-make-with-makey-hook": [[1, 3, 5], false],
+  "25-make-with-makey-hook": [[1, 4], true],
 };
 for (const [key, [beats, end]] of Object.entries(FLIPS)) {
   for (const i of beats) SPECIAL_STORYBOARDS[key].beats[i].flip = true;

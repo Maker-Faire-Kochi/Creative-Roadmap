@@ -63,9 +63,10 @@ const inText = (beat) => weave() && beat.mode === "in-text";
 const bandOf = (beat) => plan.layout.bands[beat.place];
 /** Where the beat's 3D sits, in pixels: the window (band looks and Weave band beats) or its hole in the text. */
 // A flipped beat (non-Weave) swaps to the other placement: text where the object was, the object where the text was.
+// A full beat (a text-only callout) letters across both: the whole field between the margins and the footer.
 const holeOf = (beat) => (!weave() ? (beat.flip ? plan.layout.alt.window : plan.layout.window) : inText(beat) ? beat.hole : beat.last ? bandOf(beat).endWindow : bandOf(beat).window);
 /** Where the beat's letters go. */
-const typeOf = (beat) => (!weave() ? (beat.flip ? plan.layout.alt.type : plan.layout.type) : inText(beat) ? plan.layout.type : beat.last ? bandOf(beat).endType : bandOf(beat).type);
+const typeOf = (beat) => (!weave() ? (beat.full ? plan.layout.full : beat.flip ? plan.layout.alt.type : plan.layout.type) : inText(beat) ? plan.layout.type : beat.last ? bandOf(beat).endType : bandOf(beat).type);
 const focusOf = (r) => [r.x / plan.width, (r.x + r.w) / plan.width, r.y / plan.height, (r.y + r.h) / plan.height];
 
 /** A beat's set and options come as one key (render.mjs): a new key means a new stage, a cut. */
@@ -90,7 +91,8 @@ function layoutRows(beat) {
   if (rowsCache.has(beat.index)) return rowsCache.get(beat.index);
   if (inText(beat)) return layoutWeave(beat);
   // A beat may letter in another face than the look's (a special's Anton insides): its own letter width.
-  const r = typeOf(beat), CH = FONT_WIDTH[beat.font] ?? plan.look.charWidth, GAP = 0.3, LEAD = 0.16;
+  // A full beat (a text-only callout) lets the elastic Studio letters stretch taller so the rows fill the field.
+  const r = typeOf(beat), CH = (FONT_WIDTH[beat.font] ?? plan.look.charWidth) * (beat.full ? 0.82 : 1), GAP = 0.3, LEAD = 0.16;
   const weight = (row) => (row.stat ? 1.7 : 1);
   const units = (row) => row.words.reduce((n, w) => n + w.text.length * CH, 0) + GAP * (row.words.length - 1);
   const size = (rows) => {
