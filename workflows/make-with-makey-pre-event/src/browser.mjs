@@ -96,24 +96,7 @@ export async function setup(phase = 0, fonts = []) {
   }
   // Speech bubble tails point at Makey's head (the top centre of the art they name).
   for (const t of document.querySelectorAll("[data-tail]")) placeTail(t);
-  for (const r of document.querySelectorAll("svg[data-route]")) placeRoute(r);
   placeLeaders();
-}
-
-/** Desk to faire: the cyan route between two placed elements, along their floor (or, data-mode mid, between their
- *  centres), with a dot at each end. Drawn behind them: the svg comes first in its row. */
-function placeRoute(svg) {
-  const host = svg.parentElement.getBoundingClientRect(), a = document.getElementById(svg.dataset.from)?.getBoundingClientRect(), b = document.getElementById(svg.dataset.to)?.getBoundingClientRect();
-  if (!a || !b) return;
-  const w = parseFloat(svg.dataset.w || 6), col = svg.dataset.colour, mid = svg.closest("[data-route-mid]") || svg.dataset.mode === "mid";
-  const diag = svg.dataset.mode === "diag";
-  const y = mid ? (a.top + a.bottom + b.top + b.bottom) / 4 - host.top : Math.max(a.bottom, b.bottom) - host.top - w * 0.5;
-  const x0 = (a.left + a.right) / 2 - host.left, x1 = (b.left + b.right) / 2 - host.left;
-  // diag: from one floor to the other (the desk near, the tent far), so the route rises toward the faire.
-  const y0 = diag ? a.bottom - host.top - w : y, y1 = diag ? b.bottom - host.top - w : y;
-  svg.setAttribute("width", host.width); svg.setAttribute("height", host.height);
-  svg.innerHTML = `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>` +
-    (svg.dataset.dots === "0" ? "" : [[x0, y0], [x1, y1]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r="${w * 1.9}" fill="${col}"/>`).join(""));
 }
 
 /** Part labels (the explainer's, Problem first's fault tag): each label sits at its offset from the part on the
@@ -190,7 +173,7 @@ export function qa(rules) {
     if (r.width < 1 || r.height < 1) { problems.push(`${name(el)}: not drawn`); continue; }
     // Inside the page and its margin (the logo must never be cropped); text and logo inside the safe area.
     if ((r.left < -0.5 || r.top < -0.5 || r.right > W + 0.5 || r.bottom > H + 0.5) && !(role === "art" && el.closest("[data-clip]"))) problems.push(`${name(el)}: leaves the page`);
-    if (!["art", "frame", "card", "footage", "tiles", "seal"].includes(role)) {
+    if (!["art", "frame", "card", "footage"].includes(role)) {
       const s = rules.safe;
       if (r.top < s.top - 0.5 || r.bottom > H - s.bottom + 0.5 || r.left < s.side - 0.5 || r.right > W - s.side + 0.5) problems.push(`${name(el)}: outside the safe area (${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}×${Math.round(r.height)})`);
     }
@@ -233,8 +216,6 @@ export function qa(rules) {
     const a = solid[i], b = solid[j];
     if (a.contains(b) || b.contains(a)) continue;
     if (a.dataset.qaWith === b.id || b.dataset.qaWith === a.id) continue;
-    // One scene: stills composed in depth (Desk to faire's route) may overlap each other, never letters or the logo.
-    if (a.dataset.qa === "art" && b.dataset.qa === "art" && a.closest("[data-scene]") && a.closest("[data-scene]") === b.closest("[data-scene]")) continue;
     const p = box(a), q = box(b), g = a.dataset.qa === "logo" || b.dataset.qa === "logo" ? gap.logo : gap.any;
     const ox = Math.min(p.right, q.right) - Math.max(p.left, q.left) + g, oy = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) + g;
     if (ox > 0.5 && oy > 0.5) problems.push(`${name(a)} and ${name(b)} collide (need ${g}px clear)`);

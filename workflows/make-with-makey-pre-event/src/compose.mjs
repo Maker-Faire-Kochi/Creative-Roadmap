@@ -1,22 +1,18 @@
 // Writes one piece of one form as an HTML page from a track (content/tracks.mjs). Layout is plain CSS;
-// src/browser.mjs letters the Studio Sans canvases, fits text, places the art and routes, and runs QA.
+// src/browser.mjs letters the Studio Sans canvases, fits text, places the art and leader lines, and runs QA.
 //
-// The eight tracks share one skeleton per form and differ by their device (TRACKS.md):
+// The four tracks share one skeleton per form and differ by their device (TRACKS.md):
 //   bubble    Makey says hi: Makey speaks in a white speech bubble; white sticker edge on the red ground
 //   steps     Show your work: paper with a hairline grid, numbered steps, labelled beam-kit diagrams, Makey in the margin
-//   plates    Make some noise: Dela Gothic One with the accent word knocked out on a blue plate, the Makey duo
 //   frame     Problem first: a red clipped-corner frame holds the Studio letters; everyday objects in paper windows
-//   slots     The drop: four sealed blue tiles, 01–04, on yellow; one Makey looking up at them
-//   fields    The notice: a ruled form (WHAT, WHO, HOW, WHERE, WHEN) on paper; Makey as a round seal
 //   question  Your questions: split in two, the question on paper above, the answer white on red below
-//   route     Desk to faire: a cyan route from a desk to the faire's tent, Makey somewhere along it
-// The carousel, story, poster and banner of the first four devices are below; the other devices and the other forms
-// are in src/more.mjs.
+// The carousel, story, poster and banner of the first three devices are below; the question device and the other
+// forms are in src/more.mjs.
 import { esc, H, bubble, signoff, sideArt, windowArt, steps, css, LOGO_H } from "./kit.mjs";
 import * as more from "./more.mjs";
 export { rules } from "./kit.mjs";
 
-const NEW = new Set(["slots", "fields", "question", "route"]);
+const NEW = new Set(["question"]);
 function carousel(t, f, s, A, i, n) {
   const P = f.pad, W = f.w - 2 * P, c = t.colours, logoH = LOGO_H.carousel[t.logo];
   if (t.frame) return framedCarousel(t, f, s, A, i, n);
@@ -25,9 +21,8 @@ function carousel(t, f, s, A, i, n) {
   if (s.kind === "cover") {
     let stage;
     if (t.bubble) stage = `<div class="row grow" style="gap:30px"><div class="grow" style="flex:0 0 50%">${H.art(A(s.art), { sticker: true, ax: 0.2, fill: 1 })}</div><div class="grow" style="padding-top:150px">${bubble(t, s.bubble, { h: 190, max: 96, target: "art", tx: 0.74, ty: 0.36 })}</div></div>`;
-    else if (s.side) stage = sideArt(t, s, A);
-    else stage = `<div class="grow" style="margin-bottom:26px">${H.art(A(s.art), { fill: 1 })}</div>`;
-    inner = `${s.label ? H.label(s.label, { h: 36, max: 32 }) : ""}${H.callout(t, s.callout, { maxh: f.h * 0.4 })}${t.plates ? H.body(s.body, { h: 60, max: 42, min: 30, hug: true }) : ""}${stage}${foot(t.plates ? "<div></div>" : H.body(s.body, { h: 104, max: 38, min: 26, style: "flex:1" }))}`;
+    else stage = sideArt(t, s, A);
+    inner = `${s.label ? H.label(s.label, { h: 36, max: 32 }) : ""}${H.callout(t, s.callout, { maxh: f.h * 0.4 })}${stage}${foot(H.body(s.body, { h: 104, max: 38, min: 26, style: "flex:1" }))}`;
   } else if (s.kind === "point") {
     if (t.bubble) {
       // Makey under the bubble; he switches sides on a slide that asks for it (makeyRight), never mirrored.
@@ -36,8 +31,8 @@ function carousel(t, f, s, A, i, n) {
       inner = `${bubble(t, s.bubble, { h: 440, max: 140, min: 60, target: "art", tx: 0.55 })}<div class="row grow" style="gap:36px;margin-top:64px">${s.makeyRight ? side + makey : makey + side}</div>`;
     } else {
       const step = t.steps && s.step ? `<div class="row" style="align-items:center;gap:24px;flex:none"><div class="step" data-qa="label" id="step" data-fit="64" data-min="40" style="height:70px;width:110px">${s.step}</div><div class="rule" style="flex:1"></div></div>` : "";
-      const art = s.art ? `<div class="grow" style="margin-top:12px;margin-bottom:${t.plates ? 26 : 0}px">${H.art(A(s.art), { fill: t.plates ? 1 : 0.86, ax: 0.5, ay: t.plates ? 1 : 0.85, sticker: t.makeyEdge })}${t.tagArt ? H.tag("Illustration", 20, `right:0;top:0;color:${c.text}`) : ""}</div>` : `<div class="grow"></div>`;
-      const bodySize = t.plates ? { max: 44, min: 32 } : { max: 40, min: 28 };
+      const art = s.art ? `<div class="grow" style="margin-top:12px">${H.art(A(s.art), { fill: 0.86, ax: 0.5, ay: 0.85, sticker: t.makeyEdge })}${t.tagArt ? H.tag("Illustration", 20, `right:0;top:0;color:${c.text}`) : ""}</div>` : `<div class="grow"></div>`;
+      const bodySize = { max: 40, min: 28 };
       inner = `${step}${H.head(s.head, { h: s.art ? 380 : 560, max: 170, min: 60, style: "margin-top:16px", hug: true })}${H.body(s.body, { h: 124, ...bodySize, style: "margin-top:16px", hug: true })}${art}${foot()}`;
     }
   } else { // cta
@@ -79,9 +74,8 @@ function story(t, f, s, A) {
   // Makey beside his bubble, as on the cover, so he can stand as tall as the column allows (critics: he was small).
   if (t.bubble) mid = `<div class="row grow" style="gap:24px"><div class="grow" style="flex:0 0 58%">${H.art(A(s.art), { sticker: true, ax: 0.1, fill: 1 })}</div><div class="grow" style="padding-top:30px">${bubble(t, s.bubble, { h: 330, max: 76, min: 44, target: "art", tx: 0.74, ty: 0.36 })}</div></div>`;
   else {
-    if (s.steps) line = steps(s.steps, 44, 14);
-    else if (s.head) line = H.head(s.head, { h: 240, max: 96, min: 56, hug: true }) + (s.body ? H.body(s.body, { h: 64, max: 44, min: 32, hug: true }) : "");
-    mid = s.side ? sideArt(t, s, A, { tag: 22, sideShare: 0.32 }) : `<div class="grow">${H.art(A(s.art), { fill: 1 })}</div>`;
+    line = steps(s.steps, 44, 14);
+    mid = sideArt(t, s, A, { tag: 22, sideShare: 0.32 });
   }
   return `${t.grid ? '<div class="grid"></div>' : ""}<div class="col" style="left:${P}px;top:${top}px;width:${W}px;height:${Hh}px;gap:28px">
     ${s.label ? H.label(s.label, { h: 38, max: 34 }) : ""}${H.callout(t, s.callout, { maxh: t.bubble ? 300 : 350 })}${line}${mid}
@@ -102,10 +96,9 @@ function poster(t, f, s, A) {
   }
   let mid;
   if (t.bubble) mid = `<div class="row grow" style="gap:30px"><div class="grow" style="flex:0 0 46%">${H.art(A(s.art), { sticker: true, ax: 0.3, fill: 1 })}</div><div class="grow" style="padding-top:170px">${bubble(t, s.bubble, { h: 230, max: 80, min: 40, target: "art", tx: 0.74, ty: 0.36 })}</div></div>`;
-  else if (s.side) mid = sideArt(t, s, A, { tag: 18 });
-  else mid = `<div class="grow">${H.art(A(s.art), { fill: 1 })}</div>`;
+  else mid = sideArt(t, s, A, { tag: 18 });
   return `${t.grid ? '<div class="grid"></div>' : ""}<div class="col" style="left:${P}px;top:${P}px;width:${W}px;height:${f.h - 2 * P}px;gap:26px">
-    ${H.label(s.label, { h: 34, max: 30 })}${H.callout(t, s.callout, { maxh: 460 })}${s.head ? H.head(s.head, { h: 130, max: 110, min: 50, hug: true }) : ""}${mid}${points}
+    ${H.label(s.label, { h: 34, max: 30 })}${H.callout(t, s.callout, { maxh: 460 })}${mid}${points}
     <div class="row" style="justify-content:space-between;align-items:flex-end;flex:none">${signoff(t, s, { maxh: 190, pad: 22 })}${H.logo(t.logo, logoH[t.logo])}</div></div>`;
 }
 
@@ -121,11 +114,9 @@ function banner(t, f, s, A) {
   }
   let line = "", right;
   if (s.steps) line = steps(s.steps, 36, 14);
-  else if (s.head) line = H.head(s.head, { h: 180, max: 90, min: 48, hug: true }) + (s.body ? H.body(s.body, { h: 50, max: 36, min: 26, hug: true }) : "");
   else if (s.body) line = H.body(s.body, { h: 50, max: 38, min: 26, hug: true });
   if (t.bubble) right = `<div class="col" style="left:${xr}px;top:${P}px;width:${Wr}px;height:${Hh}px">${bubble(t, s.bubble, { h: 170, max: 66, min: 36, target: "art", tx: 0.45 })}<div class="grow" style="margin-top:56px">${H.art(A(s.art), { sticker: true, ax: 0.45, fill: 1 })}</div></div>`;
-  else if (s.side) right = `<div class="col" style="left:${xr}px;top:${P}px;width:${Wr}px;height:${Hh}px">${sideArt(t, s, A, { tag: 18, sideShare: 0.34, fill: 0.9 })}</div>`;
-  else right = `<div class="col" style="left:${xr + 40}px;top:${P}px;width:${Wr - 40}px;height:${Hh}px"><div class="grow">${H.art(A(s.art), { fill: 1 })}</div></div>`;
+  else right = `<div class="col" style="left:${xr}px;top:${P}px;width:${Wr}px;height:${Hh}px">${sideArt(t, s, A, { tag: 18, sideShare: 0.34, fill: 0.9 })}</div>`;
   return `${t.grid ? '<div class="grid"></div>' : ""}<div class="col" style="left:${P}px;top:${P}px;width:${Wl}px;height:${Hh}px;gap:22px">
     ${s.label ? H.label(s.label, { h: 34, max: 30 }) : ""}${H.callout(t, s.callout, { maxh: 360 })}${line}<div class="grow"></div>
     <div class="row" style="align-items:flex-end;justify-content:space-between;gap:30px;flex:none">${signoff(t, s, { maxh: 180, pad: 20 })}${H.logo(t.logo, logoH[t.logo])}</div></div>${right}`;

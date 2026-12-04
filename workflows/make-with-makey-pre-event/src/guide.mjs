@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, OUT } from "./paths.mjs";
-import { FORMS, TRACKS, SHARED, LEFT_OUT } from "../content/tracks.mjs";
+import { FORMS, TRACKS, SHARED, LEFT_OUT, REJECTED } from "../content/tracks.mjs";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plain = (s) => String(s).replace(/\*/g, "").replace(/\n/g, " ");
@@ -31,10 +31,8 @@ function lines(p) {
   for (const k of ["label", "callout", "bubble", "head", "q", "a", "body", "sub", "caption", "name", "role", "when", "cta", "ml"]) if (p[k]) out.push(plain(p[k]));
   for (const k of ["steps", "points"]) if (p[k]) out.push(...p[k].map(plain));
   for (const [q, a] of p.qa || []) out.push(plain(q), plain(a));
-  for (const [l, v] of p.fields || []) out.push(plain(l), plain(v));
   for (const [l] of p.labels || []) out.push(l);
   if (p.left) out.push(p.left.label, p.right.label);
-  if (p.tile) out.push(p.tile);
   return out;
 }
 
@@ -66,7 +64,7 @@ export function guideHtml({ img, exists, scores = null, fontCss = "", note = "" 
     } else body = `<div class="strip ${F.w > F.h ? "wide" : "tall"}">${pic(base[0], "", F.name)}</div>`;
     return `<div class="snip f-${f}">${head}<p class="rule">${esc(rule)}</p>${body}</div>`;
   };
-  const swatches = (c) => [...new Set([c.ground, c.text, c.accent, c.cta?.plate, c.paper, c.route, c.frame, c.slot].filter(Boolean))].map((x) => `<span class="sw" style="background:${x}" title="${x}"></span>`).join("");
+  const swatches = (c) => [...new Set([c.ground, c.text, c.accent, c.cta?.plate, c.paper, c.frame].filter(Boolean))].map((x) => `<span class="sw" style="background:${x}" title="${x}"></span>`).join("");
   const section = ([id, T]) => {
     const g = T.guide, N = T.narrative, copy = [...new Set(Object.values(T.copy).filter(Boolean).flatMap((c) => (Array.isArray(c) ? c : [c]).flatMap(lines)))];
     const factIds = [...new Set(Object.values(T.copy).filter(Boolean).flatMap((c) => (Array.isArray(c) ? c : [c]).flatMap((p) => p.facts)))];
@@ -91,7 +89,7 @@ export function guideHtml({ img, exists, scores = null, fontCss = "", note = "" 
 </section>`;
   };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Make with Makey, pre-event: eight design tracks (exploratory)</title>
+<title>Make with Makey, pre-event: four design tracks (exploratory)</title>
 <style>${fontCss}
 :root{--ink:#222;--paper:#F6F6F3;--red:#ED1C24;--line:#d9d8d2}
 *{box-sizing:border-box}
@@ -164,22 +162,23 @@ details.copy{margin-top:16px;font-size:13px}details.copy summary{cursor:pointer;
 .foot{margin-top:60px;border-top:6px solid var(--ink);padding-top:16px}
 .foot table{font-size:13px}.foot td,.foot th{border-bottom:1px solid var(--line);padding:5px 10px 5px 0;text-align:left;vertical-align:top}
 </style></head><body>
-<div class="top"><h1>Make with Makey, pre-event: eight design tracks</h1>
-<div class="status">EXPLORATORY: ALL EIGHT TRACKS. NOTHING IS SELECTED.</div>
+<div class="top"><h1>Make with Makey, pre-event: four design tracks</h1>
+<div class="status">EXPLORATORY: ALL FOUR TRACKS. NOTHING IS SELECTED.</div>
 <p>Design guidelines for the content that runs before the Make with Makey build sprint opens, for Maker Faire Kochi 2027. Each track tells the sprint from a different angle (who speaks, to whom, what it should make them feel and do) inside one brand, and shows a snippet of every content type the campaign makes. Every line of copy and every fact waits for approval; the Malayalam waits for a fluent speaker.${note ? ` ${esc(note)}` : ""}</p></div>
 <nav>${tracks.map(([id, T]) => `<a href="#${id}">${T.n} ${esc(T.name)}</a>`).join("")}<a href="#facts">Facts</a></nav>
 <main>
 <div class="intro">
-  <div><h2>What all eight share</h2><ul>${SHARED.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div><h2>What all four share</h2><ul>${SHARED.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
   <div><h2>How to read a track</h2><p>Each track starts with its guideline: the narrative, type and colour roles, layout, Makey's role, motion, copy voice and the never list. Then a snippet of every content type, grouped (feed, video, covers, print and web, small pieces), each with the one rule that matters most for that type in that track. Footage is a grey placeholder; the 3D objects and Makey are illustrations, never evidence.</p>
   <h2 style="margin-top:16px">Content types and why</h2><ul>${Object.values(FORMS).map((F) => `<li><b>${esc(F.name)}.</b> ${esc(F.why)}</li>`).join("")}</ul>
   <p class="muted">Left out of the pre-event set: ${LEFT_OUT.map(([a, b]) => `${esc(a)} (${esc(b)})`).join(" · ")}</p></div>
 </div>
-<h2 style="font-size:26px">The eight at a glance</h2>
+<h2 style="font-size:26px">The four at a glance</h2>
 <div class="glance"><table><tr><th>#</th><th>Track</th><th>Direction</th><th>Who speaks</th><th>To whom</th><th>Feel → do</th><th>You can tell it by</th></tr>${tracks.map(([id, T]) => `<tr><td>${T.n}</td><td><a href="#${id}">${esc(T.name)}</a></td><td>${esc(T.direction)}</td><td>${esc(T.narrative.speaker)}</td><td>${esc(T.narrative.audience)}</td><td>${esc(T.narrative.feel)} → ${esc(T.narrative.act)}</td><td>${esc(T.tell)}</td></tr>`).join("")}</table></div>
 ${tracks.map(section).join("\n")}
 <div class="foot" id="facts"><h2 style="font-size:26px">Facts on screen, with their page in the event doc</h2><p class="muted">${esc(facts.status)}</p>
 <table>${Object.entries(facts.facts).map(([id, f]) => `<tr><td>${esc(f.text)}</td><td>p. ${f.pages.join(", ")}</td><td><code>${id}</code></td></tr>`).join("")}</table>
+<h2 style="font-size:22px;margin-top:20px">Rejected tracks</h2><p class="muted">${REJECTED.map(([, name, why]) => `${esc(name)}: ${esc(why)}`).join(" · ")}.</p>
 <h2 style="font-size:22px;margin-top:20px">Held back (never on screen)</h2><table>${facts.held.map((h) => `<tr><td>${esc(h.what)}</td><td>${esc(h.why)}</td></tr>`).join("")}</table>
 <p class="muted">Method adapted from Lenny's Newsletter, "How to turn your AI into a world-class designer" (2026-09-01): list many narrative angles, cut to the ones that differ in voice, solve one piece first, extend it to every form, an independent critic loop, a cut pass. Brand: Maker Faire Kochi creative guidelines and design system v2.</p></div>
 </main></body></html>

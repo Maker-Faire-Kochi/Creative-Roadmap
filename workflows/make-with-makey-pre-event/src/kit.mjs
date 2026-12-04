@@ -1,9 +1,9 @@
 // The shared kit every layout uses: escaping, the accent markup, the page CSS, the QA rules and the element helpers.
 import { artParts } from "../content/tracks.mjs";
 // Elements carry data-qa roles so the QA (src/browser.mjs) knows what each one is: callout and cta (Studio Sans),
-// head, body, label, ml (Malayalam), logo, art, bubble, frame, footage.
+// head, body, label, ml (Malayalam), logo, art, bubble, frame, card, footage.
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-/** `*word*` → the track's accent span (colour, or a plate in the Noise tracks). Hyphenated words never break. */
+/** `*word*` → the track's accent span (its colour). Hyphenated words never break. */
 export const accent = (s) => esc(s).replace(/([\p{L}’']+-[\p{L}’'.,]+)/gu, '<span class="nb">$1</span>').replace(/\*([^*]+)\*/g, '<span class="acc">$1</span>').replace(/Maker Faire Kochi/g, "Maker Faire Kochi").replace(/\n/g, "<br>");
 export const plain = (s) => String(s).replace(/\*/g, "").replace(/Maker Faire Kochi/g, "Maker Faire Kochi");
 
@@ -48,7 +48,6 @@ export function css(track, form) {
   .nb{white-space:nowrap}
   .w-off{visibility:hidden}
   .plain .acc{color:inherit;background:none}
-  ${track.plates ? `.head .acc{background:${c.accent};color:${c.plateText};padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}` : ""}
   .box{position:relative;width:100%;min-width:0}
   canvas[data-studio]{display:block}
   .plate{background:${c.cta.plate || "transparent"};display:flex;align-items:center;flex:none}
@@ -63,14 +62,10 @@ export function css(track, form) {
   .step{font:500 1em/1 'IBM Plex Mono';color:${c.accent};white-space:nowrap;overflow:hidden;flex:none}
   .panel{position:absolute;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
   .window{background:${c.window || "transparent"}}
-  .tile{background:${c.slot || c.accent};color:${c.slotText || "#fff"};display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;position:relative}
-  .tile .head{color:${c.slotText || "#fff"};text-align:center}
-  .seal{position:absolute;border-radius:50%;background:#fff;border:${hair}px solid ${c.text};box-shadow:0 0 0 ${(hair * 2.4).toFixed(1)}px #fff,0 0 0 ${(hair * 3.4).toFixed(1)}px ${c.text}}
-  .field{display:flex;flex-direction:row;align-items:baseline;border-top:${hair}px solid ${c.rule};flex:none;position:relative}
   .split{position:absolute;left:0;right:0}
   .footage{position:absolute;inset:0;background:#8d8d8a}
   .footage svg{position:absolute;left:0;top:0;width:100%;height:100%}
-  svg.route,svg.leaders{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  svg.leaders{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
   .lbl{position:absolute;font:${k.label};letter-spacing:${k.labelTrack};text-transform:uppercase;white-space:nowrap;overflow:hidden}
   .card{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center}
   `;
@@ -122,30 +117,6 @@ export function windowArt(t, art, A, { tag = 18, style = "", fill = 0.94, id = "
 }
 
 export const steps = (list, size, gap) => `<div class="col" style="position:relative;gap:${gap}px;flex:none">${list.map((x, k) => `<div class="row" style="gap:${Math.round(size * 0.6)}px;align-items:baseline"><div class="step" data-qa="label" id="step${k}" data-fit="${size}" data-min="${Math.round(size * 0.7)}" style="height:${Math.round(size * 1.25)}px;width:${Math.round(size * 1.8)}px">0${k + 1}</div>${H.body(x, { h: Math.round(size * 1.25), max: size, min: Math.round(size * 0.7), id: `stepb${k}`, style: "flex:1;white-space:nowrap" })}</div>`).join("")}</div>`;
-
-/** The drop: the four weeks as four sealed tiles, 01–04. `big` shows one tile alone. */
-export function tiles(t, { h, size, gap = 14, only = null, id = "tiles" } = {}) {
-  const list = only ? [only] : ["01", "02", "03", "04"];
-  return `<div class="row" data-qa="tiles" id="${id}" style="gap:${gap}px;height:${h}px;flex:none;position:relative">${list.map((n) => `<div class="tile">${H.head(n, { h: Math.round(size * 1.1), max: size, min: Math.round(size * 0.5), id: `${id}-${n}`, style: "width:100%;line-height:1.1" })}</div>`).join("")}</div>`;
-}
-
-/** The notice: one form row: its label (Plex Mono Medium) and its value (Anton, or Plex Mono when small). */
-export function field(t, label, value, { big = false, size, lw, id, h } = {}) {
-  const v = big
-    ? H.head(value, { h: h ?? Math.round(size * 2.3), max: size, min: Math.round(size * 0.45), id: `${id}-v`, style: "flex:1" })
-    : H.body(value, { h: h ?? Math.round(size * 2.7), max: size, min: Math.round(size * 0.75), id: `${id}-v`, style: "flex:1" });
-  return `<div class="field" style="gap:${Math.round(size * 0.6)}px;padding-top:${Math.round(size * 0.35)}px">${H.label(label, { h: Math.round(size * (big ? 0.9 : 1.2)), max: Math.round(size * (big ? 0.6 : 0.9)), min: 14, id: `${id}-l`, style: `width:${lw}px;opacity:1` })}${v}</div>`;
-}
-
-/** The notice's round seal: Makey (front) inside a double ring, turned a little like a stamp. */
-export function seal(t, A, art, { d, left, top, right, bottom, turn = -7, id = "seal" } = {}) {
-  const pos = [left != null && `left:${left}px`, top != null && `top:${top}px`, right != null && `right:${right}px`, bottom != null && `bottom:${bottom}px`].filter(Boolean).join(";");
-  return `<div class="seal" data-qa="seal" id="${id}" style="${pos};width:${d}px;height:${d}px;transform:rotate(${turn}deg)"><div style="position:absolute;inset:${Math.round(d * 0.12)}px ${Math.round(d * 0.2)}px ${Math.round(d * 0.1)}px">${H.art(A(art), { id: `${id}-art`, ax: 0.5, ay: 0.5, fill: 1 })}</div></div>`;
-}
-
-/** Desk to faire: a cyan route between two placed elements (ids), drawn in the page (browser.mjs placeRoute). */
-export const route = (t, from, to, { w = 6, id = "route", dots = true } = {}) =>
-  `<svg class="route" data-route data-from="${from}" data-to="${to}" data-w="${w}" data-dots="${dots ? 1 : 0}" data-colour="${t.colours.route}" id="${id}"></svg>`;
 
 /** Footage placeholder: flat grey, a plain head-and-shoulders silhouette, a FOOTAGE tag. Never a real person. */
 export function footage(f, { tag = true, size = 24 } = {}) {

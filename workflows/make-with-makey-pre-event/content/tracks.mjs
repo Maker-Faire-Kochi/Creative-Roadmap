@@ -1,4 +1,4 @@
-// Make with Makey, pre-event: the one source of truth for the eight design tracks, their guidelines and every word
+// Make with Makey, pre-event: the one source of truth for the four design tracks, their guidelines and every word
 // they set. The build reads it; TRACKS.md and the guideline pages are generated from it (src/guide.mjs). Change copy,
 // rules or layout here and re-render; never edit a render or a generated page.
 //
@@ -7,7 +7,8 @@
 // (facts.json `held`). The sign-off is COMING SOON. Studio Sans (the Poster Studio's letters) sets only `callout` and
 // `cta`; everything else is set in the track's direction faces. `*word*` marks the one accent word of a line.
 //
-// Status: every track is exploratory (agent, 2026-12-04). Nothing here is selected until the user says so.
+// Status: every track is exploratory (agent, 2026-12-04). Nothing here is selected until the user says so. Four more
+// tracks were rejected by the user on 2026-12-04 (REJECTED, at the end).
 
 const CO = "MAKE WITH\nMAKEY", CS = "COMING\nSOON", ML = "ഉടൻ\nവരുന്നു";
 const IG = { top: 250, bottom: 340 }; // Instagram's story and reel overlays
@@ -52,11 +53,11 @@ export const LEFT_OUT = [
   ["QR and registration cards", "Registration and the event page are not launched (doc p. 9); add them when they are, with the QR's full quiet zone."],
 ];
 
-/** What every track shares, so the eight read as one campaign. */
+/** What every track shares, so the four read as one campaign. */
 export const SHARED = [
   "The callout is MAKE WITH MAKEY and the CTA is COMING SOON, both in Studio Sans (the Poster Studio's letters, air mode), on two rows. Studio Sans sets nothing else: the user's standing rule. The build fails a page that breaks it.",
   "No date of any kind (not the sprint's, not the faire's), no challenge names, rewards, prizes or partners. Facts come from the event doc and every piece names the ones it carries (content/facts.json).",
-  "The official lockup, intact: long on white and paper, border on red and yellow and on footage. Never recoloured, cropped, overlapped or rebuilt; 28 px clear of anything.",
+  "The official lockup, intact: long on white and paper, border on red and on footage. Never recoloured, cropped, overlapped or rebuilt; 28 px clear of anything.",
   "Makey is the makerfaire.in robot drawn on the motion posters' stage: an illustration, never mirrored (the M badge would read backwards), never touching letters.",
   "3D follows design-system/3d/STANDARD.md: CC0 models from the manifest or the beam kit, opaque faces, ink hairlines, neutral first. Objects other than Makey carry an ILLUSTRATION tag. No photographs of builds or people; footage is the speaker's own, dressed, never replaced.",
   "Malayalam gets equal presence: on every sign-off, ഉടൻ / വരുന്നു (Baloo Chettan 2 ExtraBold) stands beside COMING / SOON row for row, at the same height. It waits for a fluent speaker's review.",
@@ -75,19 +76,14 @@ const ART = {
   "makey-solo": { actors: [{ name: "a", kind: "makey", yaw: -0.5, seed: 31 }], act: [["wave", "a", 0.1, { side: 1 }]], t: 0.75 },
   // Body to the viewer, head turned to the work on its right: replaces the side-on look (critics, 2026-12-04).
   "makey-3q": { actors: [{ name: "makey", kind: "makey", yaw: -0.3 }], act: [["look", "makey", 0, { at: [1.2, 0.1, 2], world: true }]], frame: { yaw: -0.3, pitch: 0.12 }, t: 0.8 },
-  "makey-3q-left": { actors: [{ name: "makey", kind: "makey", yaw: -0.3 }], act: [["look", "makey", 0, { at: [-1.6, 0.1, 1.4], world: true }]], frame: { yaw: -0.3, pitch: 0.12 }, t: 0.8 },
   "makey-up-front": { actors: [{ name: "makey", kind: "makey", yaw: -0.3 }], act: [["look", "makey", 0, { at: [0.3, 2.2, 1.2], world: true }]], frame: { yaw: -0.3, pitch: 0.12 }, t: 0.8 },
-  "makey-front": { actors: [{ name: "makey", kind: "makey", yaw: -0.15 }], act: [["look", "makey", 0, { at: [0, 0.3, 3], world: true }]], frame: { yaw: -0.15, pitch: 0.1 }, t: 0.8 },
   // Makey holds the open book (the documentation) in both hands.
   "makey-book": { actors: [{ name: "makey", kind: "makey", yaw: -0.3, hold: { prop: "book", hand: "both", offset: [0, 0.01, 0.05] } }], props: [{ name: "book", model: "open-book", scale: 0.75 }], act: [["look", "makey", 0, { at: [0, 0.3, 3], world: true }]], frame: { yaw: -0.3, pitch: 0.3 }, t: 0.8 },
   "beam-crank": { props: [{ name: "crank", model: "beam-crank", yaw: -0.62 }], parts: { crank: [0.2, 0.05], arm: [0.64, 0.7] } },
-  "cog": { props: [{ name: "cog", model: "cog", yaw: -0.4 }] },
   "beam-frame": { props: [{ name: "frame", model: "beam-frame-m", yaw: -0.62 }] },
   "open-book": { props: [{ name: "book", model: "open-book", yaw: -0.4 }] },
   "radio": { props: [{ name: "radio", model: "radio", yaw: -0.5 }] },
   "tent": { props: [{ name: "tent", model: "tent", yaw: -0.5 }] },
-  "desk-laptop": { props: [{ name: "desk", model: "desk", yaw: -0.5 }, { name: "laptop", model: "laptop", yaw: -0.5, at: [0, 0.76, 0] }] },
-  "workbench": { props: [{ name: "bench", model: "workbench", yaw: -0.5 }] },
   // Red marks a fault (design-system/README.md): the fan's blades are the problem. Seen from the side, so it reads
   // as a desk fan (motor, stand, base), not a pinwheel (critics, 2026-12-04).
   "fan-fault": { props: [{ name: "fan", model: "desk-fan", yaw: -1.35 }], do: [["recolor", "fan.blades", 0, { key: "red", dur: 0.01 }]], t: 1.2, parts: { fault: [0.3, 0.3] } },
@@ -103,13 +99,6 @@ const GENERAL = {
   weights: { head: ["400"], body: ["400"], label: ["500"], ml: ["800"] },
   css: { head: "400 1em/1.06 Anton", body: "400 1em/1.32 'IBM Plex Mono'", label: "500 1em/1.2 'IBM Plex Mono'", headCase: "uppercase", labelTrack: "0.06em" },
 };
-const NOISE = {
-  direction: "Loud Design / Make Some Noise",
-  fonts: { head: ["Dela Gothic One"], body: ["Inter"], label: ["Inter"], ml: ["Baloo Chettan 2"] },
-  weights: { head: ["400"], body: ["500"], label: ["700"], ml: ["800"] },
-  css: { head: "400 1em/1.38 'Dela Gothic One'", body: "500 1em/1.3 Inter", label: "700 1em/1.2 Inter", headCase: "uppercase", labelTrack: "0.04em" },
-};
-
 // The explainer shows the same illustration in every track, so the tracks compare like for like.
 const EXPLAINER = { art: "beam-crank", labels: [["Crank", "crank"], ["Arm", "arm"]], caption: "Turn the crank and the arm lifts.", facts: [] };
 const LOWER = { kind: "lower", name: "Speaker name", role: "What they make", facts: [] };
@@ -235,69 +224,8 @@ export const TRACKS = {
     },
   },
 
-  "make-some-noise": {
-    n: 3, name: "Make some noise", status: "exploratory (agent, 2026-12-04)", ...NOISE, device: "plates",
-    narrative: { speaker: "the faire, as a crowd", audience: "all of Kerala: friends, classmates, clubs", feel: "excitement you want to share", act: "tell a friend and team up as a duo" },
-    tell: "one word knocked out on a blue plate, and two Makeys where a friend is asked for",
-    rationale: "The crowd. Make with Makey is meant to build an audience a month before the faire (the doc's first goal), so this track is the loud one: the Make Some Noise direction, yellow and electric blue, Dela Gothic headlines with one word knocked out on a blue plate, and Makey jumping on his own until a friend arrives where the copy says “Bring a friend”.",
-    colours: { ground: "#FFE86C", text: "#2B19D9", studio: "#2B19D9", cta: { fg: "#FFE86C", plate: "#2B19D9" }, accent: "#2B19D9", plateText: "#FFE86C", rule: "#2B19D9" },
-    logo: "border", plates: true, tall: 1.35,
-    guide: {
-      type: [["Callout", "Studio Sans, air", "electric blue"], ["CTA", "Studio Sans, air", "yellow on a blue plate"], ["Headline", "Dela Gothic One, uppercase", "blue; one word knocked out yellow on a blue plate"], ["Supporting line", "Inter Medium", "blue"], ["Labels", "Inter Bold, uppercase", "blue"]],
-      colour: ["Warm yellow #FFE86C is the field, blue #2B19D9 the voice, as the Noise direction sets them.", "The blue plate is the one shout per headline.", "Red appears only in Makey and the logo."],
-      layout: "Headlines first and big, the plate on the word that carries the piece, one idea a line. Makey alone until the copy says “friend”, then the duo.",
-      makey: "The hero: large, jumping and waving. Alone on the cover; a friend arrives with “Bring a friend”.",
-      motion: "The Studio's letter loop on the callout and CTA. The plate slams on behind its word on the beat; the Makeys hop on the beat. Never a whole-screen colour flash: the field stays yellow.",
-      voice: "Short, punchy, inclusive, spoken out loud: “Four weeks. Four real problems.” · “Bring a friend.” · “One drops every week.”",
-      never: ["More than one plate per headline.", "Dela stretched, or used for the callout.", "Exclamation marks (the energy is in the type).", "Red as a third colour."],
-    },
-    rules: {
-      carousel: "One plate per headline, on the word that carries the slide.",
-      story: "Headline, “Bring a friend.”, the duo, the plated sign-off.",
-      live: "Subtitles are blue plates with yellow letters, tilted like the live-action cards.",
-      beat: "The duo is there from the start; the sentence lands; the plate slams on behind FRIEND last.",
-      explainer: "Yellow ground, blue label plates with yellow Inter, blue leaders.",
-      difference: "Solo and duo side by side; the plate lands on DIFFERENCE.",
-      cover: "Callout, the plated headline, the duo: all inside the 4:5 crop.",
-      thumb: "Callout and “Bring a friend.” with its plate; the duo right.",
-      poster: "Callout, “Bring a friend.” on its plate, the duo, three points.",
-      banner: "Callout, headline and sign-off left, the duo right.",
-      sticker: "A blue plate, the callout in yellow.",
-      highlight: "Makey jumping on yellow: no words.",
-      reminder: "Callout, Makey jumping, the plated sign-off.",
-    },
-    skip: {},
-    copy: {
-      carousel: [
-        { kind: "cover", callout: CO, body: "A free online build sprint.", art: "makey-hop", facts: ["name", "free", "online", "sprint"] },
-        { kind: "point", head: "Four weeks.\nFour *real* problems.", body: "One drops every week.", art: "makey-solo", facts: ["four-weeks", "weekly-problem"] },
-        { kind: "point", head: "Build it. Document it. *Submit* it.", body: "The best builds are showcased at Maker Faire Kochi.", art: "makey-up", facts: ["build-doc-submit", "showcase"] },
-        { kind: "point", head: "Bring a *friend*.", body: "Solo or in a duo, from anywhere. Build days in Kochi and Calicut.", art: "makey-duo", facts: ["solo-duo", "anyone", "build-days"] },
-        { kind: "cta", cta: CS, ml: ML, body: "Make with Makey. Free and online.", art: "makey-hop", facts: ["name", "free", "online"] },
-      ],
-      story: { callout: CO, head: "Four weeks.\nFour *real* problems.", body: "Bring a friend.", cta: CS, ml: ML, art: "makey-duo", facts: ["four-weeks", "weekly-problem", "solo-duo"] },
-      live: [
-        { kind: "opener", callout: CO, art: "makey-hop", facts: ["name"] },
-        { kind: "subtitle", sub: "Bring a friend.", facts: ["solo-duo"] },
-        LOWER,
-        { kind: "moment", head: "Bring a *friend*.", art: "makey-duo", facts: ["solo-duo"] },
-        { kind: "end", cta: CS, ml: ML, art: "makey-hop", facts: [] },
-      ],
-      beat: [1, 2, 3].map((stage) => ({ stage, head: "Bring a *friend*.", art: "makey-duo", facts: ["solo-duo"] })),
-      explainer: EXPLAINER,
-      difference: { head: "What’s the difference?", left: { label: "Solo", art: "makey-solo" }, right: { label: "Duo", art: "makey-duo" }, facts: ["solo-duo"] },
-      cover: { callout: CO, head: "Bring a *friend*.", art: "makey-duo", facts: ["solo-duo"] },
-      thumb: { callout: CO, head: "Bring a *friend*.", art: "makey-duo", facts: ["solo-duo"] },
-      poster: { label: "A free online build sprint", callout: CO, head: "Bring a *friend*.", points: ["Four weeks. One real-world problem every week.", "Build it, document it, submit it.", "Solo or in a duo, from anywhere. Build days in Kochi and Calicut."], cta: CS, ml: ML, art: "makey-duo", facts: ["free", "online", "sprint", "four-weeks", "weekly-problem", "build-doc-submit", "solo-duo", "anyone", "build-days"] },
-      banner: { callout: CO, head: "Four weeks.\nFour *real* problems.", body: "A free online build sprint. Bring a friend.", cta: CS, ml: ML, art: "makey-duo", facts: ["four-weeks", "weekly-problem", "free", "online", "sprint", "solo-duo"] },
-      sticker: { callout: CO, facts: ["name"] },
-      highlight: { art: "makey-hop", facts: [] },
-      reminder: { callout: CO, cta: CS, ml: ML, art: "makey-hop", facts: ["name"] },
-    },
-  },
-
   "problem-first": {
-    n: 4, name: "Problem first", status: "exploratory (agent, 2026-12-04)", ...GENERAL, device: "frame",
+    n: 3, name: "Problem first", status: "exploratory (agent, 2026-12-04)", ...GENERAL, device: "frame",
     narrative: { speaker: "the place: the everyday things around us that could work better", audience: "college students, clubs and makers who want their work to be useful", feel: "purpose: my build could matter here", act: "think about a problem worth solving and get a team ready" },
     tell: "the red clipped-corner frame around a paper window, red only on the fault",
     rationale: "The problem comes first. The sprint asks for finished things people can actually use, on problems that matter here, so this track leads with the problem and keeps Makey for the sign-off. It is the closest to the media team's posters: a red clipped-corner frame around a window, but the window holds one everyday object drawn on the 3D standard and labelled as an illustration, with red only on the part that is the problem (the fan's blades). Later the same fan runs, blades neutral: fixed.",
@@ -355,130 +283,8 @@ export const TRACKS = {
     },
   },
 
-  "the-drop": {
-    n: 5, name: "The drop", status: "exploratory (agent, 2026-12-04)", ...NOISE, device: "slots",
-    narrative: { speaker: "the sprint itself, as a weekly series", audience: "followers who like a challenge and come back for the next one", feel: "anticipation: what's in the next one?", act: "follow, and come back every week" },
-    tell: "four sealed blue tiles, 01 to 04: one problem each, none opened yet",
-    rationale: "The series. One problem drops every week, so this track treats the sprint like a drop calendar without dates: four sealed blue tiles, numbered 01 to 04, that never show what is inside. It stays in the Noise direction (yellow field, blue voice) but has no word plates and no crowd: the tiles are the only plates, and one Makey stands under them looking up, waiting. Make some noise is about who you bring; the drop is about what comes next.",
-    colours: { ground: "#FFE86C", text: "#2B19D9", studio: "#2B19D9", cta: { fg: "#FFE86C", plate: "#2B19D9" }, accent: "#2B19D9", plateText: "#FFE86C", slot: "#2B19D9", slotText: "#FFE86C", rule: "#2B19D9" },
-    logo: "border", slots: true, tall: 1.35,
-    guide: {
-      type: [["Callout", "Studio Sans, air", "electric blue"], ["CTA", "Studio Sans, air", "yellow on a blue plate"], ["Headline", "Dela Gothic One, uppercase", "blue, no plates"], ["Tile numbers 01–04", "Dela Gothic One", "yellow on blue tiles"], ["Supporting line", "Inter Medium", "blue"], ["Labels", "Inter Bold, uppercase", "blue"]],
-      colour: ["Yellow #FFE86C is the field and blue #2B19D9 the voice (the selected Noise look).", "Blue tiles are the four sealed weeks: the only plates in the track. A tile is never opened or coloured differently until the user releases the challenges.", "Red appears only in Makey and the logo."],
-      layout: "The tile row (01–04) sits under the headline on every piece, edge to edge of the text column; one slide may show tile 01 alone, large. One Makey under the tiles.",
-      makey: "The one waiting: a single Makey, looking up at the tiles. He waves on the sign-off. Never the duo (that is Make some noise).",
-      motion: "The Studio's letter loop on the callout and CTA. The tiles drop in one after another from above (0.12 s apart, a short settle); the headline is still. No plate slams.",
-      voice: "Short, about what comes next, never what is inside: “One drops every week.” · “Four weeks. Four real problems.”",
-      never: ["A tile opened, named, or hinting at a challenge.", "A date on a tile (01–04 are order, not dates).", "Word plates in the headline: the tiles are the plates.", "The Makey duo."],
-    },
-    rules: {
-      carousel: "The tile row under every headline; one slide shows tile 01 alone.",
-      story: "Callout, “One drops every week.”, the tiles, Makey looking up.",
-      live: "Subtitles sit on a square blue tile, untilted; tile 01 drops in as the moment.",
-      beat: "The tiles are there; the sentence lands; Makey arrives under them, looking up.",
-      explainer: "Labels are small blue tiles with yellow Inter; leaders blue.",
-      cover: "Callout, the four tiles and Makey inside the 4:5 crop.",
-      thumb: "Callout left, the four tiles right; Makey under them.",
-      poster: "Callout, headline, the tile row, Makey, three points.",
-      banner: "Callout and sign-off left, the tiles and Makey right.",
-      sticker: "Tile 01 as a die-cut, with the callout on a blue band.",
-      highlight: "Makey looking up at a tile, on yellow: no words.",
-      reminder: "Callout, the tile row, the plated sign-off.",
-    },
-    skip: { difference: "The drop keeps the four problems sealed; a comparison needs two things to show, and the only things this track has are the unopened weeks." },
-    copy: {
-      carousel: [
-        { kind: "cover", callout: CO, body: "A free online build sprint.", tiles: "row", art: "makey-up-front", facts: ["name", "free", "online", "sprint", "four-weeks"] },
-        { kind: "point", head: "Four weeks.\nFour real problems.", body: "Each one matters here.", tiles: "row", art: "makey-up-front", facts: ["four-weeks", "weekly-problem", "problems-here"] },
-        { kind: "point", head: "One drops every week.", body: "Build a solution, document it in the open and submit it.", tiles: "one", art: "makey-3q-left", facts: ["weekly-problem", "build-doc-submit"] },
-        { kind: "point", head: "Come on your own, or bring a friend.", body: "Anyone, from anywhere. Build days in Kochi and Calicut.", tiles: "row", art: "makey-wave", facts: ["solo-duo", "anyone", "build-days"] },
-        { kind: "cta", cta: CS, ml: ML, body: "Make with Makey. Free and online.", tiles: "row", art: "makey-wave", facts: ["name", "free", "online"] },
-      ],
-      story: { callout: CO, head: "One drops every week.", tiles: "row", cta: CS, ml: ML, art: "makey-up-front", facts: ["weekly-problem", "four-weeks"] },
-      live: [
-        { kind: "opener", callout: CO, tiles: "row", facts: ["name", "four-weeks"] },
-        { kind: "subtitle", sub: "One drops every week.", facts: ["weekly-problem"] },
-        LOWER,
-        { kind: "moment", tile: "01", facts: [] },
-        { kind: "end", cta: CS, ml: ML, art: "makey-wave", tiles: "row", facts: [] },
-      ],
-      beat: [1, 2, 3].map((stage) => ({ stage, head: "One drops every week.", tiles: "row", art: "makey-up-front", facts: ["weekly-problem"] })),
-      explainer: EXPLAINER,
-      cover: { callout: CO, tiles: "row", art: "makey-up-front", facts: ["name", "four-weeks"] },
-      thumb: { callout: CO, head: "One drops every week.", tiles: "row", art: "makey-up-front", facts: ["weekly-problem"] },
-      poster: { label: "A free online build sprint", callout: CO, head: "Four weeks. Four real problems.", tiles: "row", points: ["One real-world problem drops every week.", "Build it, document it in the open, submit it.", "Solo or in a duo, from anywhere. Build days in Kochi and Calicut."], cta: CS, ml: ML, art: "makey-up-front", facts: ["free", "online", "sprint", "four-weeks", "weekly-problem", "build-doc-submit", "solo-duo", "anyone", "build-days"] },
-      banner: { callout: CO, head: "One drops every week.", body: "A free online build sprint. Four weeks.", tiles: "row", cta: CS, ml: ML, art: "makey-up-front", facts: ["weekly-problem", "free", "online", "sprint", "four-weeks"] },
-      sticker: { callout: CO, tile: "01", facts: ["name"] },
-      highlight: { art: "makey-up-front", tile: "01", facts: [] },
-      reminder: { callout: CO, tiles: "row", cta: CS, ml: ML, art: "makey-up-front", facts: ["name", "four-weeks"] },
-    },
-  },
-
-  "the-notice": {
-    n: 6, name: "The notice", status: "exploratory (agent, 2026-12-04)", ...GENERAL, device: "fields",
-    narrative: { speaker: "the organisers, plainly, in the third person", audience: "teachers, club leads and parents: the people who pass things on", feel: "trust: this is clear and real", act: "pin it up, forward it, tell a student" },
-    tell: "a filled-in form (WHAT, WHO, HOW, WHERE, WHEN) and Makey as a round seal",
-    rationale: "The notice. A lot of the doc's outreach runs through people who pass things on (colleges, clubs, build days), and they need the facts, not the hype. So this track is a plain notice: a form on paper with five ruled fields, WHAT, WHO, HOW, WHERE and WHEN, filled in one row a slide, and the answer to WHEN is COMING SOON in red. Makey appears only as a round seal, the mark that makes it official. It is the calmest track and the one with the most facts per piece, all of them from the doc.",
-    colours: { ground: "#F6F6F3", text: "#222222", studio: "#222222", cta: { fg: "#ED1C24", plate: null }, accent: "#ED1C24", rule: "#222222" },
-    logo: "long", fields: true, tall: 1.2,
-    guide: {
-      type: [["Callout", "Studio Sans, air", "ink"], ["CTA (the WHEN answer)", "Studio Sans, air", "red"], ["Field labels (WHAT, WHO, HOW, WHERE, WHEN)", "IBM Plex Mono Medium, uppercase", "ink"], ["The field being filled", "Anton, uppercase", "ink"], ["Filled fields", "IBM Plex Mono Regular", "ink"]],
-      colour: ["Paper #F6F6F3 and ink #222222: a printed sheet. Ink hairline rules between fields.", "Red only on the WHEN answer, COMING SOON: the one thing still to come.", "No grid (that is Show your work), no cyan outside the logo."],
-      layout: "A form: label column on the left, answers on the right, one ink rule above each field. On a carousel the form fills one field a slide (the new one in Anton, the filled ones in Plex Mono above it). The seal sits in a corner, turned a few degrees like a stamp.",
-      makey: "The seal: Makey facing us inside a double ring, small, always in a corner. He never acts or speaks here.",
-      motion: "The Studio's letter loop on the callout and CTA. Each field types in left to right (labels first), the rule draws under it; the seal stamps once (a quick scale from 110% with a small settle).",
-      voice: "Third person, plain, complete sentences, no hype words: “A free online build sprint.” · “Anyone, from anywhere. Solo or in a duo.” · “Pass this on.”",
-      never: ["An exclamation, a joke or a slang word.", "A field with something the doc doesn't say (no venue, no deadline, no fee).", "Makey anywhere but in the seal.", "Red on anything but the WHEN answer."],
-    },
-    rules: {
-      carousel: "One field a slide, filled ones kept above; WHEN is the sign-off.",
-      story: "The whole form on one screen; the seal top right.",
-      live: "Subtitles sit on a white ruled strip, untilted; the lower third is a two-field form.",
-      beat: "The label first, then the answer types in, then the seal stamps.",
-      explainer: "Labels are form tags (ink hairline boxes); the caption is a ruled strip.",
-      cover: "Callout, the WHAT field and the seal inside the 4:5 crop.",
-      thumb: "Callout and WHAT; the seal right.",
-      poster: "The full form, the seal and the bilingual WHEN: the notice board original.",
-      banner: "Callout and WHEN left; the form right.",
-      sticker: "The seal, with the callout on a paper band under it.",
-      highlight: "The seal alone: no words.",
-      reminder: "Callout, the WHEN field with the sign-off, the seal.",
-    },
-    skip: { difference: "The notice is a fact sheet people pass on; a trend format works against its plain, formal voice, and every comparison would need a field the doc doesn't fill." },
-    copy: (() => {
-      const F = { what: ["What", "A free online build sprint."], who: ["Who", "Anyone, from anywhere. Solo or in a duo."], how: ["How", "Build a solution, document it in the open and submit it."], where: ["Where", "Online, with build days in Kochi and Calicut."] };
-      const fWhat = ["free", "online", "sprint"], fWho = ["anyone", "solo-duo"], fHow = ["build-doc-submit"], fWhere = ["online", "build-days"];
-      return {
-        carousel: [
-          { kind: "cover", label: "Pass this on", callout: CO, fields: [F.what], big: 0, seal: "makey-front", facts: ["name", ...fWhat] },
-          { kind: "point", fields: [F.what, F.who], big: 1, seal: "makey-front", facts: [...fWhat, ...fWho] },
-          { kind: "point", fields: [F.what, F.who, F.how], big: 2, seal: "makey-front", facts: [...fWhat, ...fWho, ...fHow] },
-          { kind: "point", fields: [F.what, F.who, F.how, F.where], big: 3, seal: "makey-front", facts: [...fWhat, ...fWho, ...fHow, ...fWhere] },
-          { kind: "cta", fields: [F.what, F.who, F.how, F.where], when: "When", cta: CS, ml: ML, seal: "makey-front", facts: [...fWhat, ...fWho, ...fHow, ...fWhere] },
-        ],
-        story: { label: "Pass this on", callout: CO, fields: [F.what, F.who, F.how, F.where], when: "When", cta: CS, ml: ML, seal: "makey-front", facts: [...fWhat, ...fWho, ...fHow, ...fWhere] },
-        live: [
-          { kind: "opener", label: "Pass this on", callout: CO, fields: [F.what], facts: ["name", ...fWhat] },
-          { kind: "subtitle", sub: "Anyone can take part, from anywhere.", facts: ["anyone"] },
-          { ...LOWER, fields: [["Name", "Speaker name"], ["Makes", "What they make"]] },
-          { kind: "moment", fields: [F.who], seal: "makey-front", facts: fWho },
-          { kind: "end", when: "When", cta: CS, ml: ML, seal: "makey-front", facts: [] },
-        ],
-        beat: [1, 2, 3].map((stage) => ({ stage, fields: [F.who], seal: "makey-front", facts: fWho })),
-        explainer: EXPLAINER,
-        cover: { callout: CO, fields: [F.what], seal: "makey-front", facts: ["name", ...fWhat] },
-        thumb: { callout: CO, fields: [F.what], seal: "makey-front", facts: fWhat },
-        poster: { label: "Pass this on", callout: CO, fields: [F.what, F.who, F.how, F.where], when: "When", cta: CS, ml: ML, seal: "makey-front", facts: [...fWhat, ...fWho, ...fHow, ...fWhere, "name"] },
-        banner: { label: "Pass this on", callout: CO, fields: [F.what, F.who, F.how, F.where], when: "When", cta: CS, ml: ML, seal: "makey-front", facts: [...fWhat, ...fWho, ...fHow, ...fWhere] },
-        sticker: { callout: CO, seal: "makey-front", facts: ["name"] },
-        highlight: { seal: "makey-front", facts: [] },
-        reminder: { callout: CO, when: "When", cta: CS, ml: ML, seal: "makey-front", facts: ["name"] },
-      };
-    })(),
-  },
-
   "your-questions": {
-    n: 7, name: "Your questions", status: "exploratory (agent, 2026-12-04)", ...GENERAL, device: "question",
+    n: 4, name: "Your questions", status: "exploratory (agent, 2026-12-04)", ...GENERAL, device: "question",
     narrative: { speaker: "the newcomer, asking; the answer comes back plain", audience: "people who want in but have doubts: is it for me, does it cost, what do I do", feel: "doubt turning into “I can do this”", act: "ask, and come back to sign up when it opens" },
     tell: "every piece is split: the question on paper above, the answer in white on red below",
     rationale: "The questions. Newcomers stall on the same few doubts, so this track lets them speak first: each piece is split in two, the question in ink on paper above (its question mark the only red there), the answer big in white on red below, taken straight from the doc. The question “When does it start?” is answered by the sign-off, COMING SOON, which turns the missing date into the hook. Makey stands on the answer side, looking up at the question.",
@@ -538,67 +344,13 @@ export const TRACKS = {
     },
   },
 
-  "desk-to-faire": {
-    n: 8, name: "Desk to faire", status: "exploratory (agent, 2026-12-04)", ...GENERAL, device: "route",
-    narrative: { speaker: "the faire, looking back down the road at you", audience: "makers who want their work to be seen, wherever they build", feel: "ambition: my build could go somewhere", act: "start now, from where you are, and aim for the showcase" },
-    tell: "a cyan route from a desk to the faire's tent, with Makey somewhere along it",
-    rationale: "The journey. The sprint is online and open to anyone from anywhere, and the best builds are showcased at Maker Faire Kochi: so there is a road from your desk to the faire. This track draws that road: a desk on the left, the faire's tent on the right, one cyan line between them (cyan marks a connection in the design system), and Makey moving along it from slide to slide. It never promises anyone a place at the faire; it says what the best builds get.",
-    colours: { ground: "#FFFFFF", text: "#222222", studio: "#222222", cta: { fg: "#ED1C24", plate: null }, accent: "#ED1C24", route: "#00AEEF", rule: "#222222" },
-    logo: "long", routeTrack: true, tall: 1.2, tagArt: true,
-    guide: {
-      type: [["Callout", "Studio Sans, air", "ink"], ["CTA", "Studio Sans, air", "red"], ["Headline", "Anton, uppercase", "ink, one word in red"], ["Route labels (YOUR DESK, MAKER FAIRE KOCHI)", "IBM Plex Mono Medium, uppercase", "ink"], ["Supporting line", "IBM Plex Mono Regular", "ink"]],
-      colour: ["White is the ground, ink the structure.", "Cyan #00AEEF is the route and nothing else: a connection, as the design system defines cyan.", "Red only on the one accent word and the CTA. The objects stay neutral."],
-      layout: "A route diagram under the headline: start object left (the desk), end object right (the tent), the cyan line between them at floor level, the two ends labelled. Makey stands at the start, on the line, or at the end, depending on where the piece is in the story.",
-      makey: "The traveller: at the desk on the cover, on the road while building, at the tent on the showcase slide and the sign-off. Body to the viewer, head toward where he's going.",
-      motion: "The Studio's letter loop on the callout and CTA. The cyan line draws from the desk to the tent (0.8 s, ease out); Makey steps along it; the end label types in when the line arrives.",
-      voice: "Forward-looking, concrete, second person: “Start where you are.” · “The best builds are showcased at Maker Faire Kochi.”",
-      never: ["A promise that every build reaches the faire.", "A map, a real address or a venue: the tent is the faire, not a place.", "Cyan on anything but the route.", "More than one route on a piece."],
-    },
-    rules: {
-      carousel: "The route under every headline; Makey moves desk → road → tent across the slides.",
-      story: "Callout, headline, the route, the red sign-off.",
-      live: "Subtitles sit on a white card with a cyan route rule under the words; the moment draws the route to the tent.",
-      beat: "The road is there; the sentence lands; Makey arrives at the tent last.",
-      explainer: "Cyan leaders (they connect a label to its part); ink labels.",
-      difference: "Online (the desk) and build day (the workbench) are the two ends of the route.",
-      cover: "Callout and the route inside the 4:5 crop.",
-      thumb: "Callout above the route: desk left, tent right.",
-      poster: "Callout, headline, the route large, three ruled points.",
-      banner: "Callout and sign-off left; the route right.",
-      sticker: "A white die-cut with the callout and a cyan route under it.",
-      highlight: "The desk, the cyan line and the tent: no words.",
-      reminder: "Callout, Makey at the tent, the red sign-off.",
-    },
-    skip: {},
-    copy: {
-      carousel: [
-        { kind: "cover", callout: CO, body: "A free online build sprint.", route: { from: "desk-laptop", to: "tent", at: "start", makey: "makey-3q" }, facts: ["name", "free", "online", "sprint", "showcase"] },
-        { kind: "point", head: "Start where you *are*.", body: "Online, from anywhere. Solo or in a duo.", route: { from: "desk-laptop", to: "tent", at: "start", makey: "makey-3q" }, facts: ["online", "anyone", "solo-duo"] },
-        { kind: "point", head: "Build it. Document it. *Submit* it.", body: "One real-world problem every week, for four weeks.", route: { from: "desk-laptop", to: "tent", at: "mid", makey: "makey-3q" }, facts: ["build-doc-submit", "weekly-problem", "four-weeks"] },
-        { kind: "point", head: "The best builds are showcased at *Maker Faire Kochi*.", body: "Build days in Kochi and Calicut, for building together.", route: { from: "desk-laptop", to: "tent", at: "end", makey: "makey-3q-left" }, facts: ["showcase", "build-days"] },
-        { kind: "cta", cta: CS, ml: ML, body: "Make with Makey. A free online build sprint.", route: { from: "desk-laptop", to: "tent", at: "end", makey: "makey-wave" }, facts: ["name", "free", "online", "sprint"] },
-      ],
-      story: { callout: CO, head: "Start where you *are*.", body: "The best builds are showcased at Maker Faire Kochi.", route: { from: "desk-laptop", to: "tent", at: "mid", makey: "makey-3q" }, cta: CS, ml: ML, facts: ["showcase", "online", "anyone"] },
-      live: [
-        { kind: "opener", callout: CO, route: { from: "desk-laptop", to: "tent" }, facts: ["name", "showcase"] },
-        { kind: "subtitle", sub: "Online, from anywhere.", facts: ["online", "anyone"] },
-        LOWER,
-        { kind: "moment", route: { from: "desk-laptop", to: "tent" }, facts: ["showcase"] },
-        { kind: "end", cta: CS, ml: ML, route: { from: "desk-laptop", to: "tent", at: "end", makey: "makey-wave" }, facts: [] },
-      ],
-      beat: [1, 2, 3].map((stage) => ({ stage, head: "The best builds are showcased at *Maker Faire Kochi*.", route: { from: "desk-laptop", to: "tent", at: "end", makey: "makey-3q-left" }, facts: ["showcase"] })),
-      explainer: EXPLAINER,
-      difference: { head: "What’s the difference*?*", left: { label: "Online", art: "desk-laptop" }, right: { label: "Build day", art: "workbench" }, facts: ["online", "build-days"] },
-      cover: { callout: CO, route: { from: "desk-laptop", to: "tent", at: "start", makey: "makey-3q" }, facts: ["name", "showcase"] },
-      thumb: { callout: CO, route: { from: "desk-laptop", to: "tent", at: "mid", makey: "makey-3q" }, facts: ["name", "showcase"] },
-      poster: { label: "A free online build sprint", callout: CO, head: "Start where you *are*.", route: { from: "desk-laptop", to: "tent", at: "mid", makey: "makey-3q" }, points: ["Online, from anywhere. Solo or in a duo.", "One real-world problem every week, for four weeks: build it, document it, submit it.", "The best builds are showcased at Maker Faire Kochi. Build days in Kochi and Calicut."], cta: CS, ml: ML, facts: ["free", "online", "sprint", "anyone", "solo-duo", "weekly-problem", "four-weeks", "build-doc-submit", "showcase", "build-days"] },
-      banner: { callout: CO, head: "Start where you *are*.", body: "A free online build sprint.", route: { from: "desk-laptop", to: "tent", at: "mid", makey: "makey-3q" }, cta: CS, ml: ML, facts: ["online", "free", "sprint", "showcase"] },
-      sticker: { callout: CO, facts: ["name"] },
-      highlight: { route: { from: "desk-laptop", to: "tent" }, facts: [] },
-      reminder: { callout: CO, cta: CS, ml: ML, route: { from: "desk-laptop", to: "tent", at: "end", makey: "makey-wave" }, facts: ["name"] },
-    },
-  },
 };
 
-// Route labels: the two ends of the Desk to faire route.
-export const ROUTE_LABELS = { "desk-laptop": "Your desk", tent: "Maker Faire Kochi", workbench: "Build day" };
+/** Tracks the user rejected. Kept as a record only (AGENTS.md: record selected, exploratory or rejected); their
+ *  guidelines, copy and code are in git history at commit 60b7c2e. */
+export const REJECTED = [
+  ["make-some-noise", "Make some noise", "rejected by the user, 2026-12-04"],
+  ["the-drop", "The drop", "rejected by the user, 2026-12-04"],
+  ["the-notice", "The notice", "rejected by the user, 2026-12-04"],
+  ["desk-to-faire", "Desk to faire", "rejected by the user, 2026-12-04"],
+];

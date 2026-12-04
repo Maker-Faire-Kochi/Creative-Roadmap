@@ -1,6 +1,6 @@
 ---
 name: make-with-makey-pre-event
-description: "Renders the Make with Makey pre-event design guidelines: eight design tracks (Makey says hi, Show your work, Make some noise, Problem first, The drop, The notice, Your questions, Desk to faire), each with a snippet of every content type (carousel, story, live-action frames, motion beat, explainer, difference frame, video cover, thumbnail, A4 poster, banner, sticker, highlight cover, story reminder), with layout QA, a guideline review page, a shareable package and an optional critic round. Use when the user asks to build, compare, change, share or critique a pre-event track or content type for the Make with Makey sprint."
+description: "Renders the Make with Makey pre-event design guidelines: four design tracks (Makey says hi, Show your work, Problem first, Your questions), each with a snippet of every content type (carousel, story, live-action frames, motion beat, explainer, difference frame, video cover, thumbnail, A4 poster, banner, sticker, highlight cover, story reminder), with layout QA, a guideline review page, a shareable package and an optional critic round. Use when the user asks to build, compare, change, share or critique a pre-event track or content type for the Make with Makey sprint."
 argument-hint: "[track|all] [form|all] [frames] [video] [critic] [share]"
 disable-model-invocation: true
 ---
@@ -10,7 +10,7 @@ Request (may be empty): $ARGUMENTS
 
 Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook, the reference for every detail: [workflows/make-with-makey-pre-event/README.md](../../../workflows/make-with-makey-pre-event/README.md). The tracks' guidelines: [TRACKS.md](../../../workflows/make-with-makey-pre-event/TRACKS.md). `AGENTS.md` wins if anything here disagrees.
 
-Say each track's direction in the report: `makey-says-hi`, `show-your-work`, `problem-first`, `the-notice`, `your-questions` and `desk-to-faire` are **General**; `make-some-noise` and `the-drop` are **Loud Design / Make Some Noise**. All eight are **exploratory** until the user picks one.
+Say each track's direction in the report: all four (`makey-says-hi`, `show-your-work`, `problem-first`, `your-questions`) are **General**. All four are **exploratory** until the user picks one. Make some noise, The drop, The notice and Desk to faire were rejected by the user (2026-12-04): if asked for one of them, say so and stop; they are in git history only.
 
 ## Stop and ask (gates)
 
@@ -25,7 +25,7 @@ Say each track's direction in the report: `makey-says-hi`, `show-your-work`, `pr
 
 | Typed | Becomes |
 |---|---|
-| a track id, or `all` | The first positional argument. Track ids: `makey-says-hi`, `show-your-work`, `make-some-noise`, `problem-first`, `the-drop`, `the-notice`, `your-questions`, `desk-to-faire`. Several: a comma list without spaces |
+| a track id, or `all` | The first positional argument. Track ids: `makey-says-hi`, `show-your-work`, `problem-first`, `your-questions`. Several: a comma list without spaces |
 | a form, or `all` | The second positional argument: `carousel`, `story`, `live`, `beat`, `explainer`, `difference`, `cover`, `thumb`, `poster`, `banner`, `sticker`, `highlight`, `reminder`. Several: a comma list without spaces |
 | nothing | `all all` (every track, every form) |
 | one of the two only | The other is `all` |

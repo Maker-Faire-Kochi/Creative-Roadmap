@@ -1,6 +1,6 @@
 // Make with Makey, pre-event: renders a track's pieces in a form, runs layout QA on each, and rewrites the review page.
 // usage: node src/build.mjs <track|all> <form|all> [--frames] [--video]      (a comma list picks several)
-//   track  a track id from content/tracks.mjs (makey-says-hi … desk-to-faire), or all
+//   track  a track id from content/tracks.mjs (makey-says-hi, show-your-work, problem-first, your-questions), or all
 //   form   a form id from FORMS in content/tracks.mjs (carousel, story, live, beat, explainer, difference, cover, thumb,
 //          poster, banner, sticker, highlight, reminder), or all
 //   --frames  the story's three key frames of the Studio's 8-second letter loop, as stills
@@ -24,7 +24,7 @@ const flags = new Set(args.filter((a) => a.startsWith("--")));
 const [trackArg, formArg] = args.filter((a) => !a.startsWith("--"));
 for (const f of flags) if (!["--frames", "--video"].includes(f)) throw new Error(`unknown flag ${f}`);
 if (!trackArg || !formArg) throw new Error("usage: node src/build.mjs <track|all> <form|all> [--frames] [--video]");
-// A comma list picks several (e.g. the-drop,the-notice carousel,story).
+// A comma list picks several (e.g. problem-first,your-questions carousel,story).
 const tracks = trackArg === "all" ? Object.keys(TRACKS) : trackArg.split(",");
 const forms = formArg === "all" ? Object.keys(FORMS) : formArg.split(",");
 for (const t of tracks) if (!TRACKS[t]) throw new Error(`no track "${t}" (${Object.keys(TRACKS).join(", ")})`);
@@ -45,13 +45,14 @@ for (const t of tracks) for (const f of forms) for (const p of pieces(t, f)) {
 }
 
 const qaFile = path.join(OUT, "qa.json");
-const qaAll = fs.existsSync(qaFile) ? JSON.parse(fs.readFileSync(qaFile, "utf8")) : {};
+// Earlier results are kept for pieces not rebuilt now, except those of tracks no longer in tracks.mjs.
+const qaAll = Object.fromEntries(Object.entries(fs.existsSync(qaFile) ? JSON.parse(fs.readFileSync(qaFile, "utf8")) : {}).filter(([, v]) => TRACKS[v.track]));
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ executablePath: CHROME, args: ["--force-color-profile=srgb", "--font-render-hinting=none", "--num-raster-threads=1", "--disable-gpu-rasterization"] });
 let failed = 0;
 try {
   const needed = {};
-  const artIds = (p) => [p.art, p.side, p.seal, p.route?.from, p.route?.to, p.route?.makey, p.left?.art, p.right?.art].filter(Boolean);
+  const artIds = (p) => [p.art, p.side, p.left?.art, p.right?.art].filter(Boolean);
   for (const t of tracks) for (const f of forms) for (const p of pieces(t, f)) for (const id of artIds(p)) needed[id] = art(id);
   // The explainer's caption Makey in the bubble track.
   if (forms.includes("explainer") && tracks.includes("makey-says-hi")) needed["makey-3q"] = art("makey-3q");
