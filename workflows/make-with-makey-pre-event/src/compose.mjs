@@ -1,7 +1,7 @@
 // Writes one carousel slide as an HTML page from a piece (content/pieces.mjs), in the campaign's one look: the media
 // team's frame. A red clipped-corner frame inset from the edge, filled red where the Poster Studio letters speak
-// (the cover's callout, the last slide's CTA), a heavy red outline around the statements, and a paper window holding
-// one 3D illustration. Layout is plain CSS; src/browser.mjs letters the Studio Sans canvases, fits the text, places
+// (the cover's callout, the last slide's CTA), a heavy red outline around the statements, and one 3D illustration,
+// the subject only, whole, on the slide's own ground (no plate behind it). Layout is plain CSS; src/browser.mjs letters the Studio Sans canvases, fits the text, places
 // the art and the fault tag, and runs QA.
 import { H, signoff, windowArt, css, LOGO_H } from "./kit.mjs";
 export { rules } from "./kit.mjs";
@@ -9,7 +9,7 @@ export { rules } from "./kit.mjs";
 function slide(t, f, s, A) {
   const c = t.colours, M = 36, P = f.pad, cut = 120, W = f.w - 2 * P, B = 18, L = LOGO_H.carousel;
   const filled = s.kind !== "point";
-  const panel = `<div class="panel" data-qa="frame" style="--cut:${cut}px;left:${M}px;top:${M}px;right:${M}px;bottom:${M}px;background:${c.frame}"></div>${filled ? "" : `<div class="panel" style="--cut:${cut - 7}px;left:${M + B}px;top:${M + B}px;right:${M + B}px;bottom:${M + B}px;background:${c.ground}"></div>`}`;
+  const panel = `<div class="panel" data-qa="frame" data-cut="${cut}" data-border="${filled ? 0 : B}" style="--cut:${cut}px;left:${M}px;top:${M}px;right:${M}px;bottom:${M}px;background:${c.frame}"></div>${filled ? "" : `<div class="panel" style="--cut:${cut - 7}px;left:${M + B}px;top:${M + B}px;right:${M + B}px;bottom:${M + B}px;background:${c.ground}"></div>`}`;
   const body = (style, o = {}) => (s.body ? H.body(s.body, { h: 100, max: 40, min: 28, style, hug: true, ...o }) : "");
   // flip: the picture first and the words below it (the cover's callout, a statement, the CTA at the bottom). An
   // empty spacer keeps the words a full gap clear of the logo strip (QA measures both orders the same way).
@@ -21,15 +21,15 @@ function slide(t, f, s, A) {
     const callout = H.callout(t, s.callout, { maxh: f.h - 2 * P - L.border - 60, width: W }).replace("<canvas ", '<canvas data-fill-min="0.9" ').replace(`data-tall="${t.tall}"`, 'data-tall="1.42"');
     inner = `${callout}<div class="grow"></div><div style="height:0;flex:none"></div>${logoRow("<div></div>", "border")}`;
   } else if (s.kind === "cover") {
-    // The callout across the top (or the bottom), Makey in the window.
+    // The callout across the top (or the bottom), Makey beside it, with the white sticker edge on the red field.
     const callout = H.callout(t, s.callout, { maxh: f.h * 0.42, width: W - cut * 0.25 });
-    const win = windowArt(t, s.art, A, { tag: 20, style: s.flip ? "" : "margin-top:8px", fill: 0.96, shot: s.shot });
+    const win = windowArt(t, s.art, A, { tag: 20, style: s.flip ? "margin-top:20px" : "margin-top:8px", shot: s.shot, sticker: true });
     const foot = logoRow(body("flex:1;color:#FFFFFF") || "<div></div>", "border");
     inner = s.flip ? `${win}${callout}<div style="height:0;flex:none"></div>${foot}` : `${callout}${win}${foot}`;
   } else if (s.kind === "point") {
     // One statement, as big as it fits, and its picture: words first, or the picture first.
     const head = H.head(s.head, { h: 430, max: 180, min: 60, style: `margin-top:${s.flip ? 6 : 20}px;width:${W - cut * 0.55}px`, hug: true });
-    const win = windowArt(t, s.art, A, { style: `margin-top:${s.flip ? 56 : 10}px`, fill: 0.94, shot: s.shot });
+    const win = windowArt(t, s.art, A, { style: `margin-top:${s.flip ? 72 : 10}px`, shot: s.shot });
     inner = s.flip ? `${win}${head}${body("margin-top:6px")}<div style="height:0;flex:none"></div>${logoRow("<div></div>", "long")}` : `${head}${body("margin-top:6px")}${win}${logoRow("<div></div>", "long")}`;
   } else {
     // The CTA, as big as the column allows, its one line in Anton; Makey large. CTA first, or Makey first.

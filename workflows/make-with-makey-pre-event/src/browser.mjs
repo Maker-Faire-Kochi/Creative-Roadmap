@@ -130,13 +130,20 @@ function placeArt(img) {
 export function qa(rules) {
   const problems = [], W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
   const els = [...document.querySelectorAll("[data-qa]")];
-  // Art cropped by its window counts as what the window shows.
-  const box = (el) => {
-    const r = el.getBoundingClientRect(), w = el.dataset.qa === "art" && el.closest("[data-window]");
-    if (!w) return r;
-    const c = w.getBoundingClientRect(), x = Math.max(r.left, c.left), y = Math.max(r.top, c.top);
-    return new DOMRect(x, y, Math.min(r.right, c.right) - x, Math.min(r.bottom, c.bottom) - y);
-  };
+  const box = (el) => el.getBoundingClientRect();
+  // An illustration is shown whole (inside its box) and stays off the frame: inside the border, clear of the cut corner.
+  const frame = document.querySelector("[data-qa=frame]");
+  for (const el of document.querySelectorAll("[data-window] > img[data-art]")) {
+    const r = el.getBoundingClientRect(), c = el.parentElement.getBoundingClientRect();
+    if (r.left < c.left - 0.5 || r.top < c.top - 0.5 || r.right > c.right + 0.5 || r.bottom > c.bottom + 0.5) problems.push(`art#${el.id}: cropped by its box`);
+    if (frame) {
+      const f = frame.getBoundingClientRect(), b = parseFloat(frame.dataset.border || 0), cut = parseFloat(frame.dataset.cut || 0), clear = 12;
+      // The cut runs from (right - cut, top) to (right, top + cut); the art's top-right corner must sit below it.
+      const d = (r.right - (f.right - cut)) - (r.top - f.top);
+      if (d * Math.SQRT1_2 > -(b + clear)) problems.push(`art#${el.id}: on the frame's cut corner (${Math.round(-d * Math.SQRT1_2 - b)}px clear, need ${clear}px)`);
+      if (r.left < f.left + b + clear || r.right > f.right - b - clear || r.top < f.top + b + clear || r.bottom > f.bottom - b - clear) problems.push(`art#${el.id}: on the frame's border`);
+    }
+  }
   const name = (el) => `${el.dataset.qa}${el.id ? `#${el.id}` : ""}`;
   for (const el of els) {
     const r = box(el), role = el.dataset.qa;

@@ -1,6 +1,6 @@
 # Make with Makey, pre-event
 
-The pre-event campaign for the Make with Makey build sprint, in **one look** (the brand lead's decision, 2026-12-04: "stick with the current track … otherwise the branding gets diluted"): the Poster Studio letters for the callout and the call to action, and inside, the media team's frame (a red clipped-corner frame around a paper window) holding **one 3D illustration and one short statement** a slide. Makey holds a spanner and a screwdriver where he makes.
+The pre-event campaign for the Make with Makey build sprint, in **one look** (the brand lead's decision, 2026-12-04: "stick with the current track … otherwise the branding gets diluted"): the Poster Studio letters for the callout and the call to action, and inside, the media team's frame (a red clipped-corner frame) holding **one 3D illustration and one short statement** a slide. The illustration is the subject only: no plate, floor or tag behind it, shown whole and clear of the frame (the user, 2026-12-05). Makey holds a spanner and a screwdriver where he makes.
 
 This workflow renders the **carousels** and gathers the whole campaign onto one review page and one shareable file. The other pieces come from the workflows that already make them (the least new code):
 
@@ -28,7 +28,7 @@ The design-track exploration that came before (eight tracks, then four) ended wi
 - **Studio Sans only on callouts and CTAs** (WHO IS MAKEY?, MAKE WITH MAKEY, COMING SOON, STAY TUNED). Statements are Anton, small lines IBM Plex Mono. QA fails a slide that breaks this.
 - **Facts come with their source.** Every slide names the facts it carries; each must be in `content/facts.json` with its doc page or its source (the user's release, or Make:'s own pages for Makey), or the build stops. One date only (the 15 December start); no challenge names, prizes or named partners.
 - **The official lockup intact**, long on white, border on red, 28 px clear of everything.
-- **Illustrations, not evidence.** Makey, CC0 models, the beam kit (the spanner and screwdriver are beam-kit geometry) and the Natural Earth Kerala plate, each object tagged ILLUSTRATION. No photographs.
+- **Illustrations, not evidence.** Makey, CC0 models, the beam kit (the spanner and screwdriver are beam-kit geometry) and the Natural Earth Kerala plate. No photographs.
 
 ## Make the campaign
 
@@ -63,7 +63,7 @@ The build exits 1 if any slide fails QA, after writing everything. Renders repea
 
 1. **`content/pieces.mjs`** holds the look, the 3D stills (`ART`) and each carousel's slides with the facts they carry; `content/facts.json` the facts and their sources.
 2. **`src/art.mjs`** draws each 3D still once (cached) with the awareness carousels' still renderer on the motion posters' stage.
-3. **`src/compose.mjs`** writes a slide: the frame, the callout (cover), a statement and its window (inside), the CTA (last). **`src/kit.mjs`** holds the CSS, QA rules and helpers (callout, sign-off, window with its ILLUSTRATION tag and, on a still with a marked fault, a red ring and tag).
+3. **`src/compose.mjs`** writes a slide: the frame, the callout (cover), a statement and its illustration (inside), the CTA (last). **`src/kit.mjs`** holds the CSS, QA rules and helpers (callout, sign-off, the illustration set whole on the slide's ground and, on a still with a marked fault, a red ring and tag). QA fails a slide whose illustration is cropped or touches the frame's border or cut corner.
 4. **`src/browser.mjs`** letters the Studio Sans canvases with the Studio's own engine, fits the text, places the art and leaders, and runs QA (page and safe area, overflow, sizes, collisions, logo proportions, no mirrored art, Studio Sans only in callouts and CTAs, every other text in its face).
 5. **`src/guide.mjs`** writes the campaign page; **`src/review.mjs`** the local copy, **`src/share.mjs`** the single file.
 

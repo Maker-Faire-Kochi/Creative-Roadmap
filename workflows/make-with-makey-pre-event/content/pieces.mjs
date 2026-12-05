@@ -1,6 +1,6 @@
 // Make with Makey, pre-event: the carousels of the campaign, in its one look (2026-12-04). The brand lead decided to
 // keep one look so the brand isn't diluted: the Poster Studio callout and CTA, and inside, the media team's frame
-// (a red clipped-corner frame around a paper window) holding one 3D illustration and one short statement a slide.
+// (a red clipped-corner frame) holding one 3D illustration, the subject only, whole, on the slide's ground, and one short statement a slide.
 // The motion posters of the same pieces are motion-posters specials 22–25; the Coming soon callout is the
 // make-with-makey teaser spec coming-soon-tools.json. Change copy here and re-render; never edit a render.
 //
@@ -38,7 +38,7 @@ const ART = {
   "makey-trio": { actors: [0, 1, 2].map((k) => ({ name: `k${k}`, kind: "makey", at: along(k, 3, 0.3), yaw: -0.4 - 0.15 * k, seed: 40 + k })), act: [["hop", "k2", 0.1], ["wave", "k0", 0.1, { side: 1 }]], t: 0.55 },
   "makey-duo": { actors: [{ name: "a", kind: "makey", at: along(0, 2, 0.32), yaw: -0.5, seed: 31 }, { name: "b", kind: "makey", at: along(1, 2, 0.32), yaw: -0.7, seed: 32 }], act: [["hop", "a", 0.1], ["wave", "b", 0.1, { side: 1 }]], t: 0.55 },
   "makey-book": { actors: [{ name: "makey", kind: "makey", yaw: -0.3, hold: { prop: "book", hand: "both", offset: [0, 0.01, 0.05] } }], props: [{ name: "book", model: "open-book", scale: 0.75 }], act: [["look", "makey", 0, { at: [0, 0.3, 3], world: true }]], frame: { yaw: -0.3, pitch: 0.3 }, t: 0.8 },
-  // The Kerala plate (Natural Earth, public domain), seen from above, north up, the plate mid grey so it reads on the paper window: Makey waving at Kochi (the faire), or
+  // The Kerala plate (Natural Earth, public domain), seen from above, north up, the plate mid grey so it reads on the white ground: Makey waving at Kochi (the faire), or
   // Makeys standing along the state (spaces across Kerala: illustrative positions, never named places).
   "kerala-kochi": { props: [{ name: "kerala", model: "map-kerala" }], do: [["recolor", "kerala.plate", 0, { key: "mid", dur: 0.01 }]], actors: [{ name: "makey", kind: "makey", at: [0.031, 0.03, 0.134], yaw: -0.2 }], act: [["wave", "makey", 0.1, { side: 1 }]], frame: { yaw: 0, pitch: 0.95 }, t: 0.75 },
   "kerala-spaces": { props: [{ name: "kerala", model: "map-kerala" }], do: [["recolor", "kerala.plate", 0, { key: "mid", dur: 0.01 }]], actors: [[-0.04, -0.34], [0.03, 0.0], [0.15, 0.34]].map(([x, z], k) => ({ name: `sp${k}`, kind: "makey", at: [x, 0.03, z], yaw: -0.2, seed: 50 + k })), frame: { yaw: 0, pitch: 0.95 }, t: 0.6 },
@@ -52,7 +52,7 @@ const LOOK = {
   fonts: { head: ["Anton"], body: ["IBM Plex Mono"], label: ["IBM Plex Mono"], ml: ["Baloo Chettan 2"] },
   weights: { head: ["400"], body: ["400"], label: ["500"], ml: ["800"] },
   css: { head: "400 1em/1.06 Anton", body: "400 1em/1.32 'IBM Plex Mono'", label: "500 1em/1.2 'IBM Plex Mono'", headCase: "uppercase", labelTrack: "0.06em" },
-  colours: { ground: "#FFFFFF", text: "#222222", studio: "#FFFFFF", cta: { fg: "#FFFFFF", plate: "#ED1C24" }, accent: "#ED1C24", frame: "#ED1C24", window: "#F6F6F3", rule: "#ED1C24" },
+  colours: { ground: "#FFFFFF", text: "#222222", studio: "#FFFFFF", cta: { fg: "#FFFFFF", plate: "#ED1C24" }, accent: "#ED1C24", frame: "#ED1C24", rule: "#ED1C24" },
   logo: "long", frame: true, tall: 1.25, tagArt: true, status: "draft for review (agent, 2026-12-04)",
 };
 
@@ -62,11 +62,11 @@ export const PIECES = {
     n: 1, name: "Who is Makey", ...LOOK,
     copy: {
       carousel: [
-        { kind: "cover", callout: "WHO IS\nMAKEY?", art: "makey-tools", flip: true, shot: { fill: 1.55, ay: 0 }, facts: [] },
-        { kind: "point", head: "Makey is Maker Faire’s robot *mascot.*", art: "makey-wave", shot: { fill: 1.05 }, facts: ["makey-mascot"] },
-        { kind: "point", head: "It began in 2009 in *Make:* magazine.", art: "makey-mag", flip: true, shot: { fill: 1.2, ax: 0.35 }, facts: ["makey-2009"] },
-        { kind: "point", head: "Kids built their own. Makers *everywhere* still do.", art: "makey-trio", shot: { fill: 1.12 }, facts: ["makey-kids", "makey-everywhere"] },
-        { kind: "point", head: "In Kochi, Makey *makes.*", art: "makey-bolt", flip: true, shot: { fill: 1.35, ay: 0.2 }, facts: ["makey-kochi"] },
+        { kind: "cover", callout: "WHO IS\nMAKEY?", art: "makey-tools", flip: true, facts: [] },
+        { kind: "point", head: "Makey is Maker Faire’s robot *mascot.*", art: "makey-wave", facts: ["makey-mascot"] },
+        { kind: "point", head: "It began in 2009 in *Make:* magazine.", art: "makey-mag", flip: true, facts: ["makey-2009"] },
+        { kind: "point", head: "Kids built their own. Makers *everywhere* still do.", art: "makey-trio", facts: ["makey-kids", "makey-everywhere"] },
+        { kind: "point", head: "In Kochi, Makey *makes.*", art: "makey-bolt", flip: true, facts: ["makey-kochi"] },
         { kind: "cta", cta: CS, ml: ML, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
       ],
     },
@@ -76,9 +76,9 @@ export const PIECES = {
     copy: {
       carousel: [
         { kind: "cover", callout: MWM3, textOnly: true, facts: ["name"] },
-        { kind: "point", head: "A pre-event of *Maker Faire Kochi.*", art: "kerala-kochi", shot: { fill: 1.3, ay: 0.55, floor: 0 }, facts: ["pre-event"] },
-        { kind: "point", head: "With maker spaces across *Kerala.*", art: "kerala-spaces", flip: true, shot: { fill: 1.3, ay: 0.4, floor: 0 }, facts: ["partner-spaces"] },
-        { kind: "point", head: "A build sprint. Starts *15 December.*", art: "makey-fix", shot: { fill: 1.35, ay: 0.2 }, facts: ["sprint", "start-date"] },
+        { kind: "point", head: "A pre-event of *Maker Faire Kochi.*", art: "kerala-kochi", facts: ["pre-event"] },
+        { kind: "point", head: "With maker spaces across *Kerala.*", art: "kerala-spaces", flip: true, facts: ["partner-spaces"] },
+        { kind: "point", head: "A build sprint. Starts *15 December.*", art: "makey-fix", facts: ["sprint", "start-date"] },
         { flip: true, kind: "cta", cta: ST, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
       ],
     },
@@ -88,12 +88,12 @@ export const PIECES = {
     copy: {
       carousel: [
         { kind: "cover", callout: MWM3, textOnly: true, facts: ["name"] },
-        { kind: "point", head: "Online. Hardware and *software.*", art: "makey-fix", flip: true, shot: { fill: 1.6, ay: 0.45 }, facts: ["online", "hw-sw"] },
-        { kind: "point", head: "Four *weeks.* Four challenges.", art: "four-cogs", shot: { fill: 1.15, ay: 0.5, floor: 0 }, facts: ["four-weeks", "four-challenges"] },
-        { kind: "point", head: "Not a breadboard demo. Something people can *use.*", art: "board-vs-fan", flip: true, shot: { fill: 1.05 }, facts: ["usable"] },
-        { kind: "point", head: "Documented, so anyone can *build it again.*", art: "makey-book", shot: { fill: 1.5, ay: 0 }, facts: ["reproducible"] },
-        { kind: "point", head: "Free. Solo or in a *duo.*", art: "makey-duo", flip: true, shot: { fill: 1.15 }, facts: ["free", "solo-duo"] },
-        { kind: "point", head: "The best builds are *showcased* at Maker Faire Kochi.", art: "kerala-kochi", shot: { fill: 1.3, ay: 0.55, floor: 0 }, facts: ["showcase"] },
+        { kind: "point", head: "Online. Hardware and *software.*", art: "makey-fix", flip: true, facts: ["online", "hw-sw"] },
+        { kind: "point", head: "Four *weeks.* Four challenges.", art: "four-cogs", facts: ["four-weeks", "four-challenges"] },
+        { kind: "point", head: "Not a breadboard demo. Something people can *use.*", art: "board-vs-fan", flip: true, facts: ["usable"] },
+        { kind: "point", head: "Documented, so anyone can *build it again.*", art: "makey-book", facts: ["reproducible"] },
+        { kind: "point", head: "Free. Solo or in a *duo.*", art: "makey-duo", flip: true, facts: ["free", "solo-duo"] },
+        { kind: "point", head: "The best builds are *showcased* at Maker Faire Kochi.", art: "kerala-kochi", facts: ["showcase"] },
         { kind: "cta", cta: ST, body: "Starts 15 December.", art: "makey-tools", facts: ["start-date"] },
       ],
     },

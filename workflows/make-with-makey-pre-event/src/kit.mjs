@@ -45,7 +45,6 @@ export function css(track, form) {
   .sticker{filter:${[[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]].map(([x, y]) => `drop-shadow(${(x * unit / 180).toFixed(1)}px ${(y * unit / 180).toFixed(1)}px 0 #fff)`).join(" ")}}
   .tag{font:${k.label};line-height:1;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;position:absolute}
   .panel{position:absolute;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
-  .window{background:${c.window || "transparent"}}
   svg.leaders{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
   .lbl{position:absolute;font:${k.label};letter-spacing:${k.labelTrack};text-transform:uppercase;white-space:nowrap;overflow:hidden}
   `;
@@ -78,14 +77,13 @@ export function signoff(t, s, { maxh, plate = t.colours.cta.plate, fg = t.colour
   return `<div class="row" style="align-items:center;gap:${gap}px;flex:none;align-self:flex-start;padding:${plate ? `${pad}px ${Math.round(pad * 1.3)}px` : 0};background:${plate || "transparent"}${width ? `;width:${width}px` : ""};${style}"><div class="box" style="width:${Math.round(maxh * 1.2)}px;flex:none"><canvas data-qa="cta" id="cta" data-studio="${esc(s.cta)}" data-fg="${fg}" data-maxh="${maxh}" data-tall="${t.tall}"></canvas></div>${ml}</div>`;
 }
 
-/** An illustration in a paper window, labelled as one. The subject fills the window (shot.fill, relative to the
- *  window, may be over 1: the window edge crops it) and stands on a plain surface plane (a slightly darker paper
- *  band with an ink hairline): the 3D standard has no shadows, so the floor gives the ground. A still with a marked
- *  fault gets a red ring and a THE PROBLEM tag on a leader. */
-export function windowArt(t, art, A, { tag = 18, style = "", fill = 0.94, id = "art", shot = {} } = {}) {
-  const fault = artParts(art).fault, fs = Math.round(tag * 1.5), floor = shot.floor ?? 0.16;
+/** An illustration, the subject only: a transparent 3D still set straight on the slide's ground, no plate, floor or
+ *  tag behind it (the user, 2026-12-05: "only the subjects is needed"; the paper window fought the frame's border).
+ *  The still is contained whole in its box (fill is capped at 1, nothing clips it), so no subject is cropped; QA
+ *  checks that and that it stays clear of the frame's border and cut corner. On a red field it takes the white
+ *  sticker edge so red Makey reads. A still with a marked fault gets a red ring and a THE PROBLEM tag on a leader. */
+export function windowArt(t, art, A, { tag = 18, style = "", id = "art", shot = {}, sticker = false } = {}) {
+  const fault = artParts(art).fault, fs = Math.round(tag * 1.5);
   const tagF = fault ? `<svg class="leaders" data-leaders data-clamp-y="1" data-colour="${t.colours.accent}" data-pad="${tag}" data-ring="${Math.round(tag * 2.6)}"></svg><div class="lbl" data-qa="label" data-qa-with="${id}" id="${id}-fault" data-anchor="${id}" data-ax="${fault[0]}" data-ay="${fault[1]}" data-dx="${Math.round(fs * 6)}" data-dy="${-Math.round(fs * 2.6)}" style="font-size:${fs}px;height:${Math.round(fs * 1.6)}px;line-height:${Math.round(fs * 1.45)}px;padding:0 ${Math.round(fs * 0.45)}px;background:#fff;color:${t.colours.accent};border:3px solid ${t.colours.accent}">The problem</div>` : "";
-  const plane = floor ? `<div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(floor * 100)}%;background:#E8E7E1;border-top:3px solid #222"></div>` : "";
-  // The subject's box: from the top to just below the floor line, so its base sits on the plane.
-  return `<div class="grow window" data-window style="overflow:hidden;margin-bottom:10px;${style}">${plane}<div style="position:absolute;left:0;right:0;top:0;bottom:${Math.round((floor ? floor - 0.05 : 0) * 100)}%">${H.art(A(art), { ax: shot.ax ?? 0.5, ay: shot.ay ?? 1, fill: shot.fill ?? fill, id })}</div>${H.tag("Illustration", tag, `left:${tag}px;bottom:${Math.round(tag * 0.8)}px;color:${t.colours.text};background:#E8E7E1;padding:2px 4px;height:auto`, `${id}-tag`).replace('data-qa="label"', `data-qa="label" data-qa-with="${id}"`)}${tagF}</div>`;
+  return `<div class="grow" data-window style="margin-bottom:10px;${style}">${H.art(A(art), { ax: shot.ax ?? 0.5, ay: shot.ay ?? 0.5, fill: Math.min(1, shot.fill ?? 1), id, sticker })}${tagF}</div>`;
 }
