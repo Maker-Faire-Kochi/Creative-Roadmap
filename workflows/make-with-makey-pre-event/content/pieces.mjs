@@ -11,8 +11,10 @@
 // Status: draft for review; every line awaits the user's approval.
 
 // A text-only callout (the user, 2026-12-05: callouts are text only, Who is Makey apart): three rows filling the field.
+// No Malayalam in this campaign, and the Who is Makey CTA reads MAKE WITH MAKEY over COMING SOON (the user, 2026-12-08).
+// The logo sits on the CTA slide only, never as a footer on every slide (the user, 2026-12-08).
 const MWM3 = "MAKE\nWITH\nMAKEY";
-const CS = "COMING\nSOON", ML = "ഉടൻ\nവരുന്നു", ST = "STAY\nTUNED";
+const ST = "STAY\nTUNED";
 
 /** The one form: the feed carousel, 1080×1350. */
 export const FORMS = {
@@ -67,7 +69,7 @@ export const PIECES = {
         { kind: "point", head: "It began in 2009 in *Make:* magazine.", art: "makey-mag", flip: true, facts: ["makey-2009"] },
         { kind: "point", head: "Kids built their own. Makers *everywhere* still do.", art: "makey-trio", facts: ["makey-kids", "makey-everywhere"] },
         { kind: "point", head: "In Kochi, Makey *makes.*", art: "makey-bolt", flip: true, facts: ["makey-kochi"] },
-        { kind: "cta", cta: CS, ml: ML, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
+        { kind: "cta", cta: MWM3, body: "Coming soon", plate: true, art: "makey-tools", facts: ["name"] },
       ],
     },
   },

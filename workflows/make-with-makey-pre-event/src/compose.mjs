@@ -1,6 +1,6 @@
 // Writes one carousel slide as an HTML page from a piece (content/pieces.mjs), in the campaign's one look: the media
 // team's frame. A red clipped-corner frame inset from the edge, filled red where the Poster Studio letters speak
-// (the cover's callout, the last slide's CTA), a heavy red outline around the statements, and one 3D illustration,
+// (the cover's callout, the last slide's CTA; the logo is on the CTA slide only), a heavy red outline around the statements, and one 3D illustration,
 // the subject only, whole, on the slide's own ground (no plate behind it). Layout is plain CSS; src/browser.mjs letters the Studio Sans canvases, fits the text, places
 // the art and the fault tag, and runs QA.
 import { H, signoff, windowArt, css, LOGO_H } from "./kit.mjs";
@@ -19,21 +19,23 @@ function slide(t, f, s, A) {
     // A text-only callout: the Studio letters as large as they go, edge to edge on the red field, then the lockup.
     // QA checks that it fills the column (data-fill-min) and stays clear of the logo.
     const callout = H.callout(t, s.callout, { maxh: f.h - 2 * P - L.border - 60, width: W }).replace("<canvas ", '<canvas data-fill-min="0.9" ').replace(`data-tall="${t.tall}"`, 'data-tall="1.42"');
-    inner = `${callout}<div class="grow"></div><div style="height:0;flex:none"></div>${logoRow("<div></div>", "border")}`;
+    inner = `<div class="grow"></div>${callout}<div class="grow"></div>`;
   } else if (s.kind === "cover") {
     // The callout across the top (or the bottom), Makey beside it, with the white sticker edge on the red field.
     const callout = H.callout(t, s.callout, { maxh: f.h * 0.42, width: W - cut * 0.25 });
     const win = windowArt(t, s.art, A, { tag: 20, style: s.flip ? "margin-top:20px" : "margin-top:8px", shot: s.shot, sticker: true });
-    const foot = logoRow(body("flex:1;color:#FFFFFF") || "<div></div>", "border");
-    inner = s.flip ? `${win}${callout}<div style="height:0;flex:none"></div>${foot}` : `${callout}${win}${foot}`;
+    const foot = body("color:#FFFFFF");
+    inner = s.flip ? `${win}${callout}${foot}` : `${callout}${win}${foot}`;
   } else if (s.kind === "point") {
     // One statement, as big as it fits, and its picture: words first, or the picture first.
     const head = H.head(s.head, { h: 430, max: 180, min: 60, style: `margin-top:${s.flip ? 6 : 20}px;width:${W - cut * 0.55}px`, hug: true });
     const win = windowArt(t, s.art, A, { style: `margin-top:${s.flip ? 72 : 10}px`, shot: s.shot });
-    inner = s.flip ? `${win}${head}${body("margin-top:6px")}<div style="height:0;flex:none"></div>${logoRow("<div></div>", "long")}` : `${head}${body("margin-top:6px")}${win}${logoRow("<div></div>", "long")}`;
+    inner = s.flip ? `${win}${head}${body("margin-top:6px")}` : `${head}${body("margin-top:6px")}${win}`;
   } else {
     // The CTA, as big as the column allows, its one line in Anton; Makey large. CTA first, or Makey first.
-    const cta = signoff(t, s, { maxh: s.ml ? 300 : 640, plate: null, fg: "#FFFFFF" }) + (s.body ? H.head(s.body, { h: 260, max: 120, min: 56, style: "margin-top:24px;color:#FFFFFF", hug: true, id: "cta-line" }) : "");
+    // `plate`: the line set red on a white plate under the CTA, as the teaser's COMING SOON block.
+    const line = s.plate ? "margin-top:28px;color:#ED1C24;background:#FFFFFF;padding:6px 28px 2px;align-self:flex-start;width:auto" : "margin-top:24px;color:#FFFFFF";
+    const cta = signoff(t, s, { maxh: s.ml ? 300 : 640, plate: null, fg: "#FFFFFF" }) + (s.body ? H.head(s.body, { h: 260, max: 120, min: 56, style: line, hug: true, id: "cta-line" }) : "");
     inner = s.flip
       ? `<div class="grow" style="margin-bottom:10px">${H.art(A(s.art), { sticker: true, ax: 0.85, ay: 0.4, fill: 1 })}</div>${cta}<div style="height:0;flex:none"></div>${logoRow("<div></div>", "border")}`
       : `${cta}<div class="row grow" style="align-items:flex-end;justify-content:space-between;gap:40px"><div style="flex:none">${H.logo("border", L.border)}</div><div class="grow" style="height:100%">${H.art(A(s.art), { sticker: true, ax: 0.9, fill: 1 })}</div></div>`;

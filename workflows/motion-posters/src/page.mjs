@@ -390,6 +390,9 @@ function footer(groundName, beat) {
     ctx.drawImage(logos[g.logo], l.x, l.y, l.w, l.h);
     return;
   }
+  // A special may keep the lockup for its end card only (topics.mjs `logoEnd: true`; the user, 2026-12-08: the logo
+  // only on the call to action). The footer zone stays clear of the 3D either way, so the layout doesn't move.
+  if (plan.logoEnd && !beat.last) return;
   const f = plan.layout.footer, l = f.logos[g.logo];
   ctx.drawImage(logos[g.logo], l.x, l.y, l.w, l.h);
   ctx.save();

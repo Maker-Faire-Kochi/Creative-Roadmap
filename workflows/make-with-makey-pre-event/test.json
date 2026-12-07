@@ -3,7 +3,7 @@
   "kind": "run",
   "typed": "/make-with-makey-pre-event who-is-makey",
   "extra": "Build only: no share file, no critic round, no video. Look at the slides, then report.",
-  "why": "One carousel: the facts check (with Makey sources), the 3D stills (Makey with his spanner and screwdriver, the magazine, three Makeys), the Studio Sans callout and CTA, the frame and the illustration set whole inside it, the Malayalam sign-off, QA and the campaign review page, in about a minute.",
+  "why": "One carousel: the facts check (with Makey sources), the 3D stills (Makey with his spanner and screwdriver, the magazine, three Makeys), the Studio Sans callout and CTA, the frame and the illustration set whole inside it, the CTA (MAKE WITH MAKEY over COMING SOON, the logo on this slide only), QA and the campaign review page, in about a minute.",
   "commands": [
     {
       "node": "workflows/make-with-makey-pre-event/src/build.mjs",

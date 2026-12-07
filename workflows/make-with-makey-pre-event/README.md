@@ -12,7 +12,7 @@ This workflow renders the **carousels** and gathers the whole campaign onto one 
 | 3b · What it is | `explainer` | special `24-make-with-makey-explainer` | |
 | 3c · Hook reel | | special `25-make-with-makey-hook` | |
 
-Status: **draft for review** (agent, 2026-12-04). Every line of copy waits for the user's approval; ഉടൻ വരുന്നു (on the Who is Makey sign-off) waits for a fluent speaker. Read the repo-root `AGENTS.md` first.
+Status: **draft for review** (agent, 2026-12-04). Every line of copy waits for the user's approval. No Malayalam in this campaign (the user, 2026-12-08). Read the repo-root `AGENTS.md` first.
 
 The design-track exploration that came before (eight tracks, then four) ended with the brand lead's decision; it is in git history up to commit 18b08aa.
 
@@ -27,7 +27,7 @@ The design-track exploration that came before (eight tracks, then four) ended wi
 
 - **Studio Sans only on callouts and CTAs** (WHO IS MAKEY?, MAKE WITH MAKEY, COMING SOON, STAY TUNED). Statements are Anton, small lines IBM Plex Mono. QA fails a slide that breaks this.
 - **Facts come with their source.** Every slide names the facts it carries; each must be in `content/facts.json` with its doc page or its source (the user's release, or Make:'s own pages for Makey), or the build stops. One date only (the 15 December start); no challenge names, prizes or named partners.
-- **The official lockup intact**, long on white, border on red, 28 px clear of everything.
+- **The official lockup intact, on the call to action only** (the last slide; the motion posters' end card): never a footer on every slide (the user, 2026-12-08). Border on red, 28 px clear of everything.
 - **Illustrations, not evidence.** Makey, CC0 models, the beam kit (the spanner and screwdriver are beam-kit geometry) and the Natural Earth Kerala plate. No photographs.
 
 ## Make the campaign

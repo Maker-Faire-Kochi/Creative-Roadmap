@@ -531,7 +531,7 @@ export const SPECIAL_STORYBOARDS = {
       { means: "Makey turns a bolt on a cog with his spanner: in Kochi, Makey makes.", cam: "push-in",
         stage: workMakey("m4", "bolt") },
     ],
-    end: { say: ["COMING SOON"], ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
+    end: { say: ["MAKE WITH", "MAKEY", "*COMING SOON*"], why: "The user (2026-12-08): MAKE WITH MAKEY on top and COMING SOON under it, as the carousel's call to action.", ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
   },
   "23-make-with-makey-stay-tuned": {
     place: "model-top",
