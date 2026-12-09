@@ -1,6 +1,6 @@
 # Make with Makey, pre-event
 
-The pre-event campaign for the Make with Makey build sprint, in **one look** (the brand lead's decision, 2026-12-04: "stick with the current track … otherwise the branding gets diluted"): the Poster Studio letters for the callout and the call to action, and inside, the media team's frame (a red clipped-corner frame) holding **one 3D illustration and one short statement** a slide. The illustration is the subject only: no plate, floor or tag behind it, shown whole and clear of the frame (the user, 2026-12-05). Makey holds a spanner and a screwdriver where he makes.
+The pre-event campaign for the Make with Makey build sprint, in **one look** (the brand lead's decision, 2026-12-04: "stick with the current track … otherwise the branding gets diluted"): the Poster Studio letters for the callout and the call to action, each on a full-bleed red ground (no inset frame, as the teaser; the user, 2026-12-09), and inside, the media team's frame (a red clipped-corner frame) holding **one 3D illustration and one short statement** a slide. The illustration is the subject only: no plate, floor or tag behind it, shown whole and clear of the frame (the user, 2026-12-05). Makey holds a spanner and a screwdriver where he makes.
 
 This workflow renders the **carousels** and gathers the whole campaign onto one review page and one shareable file. The other pieces come from the workflows that already make them (the least new code):
 

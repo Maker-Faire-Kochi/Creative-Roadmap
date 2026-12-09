@@ -1,6 +1,6 @@
 // Writes one carousel slide as an HTML page from a piece (content/pieces.mjs), in the campaign's one look: the media
-// team's frame. A red clipped-corner frame inset from the edge, filled red where the Poster Studio letters speak
-// (the cover's callout, the last slide's CTA; the logo is on the CTA slide only), a heavy red outline around the statements, and one 3D illustration,
+// team's frame. The cover's callout and the last slide's CTA are full-bleed red with the Poster Studio letters (the
+// logo is on the CTA slide only); the statements sit in a red clipped-corner frame inset from the edge, a heavy outline, and one 3D illustration,
 // the subject only, whole, on the slide's own ground (no plate behind it). Layout is plain CSS; src/browser.mjs letters the Studio Sans canvases, fits the text, places
 // the art and the fault tag, and runs QA.
 import { H, signoff, windowArt, css, LOGO_H } from "./kit.mjs";
@@ -9,7 +9,12 @@ export { rules } from "./kit.mjs";
 function slide(t, f, s, A) {
   const c = t.colours, M = 36, P = f.pad, cut = 120, W = f.w - 2 * P, B = 18, L = LOGO_H.carousel;
   const filled = s.kind !== "point";
-  const panel = `<div class="panel" data-qa="frame" data-cut="${cut}" data-border="${filled ? 0 : B}" style="--cut:${cut}px;left:${M}px;top:${M}px;right:${M}px;bottom:${M}px;background:${c.frame}"></div>${filled ? "" : `<div class="panel" style="--cut:${cut - 7}px;left:${M + B}px;top:${M + B}px;right:${M + B}px;bottom:${M + B}px;background:${c.ground}"></div>`}`;
+  // The callout and the CTA are the Studio's own poster: the red ground fills the whole slide, edge to edge, no inset
+  // frame and no cut corner (the user, 2026-12-09: "fully filled bg and then poster studio text", as the teaser). The
+  // statements keep the inset frame: a heavy red outline with the clipped corner.
+  const panel = filled
+    ? `<div class="panel" data-qa="frame" data-cut="0" data-border="0" style="--cut:0px;left:0;top:0;right:0;bottom:0;background:${c.frame}"></div>`
+    : `<div class="panel" data-qa="frame" data-cut="${cut}" data-border="${B}" style="--cut:${cut}px;left:${M}px;top:${M}px;right:${M}px;bottom:${M}px;background:${c.frame}"></div><div class="panel" style="--cut:${cut - 7}px;left:${M + B}px;top:${M + B}px;right:${M + B}px;bottom:${M + B}px;background:${c.ground}"></div>`;
   const body = (style, o = {}) => (s.body ? H.body(s.body, { h: 100, max: 40, min: 28, style, hug: true, ...o }) : "");
   // flip: the picture first and the words below it (the cover's callout, a statement, the CTA at the bottom). An
   // empty spacer keeps the words a full gap clear of the logo strip (QA measures both orders the same way).
@@ -22,7 +27,7 @@ function slide(t, f, s, A) {
     inner = `<div class="grow"></div>${callout}<div class="grow"></div>`;
   } else if (s.kind === "cover") {
     // The callout across the top (or the bottom), Makey beside it, with the white sticker edge on the red field.
-    const callout = H.callout(t, s.callout, { maxh: f.h * 0.42, width: W - cut * 0.25 });
+    const callout = H.callout(t, s.callout, { maxh: f.h * 0.42, width: W });
     const win = windowArt(t, s.art, A, { tag: 20, style: s.flip ? "margin-top:20px" : "margin-top:8px", shot: s.shot, sticker: true });
     const foot = body("color:#FFFFFF");
     inner = s.flip ? `${win}${callout}${foot}` : `${callout}${win}${foot}`;
