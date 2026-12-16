@@ -86,8 +86,11 @@ for (const [i, c] of clips.entries()) if (c.frame) {
 }
 // End card: "poster" cuts the last 2.6 s of a General story (end.from) and re-sets its label; "cta" renders the
 // end beat on a ground of its own (src/end-card.mjs) with QR codes where COMING SOON would be.
+// "none" adds no end card: for a finished reel that already closes on a card of its own (captions only).
 const endSpec = { kind: "poster", ...spec.end };
-const END_SEC = endSpec.seconds ?? (endSpec.kind === "cta" ? 6 : END);
+if (!["poster", "cta", "none"].includes(endSpec.kind)) { console.error(`end.kind: poster, cta or none (got ${endSpec.kind})`); process.exit(2); }
+const hasEnd = endSpec.kind !== "none";
+const END_SEC = !hasEnd ? 0 : endSpec.seconds ?? (endSpec.kind === "cta" ? 6 : END);
 // Footage and end.from are named relative to the config's inputDirs; a missing one stops here, naming the key to set.
 const inputs = new Map(clips.map((c, i) => [c, resolveInput(c.src, `clips[${i}].src`)]));
 const fromInputs = (c) => inputs.get(c);
@@ -102,8 +105,10 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 const flat = (say) => say.replace(/\s*\/\s*/g, " ");
 
 // ── Timeline ──────────────────────────────────────────────────────────────────
-const openerSec = spec.opener.seconds ?? 3, rows = spec.opener.text.split("\n").length;
-const footageAt = r3(openerSec - WIPE);
+// No opener (spec.opener left out): the footage starts at 0.
+const hasOpener = !!spec.opener;
+const openerSec = hasOpener ? spec.opener.seconds ?? 3 : 0, rows = hasOpener ? spec.opener.text.split("\n").length : 0;
+const footageAt = hasOpener ? r3(openerSec - WIPE) : 0;
 // Each clip's place in the footage run (seconds from the first clip's start), back to back.
 let run = 0;
 for (const [i, c] of clips.entries()) { c.n = i + 1; c.dur = r3(probe(fromInputs(c))); c.at = r3(run); run += c.dur; }
@@ -131,11 +136,13 @@ for (const d of ["assets/subs", "assets/sfx", "assets/fonts", "compositions"]) f
 const { browser, page, png } = await openStudioPage();
 await page.evaluate(async () => { window.O = await import("/x/opener.mjs"); window.S = await import("/x/subtitle.mjs"); });
 const M = OPENER.margin;
+if (hasOpener) {
 await page.evaluate((p) => window.O.init(p), {
   width: W, height: H, fps: FPS, loop: spec.opener.loop ?? 4, text: spec.opener.text, fg: WHITE, bg: RED, settings: spec.opener.settings ?? {},
   rect: { x: M, y: M, w: W - 2 * M, h: H - 2 * M - OPENER.bottomExtra }, ...OPENER,
 });
 await encode(path.join(OUT, "assets/opener.mp4"), Math.round(openerSec * FPS), (i) => page.evaluate((n) => window.O.frame(n), i).then(png));
+}
 const sizes = {};
 // A proportional face: its advance widths per character at 1 px, measured from the font file in the browser.
 let measure;
@@ -176,12 +183,19 @@ function encode(file, frames, frameAt) {
 }
 
 // ── Media: footage, end card, SFX, label font ───────────────────────────────
-for (const c of clips) fs.copyFileSync(fromInputs(c), path.join(OUT, `assets/footage-${c.n}.mp4`));
+// A browser plays AAC, MP3 or Opus in an MP4 but not Apple Lossless (ALAC) or PCM: such a clip previews silent.
+// Its sound is re-encoded to AAC (the picture is copied untouched); any other clip is copied as it is.
+const audioCodec = (file) => execFileSync("ffprobe", ["-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_name", "-of", "csv=p=0", file], { encoding: "utf8" }).trim();
+for (const c of clips) {
+  const src = fromInputs(c), dst = path.join(OUT, `assets/footage-${c.n}.mp4`), codec = audioCodec(src);
+  if (!codec || ["aac", "mp3", "opus"].includes(codec)) fs.copyFileSync(src, dst);
+  else { execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", src, "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", dst]); console.log(`clip ${c.n}: sound re-encoded ${codec} → aac for the browser`); }
+}
 const qrs = [];
 if (endSpec.kind === "poster") {
   const endSrc = endFile;
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", String(probe(endSrc) - END), "-i", endSrc, "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", "-r", String(FPS), path.join(OUT, "assets/end.mp4")]);
-} else {
+} else if (endSpec.kind === "cta") {
   const r = await renderEndCard({ ground: endSpec.ground ?? "blue", seconds: END_SEC, label: endSpec.label, out: path.join(OUT, "assets/end.mp4") });
   // Letters in the ground's colours: captions in its letter colour, their titles in its accent (red on paper).
   // On a light ground the white QR plates take an ink hairline edge so they don't vanish into it.
@@ -201,14 +215,14 @@ if (FACE.font) fs.copyFileSync(fromRepo(FACE.font), path.join(OUT, "assets/fonts
 const write = (rel, text) => fs.writeFileSync(path.join(OUT, rel), text);
 const cuts = clips.slice(1).map((c) => r3(footageAt + c.at)); // reel times of the cuts between clips
 // end.transition "sweep": the same red sweep and whoosh hide the cut from the footage to the end card.
-if (endSpec.transition === "sweep") cuts.push(endAt);
+if (hasEnd && endSpec.transition === "sweep") cuts.push(endAt);
 const sfx = [
   ...Array.from({ length: rows }, (_, r) => ({ id: `sfx-pop-${r + 1}`, at: 0.24 + r * OPENER.rowGap, s: SFX.pop, vol: POP_VOLUMES[r % 4], lane: 4 + r })),
-  { id: "sfx-whoosh", at: footageAt + 0.06, s: SFX.whoosh, vol: 0.45, lane: 4 },
+  ...(hasOpener ? [{ id: "sfx-whoosh", at: footageAt + 0.06, s: SFX.whoosh, vol: 0.45, lane: 4 }] : []),
   // the clip transitions: the whoosh peaks (0.16 s in) one frame after the panel covers the cut
   ...cuts.map((c, i) => ({ id: `sfx-whoosh-cut-${i + 1}`, at: c - 0.13, s: SFX.whoosh, vol: 0.36, lane: 4 })),
   // poster: as the first story (approved). cta: one pop as Makey lands (~0.33 s), one as the QR plates land.
-  ...(endSpec.kind === "poster"
+  ...(!hasEnd ? [] : endSpec.kind === "poster"
     ? [{ id: "sfx-pop-end", at: endAt + 0.833, s: SFX.pop, vol: 0.5, lane: 5 }]
     : [{ id: "sfx-pop-end", at: endAt + 0.24, s: SFX.pop, vol: 0.5, lane: 5 }, { id: "sfx-pop-qr", at: endAt + QR_IN + 0.24, s: SFX.pop, vol: 0.42, lane: 6 }]),
 ];
@@ -235,11 +249,11 @@ write("index.html", `<!doctype html>
          and rebuild; hand edits here are lost on the next build.
          0–${openerSec} s opener (wipes up at ${footageAt} s) · ${footageAt}–${endAt} s footage + subtitles · ${endAt}–${total} s end card -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="${W}" data-height="${H}">
-      <div id="opener" data-composition-id="opener" data-composition-src="compositions/opener.html"
+${hasOpener ? `      <div id="opener" data-composition-id="opener" data-composition-src="compositions/opener.html"
         data-start="0" data-duration="${openerSec}" data-track-index="0" data-track-kind="graphics" data-width="${W}" data-height="${H}"></div>
-${clips.map((c, i) => {
+` : ""}${clips.map((c, i) => {
   // The first clip fades its sound in under the wipe; between clips a 0.06 s fade each side keeps the hard cut click-free.
-  const fades = `data-fade-in="${i === 0 ? 0.25 : 0.06}"${i < clips.length - 1 || endSpec.transition === "sweep" ? ` data-fade-out="0.06"` : ""}`;
+  const fades = `data-fade-in="${i === 0 ? 0.25 : 0.06}"${i < clips.length - 1 || (hasEnd && endSpec.transition === "sweep") ? ` data-fade-out="0.06"` : ""}`;
   const framed = c.frame ? ` style="width: ${c.frame.width}px; height: ${c.frame.height}px; translate: ${c.frame.x}px ${c.frame.y}px"` : "";
   return `      <video id="footage-${c.n}" class="clip footage"${framed} data-start="${r3(footageAt + c.at)}" data-duration="${c.dur}" data-track-index="1"
         src="assets/footage-${c.n}.mp4" playsinline data-has-audio="true" data-volume="1" ${fades}></video>`;
@@ -247,9 +261,9 @@ ${clips.map((c, i) => {
       <div id="subs" data-composition-id="subs" data-composition-src="compositions/subs.html"
         data-start="${footageAt}" data-duration="${footageDur}" data-track-index="2" data-track-kind="captions" data-width="${W}" data-height="${H}"></div>
 ${cuts.map((c, i) => `      <div id="tx-${i + 1}" class="clip tx" data-start="${r3(c - TX / 2)}" data-duration="${TX}" data-track-index="0" data-layout-allow-overflow><div class="tx-panel"></div></div>`).join("\n")}
-      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html"
+${hasEnd ? `      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html"
         data-start="${endAt}" data-duration="${END_SEC}" data-track-index="3" data-track-kind="graphics" data-width="${W}" data-height="${H}"></div>
-${sfx.map((x) => `      <audio id="${x.id}" class="clip" data-start="${r3(x.at)}" data-duration="${x.s.dur}" data-track-index="${x.lane}" src="assets/sfx/${x.s.file}" data-volume="${x.vol}"></audio>`).join("\n")}
+` : ""}${sfx.map((x) => `      <audio id="${x.id}" class="clip" data-start="${r3(x.at)}" data-duration="${x.s.dur}" data-track-index="${x.lane}" src="assets/sfx/${x.s.file}" data-volume="${x.vol}"></audio>`).join("\n")}
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -261,7 +275,8 @@ ${cuts.map((c, i) => `      tl.fromTo("#tx-${i + 1} .tx-panel", { yPercent: 100 
 </html>
 `);
 
-write("compositions/opener.html", `<template>
+if (!hasOpener) fs.rmSync(path.join(OUT, "compositions/opener.html"), { force: true }); // a previous build's
+if (hasOpener) write("compositions/opener.html", `<template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
     #opener-slide { position: absolute; inset: 0; background: ${RED}; }
@@ -359,7 +374,7 @@ ${qrs.map((q, i) => `    <div id="qr-col-${i + 1}" class="clip qr-col" style="le
 // 1670): the topic label is right-aligned at x = 1010 with its baseline 1.45 × 24 px above 1670. A patch of the
 // card's own paper (#F4F5F3 as decoded) covers it and the label is re-set in the same face and size. The lockup is
 // untouched.
-else write("compositions/end.html", `<template>
+else if (hasEnd) write("compositions/end.html", `<template>
   <style>
     @font-face { font-family: "IBM Plex Mono MF"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
     #root { position: absolute; inset: 0; }
@@ -380,12 +395,13 @@ else write("compositions/end.html", `<template>
 </template>
 `);
 
+if (!hasEnd) for (const f of ["compositions/end.html", "assets/end.mp4"]) fs.rmSync(path.join(OUT, f), { force: true }); // a previous build's
 write("package.json", JSON.stringify({ name: slug, private: true, type: "module", scripts: { dev: `npx --yes ${HF} preview`, check: `npx --yes ${HF} check`, render: `npx --yes ${HF} render --quality delivery --output ${slug}.mp4` } }, null, 2) + "\n");
 write("hyperframes.json", JSON.stringify({ $schema: "https://hyperframes.heygen.com/schema/hyperframes.json", paths: { blocks: "compositions", components: "compositions/components", assets: "assets" }, media: { autoProxy: true }, authoringSkill: "hyperframes" }, null, 2) + "\n");
 write("meta.json", JSON.stringify({ id: slug, name: spec.title }, null, 2) + "\n");
 const ss = (t) => t.toFixed(2);
 write("SUBTITLES.md", `# ${spec.title}: subtitles\n\n${spec.status ?? ""}\n\n${clips.map((c) => `- Clip ${c.n}: \`${c.src}\`, reel ${ss(footageAt + c.at)}–${ss(footageAt + c.at + c.dur)} s`).join("\n")}\n\nClip time is seconds into that clip.\n\n| # | Clip | Reel time | Clip time | On screen${subLang === "en" ? " (English)" : ""} | ${subLang === "en" ? "Spoken" : "Means"} |\n|---|---|---|---|---|---|\n${cards.map((c, i) => `| ${i + 1} | ${c.clip} | ${ss(c.start + footageAt)}–${ss(c.end + footageAt)} | ${ss(c.src.start)}–${ss(c.src.end)} | ${c.say} | ${subLang === "en" ? c.spoken : c.means ?? ""}${c.split ? ` (part ${c.split})` : ""} |`).join("\n")}\n`);
-console.log(`project: ${path.relative(REPO, OUT)}  (${total} s: opener 0–${openerSec}, footage ${footageAt}–${endAt}, end ${endAt}–${total})`);
+console.log(`project: ${path.relative(REPO, OUT)}  (${total} s: opener 0–${openerSec}, footage ${footageAt}–${endAt}, ${hasEnd ? `end ${endAt}–${total}` : "no end card"})`);
 
 // ── Check and render ─────────────────────────────────────────────────────────
 const hf = (a, opts = {}) => execFileSync("npx", ["--yes", HF, ...a], { cwd: OUT, encoding: "utf8", maxBuffer: 1 << 28, ...opts });

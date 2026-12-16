@@ -1,0 +1,92 @@
+{
+  "title": "Maker Faire Kochi: is it for you?",
+  "status": "Draft 2026-12-16: wording drafted from whisper large-v3 passes (breaks.mjs --whisper and whole-clip); not yet approved by the user. Uncertain by ear: card 3 (EXPERIMENT WITH THINGS), card 5 (FIGURING THINGS OUT), card 14 (the venue name as spoken).",
+  "openerWhy": "No opener and no end card: the user asked only for captions on a finished reel (2026-12-16). It already opens on its speakers and closes on its own date card.",
+  "dateWhy": "The speaker says the date and venue, so they are subtitled as said; none of this is our own copy.",
+  "clips": [
+    {
+      "src": "Maker_Faire_Kochi.mp4",
+      "language": "English",
+      "subtitles": [
+        {
+          "start": 0.0,
+          "end": 1.18,
+          "say": "DO YOU MAKE THINGS?"
+        },
+        {
+          "start": 1.52,
+          "end": 2.5,
+          "say": "YOU BREAK THINGS?"
+        },
+        {
+          "start": 2.73,
+          "end": 3.75,
+          "say": "DO YOU EXPERIMENT / WITH THINGS?"
+        },
+        {
+          "start": 4.58,
+          "end": 6.54,
+          "say": "YOU HAVE ABSOLUTELY NO IDEA WHAT YOU'RE DOING,"
+        },
+        {
+          "start": 6.54,
+          "end": 7.53,
+          "say": "BUT YOU LOVE FIGURING THINGS OUT?"
+        },
+        {
+          "start": 7.75,
+          "end": 9.3,
+          "say": "THEN MAKER FAIRE / IS FOR YOU."
+        },
+        {
+          "start": 10.13,
+          "end": 11.42,
+          "say": "FROM HANDS-ON WORKSHOPS"
+        },
+        {
+          "start": 11.42,
+          "end": 12.23,
+          "say": "TO EXPERIENCE STATIONS"
+        },
+        {
+          "start": 12.23,
+          "end": 14.33,
+          "say": "AND ALL KIND OF COOL MAKER PROJECTS IN ONE PLACE,"
+        },
+        {
+          "start": 14.33,
+          "end": 15.68,
+          "say": "THERE IS PLENTY FOR YOU TO EXPLORE."
+        },
+        {
+          "start": 16.02,
+          "end": 17.25,
+          "say": "IF THIS FEELS LIKE YOUR JAM,"
+        },
+        {
+          "start": 17.45,
+          "end": 18.61,
+          "say": "MAKER FAIRE / IS HAPPENING"
+        },
+        {
+          "start": 18.61,
+          "end": 19.58,
+          "say": "ON FEBRUARY 5TH AND 6TH"
+        },
+        {
+          "start": 19.58,
+          "end": 20.99,
+          "say": "AT CHAKOLAS PAVILION."
+        },
+        {
+          "start": 20.99,
+          "end": 22.36,
+          "say": "SEE YOU ALL THERE, BYE!"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "kind": "none"
+  }
+}

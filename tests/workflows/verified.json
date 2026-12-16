@@ -31,17 +31,17 @@
       "summary": "paper: 2 requests"
     },
     "live-action": {
-      "state": "sha256:8178ac35049dd71b38229f423cb719d53f99c98a371a64380a078ab0c4d0f959",
+      "state": "sha256:30ff6ca9a96665673806e681cee8d9da9ccba79bae7fe3ca8a843e104192d78e",
       "verdict": "identical",
       "how": "repro",
-      "date": "2026-12-03",
+      "date": "2026-12-16",
       "summary": "out/: identical: 19 files, 15 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "live-action-v2": {
-      "state": "sha256:904c659ab755d032ee669a393544c5b862a1aafa4964492d8f9e9c30cc769830",
+      "state": "sha256:ac08a45cbdb9fee4a14ec59bd2117d31c8f52c65149c162e795e5a8bcf185904",
       "verdict": "identical",
       "how": "repro",
-      "date": "2026-12-03",
+      "date": "2026-12-16",
       "summary": "out/: identical: 29 files, 25 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "make-with-makey": {

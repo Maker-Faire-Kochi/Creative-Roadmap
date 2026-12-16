@@ -1,0 +1,103 @@
+{
+  "title": "Make with Makey: the sprint",
+  "status": "Draft 2026-12-08: spoken wording and English lines drafted from a whisper large-v3 pass (breaks.mjs --whisper); not yet approved. The user approves the en lines; the Manglish say lines need a fluent speaker's review. Sprint dates (21 December to 23 January) confirmed by the user 2026-12-08.",
+  "openerWhy": "No opener: the user said the callout is not needed (2026-12-08); the footage opens on Makey being 3D-printed.",
+  "subtitleLanguage": "en",
+  "clips": [
+    {
+      "src": "makey.mp4",
+      "subtitles": [
+        {
+          "start": 19.25,
+          "end": 20.97,
+          "say": "ITHAANU MAKEY,",
+          "en": "THIS IS MAKEY,",
+          "means": "This is Makey,"
+        },
+        {
+          "start": 20.97,
+          "end": 22.0,
+          "say": "MAKER FAIRE KOCHIYUDE MASCOT.",
+          "en": "THE MASCOT OF / MAKER FAIRE KOCHI.",
+          "means": "the mascot of Maker Faire Kochi."
+        },
+        {
+          "start": 22.73,
+          "end": 24.86,
+          "say": "ATHINTE BHAAGAMAAYI NADAKKUNNA MAKE WITH MAKEY,",
+          "en": "AND THIS IS / MAKE WITH MAKEY,",
+          "means": "As part of it, Make with Makey,"
+        },
+        {
+          "start": 24.86,
+          "end": 25.84,
+          "say": "AN ONLINE MAKER SPRINT,",
+          "en": "AN ONLINE MAKER SPRINT,",
+          "means": "an online maker sprint,"
+        },
+        {
+          "start": 25.84,
+          "end": 27.98,
+          "say": "21ST DECEMBER MUTHAL",
+          "en": "FROM 21ST DECEMBER",
+          "means": "from 21st December"
+        },
+        {
+          "start": 28.2,
+          "end": 29.48,
+          "say": "23RD JANUARY VARE.",
+          "en": "TO 23RD JANUARY.",
+          "means": "to 23rd January."
+        },
+        {
+          "start": 30.13,
+          "end": 32.48,
+          "say": "ELLA AAZHCHAYUM NAMMAL ORU REAL PROBLEM RELEASE CHEYYUM.",
+          "en": "EVERY WEEK, WE RELEASE / A REAL-WORLD PROBLEM,",
+          "means": "Every week we release a real-world problem,"
+        },
+        {
+          "start": 32.73,
+          "end": 34.63,
+          "say": "AND ANYONE, ANYWHERE CAN BUILD A SOLUTION,",
+          "en": "AND ANYONE, ANYWHERE / CAN BUILD A SOLUTION,",
+          "means": "and anyone, anywhere can build a solution,"
+        },
+        {
+          "start": 34.63,
+          "end": 36.05,
+          "say": "DOCUMENT IT AND SUBMIT IT.",
+          "en": "DOCUMENT IT AND SUBMIT IT.",
+          "means": "document it and submit it."
+        },
+        {
+          "start": 36.48,
+          "end": 38.99,
+          "say": "AND THE BEST BUILDS GET SHOWCASED AT MAKER FAIRE KOCHI.",
+          "en": "THE BEST BUILDS GET SHOWCASED / AT MAKER FAIRE KOCHI,",
+          "means": "The best builds get showcased at Maker Faire Kochi,"
+        },
+        {
+          "start": 38.99,
+          "end": 41.0,
+          "say": "AND ALL SUBMISSIONSINU GOODIES UNDAAVUM.",
+          "en": "AND ALL SUBMISSIONS / GET GOODIES.",
+          "means": "and all submissions get goodies."
+        },
+        {
+          "start": 41.48,
+          "end": 43.65,
+          "say": "FOR MORE DETAILS, FOLLOW MAKER FAIRE KOCHI.",
+          "en": "FOR MORE DETAILS, / FOLLOW MAKER FAIRE KOCHI.",
+          "means": "For more details, follow Maker Faire Kochi.",
+          "endWhy": "Ends as she finishes speaking (43.65 s), before the \"huh\" sound effect at 44.0 s (2026-12-08)."
+        }
+      ]
+    }
+  ],
+  "end": {
+    "from": "new motion posters/motion-posters-general/05-repair-is-making/story.mp4",
+    "label": "MAKE WITH MAKEY",
+    "endWhy": "The user asked for a Make with Makey COMING SOON call to action (2026-12-08): the General end card (Makey, COMING SOON, lockup) with its label re-set to MAKE WITH MAKEY."
+  }
+}
