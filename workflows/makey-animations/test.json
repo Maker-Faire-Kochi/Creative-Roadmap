@@ -1,0 +1,19 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/makey-animations slide flat frames only",
+  "extra": "Render to scratch and stop at gate 1: nobody answers, so nothing is rendered into the default folder.",
+  "why": "One move, frames only: the shared model (liveLegs, eye tweens), the motion kit and the transparent render, without encoders whose output varies by platform (HEVC alpha is macOS only).",
+  "commands": [
+    { "node": "workflows/makey-animations/src/animate.mjs", "args": ["slide", "--style=flat", "--frames-only"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "stateAlso": ["workflows/make-with-makey-fusion/src"],
+  "timeoutMinutes": 10,
+  "compare": {
+    "rules": []
+  },
+  "phase2": [
+    "Strict: the ported slide matched the original render frame for frame (SSIM 1.000, 2026-12-16). A card run (cta.mjs) is not in the test yet: it needs sfxDir and takes a few minutes."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "cta-make-with-makey",
+  "status": "Draft 2026-12-16: the CTA end card for the What is Make with Makey? live-action video. The concept (a jack-in-the-box: Makey springs out of the QR) was picked by a random string from four (Lenny's Newsletter workflow). Not yet reviewed.",
+  "for": "What is Make with Makey? (live-action video)",
+  "direction": "Make with Makey fusion (workflows/make-with-makey-fusion/DESIGN.md)",
+  "move": "spring",
+  "conceptWhy": "Random-string pick among: 3D-printed onto the headline; parts fly in and snap together; springs out of the QR; the swirl-in slide. The QR is the call to action, so Makey bursting out of it points every eye at it.",
+  "style": "comic",
+  "seconds": 6,
+  "fps": 30,
+  "seed": "WUVaiMC6",
+  "seedWhy": "A random string (Lenny's Newsletter / Chimala technique) for the paint plate, splatter and sparkles; drawn once and kept.",
+  "label": "MAKE WITH\nMAKEY",
+  "headline": "REGISTER\nNOW",
+  "kicker": "FREE · 4 WEEKS",
+  "name": "ONLINE\nBUILD SPRINT",
+  "url": "https://makerfaire.in/makewithmakey/register",
+  "urlShown": "makerfaire.in/makewithmakey/register",
+  "copyWhy": "The REGISTER NOW poster's own words (content/register-now.json in make-with-makey-fusion). No dates.",
+  "makey": {
+    "at": "qr",
+    "scale": 105,
+    "depth": 160,
+    "dot": 9,
+    "why": "The spring's base hides behind the QR plate, 60 px left of its centre so his wobble stays 60 px inside the frame; he bursts out above it into the space under the headline.",
+    "dx": -60
+  },
+  "layout": {
+    "headline": {
+      "x": 40,
+      "y": 430,
+      "w": 1000,
+      "h": 370
+    },
+    "text": [
+      64,
+      1380
+    ],
+    "qr": [
+      622,
+      1380,
+      270
+    ],
+    "urlSize": 24
+  },
+  "timing": {
+    "textAfterLand": 0.3
+  },
+  "sfx": [
+    {
+      "file": "pop.mp3",
+      "at": "qrIn",
+      "vol": 0.4
+    },
+    {
+      "file": "click.mp3",
+      "at": 0.85,
+      "vol": 0.35
+    },
+    {
+      "file": "click.mp3",
+      "at": 1.05,
+      "vol": 0.4
+    },
+    {
+      "file": "click.mp3",
+      "at": 1.22,
+      "vol": 0.45
+    },
+    {
+      "file": "click.mp3",
+      "at": 1.36,
+      "vol": 0.5
+    },
+    {
+      "file": "whoosh-short.mp3",
+      "at": "land",
+      "offset": -0.05,
+      "vol": 0.45
+    },
+    {
+      "file": "impact-bass-2.mp3",
+      "at": "land",
+      "vol": 0.45
+    },
+    {
+      "file": "pop.mp3",
+      "at": "text",
+      "vol": 0.4
+    }
+  ],
+  "sparkles": 3,
+  "splatter": 90,
+  "sfxWhy": "No sparkle chime (user, 2026-12-16: \"that clingy sound is not needed\")."
+}
