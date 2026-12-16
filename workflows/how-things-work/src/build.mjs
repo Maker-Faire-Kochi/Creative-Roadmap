@@ -42,8 +42,14 @@ for (const v of vnames) if (!base.variants?.[v]) { console.error(`no variant "${
 // A variant's `append: { "voice.keep": [...], subtitles: [...], wipes: [...] }` adds to those lists instead of
 // replacing them (e.g. a CTA clip at the end).
 const appendTo = (obj, key, items) => { const ks = key.split("."), last = ks.pop(); let o = obj; for (const k of ks) o = o[k] = { ...o[k] }; o[last] = [...(o[last] ?? []), ...items]; };
-const spec = vnames.reduce((s, v) => { const { append, ...o } = base.variants[v];
+// `drop: { "voice.keep": [{ src: "s4641" }], … }` takes out the list items that match every field given (e.g. a
+// closing line a CTA replaces); drop runs before append.
+const dropFrom = (obj, key, pats) => { const ks = key.split("."), last = ks.pop(); let o = obj; for (const k of ks) o = o[k] = { ...o[k] };
+  const hit = (it) => pats.some((p) => Object.entries(p).every(([f, v]) => it[f] === v));
+  const kept = (o[last] ?? []).filter((it) => !hit(it)); if (kept.length === (o[last] ?? []).length) { console.error(`drop ${key}: nothing matched ${JSON.stringify(pats)}`); process.exit(2); } o[last] = kept; };
+const spec = vnames.reduce((s, v) => { const { append, drop, ...o } = base.variants[v];
   const out = { ...s, ...o, opener: { ...s.opener, ...o.opener, tag: o.opener?.tag ? { ...s.opener.tag, ...o.opener.tag } : s.opener.tag }, end: { ...s.end, ...o.end } };
+  for (const [k, pats] of Object.entries(drop ?? {})) dropFrom(out, k, pats);
   for (const [k, items] of Object.entries(append ?? {})) appendTo(out, k, items);
   return out; }, base);
 delete spec.variants;
@@ -96,7 +102,11 @@ const EIN = r3(SWIPE ? SW * 0.8 : EB * 0.7); // the end card's own animations st
 
 // cards in voice time; a card holds across a pause < HOLD
 const cards = spec.subtitles.map((c, i) => { const g = segAt(c.start, c.src ?? DEF); if (!g) throw new Error(`card ${i + 1} (${c.src ?? DEF}:${c.start}) is in a cut`);
-  return { id: `s${i + 1}`, ...c, vs: toVoice(c.start, g.src), ve: toVoice(Math.min(c.end, g.b), g.src) }; })
+  // A card may run across a jump cut inside its sentence: when its end lies in the very next kept stretch of the same
+  // clip, it ends there (EP 3's "This is Roland's [milling,] PCB milling machine", 2026-12-13); otherwise it stops at
+  // its own stretch's end.
+  const nx = segs[segs.indexOf(g) + 1], spans = c.end > g.b && nx && nx.src === g.src && c.end >= nx.a && c.end <= nx.b + 1e-6;
+  return { id: `s${i + 1}`, ...c, vs: toVoice(c.start, g.src), ve: spans ? nx.v + (c.end - nx.a) : toVoice(Math.min(c.end, g.b), g.src) }; })
   .map((c, i, all) => { const next = all[i + 1], s = Math.max(openerSec - VOICE_AT, c.vs - SUB.LEAD); // never under the opener while it wipes
     const e = next ? (next.vs - c.ve < SUB.HOLD ? next.vs - SUB.LEAD : c.ve + SUB.TAIL) : Math.min(voiceDur - 0.1, c.ve + 0.25);
     return { ...c, start: r3(s), end: r3(Math.min(e, endAt - VOICE_AT + (SWIPE ? SW * 0.5 : EB * 0.4))), say: spec.subtitleLanguage === "en" ? c.en : c.spoken }; }); // gone as the end card blends in

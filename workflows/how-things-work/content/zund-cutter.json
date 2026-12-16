@@ -662,20 +662,26 @@
       "why": "The grid-safe cover image (--cover=2.3): the opener letters and the EP 2 stamp inside the centred 4:5 crop."
     },
     "cta-fablab": {
-      "why": "The user (2026-11-30): two CTA variations. This one: the Fab Lab (IMG_4678 15.8–23.4 s, the cleanest of his three takes; 4676 is a false start, 4677 an earlier take), after his closing line, behind the white and red slide.",
+      "why": "The user (2026-11-30): two CTA variations. This one: the Fab Lab (IMG_4678 15.8–23.4 s, the cleanest of his three takes; 4676 is a false start, 4677 an earlier take), after his closing line, behind the white and red slide. The user (2026-12-12): his closing line (4641, \"since it's a digital cutter…\") and its wipe are cut from this version: the white and red slide at 89.51 goes from the phone stand straight into the Fab Lab CTA.",
+      "drop": {
+        "voice.keep": [
+          {
+            "src": "s4641"
+          }
+        ],
+        "subtitles": [
+          {
+            "src": "s4641"
+          }
+        ]
+      },
       "append": {
         "voice.keep": [
           {
             "src": "s4678",
             "from": 15.8,
-            "to": 23.38
-          }
-        ],
-        "wipes": [
-          {
-            "at": 95.98,
-            "kind": "slide-left",
-            "why": "Into the Fab Lab CTA."
+            "to": 24.3,
+            "why": "The user (2026-12-12): \"do check it out\" was cut before the swipe; his last word ends ~23.5 s, so the cut runs to 24.3 s (the clip ends 24.57 s) and the end card's swipe (0.35 s lead) starts after it."
           }
         ],
         "subtitles": [
@@ -698,7 +704,7 @@
           {
             "src": "s4678",
             "start": 20.98,
-            "end": 23.38,
+            "end": 23.6,
             "spoken": "NAMMUDE FAB LAB-IL AVAILABLE AANU. DO CHECK OUT.",
             "en": "THEY’RE AT OUR FAB LAB. / DO CHECK IT OUT.",
             "sure": "fairly"

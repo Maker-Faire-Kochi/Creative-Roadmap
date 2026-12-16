@@ -112,8 +112,10 @@ export function create(ds, { canvas, width: W, height: H, cues, shots }) {
       zg.add(at(cyl(0.036, 0.022, "dark"), 0, 0.157, 0));                     // knurled ring
       for (let k = 0; k < 10; k++) { const r = box(0.004, 0.022, 0.004, "mid", { lines: false }); r.position.set(Math.cos(k / 10 * Math.PI * 2) * 0.036, 0.157, Math.sin(k / 10 * Math.PI * 2) * 0.036); zg.add(r); }
       zg.add(at(cyl(0.022, 0.02, "metal"), 0, 0.068, 0));                     // neck
-      for (const sz of [-1, 1]) zg.add(at(box(0.05, 0.05, 0.005, "metal"), 0, 0.045, sz * 0.012));   // the fork
-      const wheel = new THREE.Group(); wheel.position.y = 0.03; zg.add(wheel);
+      // the fork and wheel turn together on the tool's T axis, so the wheel runs along the line it creases
+      const steer = new THREE.Group(); zg.add(steer); modules.steer = steer;
+      for (const sz of [-1, 1]) steer.add(at(box(0.05, 0.05, 0.005, "metal"), 0, 0.045, sz * 0.012));   // the fork
+      const wheel = new THREE.Group(); wheel.position.y = 0.03; steer.add(wheel);
       const w = part(new THREE.CylinderGeometry(0.03, 0.03, 0.01, 32).rotateX(Math.PI / 2), "light", { edge: 30 });
       wheel.add(w);
       for (let k = 0; k < 3; k++) { const sp = box(0.052, 0.004, 0.011, "mid", { lines: false }); sp.rotation.z = k * Math.PI / 3; wheel.add(sp); }
@@ -257,6 +259,16 @@ export function create(ds, { canvas, width: W, height: H, cues, shots }) {
     if (v < cues.cut[0]) return WC;
     return WC + clamp((v - cues.cut[0]) / (cues.cut[1] - cues.cut[0])) * (tot - WC);
   };
+  const heading = (s) => { let a = -Math.atan2(s.b[1] - s.a[1], s.b[0] - s.a[0]); while (a > Math.PI / 2) a -= Math.PI; while (a <= -Math.PI / 2) a += Math.PI; return a; };
+  const steerAt = (u) => {
+    let ang = 0;
+    for (const [i, s] of segs.entries()) {
+      if (s.tool !== "creaser" || u < s.t0) break;
+      if (s.kind === "work") ang = heading(s);
+      else { const next = segs.slice(i + 1).find((x) => x.tool === "creaser" && x.kind === "work"); if (next) ang = lerp(ang, heading(next), S((u - s.t0) / s.w)); }
+    }
+    return ang;
+  };
   const jobAt = (v) => {
     const [a] = cues.job, u = uOf(v);
     if (v < a) return { p: [mark.position.x, mark.position.z], tool: "camera", down: 0, k: 0 };
@@ -342,6 +354,9 @@ export function create(ds, { canvas, width: W, height: H, cues, shots }) {
     if (J.tool === "cutter" && J.down && v >= c.job[0] && v <= c.job[1]) {   // the knife steers along the cut (T axis)
       const s = segs.find((s) => J.u >= s.t0 && J.u <= s.t0 + s.w + 1e-9); if (s) modules.blade.rotation.y = -Math.atan2(s.b[1] - s.a[1], s.b[0] - s.a[0]);
     }
+    // the wheel steers: along each crease line (a wheel has no front, so the heading is taken modulo half a turn), and
+    // it turns to the next line's heading during the move between lines (user, 2026-12-12: it was fixed in one direction)
+    modules.steer.rotation.y = v >= (c.crease ?? c.job)[0] ? steerAt(uOf(v)) : 0;
     if (J.tool === "creaser") modules.wheel.rotation.z = (J.u ?? 0) / 0.03;   // rolls: the angle is the distance over its radius
     // the knife oscillates while it cuts (a fast up-and-down stroke)
     modules.blade.position.y = 0.017 + (J.tool === "cutter" && J.down && v >= c.job[0] && v <= c.job[1] ? 0.003 * Math.sin(v * 2 * Math.PI * 23) : 0);

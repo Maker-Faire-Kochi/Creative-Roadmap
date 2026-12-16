@@ -17,11 +17,11 @@
       "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "how-things-work": {
-      "state": "sha256:786dc614f5d407652338ea67c316751b5047fc3098402355c634a2394c84b3b3",
+      "state": "sha256:56cdb9a084d07ab21818ea14ae0d828634462df2475bd095357dd964f814a3a9",
       "verdict": "identical",
       "how": "repro",
-      "date": "2026-12-03",
-      "summary": "out/: identical: 42 files, 38 identical, 0 equivalent, 0 different, 4 ignored"
+      "date": "2026-12-16",
+      "summary": "out/: identical: 37 files, 33 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "instagram-scheduling": {
       "state": "sha256:bfa671740cc756857869934718e6ffffc4408411982b0024a233c670e76a80d1",

@@ -1,6 +1,6 @@
 {
   "title": "How things work, EP 4: the Trotec Speedy 100 laser cutter",
-  "status": "DRAFT v1 (2026-12-01), built while the user was away. NOT approved. Captions machine-transcribed (whisper large-v3, chunked: a timed English translation; its Manglish pass came out as English, so every `spoken` is a rough reconstruction), awaiting a fluent speaker and the user's approval of the English. The machine's identity is from the footage (\"Speedy 100\" and \"trotec\" on the front; he names it and the Super Fab Lab, Kochi) and research (Trotec manuals: 610 × 305 mm working area, sealed CO₂ source, the table moves in Z, the manual focus tool; fablabs.io and Fab Academy pages list a Trotec Speedy 100 at Super Fablab Kerala). No wattage is legible or sourced for this unit and the extractor's model plate isn't readable, so neither is named. The 3D is an illustration; the first mirror's place is inferred. One CTA (IMG_4695, workshops at Maker Faire) as the variant cta-workshop; its first 15.5 s (a false start and the event date) is cut.",
+  "status": "DRAFT v1 (2026-12-01), built while the user was away. NOT approved. Captions machine-transcribed (whisper large-v3, chunked: a timed English translation; its Manglish pass came out as English, so every `spoken` is a rough reconstruction), awaiting a fluent speaker and the user's approval of the English. The machine's identity is from the footage (\"Speedy 100\" and \"trotec\" on the front; he names it and the Super Fab Lab, Kochi) and research (Trotec manuals: 610 × 305 mm working area, sealed CO₂ source, the table moves in Z, the manual focus tool; fablabs.io and Fab Academy pages list a Trotec Speedy 100 at Super Fablab Kerala). No wattage is legible or sourced for this unit and the extractor's model plate isn't readable, so neither is named. The 3D is an illustration; the first mirror's place is inferred. One CTA (IMG_4695, workshops at Maker Faire) as the variant cta-workshop; its first 15.5 s (a false start and the event date) is cut. v2 (2026-12-13): fewer cuts, the exhaust restart trimmed (user's review); not rendered.",
   "machine": "laser-cutter",
   "sources": {
     "s4693": "IMG_4693.MOV",
@@ -27,7 +27,7 @@
       },
       {
         "src": "s4693",
-        "from": 18.55,
+        "from": 18.45,
         "to": 23.15
       },
       {
@@ -48,15 +48,10 @@
       {
         "src": "s4694",
         "from": 17.18,
-        "to": 27.68
-      },
-      {
-        "src": "s4694",
-        "from": 28.13,
         "to": 36.38
       }
     ],
-    "why": "The explanation in order: what it is (4693 0.6–9), what it does and on what (4693 23.6–38.8), the exhaust (4693 18.6–23.2, his own order: after the head, before cutting it is the next part he names), loading the cardboard and the laser head (4694 0–12.1), the control panel and X/Y (4693 41–49.9), focusing by hand (4694 17.2–27.7), closing it and running the file (4694 28.1–36.4: the closing line). Cut: 4693 9.4–18.2 (a first, looser tour of the head and the base: 4694 explains both on camera, the fuller take); 4693 39.2–40.8 (\"the laser head is used in this\", a repeat); 4693 49.9–64 (setting the workpiece and focusing again: 4694 does both with his hands, the fuller take); 4694 12.1–17.2 (\"this head can also be moved\": the X/Y line says it fully); the \"yeah\" and \"thank you\" ends. Levelled together (loudnorm)."
+    "why": "The explanation in order: what it is (4693 0.6–9), what it does and on what (4693 23.6–38.8), the exhaust (4693 18.6–23.2, his own order: after the head, before cutting it is the next part he names), loading the cardboard and the laser head (4694 0–12.1), the control panel and X/Y (4693 41–49.9), focusing by hand (4694 17.2–27.7), closing it and running the file (4694 28.1–36.4: the closing line). Cut: 4693 9.4–18.2 (a first, looser tour of the head and the base: 4694 explains both on camera, the fuller take); 4693 39.2–40.8 (\"the laser head is used in this\", a repeat); 4693 49.9–64 (setting the workpiece and focusing again: 4694 does both with his hands, the fuller take); 4694 12.1–17.2 (\"this head can also be moved\": the X/Y line says it fully); the \"yeah\" and \"thank you\" ends. Levelled together (loudnorm). Reworked 2026-12-13 (user: \"too much cuts in between: rework and fix the narrative flow\"): the exhaust line keeps only \"ithinte exhaust varunnathu\" (4693 20.98–23.15); a word-level pass found \"athinte system varunnundu. Yeah, ithaane…\" before it, a restart. The focus and the closing line now run as one stretch (4694 17.18–36.38): the 0.45 s pause between them is kept so the picture runs on without a cut (2026-12-13). The exhaust line opens earlier again (user, 2026-12-13: \"the clip started abruptly, give it a better opening\"): from 4693 18.45 s, where he points across at the extractor (\"athinte system varunnundu\"), then walks over and puts his hand on it (\"…ithinte exhaust varunnathu\")."
   },
   "opener": {
     "text": "HOW\nTHINGS\nWORK",
@@ -91,72 +86,39 @@
     {
       "kind": "machine",
       "from": 8.37,
-      "to": 59.29,
-      "why": "Each topic: the 3D illustration first, then the real footage for the rest of it (user, 2026-11-30: don't switch back and forth)."
-    },
-    {
-      "kind": "footage",
-      "from": 59.29,
       "to": 999,
-      "why": "His closing line on camera: he closes the lid, loads the file and cuts or engraves."
+      "why": "Four blocks instead of ten switches (2026-12-13): 3D cut/engrave and the beam path → him pointing at what it cuts (one shot) → 3D exhaust, then the lid opening and a sheet landing → real: him with the cardboard and the head, the control panel, the head moving → 3D focus → him focusing → him focusing, closing the lid and saying what comes next, one continuous shot: no slide before the closing line (user, 2026-12-13: \"the transition at 1:00 was unnecessary: keep it continuous\")."
     }
   ],
   "inserts": [
     {
       "kind": "footage",
-      "from": 3.7,
+      "from": 6.05,
       "to": 8.37,
       "shots": [
-        {
-          "src": "s4686",
-          "at": 0.0,
-          "dur": 2.4
-        },
         {
           "src": "s4687",
           "at": 0.0
         }
       ],
-      "why": "Intro: on \"this is the Speedy 100, Trotec's laser cutting and engraving machine\" the real machine: wide with the extractor beside it (4686), then the Speedy 100 front (4687). Picture only; 4686 is 29.97 fps (the build retimes it)."
+      "why": "One shot of the real Speedy 100 (4687, the camera moving across its front) on \"laser cutting and engraving machine\", straight into the 3D (was two shots, 4686 then 4687, from 3.7 s)."
     },
     {
       "kind": "footage",
       "from": 17.0,
-      "to": 23.54,
-      "shots": [
-        {
-          "src": "s4693",
-          "at": 31.98,
-          "dur": 2.95
-        },
-        {
-          "src": "s4688",
-          "at": 0.0,
-          "dur": 2.6
-        },
-        {
-          "src": "s4693",
-          "at": 37.53
-        }
-      ],
-      "why": "What it cuts: after the 3D beam, engraving and cut, the real thing: him pointing into the machine on \"cardboard, acrylic\" (4693 32–35 s, in sync), the real head over the cardboard on the bed with a cut-out hole (4688), and his hand on the lid on \"cut or engrave them\" (4693 37.5 s, in sync)."
+      "to": 28.24,
+      "why": "What it cuts, then the exhaust: him pointing into the machine on \"cardboard, acrylic or wood…\" (4693 32.2–38.8 s), then a hard cut to him with his hand on the extractor as he says \"this is where its exhaust comes\" (4693 18.45–23.15 s: he points across at it, walks over and puts his hand on it), both lip-synced (user, 2026-12-13: \"show the exhaust live action video where he talks about it\"). The exhaust's 3D is under it, not shown; the 3D comes back on the lid opening."
     },
     {
       "kind": "footage",
-      "from": 25.6,
-      "to": 28.14,
-      "why": "Exhaust: after the 3D air path into the extractor and through its filters, his hand on the real extractor (4693 20–23 s, lip sync)."
+      "from": 32.1,
+      "to": 40.06,
+      "why": "The workpiece and the head: his hand on the real 3 mm cardboard, then on the head (lip sync, across the 0.25 s voice cut in 4694). The exhaust has no real insert any more: its 3D runs straight on into the lid and the sheet."
     },
     {
       "kind": "footage",
-      "from": 32.0,
-      "to": 39.96,
-      "why": "The workpiece and the head: after the 3D lid and sheet, his hand on the real 3 mm cardboard in the open machine, then on the laser head (4694 3.9–12.1 s, lip sync across the small cut at 9.6 s)."
-    },
-    {
-      "kind": "footage",
-      "from": 43.6,
-      "to": 48.79,
+      "from": 40.06,
+      "to": 48.89,
       "shots": [
         {
           "src": "s4689",
@@ -165,16 +127,16 @@
         },
         {
           "src": "s4690",
-          "at": 0.5
+          "at": 0.3
         }
       ],
-      "why": "Control panel and X/Y: after the 3D jog, the real keypad (4689) and the real head running along the arm, its cable chain following (4690)."
+      "why": "Control panel and X/Y as real footage only, straight on from the head (the real keypad, then the real head and its cable chain moving): the 3D jog is no longer cut in between."
     },
     {
       "kind": "footage",
-      "from": 53.4,
-      "to": 59.29,
-      "why": "Focus: after the 3D (the table rising until the focus tool tips), him taking the real focus tool and hanging it on the head (4694 21.8–27.7 s, lip sync)."
+      "from": 53.5,
+      "to": 68.09,
+      "why": "Focus by hand, then his closing line, one continuous lip-synced shot (4694 17.18–36.38 s) to the end card: he takes the focus tool, sets it, closes the lid, and says to load the file and cut or engrave."
     }
   ],
   "subtitleLanguage": "en",
@@ -229,11 +191,19 @@
     },
     {
       "src": "s4693",
-      "start": 18.55,
+      "start": 18.5,
+      "end": 20.7,
+      "spoken": "ATHINTE SYSTEM VARUNNUNDU. YEAH, ITHAANU,",
+      "en": "AND THIS IS / ITS SYSTEM:",
+      "sure": "unsure (word-level pass, 2026-12-13): \"athinte system varunnundu\", its system is here, as he points across at the extractor"
+    },
+    {
+      "src": "s4693",
+      "start": 21.0,
       "end": 23.15,
-      "spoken": "ITHAANU SYSTEM, ITHAANU EXHAUST VARUNNATHU.",
-      "en": "AND THIS IS THE EXHAUST / SYSTEM.",
-      "sure": "unsure: whisper heard \"this is the system… this is where the exhaust comes\"; his hand is on the extractor (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
+      "spoken": "ITHINTE EXHAUST VARUNNATHU.",
+      "en": "THIS IS WHERE / THE EXHAUST GOES.",
+      "sure": "unsure (word-level pass, 2026-12-13): \"…ithinte exhaust varunnathu\", where its exhaust comes; the restart before it is cut"
     },
     {
       "src": "s4694",
@@ -302,7 +272,7 @@
     {
       "src": "s4694",
       "start": 24.02,
-      "end": 27.0,
+      "end": 27.6,
       "spoken": "FOCUS SET AAYIKKAZHINJAAL,",
       "en": "ONCE THE FOCUS IS SET,",
       "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)",
@@ -310,7 +280,7 @@
     },
     {
       "src": "s4694",
-      "start": 28.5,
+      "start": 28.15,
       "end": 30.43,
       "spoken": "PROPER AAYITTU CLOSE CHEYTHITTU,",
       "en": "WE CLOSE IT PROPERLY,",
@@ -342,7 +312,7 @@
         0
       ],
       [
-        28.25,
+        28.35,
         1
       ]
     ],
@@ -374,23 +344,23 @@
       ],
       [
         23.6,
-        28.2
+        28.28
       ]
     ],
     "filters": [
       23.9,
-      28.2
+      28.28
     ],
-    "reload": 28.7,
+    "reload": 28.8,
     "jog": [
-      41.0,
-      43.45
+      41.1,
+      43.55
     ],
     "focus": [
-      49.9,
-      52.6
+      50.0,
+      52.7
     ],
-    "end": 59.29,
+    "end": 59.39,
     "lift": 0.1,
     "why": "Voice seconds. The lid is shut and its glass opens as a cutaway window on \"we mainly use the laser head\"; the back housing lifts off and the beam runs tube → mirror → arm → head; it engraves, then cuts, on \"to cut or engrave\" (the smoke drawn to the back). On \"the exhaust\" the air flows along the hose into the extractor and its front lifts to show the filters. The lid opens and a fresh sheet lands on \"we open it and set the workpiece\"; the head jogs in X and Y after \"this is the control panel\"; the table rises until the focus tool tips on \"no autofocus, so we focus by hand\"."
   },
@@ -471,7 +441,7 @@
       "means": "the air drawn out into the extractor; its filters"
     },
     {
-      "at": 28.14,
+      "at": 28.24,
       "look": [
         -0.05,
         0.72,
@@ -483,7 +453,7 @@
       "means": "the lid opens; a fresh sheet"
     },
     {
-      "at": 39.96,
+      "at": 40.06,
       "look": [
         0.2,
         0.82,
@@ -495,7 +465,7 @@
       "means": "the control panel"
     },
     {
-      "at": 40.9,
+      "at": 41.0,
       "look": [
         -0.06,
         0.74,
@@ -507,7 +477,7 @@
       "means": "from above: the head moves in X and Y"
     },
     {
-      "at": 48.79,
+      "at": 48.89,
       "look": [
         0.0,
         0.03,
@@ -555,58 +525,26 @@
       "dy": -220
     },
     {
-      "part": "extractor",
-      "text": "FUME EXTRACTOR",
-      "from": 24.25,
-      "to": 24.95,
-      "side": "left",
-      "dy": -240
-    },
-    {
-      "part": "filter",
-      "text": "FILTERS",
-      "from": 25.0,
-      "to": 25.85,
-      "side": "left",
-      "dy": -200
-    },
-    {
       "part": "bed",
       "text": "HONEYCOMB TABLE",
-      "from": 28.9,
-      "to": 30.5,
+      "from": 29.0,
+      "to": 30.6,
       "side": "right",
       "dy": -240
     },
     {
       "part": "sheet",
       "text": "3 MM CARDBOARD",
-      "from": 30.6,
-      "to": 32.0,
+      "from": 30.7,
+      "to": 32.1,
       "side": "left",
       "dy": -240
     },
     {
-      "part": "keypad",
-      "text": "CONTROL PANEL",
-      "from": 40.1,
-      "to": 41.9,
-      "side": "left",
-      "dy": -220
-    },
-    {
-      "part": "head",
-      "text": "LASER HEAD",
-      "from": 42.0,
-      "to": 43.5,
-      "side": "right",
-      "dy": -220
-    },
-    {
       "part": "focus",
       "text": "FOCUS TOOL",
-      "from": 49.3,
-      "to": 53.3,
+      "from": 49.4,
+      "to": 53.4,
       "side": "left",
       "dy": -220
     }
@@ -694,7 +632,7 @@
         ],
         "wipes": [
           {
-            "at": 67.54,
+            "at": 68.09,
             "kind": "slide-left",
             "why": "Into the workshop CTA."
           }
@@ -734,15 +672,29 @@
             "sure": "fairly (rough: whisper's Manglish pass came out as English; a fluent speaker must write the spoken line)"
           }
         ]
-      }
+      },
+      "sections": [
+        {
+          "kind": "footage",
+          "from": 0,
+          "to": 8.37,
+          "why": "He introduces the machine at the Super Fab Lab; the real machine (wide, then the Speedy 100 front) comes in over his line as B-roll."
+        },
+        {
+          "kind": "machine",
+          "from": 8.37,
+          "to": 68.09,
+          "why": "Four blocks instead of ten switches (2026-12-13): 3D cut/engrave and the beam path → him pointing at what it cuts (one shot) → 3D exhaust, then the lid opening and a sheet landing → real: him with the cardboard and the head, the control panel, the head moving → 3D focus → him focusing → him focusing, closing the lid and saying what comes next, one continuous shot: no slide before the closing line (user, 2026-12-13: \"the transition at 1:00 was unnecessary: keep it continuous\")."
+        },
+        {
+          "kind": "footage",
+          "from": 68.09,
+          "to": 999,
+          "why": "His workshop CTA on camera (4695), after the white and red slide."
+        }
+      ]
     }
   },
-  "wipes": [
-    {
-      "at": 59.29,
-      "kind": "slide-left",
-      "why": "Into his closing line (4694 28.1 s: he closes the lid), as EP 2's cut into the closing line."
-    }
-  ],
+  "wipes": [],
   "tagWhy": "The series tag. The beam is drawn red as the action; a real CO₂ beam is invisible."
 }
