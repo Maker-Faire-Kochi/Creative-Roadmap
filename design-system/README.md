@@ -1,6 +1,6 @@
 # Design system v2
 
-Maker Faire Kochi's working design system for motion and 3D: it shows how the brand guidelines apply when things move and when objects are 3D. v1 was the Open Workshop system (Bricolage, paper/ink/coir, the construction kit). It is archived in `archive/open-workshop/` and is history only.
+Maker Faire Kochi's working design system for motion and 3D: it shows how the brand guidelines apply when things move and when objects are 3D. v1 was the Open Workshop system (Bricolage, paper/ink/coir, the construction kit). It was removed from the tree on 2026-12-16 and is history only (git history, `archive/open-workshop/`).
 
 **Authority:** `guidelines/` is the brand authority, copied verbatim from [niyamax/maker-faire-kochi](https://github.com/niyamax/maker-faire-kochi). Don't restate or override it here. `brand/tokens.css` holds the fonts, colours and official lockups. This system adds what the guidelines leave open: a 3D standard, a motion language, colour in motion and wording for motion. Where it departs from the guidelines, the departure is recorded in `guidelines/UPSTREAM.md` § Local deviations.
 

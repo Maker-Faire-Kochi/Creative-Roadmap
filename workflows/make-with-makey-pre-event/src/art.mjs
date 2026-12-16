@@ -9,18 +9,20 @@ import { STAGE, STILLS, DS, CACHE, rel } from "./paths.mjs";
 
 const SIZE = 1800; // the stage canvas (square); the still is trimmed to the drawing
 
-/** stills: { id: spec } (content/pieces.mjs `art`) → { id: { file, w, h } } */
-export async function renderArt(browser, stills) {
+/** stills: { id: spec } (content/pieces.mjs `art`) → { id: { file, w, h } }. `cache`: the stills' folder (default
+ *  this workflow's CACHE; the awareness carousels pass their own). */
+export async function renderArt(browser, stills, { cache = CACHE } = {}) {
+  const CACHE_DIR = cache;
   const stageJs = path.join(STAGE, "stage.js");
   if (!fs.existsSync(stageJs)) throw new Error(`3D stage missing (${rel(stageJs)}): (cd workflows/motion-posters && npm install && npm run build:stage)`);
   const manifest = JSON.parse(fs.readFileSync(path.join(DS, "3d/manifest.json"), "utf8"));
-  fs.mkdirSync(CACHE, { recursive: true });
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
   const stageKey = crypto.createHash("sha1").update(fs.readFileSync(stageJs)).digest("hex").slice(0, 8);
   const done = {};
   let page = null;
   for (const [id, spec] of Object.entries(stills)) {
     const key = crypto.createHash("sha1").update(JSON.stringify([spec, SIZE, stageKey])).digest("hex").slice(0, 10);
-    const file = path.join(CACHE, `${id}-${key}.png`), meta = `${file}.json`;
+    const file = path.join(CACHE_DIR, `${id}-${key}.png`), meta = `${file}.json`;
     if (fs.existsSync(file) && fs.existsSync(meta)) { done[id] = { file, ...JSON.parse(fs.readFileSync(meta, "utf8")) }; continue; }
     if (!page) {
       // One page for all stills: the stage is a module singleton and re-initialises per still.

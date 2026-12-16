@@ -3,11 +3,11 @@
   "note": "Written by tests/workflows/wf.mjs (repro, or compare --record) when a workflow passes. Don't edit by hand; see tests/workflows/README.md.",
   "workflows": {
     "awareness-carousels": {
-      "state": "sha256:79cd11a3dbdca658c1e786aeff955f0864006b15171385ff79d5bf4c502f827b",
+      "state": "sha256:32e50211070a3a3c914be1963bf0a6d9130b3442584bffd8689a579b581735dc",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-03",
-      "summary": "out/: identical: 42 files, 42 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
+      "how": "two-agent",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
     "difference-reels": {
       "state": "sha256:fb700c7991284e115bc4d55da1ef96c61224b44d2c60c9e2a098bd871ae335ab",
@@ -59,7 +59,7 @@
       "summary": "out/: identical: 2 files, 2 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "make-with-makey-pre-event": {
-      "state": "sha256:176ba82c2b93e481433c5a95f1eb2da931ac44d50406be1d05373928854467e7",
+      "state": "sha256:bf549bd3b4bc4785472a6b2dae7e8e2a97256e0f3f01b8f21a9506b925bfd566",
       "verdict": "identical",
       "how": "repro",
       "date": "2026-12-16",

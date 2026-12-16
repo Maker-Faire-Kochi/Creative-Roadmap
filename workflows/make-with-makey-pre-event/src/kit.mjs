@@ -3,8 +3,9 @@ import { artParts } from "../content/pieces.mjs";
 // Elements carry data-qa roles so the QA (src/browser.mjs) knows what each one is: callout and cta (Studio Sans),
 // head, body, label, ml (Malayalam), logo, art, frame.
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-/** `*word*` → the track's accent span (its colour). Hyphenated words never break. */
-export const accent = (s) => esc(s).replace(/([\p{L}’']+-[\p{L}’'.,]+)/gu, '<span class="nb">$1</span>').replace(/\*([^*]+)\*/g, '<span class="acc">$1</span>').replace(/Maker Faire Kochi/g, "Maker Faire Kochi").replace(/\n/g, "<br>");
+/** `*word*` → the track's accent span (its colour); `~word~` → a struck span (class strk, styled by the page that
+ *  uses it: the awareness carousels). Hyphenated words never break. */
+export const accent = (s) => esc(s).replace(/([\p{L}’']+-[\p{L}’'.,]+)/gu, '<span class="nb">$1</span>').replace(/\*([^*]+)\*/g, '<span class="acc">$1</span>').replace(/~([^~]+)~/g, '<span class="strk">$1</span>').replace(/Maker Faire Kochi/g, "Maker Faire Kochi").replace(/\n/g, "<br>");
 export const plain = (s) => String(s).replace(/\*/g, "").replace(/Maker Faire Kochi/g, "Maker Faire Kochi");
 
 export const LOGOS = { long: "MF_Kochi_Logo_long.png", border: "MF_Kochi_Logo_border.png", square: "MF_Kochi_Logo_square.png" };

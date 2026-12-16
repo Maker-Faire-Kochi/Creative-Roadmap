@@ -26,7 +26,10 @@ function mark(c) {
 
 /** Letters one Studio Sans canvas at loop phase `phase` (seconds / 8, the Studio's own loop). */
 function drawStudio(el, phase) {
-  const lines = el.dataset.studio.split("\n"), box = el.parentElement.getBoundingClientRect();
+  // `*word*` (accent) and `~word~` (struck) marks, as in the copy (the awareness carousels' callouts): an accented
+  // word takes data-acc for its colour, a struck word gets a bar in data-strike. A text without marks draws as before.
+  const raw = el.dataset.studio.split("\n"), style = studioMarks(raw);
+  const lines = raw.map((l) => l.replace(/[*~]/g, "")), box = el.parentElement.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1, maxH = parseFloat(el.dataset.maxh || box.height), tall = parseFloat(el.dataset.tall || 1.25);
   // A row's width in letters: its letters plus a real word gap (GAP letters) between words. The Studio's stack layout
   // closes word spaces up ("MAKEWITH"), so each word is laid out in its own cell (below).
@@ -57,12 +60,33 @@ function drawStudio(el, phase) {
       const marks = L.cells.filter((c) => MARKS.has(c.char));
       L.cells = L.cells.filter((c) => !marks.includes(c));
       for (const row of L.rows) row.cells = L.cells.filter((c) => c.row === row.index);
-      appendTreatmentArtwork(scene, L, { fg: el.dataset.fg, bg: el.dataset.bg || "rgba(0,0,0,0)" }, rect);
-      for (const m of marks) for (const d of mark(m)) scene.ops.push({ kind: "path", d, fill: el.dataset.fg });
+      const st = style[r][k] || {}, fg = st.acc ? el.dataset.acc || el.dataset.fg : el.dataset.fg;
+      appendTreatmentArtwork(scene, L, { fg, bg: el.dataset.bg || "rgba(0,0,0,0)" }, rect);
+      for (const m of marks) for (const d of mark(m)) scene.ops.push({ kind: "path", d, fill: fg });
+      if (st.strike) scene.ops.push({ kind: "path", d: strikeBar(rect), fill: el.dataset.strike || el.dataset.acc || fg });
       x += rect.w + GAP * unit;
     });
   });
   drawPosterScene(g, scene);
+}
+
+/** Per row, per word: { acc, strike } from the `*` and `~` marks (a mark may span words and rows). */
+function studioMarks(rows) {
+  let acc = false, strike = false;
+  return rows.map((row) => row.split(" ").map((word) => {
+    const st = { acc: false, strike: false };
+    for (const ch of word) {
+      if (ch === "*") acc = !acc;
+      else if (ch === "~") strike = !strike;
+      else { st.acc ||= acc; st.strike ||= strike; }
+    }
+    return st;
+  }));
+}
+/** A strike bar across a word cell: a stroke about a seventh of the row high, a little above the middle, tilted 3°. */
+function strikeBar(c) {
+  const x0 = c.x - c.w * 0.03, x1 = c.x + c.w * 1.03, y = c.y + c.h * 0.46, t = c.h * 0.14, d = ((x1 - x0) * Math.tan((3 * Math.PI) / 180)) / 2;
+  return `M${x0} ${y + d}L${x1} ${y - d}L${x1} ${y - d + t}L${x0} ${y + d + t}Z`;
 }
 
 /** Largest font size (px, whole) at which the element's text fits its own box without overflow. */

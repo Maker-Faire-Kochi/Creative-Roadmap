@@ -16,9 +16,11 @@
 const MWM3 = "MAKE\nWITH\nMAKEY";
 const ST = "STAY\nTUNED";
 
-/** The one form: the feed carousel, 1080×1350. */
+/** The feed carousel, 1080×1350 (this campaign's one form). `story` (1080×1920) is the same layout with the column
+ *  kept inside the story's safe area (clear of the app's top and bottom bars); the awareness carousels use it. */
 export const FORMS = {
   carousel: { name: "Feed carousel", w: 1080, h: 1350, scale: 1, pad: 72 },
+  story: { name: "Story", w: 1080, h: 1920, scale: 1, pad: 72, safe: { top: 250, bottom: 300, side: 72 } },
 };
 
 // Art: 3D stills on the motion posters' stage (src/art.mjs). Illustrations, never evidence. `parts`: where a
@@ -49,7 +51,8 @@ const ART = {
 export const art = (id) => { if (!ART[id]) throw new Error(`no art "${id}"`); const { parts, ...spec } = ART[id]; return spec; };
 export const artParts = (id) => ART[id]?.parts || {};
 
-const LOOK = {
+/** The look (exported for the awareness carousels, which render in it). */
+export const LOOK = {
   direction: "General",
   fonts: { head: ["Anton"], body: ["IBM Plex Mono"], label: ["IBM Plex Mono"], ml: ["Baloo Chettan 2"] },
   weights: { head: ["400"], body: ["400"], label: ["500"], ml: ["800"] },

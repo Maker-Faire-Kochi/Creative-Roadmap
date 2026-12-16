@@ -1,7 +1,7 @@
 /* Maker Faire Kochi — active brand tokens.
    Authority: guidelines/docs/creative-guidelines.md (upstream niyamax/maker-faire-kochi, see guidelines/UPSTREAM.md).
    Fonts load from the upstream copy in guidelines/; Baloo Chettan 2 is a documented local deviation (brand/fonts/).
-   The historical Open Workshop tokens are in archive/open-workshop/tokens/. */
+   The historical Open Workshop tokens were removed on 2026-12-16 (git history: archive/open-workshop/tokens/). */
 
 /* General working direction: Anton + IBM Plex Mono */
 @font-face { font-family: "Anton"; font-weight: 400; font-display: block;

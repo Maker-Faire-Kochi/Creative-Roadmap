@@ -25,7 +25,7 @@ A single-page interactive roadmap that maps the entire content strategy for **Ma
 
 ## Brand
 
-Campaign artwork follows the Maker Faire Kochi creative guidelines in [`guidelines/`](guidelines/README.md) (copied from [niyamax/maker-faire-kochi](https://github.com/niyamax/maker-faire-kochi); see [`guidelines/UPSTREAM.md`](guidelines/UPSTREAM.md)). Active fonts, colours and the official logos are in [`brand/`](brand/). The earlier "Open Workshop" system is kept for reference in [`archive/open-workshop/`](archive/open-workshop/).
+Campaign artwork follows the Maker Faire Kochi creative guidelines in [`guidelines/`](guidelines/README.md) (copied from [niyamax/maker-faire-kochi](https://github.com/niyamax/maker-faire-kochi); see [`guidelines/UPSTREAM.md`](guidelines/UPSTREAM.md)). Active fonts, colours and the official logos are in [`brand/`](brand/). The earlier "Open Workshop" system was removed on 2026-12-16; it is in git history for reference.
 
 This roadmap page keeps its own styling (Barlow Condensed + Inter, the MAKE palette per the [MAKE Style Guide](https://makerfaire.com/wp-content/uploads/2021/08/MAKE_Style-Guide-web.pdf)).
 
