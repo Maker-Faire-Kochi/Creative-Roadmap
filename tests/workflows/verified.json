@@ -10,10 +10,10 @@
       "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
     "difference-reels": {
-      "state": "sha256:fb700c7991284e115bc4d55da1ef96c61224b44d2c60c9e2a098bd871ae335ab",
+      "state": "sha256:f51c335ab5998d1d73ce4acb34c84103d3c8171f9fd19776038e8f73ad136b71",
       "verdict": "identical",
       "how": "repro",
-      "date": "2026-12-03",
+      "date": "2026-12-16",
       "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "how-things-work": {
