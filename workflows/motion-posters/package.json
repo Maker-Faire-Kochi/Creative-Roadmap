@@ -1,0 +1,25 @@
+{
+  "name": "mfk-motion-posters",
+  "private": true,
+  "type": "module",
+  "description": "Maker Faire Kochi awareness motion posters: topic stories in the Poster Studio letters, acted out by design-system 3D (CC0 models, the beam kit) and the makerfaire.in actors",
+  "scripts": {
+    "build:stage": "node src/stage/bundle.mjs",
+    "render:general": "node src/render.mjs --look=general",
+    "render:makey-different": "MFK_SPECIALS=1 MFK_OUT=output/motion-posters-general-makey-different node src/render.mjs --look=general 20-",
+    "render:make-with-makey": "MFK_SPECIALS=1 MFK_KEYFRAMES=1 MFK_OUT=output/make-with-makey-campaign/motion node src/render.mjs --look=general 22- 23- 24- 25-",
+    "render:noise": "node src/render.mjs --look=noise",
+    "render:colour": "node src/render.mjs --look=colour",
+    "render:noise-shift": "node src/render.mjs --look=noise-shift",
+    "wording": "node src/wording.mjs",
+    "wording:makey-different": "MFK_SPECIALS=1 MFK_WORDING=output/motion-posters-wording-makey-different.html node src/wording.mjs",
+    "specimen:studio-sans": "node src/specimen-studio-sans.mjs",
+    "render:weave": "node src/render.mjs --look=weave",
+    "render:weave-plain": "node src/render.mjs --look=weave-plain"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.63.0",
+    "three": "0.186.1"
+  }
+}

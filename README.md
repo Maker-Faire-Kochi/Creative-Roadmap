@@ -1,6 +1,6 @@
 # Maker Faire Kochi 2027 — Creative Content Roadmap
 
-A single-page interactive roadmap that maps the entire content strategy for **Maker Faire Kochi 2027** (Jan 23–24, 2027). Built as a zero-dependency, responsive, printable HTML document with **Maker Stories** as the core editorial engine.
+A single-page interactive roadmap that maps the entire content strategy for **Maker Faire Kochi 2027** (5–6 February 2027). Built as a zero-dependency, responsive, printable HTML document with **Maker Stories** as the core editorial engine.
 
 ## What's Inside
 
@@ -25,11 +25,13 @@ A single-page interactive roadmap that maps the entire content strategy for **Ma
 
 ## Brand
 
-Uses the official MAKE palette per the [MAKE Style Guide](https://makerfaire.com/wp-content/uploads/2021/08/MAKE_Style-Guide-web.pdf):
+Campaign artwork follows the Maker Faire Kochi creative guidelines in [`guidelines/`](guidelines/README.md) (copied from [niyamax/maker-faire-kochi](https://github.com/niyamax/maker-faire-kochi); see [`guidelines/UPSTREAM.md`](guidelines/UPSTREAM.md)). Active fonts, colours and the official logos are in [`brand/`](brand/). The earlier "Open Workshop" system was removed on 2026-12-16; it is in git history for reference.
 
-- **Red** `#EA002A`
-- **Cyan** `#00AEEF`
-- **White / Black / Neutral** foundation
+This roadmap page keeps its own styling (Barlow Condensed + Inter, the MAKE palette per the [MAKE Style Guide](https://makerfaire.com/wp-content/uploads/2021/08/MAKE_Style-Guide-web.pdf)).
+
+## Workflows and machine config
+
+The campaign pipelines (carousels, motion posters, live-action stories, scheduling …) are in [`workflows/`](workflows/README.md). They name no place on any one computer: where output, caches and footage live, the SFX library, the Whisper model, Chrome and the automation profiles and ports come from one config, `config/defaults.json` (generic, tracked) overridden by your git-ignored `config/local.json` (copy [`config/local.example.json`](config/local.example.json)) and by environment variables. Keys and precedence: [workflows/README.md § Machine config](workflows/README.md#machine-config).
 
 ## Quick Start
 

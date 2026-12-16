@@ -1,0 +1,15 @@
+{
+  "name": "mfk-social-scheduling",
+  "private": true,
+  "type": "module",
+  "description": "Cross-post Maker Faire Kochi content to LinkedIn, YouTube and X: drive each platform's own scheduler in a dedicated Chrome profile, under supervision",
+  "scripts": {
+    "launch": "node schedule.mjs launch",
+    "qr": "node qr.mjs"
+  },
+  "dependencies": {
+    "jsqr": "1.4.0",
+    "playwright-core": "1.63.0",
+    "pngjs": "5.0.0"
+  }
+}

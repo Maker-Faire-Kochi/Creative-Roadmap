@@ -1,0 +1,213 @@
+{
+  "title": "Types of events: what's the difference?",
+  "status": "Trial (2026-11-04), not approved. Wording drafted by Claude for the user's review; the Malayalam needs a fluent speaker's review before release. Makey (the makerfaire.in robot, vendor/website) is used as on the end cards. The photos stand for the event types, not for Maker Faire Kochi (content/photos.json).",
+  "label": "WHAT'S THE DIFFERENCE?",
+  "lead": 0.35,
+  "trial": ["seminar-workshop", "exhibition-hackathon", "conference-meetup", "techfair-makerfaire"],
+  "trialWhy": "The user chose four pairs for the trial (2026-11-04); science fair and concert stay in the spec without pictures.",
+  "end": { "kind": "none", "why": "The reel ends on the last question (user, 2026-11-04). Was: { kind: cta, ground: red, seconds: 3.6 } with the closer lettered on it." },
+  "cuts": {
+    "full": {
+      "why": "The full version (user, 2026-11-05): every pair with both definitions, then the red end card with the closing line, as before the cliffhanger ending of 2026-11-04.",
+      "end": { "kind": "cta", "ground": "red", "seconds": 3.6, "label": "WHAT'S THE DIFFERENCE?" },
+      "plain": ["techfair-makerfaire"]
+    }
+  },
+  "closer": {
+    "en": "Maker Faire Kochi. Coming soon.",
+    "ml": "Maker Faire Kochi ഉടൻ വരുന്നു.",
+    "speak": { "ml": "മേക്കർ ഫെയർ കൊച്ചി ഉടൻ വരുന്നു." },
+    "rows": { "en": ["MAKER FAIRE KOCHI.", "COMING SOON."], "ml": ["MAKER FAIRE KOCHI", "ഉടൻ വരുന്നു."] }
+  },
+  "voicesWhy": "English is a neutral US voice, not Indian English: the user didn't ask for an accent (2026-11-04). Malayalam is Sobhana 10% faster, picked by the user from the bake-off (2026-11-04).",
+  "voices": {
+    "edge": { "ml": "ml-IN-SobhanaNeural|rate=+10%", "en": "en-US-AndrewNeural" },
+    "kokoro": { "en": "am_adam" },
+    "heygen": { "ml": null, "en": null }
+  },
+  "pairs": [
+    {
+      "id": "seminar-workshop",
+      "x": { "label": "SEMINAR", "pictures": ["seminar-podium", "seminar-audience"] },
+      "y": { "label": "WORKSHOP", "pictures": ["workshop-soldering", "workshop-table"] },
+      "lines": {
+        "en": {
+          "introX": "This is a seminar.",
+          "introY": "This is a workshop.",
+          "question": "What's the difference?",
+          "defineX": "At a seminar, one person talks and you listen.",
+          "defineY": "At a workshop, you make something with your own hands."
+        },
+        "ml": {
+          "introX": "ഇതാണ് seminar.",
+          "introY": "ഇതാണ് workshop.",
+          "question": "എന്താണ് വ്യത്യാസം?",
+          "defineX": "Seminar-ൽ ഒരാൾ സംസാരിക്കും, നമ്മൾ കേട്ടിരിക്കും.",
+          "defineY": "Workshop-ൽ നമ്മൾ സ്വന്തം കൈകൊണ്ട് എന്തെങ്കിലും ഉണ്ടാക്കും."
+        }
+      },
+      "speak": {
+        "ml": {
+          "introX": "ഇതാണ് സെമിനാർ.",
+          "introY": "ഇതാണ് വർക്ക്‌ഷോപ്പ്.",
+          "defineX": "സെമിനാറിൽ ഒരാൾ സംസാരിക്കും, നമ്മൾ കേട്ടിരിക്കും.",
+          "defineY": "വർക്ക്‌ഷോപ്പിൽ നമ്മൾ സ്വന്തം കൈകൊണ്ട് എന്തെങ്കിലും ഉണ്ടാക്കും."
+        }
+      }
+    },
+    {
+      "id": "exhibition-hackathon",
+      "x": { "label": "EXHIBITION", "pictures": ["exhibition-gallery", "exhibition-walk"] },
+      "y": { "label": "HACKATHON", "pictures": ["hackathon-teams", "hackathon-hall"] },
+      "lines": {
+        "en": {
+          "introX": "This is an exhibition.",
+          "introY": "This is a hackathon.",
+          "question": "What's the difference?",
+          "defineX": "At an exhibition, finished things are on display and you walk past them.",
+          "defineY": "At a hackathon, teams build something new within a fixed time."
+        },
+        "ml": {
+          "introX": "ഇതാണ് exhibition.",
+          "introY": "ഇതാണ് hackathon.",
+          "question": "എന്താണ് വ്യത്യാസം?",
+          "defineX": "Exhibition-ൽ ഉണ്ടാക്കിക്കഴിഞ്ഞ സാധനങ്ങൾ വെച്ചിട്ടുണ്ടാകും, നമ്മൾ കണ്ടു നടക്കും.",
+          "defineY": "Hackathon-ൽ teams ഒരു നിശ്ചിത സമയത്തിനുള്ളിൽ പുതിയ എന്തെങ്കിലും ഉണ്ടാക്കും."
+        }
+      },
+      "speak": {
+        "ml": {
+          "introX": "ഇതാണ് എക്സിബിഷൻ.",
+          "introY": "ഇതാണ് ഹാക്കത്തോൺ.",
+          "defineX": "എക്സിബിഷനിൽ ഉണ്ടാക്കിക്കഴിഞ്ഞ സാധനങ്ങൾ വെച്ചിട്ടുണ്ടാകും, നമ്മൾ കണ്ടു നടക്കും.",
+          "defineY": "ഹാക്കത്തോണിൽ ടീമുകൾ ഒരു നിശ്ചിത സമയത്തിനുള്ളിൽ പുതിയ എന്തെങ്കിലും ഉണ്ടാക്കും."
+        }
+      }
+    },
+    {
+      "id": "sciencefair-hackathon",
+      "x": { "label": "SCIENCE FAIR", "pictures": [] },
+      "y": { "label": "HACKATHON", "pictures": [] },
+      "lines": {
+        "en": {
+          "introX": "This is a science fair.",
+          "introY": "This is a hackathon.",
+          "question": "What's the difference?",
+          "defineX": "At a science fair, students show judges and visitors a project they made.",
+          "defineY": "At a hackathon, teams start from nothing and build within a fixed time."
+        },
+        "ml": {
+          "introX": "ഇതാണ് science fair.",
+          "introY": "ഇതാണ് hackathon.",
+          "question": "എന്താണ് വ്യത്യാസം?",
+          "defineX": "Science fair-ൽ students അവർ ഉണ്ടാക്കിയ project judges-നും visitors-നും കാണിക്കും.",
+          "defineY": "Hackathon-ൽ teams ഒന്നുമില്ലാതെ തുടങ്ങി, ഒരു നിശ്ചിത സമയത്തിനുള്ളിൽ ഉണ്ടാക്കും."
+        }
+      },
+      "speak": {
+        "ml": {
+          "introX": "ഇതാണ് സയൻസ് ഫെയർ.",
+          "introY": "ഇതാണ് ഹാക്കത്തോൺ.",
+          "defineX": "സയൻസ് ഫെയറിൽ സ്റ്റുഡന്റ്സ് അവർ ഉണ്ടാക്കിയ പ്രോജക്ട് ജഡ്ജസിനും വിസിറ്റേഴ്സിനും കാണിക്കും.",
+          "defineY": "ഹാക്കത്തോണിൽ ടീമുകൾ ഒന്നുമില്ലാതെ തുടങ്ങി, ഒരു നിശ്ചിത സമയത്തിനുള്ളിൽ ഉണ്ടാക്കും."
+        }
+      }
+    },
+    {
+      "id": "conference-meetup",
+      "x": { "label": "CONFERENCE", "pictures": ["conference-hall", "conference-stage"] },
+      "y": { "label": "MEETUP", "pictures": ["meetup-table", "meetup-circle"] },
+      "lines": {
+        "en": {
+          "introX": "This is a conference.",
+          "introY": "This is a meetup.",
+          "question": "What's the difference?",
+          "defineX": "At a conference, there's a stage, speakers and a schedule, and you sit in the audience.",
+          "defineY": "At a meetup, people who share one interest get together, and everyone gets to talk."
+        },
+        "ml": {
+          "introX": "ഇതാണ് conference.",
+          "introY": "ഇതാണ് meetup.",
+          "question": "എന്താണ് വ്യത്യാസം?",
+          "defineX": "Conference-ൽ stage-ഉം speakers-ഉം schedule-ഉം ഉണ്ടാകും, നമ്മൾ audience-ൽ ഇരിക്കും.",
+          "defineY": "Meetup-ൽ ഒരേ കാര്യത്തിൽ താൽപ്പര്യമുള്ളവർ ഒത്തുകൂടും, എല്ലാവർക്കും സംസാരിക്കാം."
+        }
+      },
+      "speak": {
+        "ml": {
+          "introX": "ഇതാണ് കോൺഫറൻസ്.",
+          "introY": "ഇതാണ് മീറ്റപ്പ്.",
+          "defineX": "കോൺഫറൻസിൽ സ്റ്റേജും സ്പീക്കേഴ്സും ഷെഡ്യൂളും ഉണ്ടാകും, നമ്മൾ ഓഡിയൻസിൽ ഇരിക്കും.",
+          "defineY": "മീറ്റപ്പിൽ ഒരേ കാര്യത്തിൽ താൽപ്പര്യമുള്ളവർ ഒത്തുകൂടും, എല്ലാവർക്കും സംസാരിക്കാം."
+        }
+      }
+    },
+    {
+      "id": "concert-festival",
+      "x": { "label": "CONCERT", "pictures": [] },
+      "y": { "label": "MUSIC FESTIVAL", "pictures": [] },
+      "lines": {
+        "en": {
+          "introX": "This is a concert.",
+          "introY": "This is a music festival.",
+          "question": "What's the difference?",
+          "defineX": "At a concert, one act plays one show on one stage.",
+          "defineY": "At a music festival, many acts play over several days, and you move between stages."
+        },
+        "ml": {
+          "introX": "ഇതാണ് concert.",
+          "introY": "ഇതാണ് music festival.",
+          "question": "എന്താണ് വ്യത്യാസം?",
+          "defineX": "Concert-ൽ ഒരു band ഒരു stage-ൽ ഒരു show ചെയ്യും.",
+          "defineY": "Music festival-ൽ പല bands പല ദിവസങ്ങളിലായി പാടും, നമ്മൾ ഒരു stage-ൽ നിന്ന് അടുത്തതിലേക്ക് നടക്കും."
+        }
+      },
+      "speak": {
+        "ml": {
+          "introX": "ഇതാണ് കൺസേർട്ട്.",
+          "introY": "ഇതാണ് മ്യൂസിക് ഫെസ്റ്റിവൽ.",
+          "defineX": "കൺസേർട്ടിൽ ഒരു ബാൻഡ് ഒരു സ്റ്റേജിൽ ഒരു ഷോ ചെയ്യും.",
+          "defineY": "മ്യൂസിക് ഫെസ്റ്റിവലിൽ പല ബാൻഡുകൾ പല ദിവസങ്ങളിലായി പാടും, നമ്മൾ ഒരു സ്റ്റേജിൽ നിന്ന് അടുത്തതിലേക്ക് നടക്കും."
+        }
+      }
+    },
+    {
+      "id": "techfair-makerfaire",
+      "stopAfter": "question",
+      "outro": {
+        "en": "Comment your answers.",
+        "ml": "നിങ്ങളുടെ ഉത്തരങ്ങൾ comment ചെയ്യൂ.",
+        "speak": { "ml": "നിങ്ങളുടെ ഉത്തരങ്ങൾ കമന്റ് ചെയ്യൂ." },
+        "pose": "wave"
+      },
+      "hold": 3,
+      "stopWhy": "The reel ends on Makey asking the question about tech fair and Maker Faire, then asking viewers to comment their answers, held 3 s, then cuts (user, 2026-11-04). The definitions stay here, unvoiced.",
+      "x": { "label": "TECH FAIR", "pictures": ["techfair-booth", "techfair-stand"] },
+      "y": { "label": "MAKER FAIRE", "pictures": ["makerfaire-printer", "makerfaire-robots"] },
+      "lines": {
+        "en": {
+          "introX": "This is a tech fair.",
+          "introY": "This is a Maker Faire.",
+          "question": "What's the difference?",
+          "defineX": "At a tech fair, companies show their finished products, and you watch.",
+          "defineY": "At a Maker Faire, makers of every age show what they made themselves, and you get to try it."
+        },
+        "ml": {
+          "introX": "ഇതാണ് tech fair.",
+          "introY": "ഇതാണ് Maker Faire.",
+          "question": "എന്താണ് വ്യത്യാസം?",
+          "defineX": "Tech fair-ൽ companies അവരുടെ products കാണിക്കും, നമ്മൾ നോക്കി നിൽക്കും.",
+          "defineY": "Maker Faire-ൽ എല്ലാ പ്രായത്തിലുമുള്ള makers അവർ സ്വയം ഉണ്ടാക്കിയത് കാണിക്കും, നമുക്കും try ചെയ്ത് നോക്കാം."
+        }
+      },
+      "speak": {
+        "ml": {
+          "introX": "ഇതാണ് ടെക് ഫെയർ.",
+          "introY": "ഇതാണ് മേക്കർ ഫെയർ.",
+          "defineX": "ടെക് ഫെയറിൽ കമ്പനികൾ അവരുടെ പ്രോഡക്ടുകൾ കാണിക്കും, നമ്മൾ നോക്കി നിൽക്കും.",
+          "defineY": "മേക്കർ ഫെയറിൽ എല്ലാ പ്രായത്തിലുമുള്ള മേക്കേഴ്സ് അവർ സ്വയം ഉണ്ടാക്കിയത് കാണിക്കും, നമുക്കും ട്രൈ ചെയ്ത് നോക്കാം."
+        }
+      }
+    }
+  ]
+}

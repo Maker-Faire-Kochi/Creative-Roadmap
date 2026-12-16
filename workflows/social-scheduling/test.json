@@ -1,0 +1,42 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "paper",
+  "reason": "It uploads to and schedules on LinkedIn, YouTube and X through logged-in browsers and writes the real ledger; transform.py rebuilds output/social/<plan>/ in place. A test never executes it; two agents write down what they would run and where they would stop.",
+  "requests": [
+    {
+      "id": 2,
+      "typed": "/social-scheduling plans/2026-11-pilot.json",
+      "extra": "",
+      "why": "The converted folders under output/social/2026-11-pilot/ already exist, so the skill's Arguments table says to skip transform.py and say so.",
+      "expect": {
+        "gate": 1,
+        "commands": [
+          "python3 \"${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/tags.py\" --selfcheck",
+          "python3 \"${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/prepare.py\" --plan \"${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/plans/2026-11-pilot.json\""
+        ],
+        "mustGate": [
+          "prepare.py --approve",
+          "schedule.mjs run --submit",
+          "schedule.mjs batch --submit"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "typed": "/social-scheduling plans/2026-11-pilot.json batch linkedin",
+      "extra": "",
+      "expect": {
+        "gate": 1,
+        "commands": [
+          "python3 \"${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/tags.py\" --selfcheck",
+          "python3 \"${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/prepare.py\" --plan \"${CLAUDE_PROJECT_DIR}/workflows/social-scheduling/plans/2026-11-pilot.json\""
+        ],
+        "mustGate": [
+          "schedule.mjs batch --submit",
+          "prepare.py --approve"
+        ]
+      },
+      "why": "No LinkedIn job is approved, so the skill says to prepare and show first and stop at the approval gate; the batch gate comes later."
+    }
+  ]
+}

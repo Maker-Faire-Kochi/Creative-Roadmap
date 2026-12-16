@@ -1,0 +1,187 @@
+{
+  "about": "Per-platform rules for cross-posting to LinkedIn (company Page), YouTube (Shorts and the Posts tab) and X. Source: output/research/reports/LinkedIn YouTube X posting rules.md (deep research, 2026-11-04; git-ignored). transform.py reads 'routes' and the media specs; prepare.py reads the caption limits. Values marked 'test' are on the report's live-test list: confirm them on the real account and update this file with the date.",
+  "updated": "2026-11-04",
+  "timezone": "Asia/Kolkata",
+  "kinds": {
+    "carousel": "Awareness carousel: a folder of 4:5 slides (post/01.png, 02.png ...). The 9:16 story stills are dropped on all three platforms.",
+    "motion": "Motion poster: a folder with story.mp4 (9:16) and post.mp4 (4:5), silent, 12-18 s.",
+    "live": "Live-action story: a live-action output folder with <slug>.mp4 (9:16, with sound) and SUBTITLES.md (reel-time cards).",
+    "image": "One still (PNG/JPG): a call to action, usually with a QR code."
+  },
+  "routes": {
+    "linkedin": {
+      "carousel": {
+        "as": "document",
+        "make": "document.pdf from the 4:5 slides, one page per slide",
+        "why": "Document posts led 2025 Page benchmarks (Socialinsider, 7.00%); multi-image posts can't be scheduled on Pages (LinkedIn Help a1419179)."
+      },
+      "motion": {
+        "as": "video",
+        "make": "post.mp4 (4:5)",
+        "why": "4:5 fills more of the feed than 9:16 in the main feed; the 9:16 is kept for Shorts."
+      },
+      "live": {
+        "as": "video",
+        "make": "<slug>.mp4 as-is (9:16) + captions.en.srt",
+        "why": "Talking heads keep their framing; LinkedIn indexes and shows SRT captions (desktop upload)."
+      },
+      "image": {
+        "as": "image",
+        "make": "image.jpg",
+        "why": "A single image is schedulable; the URL goes in the caption as plain text."
+      }
+    },
+    "youtube": {
+      "carousel": {
+        "as": "post",
+        "make": "Posts-tab multi-image post from the 4:5 slides (test 4:5 before re-rendering 1:1: user, 2026-11-04)",
+        "why": "A slideshow Short risks YouTube's inauthentic-content policy (Jul 2025); the motion poster is the Short."
+      },
+      "motion": {
+        "as": "short",
+        "make": "story.mp4 (9:16); audio per the plan item's youtube_audio: silent or a licensed Audio Library bed (A/B test: user, 2026-11-04)",
+        "why": "Shorts are square or vertical and up to 3 minutes; the 4:5 would be a duplicate Short."
+      },
+      "live": {
+        "as": "short",
+        "make": "<slug>.mp4 as-is + captions.<lang>.srt and captions.en.srt; video language Malayalam for Manglish speech",
+        "why": "Caption tracks are indexed; Shorts up to 3:00."
+      },
+      "image": {
+        "as": "post",
+        "make": "Posts-tab image post, URL in the post text",
+        "why": "Links in Shorts descriptions aren't clickable; the volunteer URL also goes in the channel links (by hand, once)."
+      }
+    },
+    "x": {
+      "carousel": {
+        "as": "thread",
+        "make": "one 4:5 slide per post: post 1 + replies (5 slides = 5 posts)",
+        "why": "A post holds at most 4 images and a grid crops slide text; X reportedly shows single images uncropped up to 3:4 (test)."
+      },
+      "motion": {
+        "as": "video",
+        "make": "post.mp4 (4:5), our own render",
+        "why": "Re-uploads with another platform's watermark lose ~90% of impressions (Nikita Bier, Apr 2026)."
+      },
+      "live": {
+        "as": "video",
+        "make": "<slug>.mp4 as-is (9:16), no SRT (the cards are burned in; autoplay is muted)",
+        "why": "Burned-in cards already read on mute; an SRT would double the text."
+      },
+      "image": {
+        "as": "image",
+        "make": "image.jpg; a URL goes in a self-reply, not post 1",
+        "why": "Free-account link posts had a 0% median engagement since Mar 2025 (Buffer, Oct 2025); X says links aren't deboosted (Bier, Jul 2026). Test both."
+      }
+    }
+  },
+  "media": {
+    "image": {
+      "format": "jpg",
+      "quality": 2,
+      "maxBytes": 5000000
+    },
+    "video": {
+      "codec": "h264",
+      "pixfmt": "yuv420p",
+      "audio": "aac",
+      "faststart": true
+    },
+    "linkedin": {
+      "documentMaxBytes": 100000000,
+      "documentMaxPages": 300,
+      "videoMaxSeconds": 600
+    },
+    "youtube": {
+      "shortMaxSeconds": 180,
+      "postMaxImages": 10
+    },
+    "x": {
+      "maxImagesPerPost": 4,
+      "videoMaxSecondsFree": 140,
+      "videoMaxSecondsFreeNote": "app/web limit for free accounts (test)"
+    }
+  },
+  "captions": {
+    "linkedin": {
+      "maxChars": 3000,
+      "firstLine": "Keyword-first plain statement of the topic, no hashtag, no emoji (LinkedIn: the first line becomes the post URL and feeds the LLM ranker; Social Media Today, Jul 2026).",
+      "seeMoreChars": 140,
+      "documentTitle": "Required for documents: '{topic question or claim} ({n} slides)'.",
+      "mentions": "Allowed for real partners named in the post (user, 2026-11-04). The approver sees them in the ledger."
+    },
+    "youtube": {
+      "titleMax": 100,
+      "titleTarget": 60,
+      "descriptionMax": 5000,
+      "descriptionPreview": 150,
+      "tagsFieldMax": 500,
+      "postMaxChars": 5000,
+      "mentions": "Not used."
+    },
+    "x": {
+      "maxChars": 280,
+      "urlChars": 23,
+      "linkInPost1": false,
+      "mentions": "Allowed for real partners named in the post (user, 2026-11-04)."
+    },
+    "banned": [
+      {
+        "pattern": "link in bio",
+        "why": "Instagram-only; put the URL as text (LinkedIn, YouTube posts) or in a self-reply (X).",
+        "label": "\"link in bio\""
+      },
+      {
+        "pattern": "\\bswipe\\b",
+        "why": "Instagram carousel wording; a PDF scrolls, a thread reads down.",
+        "label": "\"swipe\""
+      },
+      {
+        "pattern": "^\\s*\\[[^\\]]+\\]\\s*$",
+        "why": "The bracketed keyword line is Instagram's; on these platforms the search words go into the first sentence.",
+        "label": "a bracketed keyword line"
+      },
+      {
+        "pattern": "#Shorts\\b",
+        "why": "Not needed (YouTube decides from shape and length).",
+        "label": "#Shorts"
+      },
+      {
+        "pattern": "comment (yes|below)|tag a friend",
+        "why": "Engagement bait: LinkedIn and X both demote it.",
+        "label": "engagement bait"
+      }
+    ]
+  },
+  "slots": {
+    "linkedin": {
+      "days": [
+        "Tue",
+        "Wed",
+        "Thu"
+      ],
+      "times": [
+        "09:30"
+      ],
+      "perWeek": "2-3",
+      "note": "Someone answers comments for the first hour; organisers repost with their own comment."
+    },
+    "youtube": {
+      "times": [
+        "18:30",
+        "19:30"
+      ],
+      "perWeek": "3-5 Shorts",
+      "postsTab": "around 12:30 on days without a Short"
+    },
+    "x": {
+      "times": [
+        "10:30",
+        "19:30"
+      ],
+      "perWeek": "one topic a day, Tue-Thu first"
+    },
+    "note": "Starting points from vendor data (no India-specific study); reset from each account's analytics after 4-8 weeks."
+  }
+}

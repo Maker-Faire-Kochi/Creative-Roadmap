@@ -1,0 +1,22 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/motion-posters general 05-",
+  "extra": "The wording in git counts as approved. Render into the scratch folder: the skill has no build-only mode.",
+  "why": "One topic in the selected General look: the wording table, then a post and a story MP4 (about 12 s each).",
+  "commands": [
+    { "npm": "wording", "prefix": "workflows/motion-posters", "outEnv": { "MFK_WORDING": "out/motion-posters-wording.html" }, "why": "the wording table is the skill's step 1; without MFK_WORDING it writes the repo's output/motion-posters-wording.html, so the test sends it into the run's out/ (an absolute path)" },
+    { "node": "workflows/motion-posters/src/render.mjs", "args": ["--look=general", "05-"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": ["design-system/3d/fetch.mjs --check"],
+  "timeoutMinutes": 20,
+  "compare": {
+    "rules": [
+      { "glob": "qa-report.json", "rule": "json", "volatile": ["generated"], "why": "generated is the run's clock time" }
+    ]
+  },
+  "phase2": [
+    "Measure MP4 and cover PNG differences between two renders (headless Chrome WebGL). Tolerances are strict until then: every decoded frame and pixel must match.",
+    "Confirm the render works under sandbox-exec (Chrome with WebGL)."
+  ]
+}

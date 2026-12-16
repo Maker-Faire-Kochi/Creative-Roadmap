@@ -1,0 +1,25 @@
+{
+  "slug": "coming-soon",
+  "status": "selected (user, 2026-11-29)",
+  "direction": "General: Poster Studio callout, Air treatment, white on maker red",
+  "headline": "MAKE WITH\nMAKEY",
+  "detail": "",
+  "block": "Coming soon",
+  "studio": { "direction": "air", "palette": "maker-red", "detailSize": 220 },
+  "makey": {
+    "size": 2800,
+    "cutoutSize": 100,
+    "reaction": 65,
+    "pose": {
+      "actors": [{ "name": "makey", "kind": "makey", "yaw": -0.3 }],
+      "act": [["wave", "makey", 0.1, { "side": 1 }], ["look", "makey", 0, { "at": [0, 0.3, 3], "world": true }]],
+      "frame": { "yaw": -0.3, "pitch": 0.12 },
+      "t": 0.75,
+      "fill": 1.4
+    }
+  },
+  "formats": {
+    "post": { "studio": "poster", "cutout": { "cx": 0.8, "cy": 0.8, "w": 0.24 } },
+    "story": { "studio": "story", "cutout": { "cx": 0.78, "cy": 0.8, "w": 0.32 } }
+  }
+}

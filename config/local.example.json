@@ -1,0 +1,11 @@
+{
+  "$comment": "Copy to config/local.json (git-ignored) and set only the keys that differ on your computer; leave the rest out. A leading tilde means your home folder; relative paths are relative to the repo root. Keys and their environment variables: workflows/README.md § Machine config.",
+  "inputDirs": ["<folder holding the footage and other inputs the specs name>", "<another such folder, searched next>"],
+  "sfxDir": "<the SFX library folder: the HyperFrames media-use skill's audio/assets/sfx>",
+  "whisperModel": "<path to ggml-large-v3.bin>",
+  "chrome": "<Google Chrome's binary, only if it is not at the standard place for your OS>",
+  "automation": {
+    "meta": { "profile": "<a Chrome profile folder used only for Meta Business Suite>", "port": 9333 },
+    "social": { "profile": "<a Chrome profile folder used only for LinkedIn, YouTube and X>", "port": 9334 }
+  }
+}

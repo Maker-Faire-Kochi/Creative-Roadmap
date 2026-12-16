@@ -1,0 +1,15 @@
+{
+  "name": "mfk-live-action-v2",
+  "private": true,
+  "type": "module",
+  "description": "Maker Faire Kochi live-action stories v2: v1 (Poster Studio opener, Anton subtitle cards, end card) plus timed moments on stressed words (photo cutouts, design-system 3D, the year, the logo) and clip/end transitions, assembled with HyperFrames",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "render": "node src/build.mjs --render"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "playwright-core": "1.63.0",
+    "qrcode": "^1.5.4"
+  }
+}

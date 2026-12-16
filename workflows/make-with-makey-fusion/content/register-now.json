@@ -1,0 +1,30 @@
+{
+  "slug": "register-now",
+  "status": "Selected 2026-12-16: the fusion REGISTER NOW posters (fusion round 3, F3). The user asked for the Make with Makey design guideline from this look. The indigo ground departs from the maker-red pre-event look: the brand lead's sign-off is still open.",
+  "direction": "Make with Makey fusion (DESIGN.md)",
+  "label": "MAKE WITH\nMAKEY",
+  "headline": "REGISTER\nNOW",
+  "url": "https://makerfaire.in/makewithmakey/register",
+  "urlShown": "makerfaire.in/makewithmakey/register",
+  "copyWhy": "Track names, 'free' and 'four-week online build sprint' from makerfaire.in/makewithmakey (read 2026-12-14). No dates on the posters.",
+  "strings": {
+    "why": "Random strings (Lenny's Newsletter / Chimala technique), drawn once and kept so the posters re-render the same. round shuffles the six archetypes over the posters; each poster's string sets its variations. --reroll draws new ones.",
+    "round": "VXqWXD9A",
+    "posters": {
+      "main": "XkuzSRzY",
+      "w0-hello-maker": "ZmFjXuBW",
+      "w1-capture-the-conversation": "L8mXyFiG",
+      "w2-breathe-easy": "QWWAEh6L",
+      "w3-build-a-desk-buddy": "s8Ltd3Bc",
+      "w4-know-your-neighbours": "YHKBwJnJ"
+    }
+  },
+  "posters": [
+    { "id": "main", "kicker": "FREE · 4 WEEKS", "name": "ONLINE\nBUILD SPRINT", "pose": "cheer" },
+    { "id": "w0-hello-maker", "kicker": "WARM-UP · OPEN NOW", "name": "HELLO MAKER", "pose": "wave" },
+    { "id": "w1-capture-the-conversation", "kicker": "WEEK 1 CHALLENGE", "name": "CAPTURE THE\nCONVERSATION", "pose": "listen" },
+    { "id": "w2-breathe-easy", "kicker": "WEEK 2 CHALLENGE", "name": "BREATHE EASY", "pose": "breathe" },
+    { "id": "w3-build-a-desk-buddy", "kicker": "WEEK 3 CHALLENGE", "name": "BUILD A\nDESK BUDDY", "pose": "aha" },
+    { "id": "w4-know-your-neighbours", "kicker": "WEEK 4 CHALLENGE", "name": "KNOW YOUR\nNEIGHBOURS", "pose": "point" }
+  ]
+}

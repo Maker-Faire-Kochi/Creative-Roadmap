@@ -1,0 +1,55 @@
+{
+  "about": "Per-platform hashtag rules and YouTube search phrases. Every hashtag still comes from the one pool, workflows/instagram-scheduling/hashtags.json (spelling, avoid list, vertical keys); this file only says how many, where, and which tags each platform picks per vertical. tags.py checks captions against both. Source: output/research/reports/LinkedIn YouTube X posting rules.md (2026-11-04). None of the three platforms shows tag sizes any more, so picks are by fit, not post counts.",
+  "updated": "2026-11-04",
+  "pool": "../instagram-scheduling/hashtags.json",
+  "dropEverywhere": [
+    { "tag": "#MakersOfInstagram", "why": "Instagram's own community tag" },
+    { "tag": "#Shorts", "why": "YouTube decides from shape and length" }
+  ],
+  "platforms": {
+    "linkedin": {
+      "min": 1, "cap": 3,
+      "position": "last line; never the first line",
+      "always": ["#MakerFaireKochi"],
+      "rule": "#MakerFaireKochi, then 1-2 from the post's vertical below (a place tag counts toward the cap). Hashtags are labels: following was removed in late 2024.",
+      "keywords": "The first line is the keyword line: no bracketed list."
+    },
+    "youtube": {
+      "min": 3, "cap": 5,
+      "position": "last line of the description (the first three show above the title); none in the title",
+      "always": ["#MakerFaireKochi", "#MakerFaire"],
+      "rule": "#MakerFaireKochi #MakerFaire, then 1 vertical tag, then 1 place tag (#Kochi or #Kerala). Over 60 hashtags and YouTube ignores them all.",
+      "keywords": "Search phrases go into the title and the description's first sentence; variants and misspellings go in the Tags field (low weight).",
+      "tagsField": ["Maker Faire Kochi", "MakerFaire Kochi", "Maker Fair Kochi", "Maker Faire Kerala", "Maker Faire India", "Kochi makers", "makers Kerala", "മേക്കർ ഫെയർ കൊച്ചി"]
+    },
+    "x": {
+      "min": 1, "cap": 2,
+      "position": "end of post 1 only (replies carry no tags)",
+      "always": ["#MakerFaireKochi"],
+      "second": ["#MakerFaire", "#Kochi", "#Kerala"],
+      "rule": "#MakerFaireKochi plus one of #MakerFaire / #Kochi / #Kerala. A vertical tag only after checking live activity in X search, and it replaces the second tag.",
+      "keywords": "Write the search words into the sentence; no bracketed list."
+    }
+  },
+  "verticals": {
+    "movement":       { "linkedin": ["#MakerFaire", "#MakerMovement"], "youtube": ["#MakerMovement"], "x": "#MakerFaire", "search": ["maker faire", "maker movement"] },
+    "kerala-makes":   { "linkedin": ["#Kerala", "#MadeInIndia"], "youtube": ["#MadeInIndia"], "place": "#Kerala", "x": "#Kerala", "search": ["kerala innovation", "Kochi makers"] },
+    "makerspaces":    { "linkedin": ["#Makerspace", "#FabLab"], "youtube": ["#Makerspace", "#FabLab"], "x": "#Kochi", "search": ["fab lab kerala", "tinkerhub kochi"] },
+    "electronics":    { "linkedin": ["#Robotics", "#Coding", "#Electronics"], "youtube": ["#Arduino", "#Robotics", "#Coding", "#Electronics"], "x": "#MakerFaire", "search": ["arduino projects malayalam", "arduino malayalam tutorial", "coding malayalam", "simple electronics projects malayalam", "robotics course malayalam"] },
+    "fabrication":    { "linkedin": ["#AdditiveManufacturing", "#CAD"], "youtube": ["#3DPrinting"], "x": "#MakerFaire", "search": ["3d printing malayalam", "3d printer malayalam"] },
+    "craft":          { "linkedin": ["#Handloom", "#MadeInIndia"], "youtube": ["#Handloom"], "x": "#Kerala", "search": ["handloom kerala"] },
+    "repair":         { "linkedin": ["#CircularEconomy", "#RightToRepair"], "youtube": ["#Repair", "#RightToRepair"], "x": "#MakerFaire", "search": ["repair", "reuse"] },
+    "prototyping":    { "linkedin": ["#ProductDesign", "#Prototype"], "youtube": ["#Prototype"], "x": "#MakerFaire", "search": ["prototype", "version one"] },
+    "young-makers":   { "linkedin": ["#STEMEducation", "#WomenInSTEM"], "youtube": ["#STEMEducation"], "x": "#Kochi", "search": ["science project malayalam", "science experiment malayalam", "science fair malayalam", "science exhibition project malayalam"] },
+    "maker-stories":  { "linkedin": ["#MakerMovement"], "youtube": ["#MakerMovement"], "x": "#MakerFaire", "search": ["{discipline} malayalam", "tinkerhub useless project"], "note": "Add the maker's discipline tag from its own vertical" },
+    "volunteers":     { "linkedin": ["#Volunteering", "#Kerala"], "youtube": ["#Volunteering", "#VolunteersNeeded"], "place": "#Kerala", "x": "#Kerala", "search": ["Maker Faire Kochi volunteer", "Kerala volunteer"] },
+    "call-for-makers":{ "linkedin": ["#Makerspace", "#MakerMovement"], "youtube": ["#Makerspace"], "x": "#MakerFaire", "search": ["maker faire exhibit", "showcase project"] },
+    "startups":       { "linkedin": ["#StartupIndia"], "youtube": ["#StartupIndia"], "x": "#MakerFaire", "search": ["kerala startup mission", "kerala startup mission kochi"] }
+  },
+  "candidates": [
+    { "tag": "#ScienceProject", "for": "youtube young-makers", "evidence": "YouTube autocomplete (India, 2026-11-04) shows 'science project malayalam'; no tag count" },
+    { "tag": "#Malayalam", "for": "youtube, Manglish uploads (may replace the vertical tag)", "evidence": "autocomplete presence only" },
+    { "tag": "#STEM", "for": "young-makers", "evidence": "none measured" }
+  ],
+  "candidatesRule": "A candidate is not usable until it is added to hashtags.json with a measured count, source and date (the pool rule)."
+}

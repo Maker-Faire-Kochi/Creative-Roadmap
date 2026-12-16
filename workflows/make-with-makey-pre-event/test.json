@@ -1,0 +1,35 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/make-with-makey-pre-event who-is-makey",
+  "extra": "Build only: no share file, no critic round, no video. Look at the slides, then report.",
+  "why": "One carousel: the facts check (with Makey sources), the 3D stills (Makey with his spanner and screwdriver, the magazine, three Makeys), the Studio Sans callout and CTA, the frame and the illustration set whole inside it, the CTA (MAKE WITH MAKEY over COMING SOON, the logo on this slide only), QA and the campaign review page, in about a minute.",
+  "commands": [
+    {
+      "node": "workflows/make-with-makey-pre-event/src/build.mjs",
+      "args": [
+        "who-is-makey"
+      ],
+      "outEnv": {
+        "MFK_OUT": "out/carousels"
+      }
+    }
+  ],
+  "probes": [],
+  "requires": [
+    "workflows/motion-posters/build/stage.js",
+    "workflows/motion-posters/vendor/poster-studio/src/treatment.js"
+  ],
+  "timeoutMinutes": 10,
+  "stateAlso": [
+    "workflows/awareness-carousels/src/studio-stills.mjs",
+    "workflows/motion-posters/src/stage",
+    "design-system/3d/src"
+  ],
+  "compare": {
+    "rules": []
+  },
+  "phase2": [
+    "Strict: the stills come from headless Chrome (canvas and font rasterising) and the 3D stage; the build runs Chrome with one raster thread, and repeated runs were byte-identical (2026-12-04)."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$comment": "Machine settings shared by every workflow (Node: config/mfk.mjs, Python: config/mfk.py). Tracked, generic defaults only. Put one machine's real values in config/local.json (git-ignored; start from config/local.example.json); an environment variable beats both. Relative paths are relative to the repo root; a leading tilde (home folder) works in local.json and environment values only. Keys, their variables and the precedence: workflows/README.md § Machine config.",
+  "outputRoot": "output",
+  "cacheRoot": "output",
+  "inputDirs": ["input"],
+  "sfxDir": null,
+  "whisperModel": null,
+  "chrome": null,
+  "automation": {
+    "meta": { "profile": "output/chrome-profiles/meta", "port": 9333 },
+    "social": { "profile": "output/chrome-profiles/social", "port": 9334 }
+  },
+  "phone": { "pastePort": 8765 },
+  "previewPort": 4173
+}

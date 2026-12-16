@@ -1,0 +1,30 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/awareness-carousels 12-",
+  "extra": "",
+  "why": "One topic in the pre-event look, post and story: the smallest request that renders every slide kind (an Anton cover, two framed 3D illustrations, a stat, a Studio Sans CTA with COMING SOON and the logo), the 3D stills, QA and the strips.",
+  "commands": [
+    { "node": "workflows/awareness-carousels/src/build.mjs", "args": ["12-"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": [
+    "workflows/motion-posters/build/stage.js",
+    "workflows/motion-posters/vendor/poster-studio/src/treatment.js"
+  ],
+  "timeoutMinutes": 15,
+  "stateAlso": [
+    "workflows/make-with-makey-pre-event/src",
+    "workflows/make-with-makey-pre-event/content/pieces.mjs",
+    "workflows/motion-posters/src/stage",
+    "design-system/3d/src"
+  ],
+  "compare": {
+    "rules": [
+      { "glob": "build/qa-report.json", "rule": "json", "volatile": ["generated"], "why": "generated is the run's clock time; the renders and issues must match" }
+    ]
+  },
+  "phase2": [
+    "Strict: the slides and stills come from headless Chrome with one raster thread and the deterministic 3D stage. Two full scratch renders (2026-12-16, every topic, English and Manglish, post and story) were byte-identical."
+  ]
+}

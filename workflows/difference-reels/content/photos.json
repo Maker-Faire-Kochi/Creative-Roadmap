@@ -1,0 +1,181 @@
+{
+  "//": "Photos for the difference reels: free licences only (CC0/public domain first; CC BY and CC BY-SA with credit). Each is pinned by the sha256 of the original. The build shows each whole, as a framed plate (live-action-v2/src/photos.mjs plateFor), and writes CREDITS.md. Sourced from Wikimedia Commons, 2026-11-04. plate.focus [x, y] moves the square crop.",
+  "photos": {
+    "seminar-podium": {
+      "title": "Other view of the Commons Seminar audience",
+      "alt": "A speaker at a podium with slides; the audience listens.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Other_view_of_the_Commons_Seminar_audience.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Other_view_of_the_Commons_Seminar_audience.JPG",
+      "author": "Lorgut",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha256": "6cbefcc8282537c66f71748abf82a7f63e9e4e56a9a5b45993c372acc2f239ca",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "seminar-audience": {
+      "title": "Audience - Strategic Transformations - Museums in 21st Century - International Conference and Seminar - Science City - Kolkata 2014-02-13 2295",
+      "alt": "Rows of people listening to a talk.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Audience_-_Strategic_Transformations_-_Museums_in_21st_Century_-_International_Conference_and_Seminar_-_Science_City_-_Kolkata_2014-02-13_2295.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Audience_-_Strategic_Transformations_-_Museums_in_21st_Century_-_International_Conference_and_Seminar_-_Science_City_-_Kolkata_2014-02-13_2295.JPG",
+      "author": "Biswarup Ganguly",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sha256": "6a41b3605751a71190de4dafce34e6b733ed2a22257c8fd58d65f23cdb7385f8",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "workshop-soldering": {
+      "title": "Soldering workshop in the Prototyping Lab, National Design Centre, Singapore - 20141201-04",
+      "alt": "Two people soldering their own circuits at a workbench.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Soldering_workshop_in_the_Prototyping_Lab%2C_National_Design_Centre%2C_Singapore_-_20141201-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Soldering_workshop_in_the_Prototyping_Lab,_National_Design_Centre,_Singapore_-_20141201-04.jpg",
+      "author": "Mitch Altman",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sha256": "b397374b0a70735ba689cb4d8b09aad48f546441623d3c388b880c747f458224",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "workshop-table": {
+      "title": "Solder workshop at FIXME Hackerspace, Renens, Lausanne (2015-05-23 06.25.46 by Mitch Altman)",
+      "alt": "A full table of people building electronics with their hands.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Solder_workshop_at_FIXME_Hackerspace%2C_Renens%2C_Lausanne_%282015-05-23_06.25.46_by_Mitch_Altman%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Solder_workshop_at_FIXME_Hackerspace,_Renens,_Lausanne_(2015-05-23_06.25.46_by_Mitch_Altman).jpg",
+      "author": "Mitch Altman from San Francisco, USA",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sha256": "3ab21a38d86ba0d76325e7cb022037fedbba68088c35b559a42447f75cc1acfb",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "exhibition-gallery": {
+      "title": "Visitors to the Exhibition POP Expanded, Vevey 2026 07",
+      "alt": "Visitors look at finished works hung on the wall.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Visitors_to_the_Exhibition_POP_Expanded%2C_Vevey_2026_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Visitors_to_the_Exhibition_POP_Expanded,_Vevey_2026_07.jpg",
+      "author": "Htkunstprojekt",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "af573a6f9151b51ba2c3556e5c484702568462854f9c2ffb0d76ac16f32a172b",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "exhibition-walk": {
+      "title": "Visitors to the Exhibition POP Expanded, Vevey 2026 01",
+      "alt": "Visitors look at framed works.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Visitors_to_the_Exhibition_POP_Expanded%2C_Vevey_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Visitors_to_the_Exhibition_POP_Expanded,_Vevey_2026_01.jpg",
+      "author": "Htkunstprojekt",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "9908cd3623385151de9d8a9c312084a422a2068d3b2d2ba94a4f5f259b3ce31f",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "hackathon-teams": {
+      "title": "Junction 2015",
+      "alt": "Teams at laptops, building through the night.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Junction_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Junction_2015.jpg",
+      "author": "Vmuru",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "5cf8bb6f3202349caa6634552443f2825e3bae02496de2814c396b0e6bd7faec",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "hackathon-hall": {
+      "title": "HackTX 2012 More Participants",
+      "alt": "A hall of teams at laptops.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/HackTX_2012_More_Participants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:HackTX_2012_More_Participants.jpg",
+      "author": "Randymcking",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha256": "a1eaa4d3040b049902926cbc55a07695d123c6b67fce5f5d6bb4b835101ff155",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "conference-hall": {
+      "title": "2025 Net Zero Conference",
+      "alt": "A large hall: stage, screens and rows of seats.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/2025_Net_Zero_Conference.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:2025_Net_Zero_Conference.jpg",
+      "author": "Ling-Luo-CA",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "da0feb65a4060e48d84aaf195ad23beb96a97f459d08f946a0a78fb424e5e080",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "conference-stage": {
+      "title": "2013 - NEXT13 - Dome Stage 6395 (8673990601)",
+      "alt": "A speaker on a big stage, the audience in the dark.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/2013_-_NEXT13_-_Dome_Stage_6395_%288673990601%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:2013_-_NEXT13_-_Dome_Stage_6395_(8673990601).jpg",
+      "author": "NEXT Conference from Berlin, Deutschland",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sha256": "4450a3a6a760822a6faa90e211f64a0601f1021a5c6258bfc6b533fb67f0d3eb",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "meetup-table": {
+      "title": "Israel- Wiki- Women",
+      "alt": "A small group around one table with laptops.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Israel-_Wiki-_Women.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Israel-_Wiki-_Women.jpg",
+      "author": "Gitit- WMIL",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "2fbfc0ae6ee4350b570cbbe0a6f47a10fa726563ed43cc7a3c30d26d30ed63a9",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "meetup-circle": {
+      "title": "Rajshahi Wikimedia Meetup, August, 2026",
+      "alt": "People sitting together, talking.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Rajshahi_Wikimedia_Meetup%2C_August%2C_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Rajshahi_Wikimedia_Meetup,_August,_2026.jpg",
+      "author": "ROCKY",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "1d6492c92c9303118da07c080755ccd1e52ac13209b3e1bbd8f47864d551b9cc",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "techfair-booth": {
+      "title": "VIA Booth at eMEX 2011(2) (6265547407)",
+      "alt": "A company's booth: products under screens.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/VIA_Booth_at_eMEX_2011%282%29_%286265547407%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:VIA_Booth_at_eMEX_2011(2)_(6265547407).jpg",
+      "author": "VIA Gallery from Hsintien, Taiwan",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sha256": "9faa3ad993e5c219fc813b47422e4b2532355b4ce30fee94d2fd5a3f13a86c7a",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "techfair-stand": {
+      "title": "India Med Expo 2026, Bangalore International Exhibition Centre (08)",
+      "alt": "Visitors in front of a company's stand.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/India_Med_Expo_2026%2C_Bangalore_International_Exhibition_Centre_%2808%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:India_Med_Expo_2026,_Bangalore_International_Exhibition_Centre_(08).jpg",
+      "author": "Gpkp",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "b2251b07ec11f2bced319ead5b5269083845d24a7521e9fbcc11cd36f124e858",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "makerfaire-printer": {
+      "title": "Wasp Project Big Delta @maker faire rome (10135168513)",
+      "alt": "A maker at his own 3D printer under the Maker Faire banner.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Wasp_Project_Big_Delta_%40maker_faire_rome_%2810135168513%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Wasp_Project_Big_Delta_@maker_faire_rome_(10135168513).jpg",
+      "author": "Muse Fablab from Italy",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sha256": "e2ff3256c6f38a03391f8c4d9354985abba0e5ef2d067f7dc801c3eaebab6438",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    },
+    "makerfaire-robots": {
+      "title": "Maker Faire, Berlin (BL7C0161)",
+      "alt": "Small robots on a table, hands reaching in to try them.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Maker_Faire%2C_Berlin_%28BL7C0161%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Maker_Faire,_Berlin_(BL7C0161).jpg",
+      "author": "Matti Blume",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "ef764d2822e73c02a0d8a82424d0ae81061bf50c16316d204b337a6bba719483",
+      "note": "Stands for the event type, not for Maker Faire Kochi or any Kerala event; never captioned as Kochi."
+    }
+  }
+}

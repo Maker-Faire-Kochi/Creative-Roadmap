@@ -1,0 +1,26 @@
+{
+  "about": "Photos for cutouts moments. Free licences only (public domain / CC0 first; CC BY with a credit line as a fallback). The build downloads `url`, checks `sha256`, lifts the subject out with macOS Vision and adds the sticker edge (`cutout`: liftWidth, trimRight, width, edge, ink, in px). Photos illustrate context; they are never evidence of the event or its participants.",
+  "photos": {
+    "kochi-metro": {
+      "title": "Kochi metro train at Aluva station in 2026",
+      "alt": "Kochi Metro train (photo cutout)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Kochi_metro_train_in_2026.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kochi_metro_train_in_2026.jpg",
+      "author": "Thilsebatti (own work)",
+      "licence": "CC0 1.0",
+      "sha256": "4e8b99effd9fc83b46381e6ac4a977ea58bb4aafff32468a17759b370f7f12ce",
+      "cutout": { "liftWidth": 1600, "width": 900 }
+    },
+    "vande-bharat-ernakulam": {
+      "title": "Trial run of the Vande Bharat Express to Ernakulam Jn",
+      "alt": "Vande Bharat train at Ernakulam (photo cutout)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Ernakulam_Vande_Bharat_Express.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ernakulam_Vande_Bharat_Express.jpg",
+      "author": "Unknown (uploader not named on Commons)",
+      "licence": "CC0 1.0",
+      "note": "Provenance is weak (no named author): confirm or replace before release.",
+      "sha256": "5899007351d26bce1e79a78c92d1b35ce6a2fb7a501caa0064bf050493cb4073",
+      "cutout": { "liftWidth": 1600, "trimRight": 45, "width": 1100 }
+    }
+  }
+}

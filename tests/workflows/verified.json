@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "note": "Written by tests/workflows/wf.mjs (repro, or compare --record) when a workflow passes. Don't edit by hand; see tests/workflows/README.md.",
+  "workflows": {
+    "awareness-carousels": {
+      "state": "sha256:32e50211070a3a3c914be1963bf0a6d9130b3442584bffd8689a579b581735dc",
+      "verdict": "identical",
+      "how": "two-agent",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
+    },
+    "difference-reels": {
+      "state": "sha256:f51c335ab5998d1d73ce4acb34c84103d3c8171f9fd19776038e8f73ad136b71",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
+    },
+    "how-things-work": {
+      "state": "sha256:56cdb9a084d07ab21818ea14ae0d828634462df2475bd095357dd964f814a3a9",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 37 files, 33 identical, 0 equivalent, 0 different, 4 ignored"
+    },
+    "instagram-scheduling": {
+      "state": "sha256:bfa671740cc756857869934718e6ffffc4408411982b0024a233c670e76a80d1",
+      "verdict": "equivalent",
+      "how": "two-agent",
+      "date": "2026-12-03",
+      "summary": "paper: 2 requests"
+    },
+    "live-action": {
+      "state": "sha256:30ff6ca9a96665673806e681cee8d9da9ccba79bae7fe3ca8a843e104192d78e",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 19 files, 15 identical, 0 equivalent, 0 different, 4 ignored"
+    },
+    "live-action-v2": {
+      "state": "sha256:ac08a45cbdb9fee4a14ec59bd2117d31c8f52c65149c162e795e5a8bcf185904",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 29 files, 25 identical, 0 equivalent, 0 different, 4 ignored"
+    },
+    "make-with-makey": {
+      "state": "sha256:2ef00edf5050d17a4a2560ec1c2873d2f64c70714fabe8cfd4bef6b8f5695497",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-03",
+      "summary": "out/: identical: 6 files, 6 identical, 0 equivalent, 0 different, 0 ignored"
+    },
+    "make-with-makey-fusion": {
+      "state": "sha256:0aad692286a527ca01e4165e29b4be321e3900bd121d1bfa3b63c2b1831f9843",
+      "verdict": "identical",
+      "how": "two-agent",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 2 files, 2 identical, 0 equivalent, 0 different, 0 ignored"
+    },
+    "make-with-makey-pre-event": {
+      "state": "sha256:bf549bd3b4bc4785472a6b2dae7e8e2a97256e0f3f01b8f21a9506b925bfd566",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 21 files, 21 identical, 0 equivalent, 0 different, 0 ignored"
+    },
+    "makey-animations": {
+      "state": "sha256:cad4580f84b7602ae64900669aaba00c754a88447dcc886cb500a20172bd515c",
+      "verdict": "identical",
+      "how": "two-agent",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 102 files, 102 identical, 0 equivalent, 0 different, 0 ignored"
+    },
+    "motion-posters": {
+      "state": "sha256:a2a1675fac188687ba0456052b900300bbe60bd80704086b67dc57c6aed8e355",
+      "verdict": "identical",
+      "how": "repro",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 7 files, 7 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
+    },
+    "social-scheduling": {
+      "state": "sha256:dd6537ff9fb458542019a3f055ea4caacbc9a36a8661c8d1c48ba1f45a1203e1",
+      "verdict": "equivalent",
+      "how": "two-agent",
+      "date": "2026-12-03",
+      "summary": "paper: 2 requests"
+    }
+  }
+}

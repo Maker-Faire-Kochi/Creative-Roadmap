@@ -1,0 +1,19 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/make-with-makey coming-soon",
+  "extra": "Build the scratch stills and stop at gate 1: nobody answers, so the approved files are never replaced.",
+  "why": "The one selected spec, stills only (no --video): the skill's scratch build.",
+  "commands": [
+    { "node": "workflows/make-with-makey/src/build.mjs", "args": ["coming-soon"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "timeoutMinutes": 10,
+  "compare": {
+    "rules": []
+  },
+  "phase2": [
+    "Measure the stills and _studio/ exports between two builds (the real Poster Studio driven in Chrome). Strict until then.",
+    "Check _studio/coming-soon.project.json for volatile fields (it embeds the Makey cut-out as a data URL)."
+  ]
+}

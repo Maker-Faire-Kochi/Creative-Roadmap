@@ -1,0 +1,76 @@
+{
+  "slug": "cta-who-is-makey",
+  "status": "Draft 2026-12-16: the CTA end card for the Who is Makey? live-action video, asked for by the user (Makey lands on a parachute). Not yet reviewed.",
+  "for": "Who is Makey? (live-action video)",
+  "direction": "Make with Makey fusion (workflows/make-with-makey-fusion/DESIGN.md)",
+  "move": "parachute",
+  "style": "comic",
+  "seconds": 6,
+  "fps": 30,
+  "seed": "ExuYBBWH",
+  "seedWhy": "A random string (Lenny's Newsletter / Chimala technique) for the paint plate, splatter and sparkles; drawn once and kept.",
+  "label": "MAKE WITH\nMAKEY",
+  "headline": "REGISTER\nNOW",
+  "kicker": "FREE · 4 WEEKS",
+  "name": "ONLINE\nBUILD SPRINT",
+  "url": "https://makerfaire.in/makewithmakey/register",
+  "urlShown": "makerfaire.in/makewithmakey/register",
+  "copyWhy": "The REGISTER NOW poster's own words (content/register-now.json in make-with-makey-fusion). No dates.",
+  "makey": {
+    "x": 500,
+    "scale": 104,
+    "dot": 9,
+    "why": "He lands in the middle of the top of REGISTER, between the label and the logo, and points down to the QR."
+  },
+  "layout": {
+    "headline": {
+      "x": 40,
+      "y": 800,
+      "w": 1000,
+      "h": 540
+    },
+    "text": [
+      64,
+      1380
+    ],
+    "qr": [
+      718,
+      1380,
+      270
+    ]
+  },
+  "timing": {
+    "qrAt": 1.0,
+    "textAfterLand": 0.12
+  },
+  "sfx": [
+    {
+      "file": "whoosh.mp3",
+      "at": 0.3,
+      "vol": 0.35
+    },
+    {
+      "file": "impact-bass-1.mp3",
+      "at": "land",
+      "vol": 0.6
+    },
+    {
+      "file": "pop.mp3",
+      "at": "text",
+      "vol": 0.4
+    },
+    {
+      "file": "pop.mp3",
+      "at": "qr",
+      "vol": 0.45
+    },
+    {
+      "file": "whoosh-short.mp3",
+      "at": "release",
+      "vol": 0.4
+    }
+  ],
+  "sparkles": 3,
+  "splatter": 90,
+  "sfxWhy": "No sparkle chime (user, 2026-12-16: \"that clingy sound is not needed\")."
+}
