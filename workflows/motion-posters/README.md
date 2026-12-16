@@ -37,7 +37,10 @@ node src/render.mjs --look=noise --place=model-top 06-   # force a placement
 npm run specimen:studio-sans                      # output/studio-sans-specimen.png
 npm run wording:makey-different                   # the one-off special's wording table
 npm run render:makey-different                    # the one-off special → output/motion-posters-general-makey-different/
+npm run render:make-with-makey                    # specials 22–25 (Make with Makey pre-event) → output/make-with-makey-campaign/motion/
 ```
+
+**Make with Makey specials (22–25, 2026-12-04).** Who is Makey, Stay tuned, What it is and the Hook reel of the pre-event campaign (`workflows/make-with-makey-pre-event/` gathers them). A special may set `font: "anton"` in `topics.mjs` (its insides lettered in Anton by the same Studio engine), `font: "original"` and `ground: "red"` on one beat (its callout, in Studio Sans, white on red), its own length range (`seconds`), and its own end card in the storyboard (`end: { say, ground, stage }`: the call to action stays in Studio Sans). Makey holds a spanner and a screwdriver there (`hold` as a list of two, an `arms` pose; the tools are beam-kit geometry). `MFK_KEYFRAMES=1` also writes one still per beat (`<format>-beat-NN.png`) for review boards; `MFK_FORMATS=post` renders one format only.
 
 The looks are `general`, `noise`, `colour`, `noise-shift`, `weave` and `weave-plain` ([color-motion.md](../../design-system/color-motion.md)). Colour, Noise Shift and both Weaves are **exploratory**.
 
@@ -96,7 +99,7 @@ Times are seconds from the beat's start, or `"r1"` (when row 1 comes in), `"r1+0
 
 ### One-off specials
 
-`SPECIALS` in `../../awareness-carousels/content/topics.mjs` and `SPECIAL_STORYBOARDS` in `content/storyboards.mjs` hold one-off posters that are **not** awareness topics. They are merged only with `MFK_SPECIALS=1`; without it the default 19-topic run, gallery and QA report are unchanged. The key keeps a numeric prefix so `topicNo` works, while `t.special` sends the footer to the plain `MAKEY` label rather than `20 / MAKEY`.
+`SPECIALS` in `../../awareness-carousels/content/topics.mjs` and `SPECIAL_STORYBOARDS` in `content/storyboards.mjs` hold one-off posters that are **not** awareness topics. They are merged only with `MFK_SPECIALS=1`; without it the default 19-topic run, gallery and QA report are unchanged. The key keeps a numeric prefix so `topicNo` works, while `t.special` sends the footer to the plain `MAKEY` label rather than `20 / MAKEY`. A special can drop the footer's two-line label (`footerText: false`) and keep the lockup for its end card only (`logoEnd: true`; the Make with Makey specials 22–25, the user 2026-12-08).
 
 **20 · What makes Makey different** (General, `model-top`, 2026-11-17) is five beats plus the sign-off, 16.2 s. The duck, dog and balancer hold a still pose with `accent: "dark"` (their head shells are neutral; the red on their drive parts stays, by [`STANDARD.md`](../../design-system/3d/STANDARD.md)); Makey waves, works a red crank, tumbles, gets up and waves again. It is not an awareness topic and has no speech bubble. `npm run wording:makey-different` writes its wording table; `npm run render:makey-different` writes `output/motion-posters-general-makey-different/`. It depicts no other event's mascot or any trademarked character: the other robots are makerfaire.in's own actors standing in for generic mascots.
 

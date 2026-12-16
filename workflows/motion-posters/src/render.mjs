@@ -194,7 +194,9 @@ function timeline(key, look = LOOK) {
     return { b, rows, rel, dur, hero, pop };
   });
   const sum = plans.reduce((n, p) => n + p.dur, 0);
-  const f = Math.max(0.85, Math.min(Math.max(1, (MIN_S - END) / sum), (MAX_S - END) / sum));
+  // A special may set its own length range (seconds: [min, max]), e.g. a longer hook reel.
+  const minS = t.seconds?.[0] ?? MIN_S, maxS = t.seconds?.[1] ?? MAX_S;
+  const f = Math.max(0.85, Math.min(Math.max(1, (minS - END) / sum), (maxS - END) / sum));
   const beats = [];
   let clock = 0, set = sb.set ?? "tableau", opts = sb.opts ?? {}, bands = 0;
   const nextPlace = () => (bands++ % 2 ? "text-top" : "model-top");
@@ -207,8 +209,9 @@ function timeline(key, look = LOOK) {
     const beat = {
       index: i, start, end, set, opts, cam, camStart: start, means: b.means ?? "",
       rows: rows.map((r, ri) => ({ ...r, t: start + rel[ri] * f })),
-      ground: i === t.slides.length - 1 ? g.payoff : g.beats[i % g.beats.length],
-      tx: b.tx ?? TX_ORDER[(i + topicNo) % TX_ORDER.length], stage: b.stage, cues: [], cut: CUT,
+      // A beat may name its own ground and face (a special's callout opener: Studio Sans, white on red).
+      ground: b.ground ?? (i === t.slides.length - 1 ? g.payoff : g.beats[i % g.beats.length]), font: b.font ?? t.font ?? null,
+      tx: b.tx ?? TX_ORDER[(i + topicNo) % TX_ORDER.length], stage: b.stage, cues: [], cut: CUT, flip: Boolean(b.flip), full: Boolean(b.full),
       bubble: sb.bubble ?? null,
     };
     if (look.weave) {
@@ -229,14 +232,15 @@ function timeline(key, look = LOOK) {
     beats.push(beat);
     clock = end;
   });
-  // The end card: COMING SOON with Makey waving (END_STAGE), the same sign-off on every poster.
+  // The end card: COMING SOON with Makey waving (END_STAGE), the same sign-off on every poster. A special may give
+  // its own (storyboard `end`: { say, stage, ground }), always in the look's face: the call to action.
   const last = beats.at(-1);
   if (last) beats.push({
     index: beats.length, start: clock, end: clock + END, set: "tableau", cam: "pull-out", camStart: clock,
     // Weave: COMING SOON is set first, then Makey pops up in the middle of it and waves.
-    stage: look.weave ? { ...END_STAGE, do: END_STAGE.do.map(([m, w, tt, p]) => [m, w, tt + 0.7, p]), act: END_STAGE.act.map(([a, w, tt, o]) => [a, w, tt + 0.5, o]) } : END_STAGE,
-    rows: beatRows({ lines: [END_SAY] }).map((r) => ({ ...r, t: clock + (look.shift ? 0.3 : 0.12) })),
-    ground: g.end, tx: "iris", txDir: [1, 0], cues: [], last: true, cut: CUT, pop: clock + 0.75, exit: Infinity,
+    stage: sb.end?.stage ?? (look.weave ? { ...END_STAGE, do: END_STAGE.do.map(([m, w, tt, p]) => [m, w, tt + 0.7, p]), act: END_STAGE.act.map(([a, w, tt, o]) => [a, w, tt + 0.5, o]) } : END_STAGE),
+    rows: beatRows({ lines: sb.end?.say ?? [END_SAY] }).map((r) => ({ ...r, t: clock + (look.shift ? 0.3 : 0.12) })),
+    ground: sb.end?.ground ?? g.end, flip: Boolean(sb.end?.flip), tx: "iris", txDir: [1, 0], cues: [], last: true, cut: CUT, pop: clock + 0.75, exit: Infinity,
     // A bubble poster's sign-off is said by the sign-off Makey.
     bubble: sb.bubble ? END_STAGE.actors[0].name : null,
     ...(look.weave ? { mode: "band", place: nextPlace() } : {}),
@@ -262,9 +266,10 @@ function timeline(key, look = LOOK) {
     else b.setKey = `${b.set}|${JSON.stringify(b.opts)}`;
   }
   const seconds = clock + END;
-  if (beats.length && (seconds < MIN_S - 0.01 || seconds > MAX_S + 0.01)) issues.push(`${seconds.toFixed(1)} s, outside ${MIN_S}–${MAX_S} s`);
+  if (beats.length && (seconds < minS - 0.01 || seconds > maxS + 0.01)) issues.push(`${seconds.toFixed(1)} s, outside ${minS}–${maxS} s`);
   const label = t.special ? t.label.toUpperCase() : `${key.slice(0, 2)} / ${t.label.toUpperCase()}`;
-  return { beats, seconds, issues, place, bubble: Boolean(sb.bubble), label };
+  // A special may set its own footer line (its call to action may not be COMING SOON).
+  return { beats, seconds, issues, place, bubble: Boolean(sb.bubble), label, signoff: t.signoff, footerText: t.footerText, logoEnd: t.logoEnd };
 }
 
 /**
@@ -365,8 +370,14 @@ for (const key of Object.keys(ALL_TOPICS)) {
   const story = timeline(key), dir = path.join(OUT_DIR, key);
   if (story.issues.length) { report.push({ topic: key, issues: story.issues }); console.log(`${key}: ISSUES ${story.issues.join(" | ")}`); continue; }
   fs.mkdirSync(dir, { recursive: true });
-  for (const fmt of Object.keys(FORMATS)) {
+  // MFK_FORMATS=post (or story): render one format only, for a quicker look.
+  for (const fmt of Object.keys(FORMATS).filter((f) => !process.env.MFK_FORMATS || process.env.MFK_FORMATS.split(",").includes(f))) {
     const F = FORMATS[fmt], L = layout(fmt, story.place, story.bubble), frames = Math.round(story.seconds * FPS), issues = [];
+    // Beats with flip: true (and a flipped end card) take the other placement's rectangles, so the lettering
+    // changes place with the text; the camera's move carries the swap.
+    if (!LOOK.weave && story.beats.some((b) => b.flip)) { const o = layout(fmt, story.place === "model-top" ? "text-top" : "model-top"); L.alt = { type: o.type, window: o.window }; }
+    // A full beat (full: true, a text-only callout) letters over the type and the window together.
+    if (!LOOK.weave) { const a = L.type, b = L.window, y = Math.min(a.y, b.y); L.full = { x: a.x, y, w: a.w, h: Math.max(a.y + a.h, b.y + b.h) - y }; }
     // Weave: each beat's hole in pixels, inside the type area it sits in.
     const holed = story.beats.map((b) => {
       if (!LOOK.weave || b.mode !== "in-text") return b;
@@ -375,7 +386,7 @@ for (const key of Object.keys(ALL_TOPICS)) {
     });
     const plan = {
       width: F.w, height: F.h, fps: FPS, warm: WARM, layout: L, look: { ...LOOK, grounds: undefined }, fonts: LOOK.fonts, grounds: GROUNDS, beats: holed,
-      maxRows: MAX_ROWS, label: story.label, signoff: "MAKER FAIRE KOCHI · COMING SOON", logos: LOGOS,
+      maxRows: MAX_ROWS, label: story.label, signoff: story.signoff ?? "MAKER FAIRE KOCHI · COMING SOON", footerText: story.footerText, logoEnd: Boolean(story.logoEnd), logos: LOGOS,
     };
     await page.evaluate((p) => window.poster.init(p), plan);
     // Weave: measure every in-text object's footprint first (a 3D-only pass), so the letters make room once.
@@ -384,13 +395,17 @@ for (const key of Object.keys(ALL_TOPICS)) {
     // The cover: the first beat once its sentence has settled.
     const b0 = story.beats[0], cover = Math.round((b0.end - OUT - 0.3) * FPS);
     // The 3D is checked once per beat while it is on: late in the beat, or mid-act for a Weave hero.
-    const checks = new Map(story.beats.map((b) => [Math.round((b.pop !== undefined ? Math.min(b.pop + 1.0, b.end - 0.2) : b.end - OUT - 0.1) * FPS), b]));
+    const KEYFRAMES = new Map(process.env.MFK_KEYFRAMES ? story.beats.map((b, k) => [Math.round((b.last ? b.end - 0.4 : b.end - OUT - 0.3) * FPS), k + 1]) : []);
+    // (A full beat is text only: it has no 3D to check; its letters are still checked against the field.)
+    const checks = new Map(story.beats.filter((b) => !b.full).map((b) => [Math.round((b.pop !== undefined ? Math.min(b.pop + 1.0, b.end - 0.2) : b.end - OUT - 0.1) * FPS), b]));
     for (let i = 0; i < frames; i++) {
       const buf = png(await page.evaluate((n) => window.poster.frame(n), i));
       if (i === cover) fs.writeFileSync(path.join(dir, `${fmt}.png`), buf);
+      // MFK_KEYFRAMES=1: one still per beat once its sentence has settled (<fmt>-beat-NN.png), for review boards.
+      if (KEYFRAMES.has(i)) fs.writeFileSync(path.join(dir, `${fmt}-beat-${String(KEYFRAMES.get(i)).padStart(2, "0")}.png`), buf);
       const s = await page.evaluate(() => window.poster.stats());
       const now = holed.find((b) => i / FPS < b.end) ?? holed.at(-1);
-      const band = L.mode !== "weave" || now.mode !== "band" ? L.type : now.last ? L.bands[now.place].endType : L.bands[now.place].type, e = s.letters;
+      const band = L.mode !== "weave" || now.mode !== "band" ? (now.full ? L.full : now.flip && L.alt ? L.alt.type : L.type) : now.last ? L.bands[now.place].endType : L.bands[now.place].type, e = s.letters;
       if (e && (e.x0 < band.x - 6 || e.x1 > band.x + band.w + 6 || e.y0 < band.y - 6 || e.y1 > band.y + band.h + 6))
         issues.push(`letters leave their band at ${(i / FPS).toFixed(1)} s`);
       if (checks.has(i)) {

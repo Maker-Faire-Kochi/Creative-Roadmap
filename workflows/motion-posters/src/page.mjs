@@ -62,9 +62,11 @@ const inText = (beat) => weave() && beat.mode === "in-text";
 /** A Weave band beat's rectangles: the type, the window and the end card's lockup, by placement. */
 const bandOf = (beat) => plan.layout.bands[beat.place];
 /** Where the beat's 3D sits, in pixels: the window (band looks and Weave band beats) or its hole in the text. */
-const holeOf = (beat) => (!weave() ? plan.layout.window : inText(beat) ? beat.hole : beat.last ? bandOf(beat).endWindow : bandOf(beat).window);
+// A flipped beat (non-Weave) swaps to the other placement: text where the object was, the object where the text was.
+// A full beat (a text-only callout) letters across both: the whole field between the margins and the footer.
+const holeOf = (beat) => (!weave() ? (beat.flip ? plan.layout.alt.window : plan.layout.window) : inText(beat) ? beat.hole : beat.last ? bandOf(beat).endWindow : bandOf(beat).window);
 /** Where the beat's letters go. */
-const typeOf = (beat) => (!weave() ? plan.layout.type : inText(beat) ? plan.layout.type : beat.last ? bandOf(beat).endType : bandOf(beat).type);
+const typeOf = (beat) => (!weave() ? (beat.full ? plan.layout.full : beat.flip ? plan.layout.alt.type : plan.layout.type) : inText(beat) ? plan.layout.type : beat.last ? bandOf(beat).endType : bandOf(beat).type);
 const focusOf = (r) => [r.x / plan.width, (r.x + r.w) / plan.width, r.y / plan.height, (r.y + r.h) / plan.height];
 
 /** A beat's set and options come as one key (render.mjs): a new key means a new stage, a cut. */
@@ -84,10 +86,13 @@ async function useSet(beat, t) {
  * band's height and its widest row allow; rows set from the band's top, ragged right. Carousel lines are the
  * rows, re-broken where a long line would keep the type small.
  */
+const FONT_WIDTH = { original: 0.74, anton: 0.5, dela: 0.9 };
 function layoutRows(beat) {
   if (rowsCache.has(beat.index)) return rowsCache.get(beat.index);
   if (inText(beat)) return layoutWeave(beat);
-  const r = typeOf(beat), CH = plan.look.charWidth, GAP = 0.3, LEAD = 0.16;
+  // A beat may letter in another face than the look's (a special's Anton insides): its own letter width.
+  // A full beat (a text-only callout) lets the elastic Studio letters stretch taller so the rows fill the field.
+  const r = typeOf(beat), CH = (FONT_WIDTH[beat.font] ?? plan.look.charWidth) * (beat.full ? 0.82 : 1), GAP = 0.3, LEAD = 0.16;
   const weight = (row) => (row.stat ? 1.7 : 1);
   const units = (row) => row.words.reduce((n, w) => n + w.text.length * CH, 0) + GAP * (row.words.length - 1);
   const size = (rows) => {
@@ -308,7 +313,7 @@ function letters(beat, t) {
     const n = row.words.reduce((k, w) => k + w.text.length, 0);
     let index = 0;
     for (const w of row.words) {
-      const L = layoutTreatment(w.text, w.rect, "air", phase, 1, { font: look.studioFont, layout: "stack" }, "smooth");
+      const L = layoutTreatment(w.text, w.rect, "air", phase, 1, { font: beat.font ?? look.studioFont, layout: "stack" }, "smooth");
       L.cells = L.cells.filter((cell) => {
         const d = ((index + cell.index) / Math.max(1, n - 1)) * 0.25;
         const s = Math.min(backOut(clamp((t - row.t - d) / IN)), easeOut(clamp(out - d * 0.5)));
@@ -343,7 +348,7 @@ function letters(beat, t) {
   for (const { w, row, L } of words) {
     // Punctuation is set here, not by the studio: Studio Sans draws nothing for a full stop or a colon in its air
     // mode, and the font outlines (Dela) stretch a mark to the full row height ("THAT’S" reads "THATIS").
-    const dots = L.cells.filter((c) => (look.studioFont === "original" ? STUDIO_MARKS : MARKS).has(c.char));
+    const dots = L.cells.filter((c) => ((beat.font ?? look.studioFont) === "original" ? STUDIO_MARKS : MARKS).has(c.char));
     if (dots.length) L.cells = L.cells.filter((c) => !dots.includes(c));
     for (const lr of L.rows) lr.cells = L.cells.filter((c) => c.row === lr.index);
     const shown = [...L.cells, ...dots];
@@ -360,7 +365,7 @@ function letters(beat, t) {
     const colors = { fg: plate ? g.bg : w.accent ? g.accent : g.fg, bg: plate ? g.fg : g.bg };
     artwork.push({ L, rect: w.rect, colors });
     for (const c of dots) for (const d of mark(c, look.markScale)) artwork.push({ d, colors });
-    if (look.studioFont === "original") for (const c of L.cells.filter((cell) => STUDIO_DOTTED.has(cell.char))) for (const d of mark(c)) artwork.push({ d, colors });
+    if ((beat.font ?? look.studioFont) === "original") for (const c of L.cells.filter((cell) => STUDIO_DOTTED.has(cell.char))) for (const d of mark(c)) artwork.push({ d, colors });
     if (w.struck) {
       const k = easeOut(clamp((t - row.t - 0.55) / 0.35)) * Math.min(1, out * 2);
       if (k > 0) strikes.push({ box, k, th: Math.max(8, (box.y1 - box.y0) * 0.09), cy: box.y0 + (box.y1 - box.y0) * 0.52 });
@@ -385,6 +390,9 @@ function footer(groundName, beat) {
     ctx.drawImage(logos[g.logo], l.x, l.y, l.w, l.h);
     return;
   }
+  // A special may keep the lockup for its end card only (topics.mjs `logoEnd: true`; the user, 2026-12-08: the logo
+  // only on the call to action). The footer zone stays clear of the 3D either way, so the layout doesn't move.
+  if (plan.logoEnd && !beat.last) return;
   const f = plan.layout.footer, l = f.logos[g.logo];
   ctx.drawImage(logos[g.logo], l.x, l.y, l.w, l.h);
   ctx.save();
@@ -392,8 +400,11 @@ function footer(groundName, beat) {
   ctx.textAlign = "right";
   ctx.font = `${plan.look.labelWeight} ${f.labelSize}px "${plan.look.labelFamily}"`;
   const right = plan.width - f.pad, base = f.base;
-  ctx.fillText(plan.label, right, base - f.labelSize * 1.45);
-  ctx.fillText(plan.signoff, right, base);
+  // A special may drop the small two-line label beside the lockup (topics.mjs `footerText: false`).
+  if (plan.footerText !== false) {
+    ctx.fillText(plan.label, right, base - f.labelSize * 1.45);
+    ctx.fillText(plan.signoff, right, base);
+  }
   ctx.restore();
 }
 
@@ -465,7 +476,7 @@ async function step(i) {
     if (t >= c.t && !fired.has(id)) { fired.add(id); stage.cue(c.name, c.arg); }
   }
   // Weave: every beat has its own hole or window; the scene re-frames its object into it.
-  if (weave() && framed !== beat.index) { stage.reframe(focusOf(holeOf(beat))); framed = beat.index; }
+  if ((weave() || plan.layout.alt) && framed !== beat.index) { stage.reframe(focusOf(holeOf(beat))); framed = beat.index; }
   stage.advance(Math.floor(((i + 1) * STEPS) / plan.fps) - Math.floor((i * STEPS) / plan.fps));
   head = stage.render(beat.cam, t - beat.camStart, beat.bubble ?? undefined);
   return { t, beat };
