@@ -1,0 +1,14 @@
+{
+  "name": "mfk-make-with-makey-fusion",
+  "private": true,
+  "type": "module",
+  "description": "Maker Faire Kochi, Make with Makey in the fusion look: the official Make: Makey (Three.js, halftone print shading) on the painting's indigo ground, Poster Studio REGISTER NOW lettering with misregistered red and cyan plates, yellow caption boxes, sparkles, QR. Post and story stills from one spec",
+  "scripts": {
+    "build": "node src/build.mjs"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "playwright-core": "1.63.0",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/make-with-makey-fusion register-now main post",
+  "extra": "Build the scratch still and stop at gate 1: nobody answers, so nothing is built into the default folder.",
+  "why": "One poster, one format: the giant archetype with the comet, burst, brush outline, sparkles and the QR check.",
+  "commands": [
+    { "node": "workflows/make-with-makey-fusion/src/build.mjs", "args": ["register-now", "--only=main", "--formats=post"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "timeoutMinutes": 10,
+  "compare": {
+    "rules": []
+  },
+  "phase2": [
+    "Strict: two builds on one machine gave byte-identical PNGs (2026-12-16). GPU or Chrome changes between runs may need an image tolerance, set only from measured runs."
+  ]
+}

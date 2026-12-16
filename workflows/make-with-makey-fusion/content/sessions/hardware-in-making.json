@@ -1,0 +1,79 @@
+{
+  "slug": "hardware-in-making",
+  "status": "Selected 2026-12-15: the Luma cover for Hardware in Making (Anurag). The team asked for the upper body only and chose the drop edge.",
+  "seedName": "hardware-in-making",
+  "outline": "drop",
+  "kicker": "ONLINE WORKSHOP",
+  "title": "HARDWARE IN MAKING",
+  "titleRows": [
+    [
+      "",
+      "HARDWARE"
+    ],
+    [
+      "IN",
+      "MAKING"
+    ]
+  ],
+  "mentor": "ANURAG",
+  "day": "THU 17 DEC 2026",
+  "time": "8–9 PM IST",
+  "photo": "output/make-with-makey-fusion/_photos/anurag-cutout.png",
+  "photoSource": "The mentor's cut-out, given by the user (2026-12-15).",
+  "photoScale": 0.55,
+  "photoAt": [
+    208,
+    405
+  ],
+  "photoCut": 1235,
+  "face": [
+    1150,
+    380
+  ],
+  "whenAt": [
+    70,
+    756
+  ],
+  "auraR": 320,
+  "auraOff": [
+    16,
+    -70
+  ],
+  "sparkles": [
+    [
+      600,
+      170
+    ],
+    [
+      560,
+      560
+    ],
+    [
+      1010,
+      250
+    ],
+    [
+      640,
+      1000
+    ]
+  ],
+  "photoErode": 17,
+  "makeyHead": [
+    172,
+    962
+  ],
+  "makeyHR": 44,
+  "makeyRot": 9,
+  "callout": "THE\nGOAT!!",
+  "calloutSize": 42,
+  "bubble": [
+    300,
+    872,
+    260,
+    130
+  ],
+  "bubbleTail": [
+    228,
+    936
+  ]
+}

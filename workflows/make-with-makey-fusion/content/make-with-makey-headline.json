@@ -1,0 +1,26 @@
+{
+  "slug": "make-with-makey-headline",
+  "status": "Exploratory 2026-12-16: the user asked for a REGISTER NOW poster with MAKE WITH MAKEY as the main headline and REGISTER NOW small. The main poster only, with the same strings as register-now (so the same giant layout).",
+  "direction": "Make with Makey fusion (DESIGN.md)",
+  "label": "REGISTER\nNOW",
+  "headline": "MAKE\nWITH\nMAKEY",
+  "url": "https://makerfaire.in/makewithmakey/register",
+  "urlShown": "makerfaire.in/makewithmakey/register",
+  "copyWhy": "The register-now poster's words with the label and headline swapped (user, 2026-12-16). Studio lettering closes up spaces inside a line, so each headline word has its own line.",
+  "strings": {
+    "why": "Random strings (Lenny's Newsletter / Chimala technique), drawn once and kept so the posters re-render the same. round shuffles the six archetypes over the posters; each poster's string sets its variations. --reroll draws new ones.",
+    "round": "VXqWXD9A",
+    "posters": {
+      "main": "XkuzSRzY"
+    }
+  },
+  "posters": [
+    {
+      "id": "main",
+      "kicker": "FREE · 4 WEEKS",
+      "name": "ONLINE\nBUILD SPRINT",
+      "pose": "dab"
+    }
+  ],
+  "poseWhy": "User 2026-12-16: \"let makey do some other pose\", \"no, something fun\", then picked \"dab\" from the four fun poses tried (disco, dab, star jump, rock-on). Proud and the star jump came before it."
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "prompt-to-project-16x9",
+  "status": "Draft 2026-12-16: the session cover for Prompt to Project (Sunith), 1:1 for Luma and 16:9. Title picked by the user after the team's note; callout from the user.",
+  "seedName": "prompt-to-project-16x9",
+  "outline": "drop",
+  "kicker": "ONLINE SESSION",
+  "title": "PROMPT TO PROJECT",
+  "titleRows": [
+    [
+      "",
+      "PROMPT"
+    ],
+    [
+      "TO",
+      "PROJECT"
+    ]
+  ],
+  "leadIndent": 96,
+  "mentor": "SUNITH",
+  "day": "FRI 18 DEC 2026",
+  "time": "8–9 PM IST",
+  "photo": "output/make-with-makey-fusion/_photos/sunith-cutout.png",
+  "face": [
+    1632,
+    752
+  ],
+  "photoErode": 6,
+  "callout": "aka\n@truevibecoder!!!",
+  "calloutSize": 28,
+  "size": [
+    1920,
+    1080
+  ],
+  "photoScale": 0.3,
+  "photoAt": [
+    1095,
+    278
+  ],
+  "titleBox": {
+    "x": 66,
+    "y": 250,
+    "w": 720,
+    "h": 380
+  },
+  "mentorAt": [
+    70,
+    672
+  ],
+  "whenAt": [
+    70,
+    830
+  ],
+  "auraR": 330,
+  "auraOff": [
+    10,
+    -66
+  ],
+  "sparkles": [
+    [
+      980,
+      110
+    ],
+    [
+      1340,
+      100
+    ]
+  ],
+  "makeyHead": [
+    720,
+    910
+  ],
+  "makeyHR": 46,
+  "bubble": [
+    817,
+    768,
+    322,
+    122
+  ],
+  "bubbleTail": [
+    770,
+    875
+  ],
+  "outlineCut": 2760,
+  "photoNote": "Magenta colour fringe from the source's green-screen edit neutralised (cheek spot, sleeve edge); nothing else retouched.",
+  "backdrop": "window",
+  "window": {
+    "x": 850,
+    "y": 150,
+    "w": 1110,
+    "h": 800,
+    "rot": 3,
+    "zones": [
+      [
+        890,
+        1400
+      ],
+      [
+        1790,
+        1930,
+        150,
+        820
+      ]
+    ]
+  },
+  "backdropWhy": "User 2026-12-16: replace the burst with something inventive, big (Lenny workflow): a hidden random string picked the code window from five concepts.",
+  "titleWhy": "Team 2026-12-16: \"Vibe illa per\" (the name has no vibe); the user picked PROMPT TO PROJECT. Callout from the user.",
+  "photoSource": "Photo: sunithvs.com/assets/sunith_bg_green.webp (the mentor's own site, link given by the user 2026-12-16), cut out with macOS Vision. Subject lift: workflows/live-action-v2/src/tools/lift.swift."
+}

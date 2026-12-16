@@ -51,6 +51,13 @@
       "date": "2026-12-03",
       "summary": "out/: identical: 6 files, 6 identical, 0 equivalent, 0 different, 0 ignored"
     },
+    "make-with-makey-fusion": {
+      "state": "sha256:0aad692286a527ca01e4165e29b4be321e3900bd121d1bfa3b63c2b1831f9843",
+      "verdict": "identical",
+      "how": "two-agent",
+      "date": "2026-12-16",
+      "summary": "out/: identical: 2 files, 2 identical, 0 equivalent, 0 different, 0 ignored"
+    },
     "motion-posters": {
       "state": "sha256:2b16af99ee4a35609336fd5a3267ac4d3e55e8329dcb297d18dd223e755ebbb7",
       "verdict": "identical",
