@@ -1,6 +1,6 @@
 ---
 name: live-action
-description: "Turns talking-to-camera footage into a 1080x1920 Maker Faire Kochi story with HyperFrames: a Poster Studio opener, the footage with its own sound and Anton subtitle cards in the speaker's words (Manglish or English), and a COMING SOON or QR call-to-action end card. Use when the user asks to find phrase breaks in a clip, write or change a story spec, build or preview a live-action story, or render it. Renders the MP4 only when the user asks."
+description: "Turns talking-to-camera footage into a 1080x1920 Maker Faire Kochi story: a Poster Studio opener, the footage with its own sound and Anton subtitle cards in the speaker's words (Manglish or English), timed moments on stressed words (photo cutouts, 3D objects, the year, the logo) and a COMING SOON or QR end card. Use when the user gives a talking clip for a story, asks for phrase breaks, wants to add, move or remove a moment, or to build, preview or render a story. Renders the MP4 only when the user asks."
 argument-hint: "[slug] [breaks <clip>] [render]"
 ---
 # Live-action stories
@@ -8,79 +8,79 @@ argument-hint: "[slug] [breaks <clip>] [render]"
 Request (may be empty): $ARGUMENTS
 
 Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; outside Claude Code, read it as the repo root). Runbook, the reference for every detail:
-[workflows/live-action/README.md](../../../workflows/live-action/README.md). `AGENTS.md` wins if anything here disagrees. Direction: General (Studio Sans opener, Anton cards).
+[workflows/live-action/README.md](../../../workflows/live-action/README.md). `AGENTS.md` wins if anything here disagrees. Read `design-system/3d/STANDARD.md` before placing 3D.
 
 ## Stop and ask (gates)
 
-1. **Render only when the user's message asks for the MP4** (render, export, "the video file"). Otherwise stop after the build and the preview, and say the MP4 was not rendered. A successful build is not a reason to render.
-2. **The words are the speaker's.** Wording comes from the person who knows the footage. A `breaks.mjs --whisper` transcript is a draft: show it and ask before it goes into a spec. Manglish needs a fluent speaker's review before release; the user approves `en` lines. Record either in the spec's `status` only when the user says who approved and when. Never write an approval yourself.
-3. **Missing inputs.** If the build stops on `… missing` (a clip, `end.from`, the SFX library), report the path and ask. Don't swap in other footage, render a motion poster or change `end.from` on your own.
-4. **Faces.** Subtitles never cover the speaker's face. If a snapshot shows a card over a face, stop and show it; a per-story override is a code change the user decides on.
-5. **Studio edits.** If the user has edited the project in Studio, carry the edits into the spec before you rebuild. A build regenerates the project and loses them; ask if you can't tell what changed.
-6. **CTA end card, before release:** every QR URL loads, and both codes decode from a rendered frame. Say this is outstanding until it is done.
+1. **Render only when the user's message asks for the MP4.** Otherwise stop after the build and the preview, and say the MP4 was not rendered.
+2. **The words are the speaker's**, from the person who knows the footage. A `breaks.mjs --whisper` transcript is a draft: show it and ask before it goes into a spec. If the build stops on `… missing` (a clip, `end.from`, the SFX library), report the path and ask; never swap in other footage. Manglish needs a fluent speaker; the user approves `en` lines. Record approvals in `status` only when the user tells you who and when; never write one yourself.
+3. **A moment goes only on a stressed word that a picture makes clearer** (a place, the year, the event's name, what people are asked to bring), and every moment has a `why`. If a requested moment would be decoration ("throwing in random stuff is not good"), say so and ask before adding it.
+4. **The framing stays locked.** No punch-ins, push-ins, jump cuts or zoom changes. Change `clips[].frame` only to carry back a framing the user set in Studio.
+5. **3D never sits on a plate or card**: transparent ground only, from the manifest or the beam kit. The year in 3D only where the speaker stresses the year; a digit with no model (anything but 0, 1, 2, 6 and the beam-built 7) stops the build, so ask rather than improvise one.
+6. **New photos:** free licences only (public domain or CC0 first), with `url`, `page`, `author`, `licence` and the original's `sha256` in `content/photos.json`. Show the user the source and licence before using one. Photos illustrate context; they are never evidence of the event or its people.
+7. **Studio edits** (a moved photo, a deleted layer): carry them into the spec before you rebuild, or ask. A build regenerates the project.
+8. **Faces.** Subtitles and moments never cover the speaker's face. If a snapshot shows it, stop and show it.
+9. **CTA end card, before release:** every QR URL loads and both codes decode from a rendered frame.
 
 ## Arguments
 
 | Typed | Do |
 |---|---|
 | `<slug>` (e.g. `why-kochi`) | Build and preview `workflows/live-action/content/<slug>.json` |
-| nothing, or a slug with no spec | List `content/*.json` with each `title` and `status`, and ask which. Never pick one |
-| `breaks <clip>` | Step 1 only: propose cards for that clip, then stop |
-| `render` | Steps 3–6, then step 7 |
-| a wording, timing or end-card change | Edit the spec, then steps 3–6; ask about approval (gate 2) |
+| nothing, or a slug with no spec | List `content/*.json` (not `photos.json`) with each `title` and `status`, and ask which. Never pick one |
+| `breaks <clip>` | Step 1 only: propose the cards for that clip, then stop |
+| `render` | Steps 2–5, then step 6 |
+| add, move or remove a moment | Edit `moments[]` (gates 3–6), then steps 2–5 |
 
 ## Before you start
 
-- Submodules: `git -C "${CLAUDE_PROJECT_DIR}" submodule status`. A leading `-` means not initialised: `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
-- Dependencies: if `workflows/live-action/node_modules` is missing, `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/live-action" install`.
-- Tools: Google Chrome (or the config's `chrome`), `ffmpeg`/`ffprobe`; for `--whisper`, `whisper-cli` and the large-v3 model (README § [1. Find the phrase breaks](../../../workflows/live-action/README.md#1-find-the-phrase-breaks)).
+- Submodules: `git -C "${CLAUDE_PROJECT_DIR}" submodule status`; a leading `-` means run `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
+- Dependencies, only where missing:
+  - `workflows/live-action/node_modules`: `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/live-action" install`
+  - `design-system/build/ds3d.js`: `npm --prefix "${CLAUDE_PROJECT_DIR}/design-system" install`, then `npm --prefix "${CLAUDE_PROJECT_DIR}/design-system" run build`
+- Tools: Google Chrome, `ffmpeg`; for photo cutouts, macOS 14+ with `swiftc` (README § [Setup](../../../workflows/live-action/README.md#setup)).
 - The SFX library is not in the repo: the machine config's `sfxDir`. Clips and `end.from` are named relative to the config's `inputDirs` ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
-- Read the spec's `status` so you can report what is still awaiting review.
 
 ## Steps
 
-1. **Phrase breaks** (new footage, or `breaks`). The clip path is read from the shell's working directory, so pass it absolute:
+1. **Words and timing** for new footage: `breaks.mjs` (pass the clip path absolute; it is read from the shell's working directory), plus word times for the moments as in README § [Find the phrase breaks](../../../workflows/live-action/README.md#1-find-the-phrase-breaks):
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/live-action/src/breaks.mjs" "<absolute clip path>" --whisper
    ```
-   `--json` prints the cards as spec entries. Show the proposed cards and their words; fold a garbled card under ~0.5 s into the one before.
-2. **Spec.** Edit `workflows/live-action/content/<slug>.json`: README § [2. Write the spec: `content/<slug>.json`](../../../workflows/live-action/README.md#2-write-the-spec-contentslugjson). Change the spec, never the generated HTML.
-3. **Build** (writes `output/live-action/<slug>/` with `SUBTITLES.md`, and runs the HyperFrames check):
+2. **Spec.** README § [Write the spec](../../../workflows/live-action/README.md#2-write-the-spec-contentslugjson), § [Moments and transitions](../../../workflows/live-action/README.md#moments-and-transitions-the-spec), § [Moments](../../../workflows/live-action/README.md#moments) and § [Photos (`content/photos.json`)](../../../workflows/live-action/README.md#photos-contentphotosjson). `at` and `dur` are seconds into the moment's clip; `x`/`y`/`width`/`size` are the px Studio shows.
+3. **Build** (writes `output/live-action/<slug>/` with `SUBTITLES.md` and `CREDITS.md`, and runs the HyperFrames check):
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/live-action/src/build.mjs" <slug>
    ```
-   `check: FAILED` exits 1: fix the spec and rebuild. Don't use `--no-check` to get past it. `MFK_OUT=<dir>` builds elsewhere (resolved from the repo root); use that folder in steps 4–7.
-4. **Snapshots** across each clip (start, middle, end of every clip, and the end card):
+   `check: FAILED` exits 1: fix the spec and rebuild; don't use `--no-check` to get past it. Photos download once into `output/live-action/_cache/` (`MFK_CACHE`) and a hash mismatch stops the build: report it, don't edit the hash. `MFK_OUT=<dir>` builds elsewhere; use that folder below.
+4. **Snapshots** across every moment (its entrance, hold and exit), since speakers move:
    ```bash
    cd "${CLAUDE_PROJECT_DIR}/output/live-action/<slug>" && npx --yes hyperframes@0.8.229 snapshot --at <seconds>
    ```
-   The PNG lands under `.hyperframes/artifacts/snapshots/`. Look at it: no card over a face, at most two rows, the end card intact.
-5. **Preview.** Pick a free port and check it first (`lsof -nP -iTCP:<port> -sTCP:LISTEN`; never 8000, 8081, 4321, 5432 or a port another session serves). Run it in the background:
+   The PNG lands under `.hyperframes/artifacts/snapshots/`. Check that moments stay off the face and off the subtitle plates.
+5. **Preview.** Check a free port first (`lsof -nP -iTCP:<port> -sTCP:LISTEN`; never 8000, 8081, 4321, 5432 or another session's port), and run it in the background:
    ```bash
    cd "${CLAUDE_PROJECT_DIR}/output/live-action/<slug>" && npx --yes hyperframes@0.8.229 preview --port <port>
    ```
-   Give the user `http://localhost:<port>/#project/<slug>`.
-6. **Stop here** unless the user's message asked for the MP4.
-7. **Render** (only when asked; it rebuilds first):
+   Give the user `http://localhost:<port>/#project/<slug>`, then stop unless the MP4 was asked for.
+6. **Render** (only when asked; it rebuilds first):
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/live-action/src/build.mjs" <slug> --render
    ```
-   Writes `output/live-action/<slug>/<slug>.mp4` and prints its size, frame count and duration. For a CTA end card, then do gate 6.
-
-Detail for every step: README § [3. Build, review, render](../../../workflows/live-action/README.md#3-build-review-render) and § [Timeline](../../../workflows/live-action/README.md#timeline).
+   Writes `output/live-action/<slug>/<slug>.mp4`. For a CTA end card, then do gate 9.
 
 ## Report
 
-- Absolute paths: the project folder, `SUBTITLES.md`, and the MP4 if one was rendered.
-- The check result and what the snapshots showed (faces, rows, end card).
-- The preview URL and port, and that the server is still running; stop it (by its PID or port only) when the user is done.
-- What was not done: "not rendered" unless asked; QR checks outstanding for a CTA card.
-- Outstanding approvals from `status`: the fluent speaker's review of the Manglish, the user's approval of `en` lines.
+- Absolute paths: the project folder, `SUBTITLES.md`, `CREDITS.md`, and the MP4 if rendered.
+- Each moment: its kind, the card it sits on (`says`) and its `why`; what the snapshots showed.
+- The check result; the preview URL and port (stop the server by its PID or port when the user is done).
+- Not done: "not rendered" unless asked; QR checks for a CTA card.
+- Outstanding approvals from `status`, and any new photo with its licence.
 
 ## Don't
 
-- Don't render because the build passed, and don't hand-edit anything in `output/`.
-- Don't put an event date in our own copy (COMING SOON). The subtitles say what the speaker said.
-- Don't recolour, crop or cover the end card's lockup. The label patch covers only the topic label.
-- Don't use `/intrestform` (a 404). The interest form is `https://makerfaire.in/interestform`.
-- Don't commit footage or anything from `output/`; the repo is public. README § [Rules](../../../workflows/live-action/README.md#rules).
+- Don't change the zoom or framing between or within clips.
+- Don't put 3D on a plate, and don't add sound to the logo moment (the logo is silent; the pop, sparkle and bass swell were all rejected).
+- Don't recolour, crop or cover the official lockup.
+- Don't separate `CREDITS.md` from the video; it carries every photo's source and licence.
+- Don't commit footage, the photo cache or anything from `output/`. README § [Rules](../../../workflows/live-action/README.md#rules).

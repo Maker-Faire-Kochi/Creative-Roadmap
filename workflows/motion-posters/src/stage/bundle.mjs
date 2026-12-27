@@ -22,7 +22,7 @@ const stubs = {
     b.onResolve({ filter: /^vue$/ }, () => ({ path: here('./stubs/vue.js') }))
   },
 }
-// The official Makey (workflows/make-with-makey-fusion/src/makey/makeyMake.js) is written for a page that serves three at
+// The official Makey (workflows/make-with-makey/src/makey/makeyMake.js) is written for a page that serves three at
 // /three/ and turns colour management off for itself; here it shares this bundle's three, whose colours stay managed.
 const officialMakey = {
   name: 'official-makey',
@@ -30,7 +30,7 @@ const officialMakey = {
     const own = (path, a) => b.resolve(path, { resolveDir: here('../..'), kind: a.kind, pluginData: { oneThree: true } })
     b.onResolve({ filter: /^\/three\/build\/three\.module\.js$/ }, a => own('three', a))
     b.onResolve({ filter: /^\/three\/examples\// }, a => own(a.path.slice(1), a))
-    b.onLoad({ filter: /make-with-makey-fusion\/src\/makey\/makeyMake\.js$/ }, async (a) => {
+    b.onLoad({ filter: /make-with-makey\/src\/makey\/makeyMake\.js$/ }, async (a) => {
       const line = 'THREE.ColorManagement.enabled = false;', src = await readFile(a.path, 'utf8')
       if (!src.includes(line)) throw new Error('makeyMake.js no longer sets ColorManagement: check src/stage/makey.ts screenColours()')
       return { contents: src.replace(line, ''), loader: 'js' }

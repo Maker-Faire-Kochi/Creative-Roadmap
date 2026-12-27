@@ -1,5 +1,5 @@
 // The official Makey, prepared for a picture seen at 48 px: a clean ink ring round the eyes, no hatching (it turns to
-// mud), a wink that reads as a wink, and tools in his claws. It patches the text of the fusion workflow's makeyMake.js
+// mud), a wink that reads as a wink, and tools in his claws. It patches the text of make-with-makey's makeyMake.js
 // for this render only; the model itself is never edited. If that file changes so a patch no longer fits, this stops.
 const PATCHES = [
   ["e.add(part(eyeGeo(spec, -s), white, 0.032));", `e.add(part(eyeGeo(spec, -s), white, 0)); { const ik = new THREE.MeshBasicMaterial({ color: "#141414" }), eg = eyeGeo(spec, -s); for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; e.add(at(new THREE.Mesh(eg, ik), Math.cos(a) * 0.036, Math.sin(a) * 0.036, -0.012)); } }`],

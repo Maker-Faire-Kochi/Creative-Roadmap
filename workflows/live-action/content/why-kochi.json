@@ -1,6 +1,6 @@
 {
   "title": "Why Kochi?",
-  "status": "Subtitle wording and grouping from the user (2026-11-02), over a per-card whisper large-v3 Manglish transcript. Cards are kept as the user grouped them (subtitleSplit false); new boundaries inside a phrase sit on the quietest moment near where the words divide. Manglish needs a fluent speaker's review before release.",
+  "status": "v2 (2026-11-04): the cuts trial (output/live-action/why-kochi-cuts) as a spec. Subtitles as v1 (wording and grouping from the user, 2026-11-02); Manglish needs a fluent speaker's review before release. Moments selected with the user over three rounds (2026-11-04); the train position is the user's own Studio edit.",
   "subtitleSplit": false,
   "subtitleSplitWhy": "The user set these cards (2026-11-02): \"this much break shouldn't be there\". Still at most two rows; a long card sets smaller instead of splitting.",
   "subtitleLanguage": "en",
@@ -148,6 +148,88 @@
         "y": -157.9
       },
       "frameWhy": "Matched to the user's Studio framing of C0007 in Call for Volunteers (2026-11-03): the same face size (296 px wide) and face centre (510, 753) in the frame, from macOS Vision face detection on 7 frames of C0004 (median)."
+    }
+  ],
+  "transitions": {
+    "between": "flash",
+    "end": "plate"
+  },
+  "transitionsWhy": "Trial (2026-11-04): a red-to-white flash between the clips instead of the sweep (the sweep repeats the opener wipe); the screen shrinks into a plate and flies out left onto the CTA card, clear of the lockup.",
+  "moments": [
+    {
+      "kind": "cutouts",
+      "says": "AND CONNECTIVITY NOKKUMBOL,",
+      "clip": 1,
+      "at": 5.7,
+      "dur": 3.32,
+      "items": [
+        {
+          "photo": "kochi-metro",
+          "x": 0,
+          "y": 120,
+          "width": 400,
+          "from": "left",
+          "tilt": -3
+        },
+        {
+          "photo": "vande-bharat-ernakulam",
+          "x": 720,
+          "y": 292,
+          "width": 720,
+          "from": "right",
+          "tilt": 2
+        }
+      ],
+      "why": "The user: on connectivity, bring in the metro and train together and remove them after 3 seconds. The train sits where the user moved it in Studio (+80, -8 px); the speaker matte was removed by the user."
+    },
+    {
+      "kind": "year",
+      "says": "EE KOLLAM, 2027,",
+      "text": "2027",
+      "color": "red",
+      "clip": 1,
+      "at": 11.7,
+      "dur": 3.75,
+      "x": -60,
+      "y": 0,
+      "width": 1200,
+      "why": "A stressed word (the user asked for 2027). Red because the neutral digits blended with the beige wall (user, 2026-11-04)."
+    },
+    {
+      "kind": "logo",
+      "says": "THE BIGGEST MAKER FAIRE IL",
+      "lockup": "border",
+      "clip": 2,
+      "at": 5.4,
+      "dur": 2.4,
+      "x": 140,
+      "y": 220,
+      "width": 800,
+      "why": "The user asked for the Maker Faire Kochi logo on the stressed Maker Faire. It grows (biggest). A low bass swell; the pop + sparkle was rejected."
+    },
+    {
+      "kind": "objects",
+      "says": "ALLENKIL NINGALUDE PROJECTS SHOWCASE",
+      "clip": 2,
+      "at": 8.2,
+      "dur": 2.75,
+      "items": [
+        {
+          "model": "desk-fan",
+          "x": -70,
+          "y": 260,
+          "size": 440,
+          "from": "left"
+        },
+        {
+          "model": "robot-arm",
+          "x": 640,
+          "y": 220,
+          "size": 520,
+          "from": "right"
+        }
+      ],
+      "why": "Projects that work: a fan spinning, an arm moving (design-system 3D on a transparent ground; the white plate was rejected)."
     }
   ],
   "end": {

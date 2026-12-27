@@ -102,7 +102,7 @@ const howToSet = (key) => `set "${key}" in config/local.json (or ${KEYS[key][0][
 
 /** A folder under the output root (default output/), e.g. outDir("live-action", slug). */
 export const outDir = (...parts) => path.join(get("outputRoot"), ...parts);
-/** A folder under the cache root (default output/), e.g. cacheDir("live-action-v2", "_cache"). */
+/** A folder under the cache root (default output/), e.g. cacheDir("live-action", "_cache"). */
 export const cacheDir = (...parts) => path.join(get("cacheRoot"), ...parts);
 
 /** A file that comes with the repo (assets/README.md): its path, or null when it isn't there. e.g. bundled("music", "blue-ska.mp3") */

@@ -1,6 +1,6 @@
 {
   "title": "Call for Volunteers",
-  "status": "Draft 2026-11-03: wording from the user (2026-11-03), timed to a word-level whisper large-v3 pass on C0007 (cards 1–4 run on without a voice break; card 5 opens after the pause at 5.55 s). Timing awaits the user's check in Studio; Manglish a fluent speaker's review before release. Earlier draft (2026-11-02) wording was from whisper and is superseded.",
+  "status": "v2 (2026-11-04). Draft 2026-11-03: wording from the user (2026-11-03), timed to a word-level whisper large-v3 pass on C0007 (cards 1–4 run on without a voice break; card 5 opens after the pause at 5.55 s). Timing awaits the user's check in Studio; Manglish a fluent speaker's review before release. Earlier draft (2026-11-02) wording was from whisper and is superseded.",
   "opener": {
     "text": "CALL\nFOR\nVOLUNTEERS",
     "seconds": 3,
@@ -51,6 +51,41 @@
       "frameWhy": "The user's own Studio edit (2026-11-03): footage zoomed to 1486×2641 and moved (-83.687, -126.176) to place Kurian in frame."
     }
   ],
+  "transitions": {
+    "end": "sweep"
+  },
+  "transitionsWhy": "The user kept the red sweep with the whoosh into the end card (2026-11-03, confirmed 2026-11-04 for v2).",
+  "moments": [
+    {
+      "kind": "logo",
+      "says": "THE BIGGEST MAKER FAIRE IL",
+      "lockup": "border",
+      "clip": 1,
+      "at": 1.85,
+      "dur": 1.35,
+      "x": 140,
+      "y": 220,
+      "width": 800,
+      "why": "The stressed Maker Faire gets the official lockup, growing (user, 2026-11-04: logo + volunteer beam)."
+    },
+    {
+      "kind": "objects",
+      "says": "NINGALKKU VOLUNTEER CHEYYAAN",
+      "clip": 1,
+      "at": 3.15,
+      "dur": 2.25,
+      "items": [
+        {
+          "model": "beam-gesture",
+          "x": 650,
+          "y": 150,
+          "size": 480,
+          "from": "right"
+        }
+      ],
+      "why": "Volunteering as an open invitation: the beam kit's baseline gesture, its blue beam opening the joint (design-system/3d/STANDARD.md, beam-gesture)."
+    }
+  ],
   "end": {
     "kind": "cta",
     "ground": "paper",
@@ -66,8 +101,6 @@
         "caption": "TELEGRAM"
       }
     ],
-    "groundWhy": "Paper, as Why Kochi?: the blue ground was rejected (user, 2026-11-02).",
-    "transition": "sweep",
-    "transitionWhy": "The user (2026-11-03): the outro uses the red block sweeping up with the whoosh, as between the clips in Why Kochi?."
+    "groundWhy": "Paper, as Why Kochi?: the blue ground was rejected (user, 2026-11-02)."
   }
 }

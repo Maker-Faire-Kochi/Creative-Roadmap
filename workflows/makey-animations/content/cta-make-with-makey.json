@@ -2,7 +2,7 @@
   "slug": "cta-make-with-makey",
   "status": "Draft 2026-12-16: the CTA end card for the What is Make with Makey? live-action video. The concept (a jack-in-the-box: Makey springs out of the QR) was picked by a random string from four (Lenny's Newsletter workflow). Not yet reviewed.",
   "for": "What is Make with Makey? (live-action video)",
-  "direction": "Make with Makey fusion (workflows/make-with-makey-fusion/DESIGN.md)",
+  "direction": "Make with Makey fusion (workflows/make-with-makey/DESIGN.md)",
   "move": "spring",
   "conceptWhy": "Random-string pick among: 3D-printed onto the headline; parts fly in and snap together; springs out of the QR; the swirl-in slide. The QR is the call to action, so Makey bursting out of it points every eye at it.",
   "style": "comic",
@@ -16,7 +16,7 @@
   "name": "ONLINE\nBUILD SPRINT",
   "url": "https://makerfaire.in/makewithmakey/register",
   "urlShown": "makerfaire.in/makewithmakey/register",
-  "copyWhy": "The REGISTER NOW poster's own words (content/register-now.json in make-with-makey-fusion). No dates.",
+  "copyWhy": "The REGISTER NOW poster's own words (content/register-now.json in make-with-makey). No dates.",
   "makey": {
     "at": "qr",
     "scale": 105,

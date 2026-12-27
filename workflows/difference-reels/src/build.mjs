@@ -4,7 +4,7 @@
 // (each picture swaps to its second photo halfway through its definition). Then the end card (Makey waving, lockup,
 // COMING SOON) with the closing line. General direction: paper ground, Anton labels, ink hairline plates, red only
 // for the question. One voice clip per line (src/voice.mjs), so every cue hangs off a line's start.
-// Forked in part from workflows/live-action-v2/src/build.mjs (SFX table and lanes, composition helper, project tail).
+// Forked in part from workflows/live-action/src/build.mjs (SFX table and lanes, composition helper, project tail).
 // usage: node src/build.mjs <slug> --lang=ml|en --voice=edge[:<voice>]|kokoro[:<voice>]|heygen:<id>|file:<wav>
 //                          [--pairs=id,id] [--cut=<name>] [--say-as-shown] [--render] [--no-check]
 // Output: $MFK_OUT (default output/difference-reels/<slug>/<lang>-<engine>/, git-ignored). Render only when asked.
@@ -14,7 +14,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { renderEndCard } from "../../live-action/src/end-card.mjs";
-import { plateFor } from "../../live-action-v2/src/photos.mjs";
+import { plateFor } from "../../live-action/src/photos.mjs";
 import { parseVoice, voiceLines } from "./voice.mjs";
 import { makeyStills } from "./makey.mjs";
 import { get, need, outDir, cacheDir, chromePath } from "../../../config/mfk.mjs";

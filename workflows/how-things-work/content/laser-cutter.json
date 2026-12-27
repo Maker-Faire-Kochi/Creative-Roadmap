@@ -696,5 +696,18 @@
     }
   },
   "wipes": [],
-  "tagWhy": "The series tag. The beam is drawn red as the action; a real CO₂ beam is invisible."
+  "tagWhy": "The series tag. The beam is drawn red as the action; a real CO₂ beam is invisible.",
+  "carousel": {
+    "status": "DRAFT 2026-12-28: the first carousel of the series. The words are the episode's own English captions, shortened; they await a fluent speaker with the captions.",
+    "url": "https://makerfaire.in/register",
+    "slides": [
+      {"say": "The *laser*\ncutter.", "at": 8.6, "source": "subtitle s4693 3.84–8.97"},
+      {"say": "A laser cuts\nor *engraves.*", "at": 11.9, "view": { "h": 2.5, "look": [0.3, 0.6, 0] }, "source": "subtitle s4693 23.6–31.73"},
+      {"say": "Cardboard,\nacrylic or *wood.*", "at": 14.4, "closeup": true, "source": "subtitles s4693 32.08–38.77"},
+      {"say": "The *smoke*\nis drawn out.", "at": 26.0, "view": { "h": 2.7, "look": [0.4, 0.6, 0] }, "source": "subtitle s4693 21.0–23.15 (the exhaust)"},
+      {"say": "The head moves\nin *X and Y.*", "at": 42.6, "view": { "h": 2.2, "look": [0.2, 0.6, 0] }, "source": "subtitle s4693 43.52–49.88"},
+      {"say": "No autofocus:\n*focus by hand.*", "at": 51.8, "closeup": true, "source": "subtitles s4694 17.18–23.73"}
+    ],
+    "cta": {"words": "JOIN\nUS", "makey": [{"aR": 1.6, "aL": 0.4, "zL": -0.5, "turn": -0.35, "gx": -0.4, "hY": -0.12}, {"x": 860, "y": 1350, "s": 280, "face": "starry"}]}
+  }
 }

@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { REPO } from "../../live-action/src/studio-page.mjs";
+import { REPO } from "./studio-page.mjs";
 import { chromePath } from "../../../config/mfk.mjs";
 
 const DS = path.join(REPO, "design-system");

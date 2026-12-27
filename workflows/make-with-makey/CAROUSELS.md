@@ -2,10 +2,10 @@
 
 Renders the Make with Makey carousels for the Instagram feed (1080×1350, saved 2160×2700) from one spec per set. They
 are split the way the normal carousels are (awareness, pre-event): the **cover and the CTA** are the full fusion
-posters of [make-with-makey-fusion/DESIGN.md](../make-with-makey-fusion/DESIGN.md); the **inside slides** are clean,
+posters of [DESIGN.md](DESIGN.md); the **inside slides** are clean,
 calm pages in the pre-event insides' structure, tied to the covers by the indigo frame and the official Makey.
 
-The first content is the Week 1 challenge, "Capture the conversation" (`content/challenge-1.json`), in two carousels:
+The first content is the Week 1 challenge, "Capture the conversation" (`content/carousels/challenge-1.json`), in two carousels:
 
 | Carousel | What it says | Slides | Last slide |
 |---|---|---|---|
@@ -16,17 +16,15 @@ The words come from [makerfaire.in/makewithmakey/challenges/1](https://makerfair
 [makerfaire.in/makewithmakey](https://makerfaire.in/makewithmakey). **Status: draft, awaiting the user's review.** One
 line is flagged for a yes of its own: "FINAL DEADLINE / 20 JAN, 23:59 IST" on the brief's CTA.
 
-This is **not** `make-with-makey-pre-event` (the red Poster Studio look, COMING SOON) and not the fusion workflow's
-single posters; it reuses their pieces (below).
+This is **not** `make-with-makey-pre-event` (the red Poster Studio look, COMING SOON) and not the single
+posters of this workflow ([README.md](README.md)); it reuses their pieces (below).
 
 **Direction:** General, Make with Makey fusion variant (DESIGN.md § Direction). The brand lead's sign-off on the indigo ground is still open: get it before anything is scheduled.
 
 ## Requirements
 
 - Node 24+, Google Chrome (or the machine config's `chrome`), `ffmpeg`/`ffprobe`.
-- This workflow has no `package.json` of its own: it imports the modules of
-  [`make-with-makey-fusion`](../make-with-makey-fusion/README.md) and uses that workflow's `node_modules`.
-  `npm install` in `workflows/make-with-makey-fusion/` and in `design-system/` (Three.js).
+- `npm install` in `workflows/make-with-makey/` and in `design-system/` (Three.js).
 - The Poster Studio submodule: `git submodule update --init`.
 - CC0 still illustrations on the inside slides use the pre-event workflow's art renderer
   (`workflows/make-with-makey-pre-event/src/art.mjs`) on the motion posters' stage: run `npm run build:stage` in
@@ -35,19 +33,19 @@ single posters; it reuses their pieces (below).
 ## Build
 
 ```bash
-node workflows/make-with-makey-carousels/src/build.mjs <slug> [--only=<carousel id>[,…]] [--slides=<n>[,…]]
+node workflows/make-with-makey/src/carousel.mjs <slug> [--only=<carousel id>[,…]] [--slides=<n>[,…]]
 ```
 
 ```bash
-node workflows/make-with-makey-carousels/src/build.mjs challenge-1                                        # both carousels
-node workflows/make-with-makey-carousels/src/build.mjs challenge-1 --only=challenge-1-start               # one carousel
-node workflows/make-with-makey-carousels/src/build.mjs challenge-1 --only=challenge-1-start --slides=1,3,8
-MFK_OUT=output/scratch/mwm-carousels node workflows/make-with-makey-carousels/src/build.mjs challenge-1
+node workflows/make-with-makey/src/carousel.mjs challenge-1                                        # both carousels
+node workflows/make-with-makey/src/carousel.mjs challenge-1 --only=challenge-1-start               # one carousel
+node workflows/make-with-makey/src/carousel.mjs challenge-1 --only=challenge-1-start --slides=1,3,8
+MFK_OUT=output/scratch/mwm-carousels node workflows/make-with-makey/src/carousel.mjs challenge-1
 ```
 
-- `<slug>` names `content/<slug>.json`; its `slug` must match.
+- `<slug>` names `content/carousels/<slug>.json`; its `slug` must match.
 - `--only` builds only those carousels. `--slides` takes 1-based slide numbers within each built carousel.
-- **Output:** `MFK_OUT`, else `<outputRoot>/make-with-makey-carousels/<slug>/`. A relative `MFK_OUT` resolves against the repo root.
+- **Output:** `MFK_OUT`, else `<outputRoot>/make-with-makey/carousels/<slug>/`. A relative `MFK_OUT` resolves against the repo root.
 - **Files:**
   - `<carousel id>/<carousel id>-NN.png` (2160×2700);
   - `<carousel id>-sheet.png`, a contact sheet;
@@ -113,10 +111,10 @@ print shading or brush outline. The comic pages of carousels-v2 are rejected.
 
 - **Cover:** the fusion poster without a QR (`compose.js` `cover`, layouts `words-top` and `words-low`).
 - **CTA with a joining-word headline** (`headRows`, e.g. SUBMIT / A / BUILD): the same composer with layout `cta`. It adds the URL and the QR.
-- **Any other CTA:** make-with-makey-fusion's poster composer (`src/compose.js`), unchanged. The archetype comes from the round string's shuffle of the six. A three-row headline skips hang, closeup and giant.
+- **Any other CTA:** make-with-makey's poster composer (`src/compose.js`), unchanged. The archetype comes from the round string's shuffle of the six. A three-row headline skips hang, closeup and giant.
 - **Fix:** an indigo text halo round the URL (2 px) and the label (3 px), added from the build so the fusion file stays untouched. The closeup archetype's burst runs under MAKE WITH on REGISTER NOW, and the halo keeps it legible.
 
-## The content file: `content/<slug>.json`
+## The content file: `content/carousels/<slug>.json`
 
 | Key | |
 |---|---|
@@ -139,23 +137,23 @@ print shading or brush outline. The comic pages of carousels-v2 are rejected.
 
 | File | |
 |---|---|
-| `src/build.mjs` | Reads the content file, renders each slide, saves the PNGs, the contact sheets and the review page, decodes the QRs, writes `qa.json` |
-| `src/compose.js` | The page composer (runs in the browser): the fusion cover and CTA, and the clean inside pages |
-| `src/paths.mjs` | Output paths from the machine config and the module paths shared with the fusion workflow |
+| `src/carousel.mjs` | Reads the content file, renders each slide, saves the PNGs, the contact sheets and the review page, decodes the QRs, writes `qa.json` |
+| `src/carousel.js` | The page composer (runs in the browser): the fusion cover and CTA, and the clean inside pages |
+| `src/paths.mjs` | Output paths from the machine config and module paths (shared with the posters) |
 
 ### What the build imports
 
-No `package.json` of its own; imported, not copied:
-- make-with-makey-fusion:
+Imported, not copied:
+- from the posters:
   - `node_modules`: playwright-core, qrcode, jsqr;
   - `src/browser.mjs`: `route` (the `mfk.local` page server for `/src/`, `/studio/`, `/repo/` and `/three/`) and `preflight`;
   - `src/archetypes.mjs`;
   - `src/makey/poses.mjs`;
   - `src/paint.js` (`rng`).
 - In the page:
-  - from make-with-makey-fusion: `/src/makey/makeyMake.js` (Makey), `/src/compose.js` (the poster CTA), `/src/kit.js`, `/src/paint.js`;
+  - from the posters: `/src/makey/makeyMake.js` (Makey), `/src/compose.js` (the poster CTA), `/src/kit.js`, `/src/paint.js`;
   - the Poster Studio's `/studio/src/treatment.js` and `scene.js`;
-  - this workflow's `compose.js` at `/car/`.
+  - `src/carousel.js`, the slides' composer.
 - make-with-makey-pre-event: `src/art.mjs` (`renderArt`) for the CC0 stills, on the motion posters' stage (`workflows/motion-posters/build/stage.js`).
 - `config/mfk.mjs`: `outDir`, `cacheDir`, `chromePath`.
 - **Chrome flags:**
@@ -163,7 +161,7 @@ No `package.json` of its own; imported, not copied:
   - plus ANGLE Metal with the GPU on for Makey's WebGL.
 
   Two builds of the same slides were byte-identical: PNGs, the stills cache, the contact sheet, index.html and qa.json.
-- **Cache:** `MFK_CACHE`, else `<MFK_OUT>/_cache` when `MFK_OUT` is set, else `<cacheRoot>/make-with-makey-carousels/_cache`.
+- **Cache:** `MFK_CACHE`, else `<MFK_OUT>/_cache` when `MFK_OUT` is set, else `<cacheRoot>/make-with-makey/_cache`.
 
 ## Rules
 
@@ -174,4 +172,4 @@ No `package.json` of its own; imported, not copied:
 - **No Kirby-krackle dots.** Sparkles fill free space on the cover and CTA.
 - **Scratch first:** build to a scratch `MFK_OUT`, look at the slides, then build into the default folder.
 - **Keep earlier rounds:** a new set goes to a new `MFK_OUT`, not over approved files. New random strings (new layouts) only when the user asks, and the old ones stay in git.
-- Captions follow AGENTS.md (keywords, then 3–5 hashtags from the pool); the user approves every caption.
+- Captions follow AGENTS.md (keywords, then 3–5 hashtags from the pool); no approval is needed for a caption, but only a person posts.

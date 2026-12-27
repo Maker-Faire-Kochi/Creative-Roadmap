@@ -16,7 +16,7 @@ city stops (use [road-to-maker-faire](../road-to-maker-faire/README.md), which i
 
 ## Requirements
 
-Node 24+, Google Chrome, `ffmpeg`. No `package.json` here: `npm install` in `workflows/make-with-makey-fusion/` and in
+Node 24+, Google Chrome, `ffmpeg`. No `package.json` here: `npm install` in `workflows/make-with-makey/` and in
 `design-system/`, and the Poster Studio submodule (`git submodule update --init`). Films also need `sfxDir` in the
 [machine config](../README.md#machine-config).
 
@@ -33,7 +33,7 @@ Output goes to `MFK_OUT`, else `<outputRoot>/event-announcements/<slug>/`:
 - with `--film`: `<slug>-<film>-motion-story.mp4` (1080×1920, 30 fps, sound effects and music), its reel cover and the
   music credit line for the caption. `--at` gives only those seconds as a contact sheet: look at that first, since a
   film takes minutes and is rendered only when the user asks;
-- always `caption.md` (a draft) and `qa.json`.
+- always `caption.md` and `qa.json`.
 
 Exit 1 means a QR didn't read as the spec's `url`, or the page threw; 2 is a usage or spec error.
 
@@ -48,7 +48,7 @@ Exit 1 means a QR didn't read as the spec's `url`, or the page threw; 2 is a usa
 | `when`, `venue` | Optional, only from the user. Shown instead of `small`, never with it. No event date unless asked: say COMING SOON |
 | `idea`, `formats`, `film` | The defaults for the flags above |
 | `layout` | Only for a poster whose measures must not move (`registrations-open`, the approved originals). Leave it out: the lines are fitted for you |
-| `caption` | The draft, line by line; hashtags from [content/hashtags.json](../../content/hashtags.json). The user approves it |
+| `caption` | The Instagram caption, line by line; hashtags from [content/hashtags.json](../../content/hashtags.json). It needs no approval |
 
 ## The ideas
 
@@ -92,7 +92,7 @@ A General carousel in the look the awareness carousels use: a Studio Sans cover 
 | `whats-at-the-faire` | Exhibits, workshops, demonstrations, Kerala's first licensed Maker Faire | Made 2026-12-24, awaiting the user's reaction |
 | `can-you-help` | The ways to support the event that the registration form asks about | Made 2026-12-24, awaiting the user's reaction |
 
-Output goes to `MFK_OUT`, else `<outputRoot>/event-announcements/<set>-carousel/`: a PNG per slide, a strip per format, `caption.md` (a draft) and `qa.json`.
+Output goes to `MFK_OUT`, else `<outputRoot>/event-announcements/<set>-carousel/`: a PNG per slide, a strip per format, `caption.md` and `qa.json`.
 
 In the spec, `cover.words` and `cta.words` are the lettering (`cover.tall` stretches the letters; avoid a three-letter row, whose letters go so heavy that an E closes up), and each of `slides` has `say` (line breaks as written; `*word*` is red), a `source` for its fact, and either `props` (design-system models) or `makeys` (posed Makeys). A slide without a source isn't finished.
 

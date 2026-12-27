@@ -1,6 +1,6 @@
 ---
 name: make-with-makey-pre-event
-description: "Builds the Make with Makey pre-event campaign in its one look (Poster Studio callout and CTA, the media team's red frame with one 3D illustration and one statement inside): the Who is Makey, Stay tuned and What it is carousels, and gathers them with the motion posters (motion-posters specials 22–25) and the Coming soon callout (make-with-makey spec coming-soon-tools) on one review page and one shareable file. Use when the user asks to build, change, share or critique a pre-event piece for the Make with Makey sprint."
+description: "Builds the Make with Makey pre-event campaign in its one look (Poster Studio callout and CTA, the media team's red frame with one 3D illustration and one statement inside): the Who is Makey, Stay tuned and What it is carousels, and gathers them with the motion posters (motion-posters specials 22–25) and the finished Coming soon callout on one review page and one shareable file. Use when the user asks to build, change, share or critique a pre-event piece for the Make with Makey sprint."
 argument-hint: "[piece|all] [share] [critic]"
 disable-model-invocation: true
 ---
@@ -16,7 +16,7 @@ One look, General direction, status **draft for review**. The design-track explo
 
 1. **Facts.** Every on-screen fact must be in `content/facts.json` with its doc page or its source. One date only (the 15 December start); challenge names, prizes, named partners and other dates are held back. If a request needs one, stop and ask; when the user releases it, add it to `facts.json` with its source first.
 2. **Copy changes.** Show the diff to `content/pieces.mjs` (or the specials in `workflows/awareness-carousels/content/topics.mjs`) and get the user's yes before rendering a changed line. Studio Sans stays on callouts and CTAs only. Malayalam waits for a fluent speaker.
-3. **Video only when asked.** Rendering the motion posters or the callout loop is a video render; do it only when the user's message asks for video, a motion poster or an MP4.
+3. **Video only when asked.** Rendering the motion posters is a video render; do it only when the user's message asks for video, a motion poster or an MP4.
 4. **QA fails.** If the build exits 1 or you see a problem QA can't (Makey mirrored or touching letters, the logo cropped or overlapped, a statement unreadable), stop and report it with the file's path and a proposed change.
 5. **Nothing is published.** This workflow makes artwork and a share file only; uploading and captions are the user's call (there is no scheduling workflow).
 

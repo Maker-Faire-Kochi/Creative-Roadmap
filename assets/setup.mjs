@@ -35,7 +35,7 @@ await step(`sound effects (${Object.keys(sfx.files).length})`, () => Object.keys
 
 /** The newest change under some source folders: an old stage would still draw what the sources no longer say. */
 const newest = (d) => (fs.statSync(d).isDirectory() ? Math.max(0, ...fs.readdirSync(d).map((f) => newest(path.join(d, f)))) : fs.statSync(d).mtimeMs);
-const STAGE = at("workflows/motion-posters/build/stage.js"), STAGE_SRC = ["workflows/motion-posters/src/stage", "design-system/3d/src", "workflows/make-with-makey-fusion/src/makey/makeyMake.js"];
+const STAGE = at("workflows/motion-posters/build/stage.js"), STAGE_SRC = ["workflows/motion-posters/src/stage", "design-system/3d/src", "workflows/make-with-makey/src/makey/makeyMake.js"];
 await step("the 3D stage", () => fs.existsSync(STAGE) && fs.statSync(STAGE).mtimeMs > Math.max(...STAGE_SRC.map((d) => newest(at(d)))), () => run("npm", ["--prefix", "workflows/motion-posters", "run", "build:stage"]));
 await step("the Poster Studio", () => has(STUDIO, "dist/index.html"), () => run("npm", ["--prefix", STUDIO, "run", "build"]));
 await step("the 3D models", () => spawnSync("node", [at("design-system/3d/fetch.mjs"), "--check"], { cwd: REPO }).status === 0, null, "node design-system/3d/fetch.mjs");

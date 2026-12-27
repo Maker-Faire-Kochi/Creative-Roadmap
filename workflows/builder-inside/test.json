@@ -1,17 +1,46 @@
 {
   "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
   "kind": "run",
-  "typed": "/builder-inside sample",
-  "extra": "Build the draft only: nobody answers, so no full-size render.",
-  "why": "The made-up sample covers the stitching, a cutaway, the frame, the name card, live captions, a fact card, the sound and the ending, and needs no one's footage.",
+  "typed": "/builder-inside sample, and carousel sample",
+  "extra": "Build the draft and the slides only: nobody answers, so no full-size render.",
+  "why": "The made-up sample covers the stitching, a cutaway, the frame, the name card, live captions, a fact card, the sound and the ending, and needs no one's footage. The carousel covers the stills, the name card, the lime phrase and the CTA with its QR.",
   "commands": [
-    { "node": "workflows/builder-inside/src/build.mjs", "args": ["sample"], "outEnv": { "MFK_OUT": "out" } }
+    {
+      "node": "workflows/builder-inside/src/build.mjs",
+      "args": [
+        "sample"
+      ],
+      "outEnv": {
+        "MFK_OUT": "out/reel"
+      }
+    },
+    {
+      "node": "workflows/builder-inside/src/carousel.mjs",
+      "args": [
+        "sample"
+      ],
+      "outEnv": {
+        "MFK_OUT": "out/carousel"
+      }
+    }
   ],
   "probes": [],
-  "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js", { "config": "sfxDir" }],
-  "stateAlso": ["workflows/live-action/src", "workflows/make-with-makey-fusion/src/browser.mjs", "assets/BuilderInside"],
+  "requires": [
+    "workflows/motion-posters/vendor/poster-studio/src/treatment.js",
+    {
+      "config": "sfxDir"
+    }
+  ],
+  "stateAlso": [
+    "workflows/live-action/src",
+    "workflows/make-with-makey/src/browser.mjs",
+    "assets/BuilderInside",
+    "workflows/event-announcements/src/slides.mjs"
+  ],
   "timeoutMinutes": 10,
-  "compare": { "rules": [] },
+  "compare": {
+    "rules": []
+  },
   "phase2": [
     "Transcribing and the mossformer2 cleaner are not in the test: they need real speech, which is private. The sample uses afftdn. how-things-work's test runs the cleaner."
   ]

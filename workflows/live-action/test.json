@@ -3,22 +3,39 @@
   "kind": "run",
   "typed": "/live-action what-is-maker-faire",
   "extra": "Build only: no snapshots, no preview, no MP4.",
-  "why": "An approved one-clip story with the COMING SOON end card; the build encodes the opener, the footage and the end card and runs the HyperFrames check.",
+  "why": "A story with three kinds of moment (logo, year, objects): every moment renderer runs.",
   "commands": [
-    { "node": "workflows/live-action/src/build.mjs", "args": ["what-is-maker-faire"], "outEnv": { "MFK_OUT": "out" } }
+    {
+      "node": "workflows/live-action/src/build.mjs",
+      "args": [
+        "what-is-maker-faire"
+      ],
+      "outEnv": {
+        "MFK_OUT": "out"
+      }
+    }
   ],
   "probes": [],
   "requires": [
-    { "input": "kurian vids/C0002.MP4" },
-    { "input": "new motion posters/motion-posters-general/05-repair-is-making/story.mp4" },
-    { "config": "sfxDir" }
+    {
+      "input": "kurian vids/C0002.MP4"
+    },
+    {
+      "input": "new motion posters/motion-posters-general/05-repair-is-making/story.mp4"
+    },
+    {
+      "config": "sfxDir"
+    }
+  ],
+  "sharedCaches": [
+    "output/live-action/_cache"
   ],
   "timeoutMinutes": 20,
   "compare": {
     "rules": []
   },
   "phase2": [
-    "Measure the encoded assets (opener.mp4, footage-1.mp4, end.mp4) between two builds; strict until then.",
-    "Check whether index.html or compositions/*.html carry anything run-specific beyond the run path (which is normalised)."
+    "Measure the moment WebMs (VP9 with alpha) and the encoded MP4s between two builds; strict until then.",
+    "The photo cache stays shared (output/live-action/_cache, sha256-checked): a cold cache would download the photos again. Decide whether a cold-cache run is wanted too."
   ]
 }

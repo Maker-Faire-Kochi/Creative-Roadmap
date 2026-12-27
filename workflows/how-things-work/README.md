@@ -139,6 +139,27 @@ Every build takes the room and machine noise out of the voice, brings all the cl
 - 10% of the recording stays in, so the pauses don't go dead. If a word sounds thin or swallowed, compare with `"clean": "none"`.
 - Versions built before 2026-12-27 have the uncleaned voice. A rebuild cleans it, so listen before replacing a version the user has seen.
 
+## Carousel
+
+`src/carousel.mjs` turns an episode into Instagram slides from its own 3D machine. It needs no footage, only the spec's `carousel` key and the machine module.
+
+```bash
+MFK_OUT=output/scratch/laser node workflows/how-things-work/src/carousel.mjs laser-cutter [--formats=post,story]
+```
+
+- **Slides:** the cover (HOW THINGS WORK and the cyan EP stamp; the first slide names the machine), one point a slide with the machine as it stands at that moment of the episode, and a call to action with a QR that is decoded back. Each machine picture carries the ILLUSTRATION tag.
+- **Files:** `<slug>-post-NN.png` (2160×2700), `<slug>-story-NN.png` (2160×3840), a strip per format and `qa.json`, in `MFK_OUT`, else `<outputRoot>/how-things-work/<slug>-carousel/`. Exit 1 means a check failed: words that don't fit, a machine cut off at the picture's edge, or a QR that doesn't read.
+
+| Key in `carousel` | |
+|---|---|
+| `status` | Who approved the words, and what is still open |
+| `url` | The link behind the QR |
+| `slides[]` | `{ say, at, source, view?, closeup? }`. `say` is the presenter's point, shortened from his captions, one *starred* word in red; `at` is the voice second whose machine state is shown; `source` is the caption it comes from; `view: { h, look, yaw, el }` moves the camera; `closeup: true` lets the machine run past the edge |
+| `cta` | `{ words, makey }` |
+| `cover`, `pictureFirst` | Optional: other cover words; the picture above the words |
+
+The words are his, so gate 3 holds: they come from checked captions. First set: `laser-cutter` (2026-12-28), a draft.
+
 ## Research
 
 | Episode | Report |

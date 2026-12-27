@@ -1,11 +1,11 @@
-// The Make with Makey carousel slides (runs in the render page; build.mjs drives it). Split the way the normal
+// The Make with Makey carousel slides (runs in the render page; carousel.mjs drives it). Split the way the normal
 // carousels are (the poster on the cover and the CTA, a look of its own inside):
-// - cover: the full fusion poster (make-with-makey-fusion/DESIGN.md § 4 layers, bottom to top) without the QR: the
+// - cover: the full fusion poster (DESIGN.md § 4 layers, bottom to top) without the QR: the
 //   indigo paint plate, splatter round Makey, the comic layer (deep-indigo edge halftone, faint speed lines, the
 //   yellow burst), the Studio headline with misregistered red and cyan plates, Makey's light-blue brush outline and
 //   Makey, the comet, sparkles, then the label, tag, caption box and the border lockup. A CTA whose headline needs a
 //   joining-word tag (`headRows`) is this composer with the URL and the QR (layout `cta`); any other CTA is the
-//   fusion poster composer itself (make-with-makey-fusion/src/compose.js, unchanged).
+//   fusion poster composer itself (compose.js, unchanged).
 // - inside: the pages, clean and calm (the pre-event insides' structure in the Make with Makey colours). White paper
 //   inside the media team's clipped-corner frame (a thin line in the campaign's indigo); one dominant illustration set
 //   whole on the paper with no plate: the official Makey in the flat style (two-tone shading, fine ink hairline, no
@@ -13,7 +13,7 @@
 //   tag in indigo IBM Plex Mono Medium; one Anton statement in ink with the *word* in maker red; a Plex Mono support
 //   line; a small MAKE WITH MAKEY label and the counter in indigo. No logo, no QR, nothing comic.
 //   The slide's string sets which side the illustration's row starts from (unless the art is `fixed`) and Makey's lean;
-//   build.mjs alternates the picture above and below the words from the carousel's round string.
+//   carousel.mjs alternates the picture above and below the words from the carousel's round string.
 import { layoutTreatment, appendTreatmentArtwork } from "/studio/src/treatment.js";
 import { drawPosterScene } from "/studio/src/scene.js";
 import { canvas, load, alphaBox, starPath, moonSVG } from "/src/kit.js";

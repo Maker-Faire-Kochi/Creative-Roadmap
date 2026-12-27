@@ -1,4 +1,4 @@
-// The CTA end card in the fusion look (make-with-makey-fusion/DESIGN.md § 8), 1080×1920, run in the page.
+// The CTA end card in the fusion look (make-with-makey/DESIGN.md § 8), 1080×1920, run in the page.
 // setup(spec) builds every layer once, as its own element so it can move:
 //   ground, splatter, halftone · speed lines, burst and comet (they pop on the landing) · sparkles ·
 //   headline plates and headline · Makey's brush outline · Makey (WebGL) · label, logo, tag, caption, URL, QR.

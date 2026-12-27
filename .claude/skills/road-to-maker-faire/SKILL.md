@@ -15,7 +15,7 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path co
 2. **Words.** The artwork carries only the series and place, headline, date and time, venue, logo and one short label. Show the user any headline or label you wrote and any change to theirs; a longer text goes in the caption.
 3. **Film.** Add `--film` only when the user asks for the film or motion poster. Until then show frames with `--at`.
 4. **QA fails.** Exit 1: report the problem in `qa.json` and break the headline differently. Changing its words needs the user's yes.
-5. **Captions are drafts.** The user approves every caption and posts by hand. Never post a stop whose spec says `"event": false`.
+5. **Posting is the user's.** The caption needs no approval; hand it over with the pictures. Never post a stop whose spec says `"event": false`.
 
 ## Arguments
 
@@ -32,7 +32,7 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path co
 
 Read-only checks; set up only what is missing:
 - `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists. Else `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
-- `node_modules` exists in `design-system/` and `workflows/make-with-makey-fusion/`. Else `npm --prefix "<that folder>" install`.
+- `node_modules` exists in `design-system/` and `workflows/make-with-makey/`. Else `npm --prefix "<that folder>" install`.
 - `ffmpeg` is on the PATH; Chrome is at the standard place or set in the machine config ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 
 ## Steps

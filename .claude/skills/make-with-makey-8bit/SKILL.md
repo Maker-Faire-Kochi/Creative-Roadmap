@@ -10,7 +10,7 @@ Request (may be empty): $ARGUMENTS
 
 Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook: [workflows/make-with-makey-8bit/README.md](../../../workflows/make-with-makey-8bit/README.md). `AGENTS.md` wins if anything here disagrees.
 
-Direction: **Make with Makey, 8-bit dimension**. Say so in the report. For the comic print look use `/make-with-makey-fusion` or `/make-with-makey-carousels` instead.
+Direction: **Make with Makey, 8-bit dimension**. Say so in the report. For the comic print look use `/make-with-makey` instead.
 
 ## Stop and ask (gates)
 
@@ -36,7 +36,7 @@ Direction: **Make with Makey, 8-bit dimension**. Say so in the report. For the c
 ## Before you start
 
 Read-only checks; set up only what is missing:
-- `node_modules` exists in `workflows/make-with-makey-fusion/` and `design-system/`. Else `npm --prefix "<that folder>" install`.
+- `node_modules` exists in `workflows/make-with-makey/` and `design-system/`. Else `npm --prefix "<that folder>" install`.
 - The kit is in the repo: `assets/Makey-8bit-Universe`. A motion story makes its own 8-bit sounds. Only the reel's comic half needs the sound files: `node "${CLAUDE_PROJECT_DIR}/assets/setup.mjs"` downloads them.
 - Read the spec, its `status` included.
 
@@ -79,4 +79,4 @@ Slug, `status`, the pictures built, each QR's result from `qa.json`, absolute pa
 - Don't edit a PNG or the kit; change the spec, a world or the composer and rebuild.
 - Don't draw a new Makey, a mouth or clothes, or use smooth motion, blur or gradients.
 - Don't use Evil Makey outside the reel, or name or model him on an existing character.
-- Don't write a caption as final or post anything; the user approves every caption.
+- Don't post anything.

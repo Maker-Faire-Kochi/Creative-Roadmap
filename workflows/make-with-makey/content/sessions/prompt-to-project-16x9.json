@@ -19,7 +19,7 @@
   "mentor": "SUNITH",
   "day": "FRI 18 DEC 2026",
   "time": "8–9 PM IST",
-  "photo": "output/make-with-makey-fusion/_photos/sunith-cutout.png",
+  "photo": "output/make-with-makey/_photos/sunith-cutout.png",
   "face": [
     1632,
     752
@@ -104,5 +104,5 @@
   },
   "backdropWhy": "User 2026-12-16: replace the burst with something inventive, big (Lenny workflow): a hidden random string picked the code window from five concepts.",
   "titleWhy": "Team 2026-12-16: \"Vibe illa per\" (the name has no vibe); the user picked PROMPT TO PROJECT. Callout from the user.",
-  "photoSource": "Photo: sunithvs.com/assets/sunith_bg_green.webp (the mentor's own site, link given by the user 2026-12-16), cut out with macOS Vision. Subject lift: workflows/live-action-v2/src/tools/lift.swift."
+  "photoSource": "Photo: sunithvs.com/assets/sunith_bg_green.webp (the mentor's own site, link given by the user 2026-12-16), cut out with macOS Vision. Subject lift: workflows/live-action/src/tools/lift.swift."
 }

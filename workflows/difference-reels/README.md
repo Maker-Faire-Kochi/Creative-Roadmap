@@ -112,7 +112,7 @@ With only the engine named, the voice comes from the spec's `voices`, then from 
 
 - **Licences:** free licences only, CC0 or public domain first, CC BY and CC BY-SA with credit. Each entry records `title`, `alt`, `url` (the original file), `page`, `author`, `licence`, `licenceUrl`, the `sha256` of the original and a `note`. The 16 photos in the file today come from Wikimedia Commons (2026-11-04) and are all CC BY or CC BY-SA (2.0, 3.0 and 4.0); none is CC0.
 - **What photos are for:** they stand for the event type, never for Maker Faire Kochi or any Kerala event, and are never captioned as Kochi.
-- **The plates:** the build downloads each original into the cache once, refuses a sha256 mismatch, and shows the whole photo cropped square (`plate.focus` moves the crop) on a paper mat inside an ink hairline (`plateFor` in `../live-action-v2/src/photos.mjs`).
+- **The plates:** the build downloads each original into the cache once, refuses a sha256 mismatch, and shows the whole photo cropped square (`plate.focus` moves the crop) on a paper mat inside an ink hairline (`plateFor` in `../live-action/src/photos.mjs`).
 - **`CREDITS.md`:** every build writes one, with each photo shown (title, page, author, licence and its link, sha256), the voice engine and voice, Makey, the logo and the SFX. Keep it with the video. All of these licences require attribution, and the plates are cropped and framed versions of the photos. How the credit is shown with a published reel is not recorded here: settle it with the user before release.
 
 ## Rules
@@ -137,7 +137,7 @@ With only the engine named, the voice comes from the spec's `voices`, then from 
 ## Credits
 
 - Photos: per reel, in its `CREDITS.md` (from `content/photos.json`).
-- Makey: the official Make: Makey (`workflows/make-with-makey-fusion/src/makey/makeyMake.js`), drawn with the motion posters' stage.
+- Makey: the official Make: Makey (`workflows/make-with-makey/src/makey/makeyMake.js`), drawn with the motion posters' stage.
 - Indic Parler-TTS: AI4Bharat, Apache 2.0.
 - SFX: media-use library, Pixabay licence (its `CREDITS.md`).
 - Fonts: OFL (Anton, IBM Plex Mono, Noto Sans Malayalam, Baloo Chettan 2; `guidelines/` and `brand/fonts/`).

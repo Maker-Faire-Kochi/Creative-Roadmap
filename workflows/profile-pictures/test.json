@@ -9,7 +9,7 @@
   ],
   "probes": [],
   "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js"],
-  "stateAlso": ["workflows/make-with-makey-fusion/src"],
+  "stateAlso": ["workflows/make-with-makey/src"],
   "timeoutMinutes": 5,
   "compare": { "rules": [] },
   "phase2": []

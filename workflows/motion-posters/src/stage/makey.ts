@@ -1,13 +1,13 @@
 // The official Make: Makey as an actor on the 3D stage (the user, 2026-12-27: "we are only following official make
-// guideline"). The drawing is the fusion workflow's model, unchanged (workflows/make-with-makey-fusion/src/makey/makeyMake.js:
+// guideline"). The drawing is make-with-makey's model, unchanged (workflows/make-with-makey/src/makey/makeyMake.js:
 // no mouth, no antennae, no visor); there is no second Makey in this repo. The movement (the wave, the hop, the fall and
 // getting up, the glances) is the website's MakeyGait, which only plans numbers: each frame its joints are laid on the
 // official body. The website's own drawing of him (model.ts: antennae, visor, amber eyes) is never used.
 import * as THREE from 'three'
 import type { RobotCommand } from '../../vendor/website/app/three/robots/types'
 import { ARM_L, ARM_R, MAKEY_GAIT, MAKEY_STEP, MakeyGait, NQ, lerpPose, newPose, poseJoints } from '../../vendor/website/app/three/robots/makey/gait'
-// @ts-expect-error plain JS from the fusion workflow; bundle.mjs maps its browser paths (/three/…) to this package's three
-import { buildMakeyMake } from '../../../make-with-makey-fusion/src/makey/makeyMake.js'
+// @ts-expect-error plain JS from make-with-makey; bundle.mjs maps its browser paths (/three/…) to this package's three
+import { buildMakeyMake } from '../../../make-with-makey/src/makey/makeyMake.js'
 
 /** His height on the stage (m), dome to feet; the model is 4.14 head heights tall. */
 export const HEIGHT = 0.26

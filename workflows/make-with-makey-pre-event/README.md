@@ -7,7 +7,7 @@ This workflow renders the **carousels** and gathers the whole campaign onto one 
 | Piece | Carousel | Motion poster | Callout |
 |---|---|---|---|
 | 1 · Who is Makey | `who-is-makey` (this workflow) | special `22-who-is-makey` ([motion posters](../motion-posters/README.md)) | |
-| 2 · Make with Makey, coming soon | | | spec `coming-soon-tools` ([make-with-makey](../make-with-makey/README.md)): the selected teaser, Makey now with his tools |
+| 2 · Make with Makey, coming soon | | | The finished callout in `teaser/`. The Poster Studio teaser workflow that made it was retired on 2026-12-28: keep the files, they can't be rendered again from this tree |
 | 3a · Stay tuned | `stay-tuned` | special `23-make-with-makey-stay-tuned` | |
 | 3b · What it is | `explainer` | special `24-make-with-makey-explainer` | |
 | 3c · Hook reel | | special `25-make-with-makey-hook` | |
@@ -39,7 +39,6 @@ npm install
 
 node src/build.mjs all                                          # the carousels → <outputRoot>/make-with-makey-campaign/carousels/
 (cd ../motion-posters && npm run render:make-with-makey)        # the motion posters → …/make-with-makey-campaign/motion/
-(cd ../make-with-makey && MFK_OUT=output/make-with-makey-campaign/teaser node src/build.mjs coming-soon-tools --video)
 node src/share.mjs                                              # …/make-with-makey-campaign/share/single.html
 node src/critic.mjs c3                                          # critic boards for a round, one per section
 ```
