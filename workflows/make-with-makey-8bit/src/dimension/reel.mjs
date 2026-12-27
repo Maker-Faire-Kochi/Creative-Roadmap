@@ -11,7 +11,9 @@ const { launch, route } = await import(pathToFileURL(path.join(FUSION, "src/brow
 const QR = req("qrcode"), jsQR = req("jsqr");
 const args = process.argv.slice(2), flags = Object.fromEntries(args.filter((a) => a.startsWith("--")).map((a) => { const [k, v = true] = a.slice(2).split("="); return [k, v]; }));
 const slug = args.find((a) => !a.startsWith("--")) || "dimension-shift";
-const spec = JSON.parse(fs.readFileSync(path.join(ROOT, "content", `${slug}.json`), "utf8")), fps = spec.fps || 30, OUT = out(slug);
+const spec = JSON.parse(fs.readFileSync(path.join(ROOT, "content", `${slug}.json`), "utf8")), from = JSON.parse(fs.readFileSync(path.join(ROOT, "content", `${spec.card.spec}.json`), "utf8")), found = from.posters.find((p) => p.id === spec.card.poster), fps = spec.fps || 30, OUT = out(slug);
+if (!found) { console.error(`content/${spec.card.spec}.json has no poster "${spec.card.poster}"`); process.exit(2); }
+spec.cardPoster = { ...from.words, ...found }; spec.url = spec.cardPoster.url; // the end card's words and QR come from its own spec
 const qm = QR.create(spec.url, { errorCorrectionLevel: "M" }).modules, qr = Array.from({ length: qm.size }, (_, y) => Array.from({ length: qm.size }, (_, x) => !!qm.get(y, x))), KIT = kitDir(spec.kit);
 
 const close = (b) => Promise.race([b.close(), new Promise((ok) => setTimeout(ok, 5000))]); // a hung close never blocks the encode
@@ -41,7 +43,7 @@ const raw = execFileSync("ffmpeg", ["-v", "error", "-i", last, "-f", "rawvideo",
 const got = jsQR(new Uint8ClampedArray(raw.buffer, raw.byteOffset, raw.length), 1080, 1920)?.data || null;
 fs.writeFileSync(path.join(OUT, "qa.json"), JSON.stringify({ slug, url: spec.url, qr: got, qrOk: got === spec.url }, null, 2) + "\n");
 console.log(`QR ${got === spec.url ? "ok" : "FAILED: " + got}`);
-const sheet = [0.6, 2.0, 3.0, 3.6, 4.7, 5.8, 6.6, 7.0, 7.4, 7.8, 8.3, 9.3, 9.9, 10.5, 11.3, 11.8, 12.6, 15.9].map((s) => path.join(FR, `f${String(Math.min(info.N - 1, Math.round(s * fps))).padStart(4, "0")}.png`));
+const sheet = [0.6, 2.0, 3.0, 3.6, 4.7, 5.8, 6.6, 7.0, 7.4, 7.8, 8.3, 9.3, 9.9, 10.8, 11.15, 11.5, 11.9, 12.6, 15.9].map((s) => path.join(FR, `f${String(Math.min(info.N - 1, Math.round(s * fps))).padStart(4, "0")}.png`));
 execFileSync("magick", ["montage", ...sheet, "-tile", "6x", "-geometry", "360x640+6+6", "-background", "#222", path.join(OUT, `${slug}-sheet.png`)]);
 const dir = flags.silent ? null : sfxDir(), cues = (spec.sfx || []).map((c) => ({ ...c, src: path.join(dir || "", c.file) }));
 if (!flags.silent && spec.music && !flags["no-music"]) { // the original synthesised score (score.mjs) under the SFX

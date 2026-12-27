@@ -1,23 +1,36 @@
-MAKEY 8-BIT UNIVERSE
+MAKEY 8-BIT UNIVERSE, VERSION 2 (28 December 2026)
 
-1-Makey             Character sheet, hero, turnaround, expressions, 16 poses, hands and props (PNG and SVG)
-2-Makey-in-motion   16 looping motions in 8 directions: GIFs on yellow, transparent GIFs and frame strips
-3-World             168 world pieces (PNG and SVG), 8 finished scenes without Makey, and grid sheets
-4-Text              Make with Makey title, MAKEY alone and the tagline (PNG and SVG), plus the Maker Faire Kochi logo
-5-Fonts             Pixel fonts you can install (TTF), with their licences
+1-Makey             Character sheet, hero, turnaround, 16 expressions, 24 poses, hands and 10 props (PNG and SVG)
+2-Makey-in-motion   21 looping motions in 8 directions: GIFs on yellow, transparent GIFs and frame strips
+3-World             190 world pieces (PNG and SVG), 9 finished scenes with and without Makey, and grid sheets
+4-Text              Make with Makey wordmarks, the four challenge titles, and the small text for each week
+5-Fonts             Every font used, as TTF, with licences
+6-Week-2-posts      The latest Week 2 posts, 2160 x 2700 px (PNG and SVG)
+
+NEW SINCE VERSION 1
+- Point: Makey now turns towards the finger, so the eyes look where it points. Changed in the pose and in the motion.
+- Thumbs up: happy eyes instead of a wink, in the pose and in the motion.
+- 8 new poses: Hooray, Deep breath, Air monitor, Microphone, Press, Hello, Sit turned and Solder turned.
+- 5 new motions in 8 directions: Hooray, Deep breath, Air monitor, Microphone and Press.
+- White-marks versions for dark backgrounds, for the poses and motions that have small black marks.
+- New world pieces: 21-Riverside, 22-Challenge-pieces and the Pico breadboard. See 3-World/6-Grid/New-pieces.png.
+- Wordmark with Makey in brand red, challenge titles for Weeks 1 to 4, week lines and the Open now box.
+- IBM Plex Mono, the readable font for small text.
 
 PUTTING THEM TOGETHER
 - Scenes are 1920 x 1080 px, and one drawn pixel is 8 x 8 px. Move pieces in steps of 8 px.
-- The motion GIFs are already at that size. Use the ones in GIF-Transparent.
-- The frame strips use 4 px per drawn pixel, so scale them to 200%.
+- The motion GIFs are already at that size. Use GIF-Transparent, or GIF-Transparent-White-marks on dark scenes.
+- The frame strips use 4 px per drawn pixel, so scale them to 200%. Each frame is 348 x 256 px, 8 frames to a row.
 - The still poses use 12 px per drawn pixel, so scale the SVGs to 66.67% to match.
 - Turn image smoothing off when you resize.
 
 FONTS
+- Jersey 10: headlines and challenge titles.
+- IBM Plex Mono SemiBold: small text such as WEEK 2 CHALLENGE, OPEN NOW and the web address.
 - Press Start 2P: section headings on the character sheet.
-- Jersey 10: labels on the character sheet, and the tagline.
-- MWM 8bit fonts: the pixel versions of Libre Franklin, IBM Plex Mono and Dela Gothic One made for the 8-bit website.
-  MWM 8bit Rupee only adds the rupee sign.
-- All of them are under the SIL Open Font License, so they can be used in print and online. Keep the licence files with them.
-- They cover English. None of them has Malayalam letters.
-- The big MAKE WITH MAKEY letters are drawings, not a font.
+- MWM 8bit fonts: made for the 8-bit website. MWM 8bit Rupee only adds the rupee sign.
+- All are under the SIL Open Font License, so they can be used in print and online. Keep the licence files with them.
+- None of them has Malayalam letters. The big MAKE WITH MAKEY letters are drawings, not a font.
+
+COLOURS
+Red #F31D23, yellow #FDE102, navy #0C1443, sky blue #9FD5F4, grass #2FB56B

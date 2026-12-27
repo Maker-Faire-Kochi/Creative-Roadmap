@@ -14,9 +14,11 @@
     "pixel": "THE PIXEL DIMENSION."
   },
   "captionsWhy": "One short caption per world so the switch reads without sound, and one naming the villain when he lands (critic, 2026-12-22). Draft wording, awaiting the user.",
-  "url": "https://makerfaire.in/makewithmakey/register",
-  "urlShown": "makerfaire.in/makewithmakey/register",
-  "copyWhy": "The end card is the 8-bit register-now story (content/register-now.json, main). No dates.",
+  "card": {
+    "spec": "register-now",
+    "poster": "w2-breathe-easy"
+  },
+  "copyWhy": "The reel ends on the Week 2 challenge poster (the user, 2026-12-27): the story of that poster, with its words and URL read from content/register-now.json. No dates.",
   "sfx": [
     {
       "file": "whoosh-short.mp3",
@@ -30,7 +32,7 @@
     },
     {
       "file": "whoosh-cinematic.mp3",
-      "at": 3.0,
+      "at": 3,
       "vol": 0.4
     },
     {
@@ -42,7 +44,7 @@
       "file": "riser.mp3",
       "at": 4.9,
       "vol": 0.45,
-      "trim": 2.0
+      "trim": 2
     },
     {
       "file": "impact-bass-1.mp3",
@@ -110,10 +112,7 @@
   "musicWhy": "The user asked for theme music (2026-12-22). No copyrighted track is downloaded or embedded here: the reel carries an original score (an ominous drone and timpani in the comic dimension, a chiptune in the pixel dimension, a D-major fanfare on the end card). A licensed track can still be picked in Instagram's own audio picker at posting time (render with --no-music for a clean SFX-only file).",
   "sfxWhy": "From the machine config's sfxDir; no sparkle chime (user, 2026-12-16).",
   "kit": "Makey-8bit-Universe",
-  "kitWhy": "The user's 8-bit kit (2026-12-27), looked up in the machine config's inputDirs. It replaces the earlier Makey 2 kit.",
+  "kitWhy": "The user's 8-bit kit, version 2 (2026-12-28), in the repo's assets folder. It replaces the earlier Makey 2 kit.",
   "villainPalette": "green",
-  "villainPaletteWhy": "The user's choice, 2026-12-27: green, with the pixel world behind him in green too. \"magenta\" keeps the kit's own colours.",
-  "words": {
-    "action": "REGISTER NOW"
-  }
+  "villainPaletteWhy": "The user's choice, 2026-12-27: green, with the pixel world behind him in green too. \"magenta\" keeps the kit's own colours."
 }

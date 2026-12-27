@@ -48,13 +48,14 @@ Read-only checks; set up only what is missing:
    ```
    For the reel, review frames first:
    ```bash
-   MFK_OUT="output/make-with-makey-8bit-scratch" node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-8bit/src/dimension/reel.mjs" --at=2,5,7.2,9,10.8,15.9
+   MFK_OUT="output/make-with-makey-8bit-scratch" node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-8bit/src/dimension/reel.mjs" --at=2,5,7.2,9,10.8,11.3,12.6,15.9
    ```
 3. **Look at the result yourself** (the contact sheet, then each picture):
    - every word is whole, equals the spec, and no scenery runs behind it but sky;
-   - Makey is turned a little (three-quarter, never straight on: "The angle" in the runbook) towards the QR or the other character, eyes open in stills, the M readable;
+   - Makey is turned a little (three-quarter, never straight on: "The angle" in the runbook) towards the QR or the other character, eyes level and not mid-blink in stills (happy arcs are right, flat lines are a blink; the kit tilts the head in some `Wave`, `Cheer` and `Sit` frames), the M readable;
    - Makey stands on the ground with both feet showing, no mouth, nothing across his face, and no piece behind him reads as an antenna, tongue or hat;
-   - all pixels are hard and on the grid; the lockup and the QR are crisp and uncovered;
+   - all pixels are hard and on the grid; the lockup, the QR card and the small text (IBM Plex Mono, smooth) are crisp and uncovered; the URL is centred on the navy footer bar;
+   - Makey's head and hands touch no word; with `Point`, his fingertip meets the QR card;
    - in stories, no word is in the top 250 px or the bottom 340 px.
 4. **Gate 1.** Give the absolute paths and what you checked; ask whether to build into the default folder.
 5. **On a yes:** the same command without `MFK_OUT`.
