@@ -15,15 +15,15 @@ const img = async (src) => { const i = new Image(); i.src = src; await i.decode(
 
 export async function setup(o, { fmt, dpr, qr }) {
   await fonts(); const W = 1080, H = fmt === "story" ? 1920 : 1350, st = fmt === "story", P = page(W, H, dpr), { g } = P, big = !!o.title;
-  const world = await loadWorld(o.world), { ink } = WORLDS[o.world], logo = await img("/repo/brand/logo/official/MF_Kochi_Logo_border.png");
+  const world = await loadWorld(o.world, null, o.look?.[fmt]), { ink } = WORLDS[o.world], logo = await img("/repo/brand/logo/official/MF_Kochi_Logo_border.png");
   const title = await type("1-Make-with-Makey/Poster-title-yellow"), plate = await type("1-Make-with-Makey/Wordmark-one-line-on-white", 8); // the kit's white plate, 164 × 28 of its pixels
   const dir = o.dir || "Front-right"; // three-quarter by default, towards the QR and into the page (README, "The angle")
   let act = await motion(o.motion || "Wave", dir), run = await motion("Run", "Right"); if (DARK.includes(o.world)) [act, run] = [act, run].map((a) => a.map((f) => marks(f, YEL)));
   const top = st ? 260 : M, ground = st ? 144 : 111, feet = ground + (st ? 6 : 5), k = o.k || (st ? 1.5 : 1.25), cx = o.x?.[fmt] ?? (st ? 35 : 46);
   const s = st ? 6 : 5, card = qr ? (qr.length + 8) * s : 0, cardX = W - M - card, cardY = ground * CELL - card; // s: px per module
-  const PH = 70, lw = (PH * logo.width) / logo.height, small = 55, tagS = 55; // the kit's own Week 2 sizes
+  const PH = 70, lw = (PH * logo.width) / logo.height, small = 55, tagS = 55; // the kit's own Week 2 sizes; tagBeside: the label stands beside the headline's last line
   const kicker = big ? o.tagline : o.kicker, kickS = big ? 40 : small, kickY = top + PH + 55, headY = kickY + (big ? 28 + 26 : 41 + 34), tu = 4, u = big ? 0 : P.fit(o.headline, "Jersey", W - M * 2 - 15, 12.5), lineH = 12 * u;
-  const headEnd = big ? headY + 77 * tu : headY + (o.headline.length - 1) * lineH + 10 * u, tagY = headEnd + (big ? 12 : 28), end = tagY + 75, footY = st ? 1520 : 1240, footH = st ? 80 : H - footY;
+  const headEnd = big ? headY + 77 * tu : headY + (o.headline.length - 1) * lineH + 10 * u, beside = o.tagBeside && !big, lineY = headEnd + 42, tagY = beside ? headEnd - 5 * u - 38 : headEnd + (big ? 12 : 28), end = beside ? lineY + (o.line ? 40 : 0) : tagY + 75, footY = st ? 1520 : 1240, footH = st ? 80 : H - footY;
   const rows = (y0, y1, f, draw) => { const n = Math.ceil((y1 - y0) / 20), r = Math.ceil(clamp(f) * n); if (r <= 0) return; g.save(); g.beginPath(); g.rect(0, y0, W, r * 20); g.clip(); draw(); g.restore(); }; // builds downwards, 2 cells at a time
   const pose = (i) => { const [a, b] = o.loop || [0, act.length - 1]; return act[i <= b ? i : a + ((i - a) % (b - a + 1))]; };
 
@@ -38,7 +38,8 @@ export async function setup(o, { fmt, dpr, qr }) {
       if (kicker && on(BEATS.kicker)) P.plex(kicker, M, kickY, kickS, { col: ink });
       if (big) rows(headY, headEnd + 20, at(BEATS.head, 0.6), () => g.drawImage(title, 0, 0, 177, 77, M, headY, 177 * tu, 77 * tu));
       else rows(headY - 10, headEnd + 20, at(BEATS.head, 0.6), () => o.headline.forEach((l, i) => P.text(l, M, headY + i * lineH, u, { outline: NAVY, col: i === o.headline.length - 1 ? YEL : WHITE })));
-      if (o.action && on(BEATS.tag)) P.tag(o.action, M, tagY, tagS);
+      if (o.action && on(BEATS.tag)) P.tag(o.action, beside ? M + P.width(o.headline.at(-1), "Jersey", u) + 45 : M, tagY, tagS);
+      if (o.line && on(BEATS.tag)) P.plex(o.line, M, lineY, 40, { col: ink }); // one plain line under the headline (with `tagBeside`)
       if (o.urlShown && on(BEATS.url)) { g.fillStyle = NAVY; g.fillRect(0, footY, W, footH); P.plex(o.urlShown, W / 2, footY + (footH - 27) / 2, 38, { col: WHITE, align: "center" }); } // the footer bar
       // the QR card stands on the horizon; it drops open a row at a time, and its white border is the quiet zone
       if (qr && on(BEATS.card)) { const open = Math.max(s * 4, Math.round((card * at(BEATS.card, 0.25)) / 10) * 10), r = Math.round((qr.length + 8) * at(BEATS.qr, 0.35)); g.fillStyle = WHITE; g.fillRect(cardX, cardY, card, Math.min(card, open)); g.fillStyle = NAVY; if (on(BEATS.qr)) qr.forEach((row, j) => { if (j + 4 < r) row.forEach((d, i) => d && g.fillRect(cardX + (i + 4) * s, cardY + (j + 4) * s, s, s)); }); }

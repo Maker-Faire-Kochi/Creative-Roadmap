@@ -1,0 +1,269 @@
+{
+  "slug": "week-2",
+  "status": "Draft 2026-12-28, asked for by the user: every line awaits their approval.",
+  "direction": "Make with Makey, 8-bit dimension",
+  "kit": "Makey-8bit-Universe",
+  "idea": "The air clears as you swipe. One riverside runs under all ten slides: thick haze over the city at the start, blue sky by the time the monitor is built. The last slide is the Week 2 poster itself.",
+  "label": "WEEK 2 · BREATHE EASY",
+  "source": "https://makerfaire.in/makewithmakey/challenges/2 (page text as read on 2026-12-28)",
+  "copyRules": "*word* is the one red word. Statements are the page's own words, shortened only where a slide needs it; each `change` says how. No dates: the page's deadline is left out until the user asks for it.",
+  "haze": [
+    [
+      0,
+      1
+    ],
+    [
+      150,
+      1
+    ],
+    [
+      324,
+      0.8
+    ],
+    [
+      540,
+      0.5
+    ],
+    [
+      756,
+      0.2
+    ],
+    [
+      880,
+      0
+    ]
+  ],
+  "hazeWhy": "[cells along the landscape, how thick the air is]; 108 cells a slide. A picture of the theme, not a measurement: no slide shows a reading.",
+  "slides": [
+    {
+      "kind": "cover",
+      "poster": {
+        "world": "haze",
+        "kicker": "WEEK 2 CHALLENGE",
+        "headline": [
+          "BREATHE",
+          "EASY"
+        ],
+        "action": "THE BRIEF",
+        "qr": false,
+        "motion": "Air-monitor",
+        "still": 20,
+        "x": {
+          "post": 46
+        },
+        "look": {
+          "post": {
+            "x": 74,
+            "up": 28,
+            "clear": [
+              6,
+              28
+            ],
+            "wx": 0
+          }
+        },
+        "tagBeside": true
+      },
+      "source": "page title 'Week 2 · Breathe easy'; THE BRIEF is a section name"
+    },
+    {
+      "tag": "WHY",
+      "text": "Air quality is a growing *concern* across India.",
+      "art": {
+        "makey": {
+          "motion": "Think",
+          "still": 12,
+          "dir": "Front-left",
+          "x": 60
+        },
+        "clouds": [
+          [
+            "White-cloud-small",
+            14,
+            22
+          ],
+          [
+            "White-cloud-large",
+            78,
+            34
+          ]
+        ]
+      },
+      "source": "'Air quality is a growing concern across India, and Kochi is no exception.'",
+      "change": "Split in two at the comma.",
+      "support": "And Kochi is no exception.",
+      "up": true
+    },
+    {
+      "tag": "THE BRIEF",
+      "text": "Build an air quality *monitor.*",
+      "support": "Low-cost, installed at a home, school or street corner and left running, with readings people can trust and act on.",
+      "art": {
+        "makey": {
+          "motion": "Air-monitor",
+          "still": 20,
+          "dir": "Front-right",
+          "x": 46
+        }
+      },
+      "source": "'Build a complete, low-cost air quality monitor that can be installed at a home, school or street corner and left running, with readings people can trust and act on.'",
+      "change": "Split in two; 'complete' dropped, 'low-cost' moved to the support line."
+    },
+    {
+      "tag": "MUST HAVE 1/4",
+      "text": "A finished unit, ready to *install.*",
+      "support": "Use a perforated board or a custom PCB.",
+      "art": {
+        "makey": {
+          "motion": "Solder",
+          "still": 8,
+          "dir": "Left",
+          "x": 80
+        },
+        "props": [
+          {
+            "piece": "7-Tools/Toolbox",
+            "x": 9,
+            "k": 1
+          }
+        ],
+        "clouds": [
+          [
+            "White-cloud-small",
+            36,
+            14
+          ]
+        ]
+      },
+      "source": "'A finished unit ready to install. A perforated board or a custom PCB can both be used in the finished unit.'",
+      "change": "The second sentence as an instruction.",
+      "up": true
+    },
+    {
+      "tag": "MUST HAVE 2/4",
+      "text": "Measure at least one *pollutant.*",
+      "support": "PM2.5, PM10, nitrogen dioxide, sulphur dioxide, carbon monoxide, ground-level ozone, ammonia or lead. Plus temperature and humidity.",
+      "art": {
+        "makey": {
+          "motion": "Point",
+          "still": 18,
+          "dir": "Front-left",
+          "x": 68
+        },
+        "props": [
+          {
+            "piece": "22-Challenge-pieces/Air-monitor",
+            "x": 16,
+            "k": 2
+          }
+        ]
+      },
+      "source": "'Measures at least one of PM2.5, PM10, nitrogen dioxide, sulphur dioxide, carbon monoxide, ground-level ozone, ammonia or lead, plus temperature and humidity.'",
+      "change": "The list moved to the support line. Its next sentence ('Use a sensor designed for the pollutant you measure.') is in the caption."
+    },
+    {
+      "tag": "MUST HAVE 3/4",
+      "text": "An enclosure, and its own *power* supply.",
+      "support": "Weatherproof, if it goes outdoors.",
+      "art": {
+        "makey": {
+          "motion": "Carry",
+          "still": 20,
+          "dir": "Right",
+          "x": 42
+        },
+        "props": [
+          {
+            "piece": "8-Electronics/Battery-9V",
+            "x": 72,
+            "k": 1
+          }
+        ],
+        "clouds": [
+          [
+            "White-cloud-small",
+            6,
+            20
+          ],
+          [
+            "White-cloud-large",
+            74,
+            12
+          ]
+        ]
+      },
+      "source": "'An enclosure suited to where it is mounted (weatherproof if outdoors) and its own power supply.'",
+      "change": "'suited to where it is mounted' is carried by the support line.",
+      "up": true
+    },
+    {
+      "tag": "MUST HAVE 4/4",
+      "text": "Publish the readings *online.*",
+      "support": "On a dashboard or a map.",
+      "art": {
+        "makey": {
+          "motion": "Code",
+          "still": 8,
+          "dir": "Back-right",
+          "x": 34
+        }
+      },
+      "source": "'Publishes readings online to a dashboard or map.'",
+      "change": "Split in two."
+    },
+    {
+      "tag": "WHERE TO START",
+      "text": "An ESP32 and two *sensors.*",
+      "support": "A PMS5003 or SDS011, plus a BME280 for temperature and humidity.",
+      "art": {
+        "makey": {
+          "motion": "Press",
+          "still": 14,
+          "dir": "Front-right",
+          "x": 29
+        },
+        "props": [
+          {
+            "piece": "8-Electronics/Breadboard",
+            "x": 58,
+            "k": 1
+          }
+        ],
+        "clouds": [
+          [
+            "White-cloud-large",
+            64,
+            16
+          ]
+        ]
+      },
+      "source": "'An ESP32 with a PMS5003 or SDS011 sensor, plus a BME280 for temperature and humidity.'",
+      "change": "'two sensors' counts the page's own list; the names are the support line. The kit has no ESP32: the picture is its breadboard.",
+      "up": true
+    },
+    {
+      "tag": "WHY IT MATTERS HERE",
+      "text": "It could be deployed around *Kochi.*",
+      "support": "The strongest designs could go up with civic partners such as the Kochi Corporation.",
+      "art": {
+        "makey": {
+          "motion": "Hooray",
+          "still": 18,
+          "dir": "Front-left",
+          "x": 78
+        }
+      },
+      "source": "'The strongest designs could be deployed around Kochi with civic partners such as the Kochi Corporation.'",
+      "change": "Turned round to lead with Kochi; 'could' and 'the strongest designs' are kept."
+    },
+    {
+      "kind": "cta",
+      "card": {
+        "spec": "register-now",
+        "poster": "w2-breathe-easy"
+      },
+      "source": "the Week 2 poster, words and QR from content/register-now.json"
+    }
+  ],
+  "layoutWhy": "Words and Makey swap places from slide to slide (`up`: Makey stands on the board), and Makey turns: a new direction from one slide to the next, never straight on (user, 2026-12-28)."
+}
