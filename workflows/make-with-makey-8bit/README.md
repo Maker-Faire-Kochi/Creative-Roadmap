@@ -13,7 +13,8 @@ Status: the look, the green villain and the angled sprites were approved by the 
 node workflows/make-with-makey-8bit/src/build.mjs register-now                              # five posters, post + story, 2×
 node workflows/make-with-makey-8bit/src/build.mjs register-now --only=main --formats=post   # one picture
 node workflows/make-with-makey-8bit/src/build.mjs register-now --only=main --at=0.6,1.6,4   # film frames to review
-node workflows/make-with-makey-8bit/src/build.mjs register-now --only=main --film           # plus the motion story (8 s, SFX)
+node workflows/make-with-makey-8bit/src/build.mjs register-now --only=main --film           # plus the motion story (8 s, 8-bit sounds)
+node workflows/make-with-makey-8bit/src/carousel.mjs week-2                                 # a carousel, 1080×1350, 2×
 node workflows/make-with-makey-8bit/src/dimension/reel.mjs --at=2,5,7.2,9,10.8,15.9         # review frames of the reel
 node workflows/make-with-makey-8bit/src/dimension/reel.mjs                                  # the reel (16 s)
 ```
@@ -47,19 +48,53 @@ From the user's Week 2 picture (2026-12-27), top to bottom: two white plates (MA
 | `space` | week 1 | planet, comet, moon ground, crystals |
 | `backwater` | week 2, the reel's ending | pale daylight sky, white clouds, soft hills, water, a small houseboat (the kit's riverside pieces) |
 | `workshop` | week 3 | brick wall, desk, 3D printer |
+| `riverside` | the Week 2 callout | the same place as the carousel, in clear air (`look` in the spec: `wx`, `clouds`; `src/air.js`) |
+| `haze` | the Week 2 carousel's cover | the riverside in thick air, clear in a round patch (`look`). Not on the post and story: the user took it out there, 2026-12-28 |
 
 `doom` (the portal, ruins, dead grid) is the reel's, not a poster's.
 
 A new world is one entry: the pieces it needs, the small text's colour on its sky (`ink`) and a `draw`. The kit also has a haunted night and a galaxy.
 
+## Sound (`src/chip.mjs`)
+
+**Everything in the 8-bit dimension sounds 8-bit** (user, 2026-12-28): no ordinary clicks, pops or whooshes. `chip.mjs` makes the sounds the way an old console did (two pulse waves, a stepped triangle, a noise register, 16 volume levels, changes 60 times a second), so nothing is downloaded and there is no licence to track.
+
+- The sounds: `step`, `land`, `hop`, `blip`, `build`, `pip`, `coin`, `drop`, `scan`, `select`, `ready`, `zap`, `glitch`, `fizzle`, `sweep`.
+- A motion story's cues come from `storyCues()`: Makey's running steps and landing, then one sound for each thing that appears (kicker, headline row by row, label, QR card, QR, URL) and a short closing phrase. What he does has its own sound on the kit's own frames (`MOVES`): a zap at each solder spark, a pip when the thumb goes up. A new beat in `poster.js` needs its cue here.
+- In the reel, a cue is `file` (an ordinary sound, only in the comic world) or `chip` (from the moment the picture turns to pixels). The change of sound is part of the shift.
+
+## Carousels (`content/carousels/<set>.json`)
+
+First set: `week-2` (2026-12-28; the user gave the changes marked below). The cover is a poster without a QR and the last slide is a finished poster from another spec (`card`), so both keep the poster layout. The insides are different but belong to the same world (`src/carousel.js`):
+
+- **One landscape runs under the whole set** (`src/air.js`), 108 cells a slide, so boats and bushes cross from one slide to the next.
+- **A white board** with a stepped navy edge carries the words: a yellow tag, one statement in Jersey 10 with one red word (`*word*`), and support lines in IBM Plex Mono. The statement is one size on every slide; a text that doesn't fit stops the build, so shorten the words, not the letters.
+- **Words and Makey swap places** from slide to slide (user, 2026-12-28): board on top with Makey on the ground, or (`up: true`) board on the ground with Makey standing on its top edge.
+- **Makey is at the world's own size**, doing what the slide says, with at most one or two kit props (`art`), and turns to a new `dir` from one slide to the next (three-quarter, side or back; never straight on). Keep a pose's point visible: a monitor's screen or a pointing hand doesn't read from behind. No logo or QR inside; a small label and the count on top.
+- **`haze`** sets how thick the air is along the landscape. In `week-2` it clears as you swipe. It is a picture of the theme, never a reading: show no numbers.
+- Every slide names its `source` and what was changed. Dates stay out until the user asks.
+
+To make a new set, copy `week-2.json`. At the top: `label` (small, top left), `source` and `haze` (`[[0, 0]]` for clear air all along). `slides` holds a `kind: "cover"` with its `poster`, the insides, and a `kind: "cta"` with its `card` (`spec` and `poster`). An inside slide has:
+
+| Key | |
+|---|---|
+| `tag`, `text`, `support` | the yellow tag; the statement, with one `*red word*`; the smaller lines (optional) |
+| `up` | `true`: the board stands on the ground and Makey on top of it. Set it on every second inside slide |
+| `art.makey` | `motion`, `still` (the frame), `dir` (another one than on the slide before) and `x` (his middle, 0–108) |
+| `art.props` | one or two of `{ "piece": "<folder>/<name>", "x", "k" }` from the kit's `3-World`; `front: true` puts it before him |
+| `art.clouds` | extra clouds `["White-cloud-large", x, row]`, for the open sky on an `up` slide |
+| `source`, `change` | where the words come from, and what was changed |
+
+Then look at every slide: Makey clear of the props and the board's words, his action readable from that side, no slide the same way round as the one before.
+
 ## The angle
 
 **Makey is always turned a little, never straight on** (the user, 2026-12-27). At three quarters the face slides across the dome, the chest turns, the far eye narrows and props come forward, so his character shows; straight on (or in pure profile) he looks flat.
 
-- Use the kit's `Front-right` and `Front-left` motions. `Front-right` is the default (`dir` in a poster's spec changes it).
+- Use the kit's `Front-right` and `Front-left` motions. `Front-right` is the default (`dir` in a poster's spec changes it). The inside slides of a carousel may also use the side and back views, for variety (user, 2026-12-28).
 - Turn him towards what matters: the QR, the other character, the thing he points at. Never out of the page.
 - Two characters face each other: the left one `Front-right`, the right one `Front-left`. Take the kit's own frames for each side; don't mirror one, or the light comes from the wrong side.
-- `Right` and `Left` (profile) are only for running or walking across the page. `Front` and `Back` need a reason in the spec's `status`.
+- On posters, `Right` and `Left` (profile) are only for running or walking across the page. `Front` and `Back` need a reason in the spec's `status`.
 - The kit draws its 16 expressions straight on only: `faceTurned()` in `px.js` puts one on a turned frame. The villain's costume turns with him (`turn` in `evil()`).
 - The 3D Makey of the comic world follows the same rule: 20 to 30 degrees.
 
@@ -73,6 +108,6 @@ Makey in a home-made costume: a hood, an iron faceplate with slit eyes, steel li
 
 ## The spec (`content/<slug>.json`)
 
-`words` (shared: `url`, `urlShown`, `action`; `qr: false` for none) and `posters`, each: `id`, `world`, `title: true` (the kit's large MAKE WITH MAKEY) or `headline` lines (the last in yellow), `kicker`, `motion` (a kit motion's name), `still` (the frame used in the picture), and optionally `loop` (`[from, to]`: the frames he stays in once he gets there, so a point holds), `action` (a poster's own label, e.g. OPEN NOW), `x` (`{ "post": …, "story": … }`, cells), `dir` (see The angle). The challenge names come from the fusion workflow's `register-now.json`; no dates unless the user gives them. `dimension-shift.json` (`kind: "reel"`) holds the reel's captions, sound cues and `card`: which poster it ends on (`register-now`, `w2-breathe-easy`), whose words, URL and QR it takes.
+`words` (shared: `url`, `urlShown`, `action`; `qr: false` for none) and `posters`, each: `id`, `world`, `title: true` (the kit's large MAKE WITH MAKEY) or `headline` lines (the last in yellow), `kicker`, `motion` (a kit motion's name), `still` (the frame used in the picture), and optionally `loop` (`[from, to]`: the frames he stays in once he gets there, so a point holds), `action` (a poster's own label, e.g. OPEN NOW), `tagBeside: true` (the label beside the headline's last line) with `line` (one plain line under the headline), `x` (`{ "post": …, "story": … }`, cells), `dir` (see The angle). The challenge names come from the fusion workflow's `register-now.json`; no dates unless the user gives them. `dimension-shift.json` (`kind: "reel"`) holds the reel's captions, sound cues and `card`: which poster it ends on (`register-now`, `w2-breathe-easy`), whose words, URL and QR it takes.
 
-`src/px.js` is the grid and the kit's loader, `src/poster.js` draws stills and film with one function, `src/dimension/reel.js` holds the storyboard; its end card is the story of the `card` poster: the dead world falls away to that poster's world, and Makey powers up into his place on it. Shared from other workflows: the browser helper, the 3D Makey and the paint (`make-with-makey-fusion`), the pose keys (`makey-animations`).
+`src/px.js` is the grid and the kit's loader, `src/poster.js` draws stills and film with one function, `src/dimension/reel.js` holds the storyboard; its end card is the story of the `card` poster: the dead world falls away to that poster's world, and Makey walks to his place on it **at the size he already has** (`card.makey`: `k` and `x`; he grew to the poster's size until the user asked for it to stop, 2026-12-28). Shared from other workflows: the browser helper, the 3D Makey and the paint (`make-with-makey-fusion`), the pose keys (`makey-animations`).

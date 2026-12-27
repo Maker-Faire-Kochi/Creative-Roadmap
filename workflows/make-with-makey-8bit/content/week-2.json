@@ -1,0 +1,65 @@
+{
+  "slug": "week-2",
+  "status": "Draft 2026-12-28: the Week 2 callout asked for by the user, with the carousel content/carousels/week-2.json. Awaiting their review.",
+  "direction": "Make with Makey, 8-bit dimension",
+  "kit": "Makey-8bit-Universe",
+  "idea": "Breathe easy, in one picture: clear blue air over the city and the river, and Makey showing the air monitor. (The first version had haze round a clear patch; the user took it out of the post and story, 2026-12-28.)",
+  "words": {
+    "url": "https://makerfaire.in/makewithmakey/register",
+    "urlShown": "makerfaire.in/makewithmakey/register",
+    "action": "OPEN NOW"
+  },
+  "wordsWhy": "Kicker, headline and OPEN NOW as on the Week 2 poster (register-now.json). The line is the brief's own: 'Build a complete, low-cost air quality monitor …' (makerfaire.in/makewithmakey/challenges/2, read 2026-12-28), without 'complete' and what follows 'monitor'. No dates.",
+  "posters": [
+    {
+      "id": "callout",
+      "world": "riverside",
+      "kicker": "WEEK 2 CHALLENGE",
+      "headline": [
+        "BREATHE",
+        "EASY"
+      ],
+      "tagBeside": true,
+      "line": "Build a low-cost air quality monitor.",
+      "motion": "Air-monitor",
+      "still": 20,
+      "x": {
+        "post": 54,
+        "story": 46
+      },
+      "look": {
+        "post": {
+          "wx": 130,
+          "clouds": [
+            [
+              "White-cloud-large",
+              80,
+              28
+            ],
+            [
+              "White-cloud-small",
+              88,
+              62
+            ]
+          ]
+        },
+        "story": {
+          "wx": 130,
+          "clouds": [
+            [
+              "White-cloud-large",
+              80,
+              46
+            ],
+            [
+              "White-cloud-small",
+              88,
+              84
+            ]
+          ]
+        }
+      },
+      "dir": "Front-left"
+    }
+  ]
+}

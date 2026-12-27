@@ -66,11 +66,11 @@
       "summary": "out/: identical: 6 files, 6 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "make-with-makey-8bit": {
-      "state": "sha256:8d8561ec02ff0cb9f472a6dfd23053cfbae0e2cb7cf2befb96d4db05ba3ab579",
+      "state": "sha256:02cef5a9ef1597222858f2cf6f31479bc8433b3b005e14424b95c222e6b2ee46",
       "verdict": "identical",
       "how": "two-agent",
       "date": "2026-12-27",
-      "summary": "out/: identical: 6 files, 6 identical, 0 equivalent, 0 different, 0 ignored"
+      "summary": "out/: identical: 19 files, 19 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "make-with-makey-carousels": {
       "state": "sha256:bba3adbb234a237cb59f1920cfee14350e76a0ecfc4dd2fb514ed903e0f3dac5",

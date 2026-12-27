@@ -10,8 +10,9 @@
 //             laughing. The villain, the same sprite re-dressed cell by cell (px.js evil), tries his power again: a one-cell
 //             puff. He glitches and is gone, and the dead world drops away block by block to daylight: the backwater
 //             of the Week 2 poster. Makey stays in front, cheering.
-//  F 11.1–16  he powers up (three steps, on the score's four notes) into the end card, which is the Week 2 challenge story
-//             itself (the spec's `card`, drawn by poster.js): the headline builds, he points at the QR card, the URL.
+//  F 11.1–16  the end card, which is the Week 2 challenge story itself (the spec's `card`, drawn by poster.js). Makey keeps
+//             the size he has in the pixel world (no growing: the user, 2026-12-28): he walks over, the headline builds, he points
+//             at the QR card, the URL.
 // Everything is drawn into one 2D canvas per frame (so the whole picture can be pixelated); the logo and the QR are
 // never pixelated.
 import * as THREE from "three";
@@ -108,7 +109,7 @@ export async function setup(spec, { m, qr, fps }) {
   const left = await motion("Wave", "Front-left"), point = await motion("Point", "Front-left"), L = { turn: -1 }, ev = { stand: evil(left[0], VC, L), raise: evil(point[20], VC, L), down: evil(left[0], VC, { eyes: "down", ...L }) }; // the two are turned to each other, three-quarter
   const mk8 = { startled: await faceTurned(M8.Wave[0], "Surprised", 1), think: await Promise.all(M8.Think.map((f) => f)), laugh: M8.Cheer };
   const end = await poster.setup(spec.cardPoster, { fmt: "story", dpr: 1, qr }); // a poster of another spec, words and all (reel.mjs reads it)
-  const hero0 = await motion(spec.cardPoster.motion); // his first frame on the card, for the power-up
+  const walk = await motion("Walk", "Front-right"); // over to his place on the card
   const order = Array.from({ length: 9 * 16 }, (_, i) => [i % 9, Math.floor(i / 9), r()]); // the blocks the dead world falls away in: 120 px each
 
   // ---- words ----
@@ -157,8 +158,8 @@ export async function setup(spec, { m, qr, fps }) {
 
   function pixelWorld(t) { // E–F into `stage`
     sg.clearRect(0, 0, W, H);
-    if (t >= tCTA) { const j = Math.floor((t - tCTA) / 0.09), grow = [1, 1.25, 1, 1.25, 1.5]; // he powers up in steps, as an 8-bit hero does, and stands where the card has him
-      end.frame(poster.BEATS.run[1] + (t - tCTA), { actor: j >= grow.length }); if (j < grow.length) { const q = (grow[j] - 1) / (end.k - 1); end.P.actor(hero0[0], Math.round(lerp(PHX, end.cx, q)), Math.round(lerp(PF, end.feet, q)), { k: grow[j] }); }
+    if (t >= tCTA) { const q = (t - tCTA) / 0.64; // he walks to his place on the card, 0.64 s, one size all the way
+      end.frame(poster.BEATS.run[1] + (t - tCTA), { actor: q >= 1 }); if (q < 1) end.P.actor(walk[Math.floor((t - tCTA) * 12.5) % walk.length], Math.round(lerp(PHX, end.cx, q)), Math.round(lerp(PF, end.feet, q)), { k: end.k });
       sg.drawImage(end.P.cv, 0, 0); return; }
     drawPixelGround(pw.g, t); const gone = sm(10.3, 10.65, t), step = Math.floor((t - tSnap) * 12.5);
     // the villain gloats, tries his power again, looks down; gone in a glitch

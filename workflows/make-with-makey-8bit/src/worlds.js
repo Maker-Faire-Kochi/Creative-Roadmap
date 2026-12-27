@@ -2,6 +2,7 @@
 //   world(P, { y, t, low, head, top, st })
 // Only the kit's own pieces, one cell at a time: nothing slides between cells, clouds step, stars blink.
 import { piece, mk, NAVY, WHITE } from "./px.js";
+import { loadAir } from "./air.js";
 const step = (t, perSecond) => Math.floor(t * perSecond);
 const SINK = 46; // the kit's skies run on behind its grounds, which are 46 cells tall: the horizon hides the sky's last bands
 const sky = (P, c, y) => { const top = y + SINK - c.height, x = Math.round((P.w - c.width) / 2); if (top > 0) { const p = c.getContext("2d").getImageData(c.width / 2, 0, 1, 1).data; P.rect(0, 0, P.w, top, `rgb(${p[0]},${p[1]},${p[2]})`); } P.put(c, x, top); };
@@ -15,6 +16,8 @@ const twinkle = (P, t, y0, y1, n, cols, [a, b]) => { for (let i = 0; i < n; i++)
 export const DARK = ["space", "doom"]; // worlds where Makey's black motion marks would disappear: they turn yellow
 
 // ink: the small text's colour on this sky.
+// haze (air.js): the riverside in thick air, clear in a round patch: `look` { x, up: its middle (cells; rows above the ground), clear: [clear to, full haze from], wx }.
+// riverside (air.js): the same place in clear air, for posters: `look` { wx, clouds: [[piece, x, row]] }.
 // low: the row where the words end; head: the headline's first row. Nothing but sky, stars and clouds may rise above it.
 export const WORLDS = {
   fair: { ink: WHITE, need: ["1-Backgrounds/Sky", "14-Fair-and-outdoors/City-skyline", "12-Surfaces/Grass", "14-Fair-and-outdoors/Bunting", "4-Sky-and-effects/Cloud-large", "4-Sky-and-effects/Cloud-small", "14-Fair-and-outdoors/Bush"],
@@ -32,6 +35,7 @@ export const WORLDS = {
   space: { ink: WHITE, need: ["16-Outer-space/Space-sky", "16-Outer-space/Moon-ridge", "16-Outer-space/Moon-ground", "16-Outer-space/Comet", "16-Outer-space/Blue-planet", "16-Outer-space/Crystals"],
     draw(P, k, { y, t, low, top, st }) { sky(P, k["Space-sky"], y); twinkle(P, t, 2, low + 30, 60, ["#ffffff", "#aab4ff", "#fee107"], [top - 2, low]); P.put(k["Moon-ridge"], -60, y - k["Moon-ridge"].height + 1); floor(P, k["Moon-ground"], y);
       P.put(k.Comet, 2 + (step(t, 4) % 12), low + 4); P.put(k["Blue-planet"], 80, low + (st ? 6 : 1)); stand(P, k.Crystals, -5, y + 2); } },
+  haze: { ink: NAVY, need: [] }, riverside: { ink: NAVY, need: [] },
   doom: { need: ["15-Doomsday/Doom-sky", "15-Doomsday/Ruins-far", "15-Doomsday/Ruins-near", "15-Doomsday/Dead-ground", "15-Doomsday/Portal", "15-Doomsday/Lava-cracks", "15-Doomsday/Lightning-left", "15-Doomsday/Lightning-right", "15-Doomsday/Embers", "15-Doomsday/Warning-sign"],
     draw(P, k, { y, t, low, top, portal = true, px, map }) { sky(P, k["Doom-sky"], y); twinkle(P, t, 2, y - 10, 60, ["#ff5ad0", "#7df4ff", "#fee107"].map((c) => map?.[c] || c), [top - 2, low]); P.put(k["Ruins-far"], -66, y - k["Ruins-far"].height + 1);
       const p = k.Portal, x = px ?? Math.round((P.w - p.width) / 2); P.put(k["Ruins-near"], -66, y - k["Ruins-near"].height + 1); if (portal) { P.put(p, x, Math.max(low + 1, y - p.height + 14) + (step(t, 2) % 2)); }
@@ -39,4 +43,5 @@ export const WORLDS = {
       P.put(k.Embers, -40, y - 30 - (step(t, 4) % 6)); if (px === undefined) stand(P, k["Warning-sign"], 86, y + 16); } },
 };
 /** map: other colours for the world (the villain's palette brings its own, costume.js) */
-export const loadWorld = async (name, map = null) => { const w = WORLDS[name]; if (!w) throw new Error(`no world "${name}" (${Object.keys(WORLDS).join(", ")})`); const k = await all(w.need); if (map) for (const n in k) k[n] = repaint(k[n], map); return (P, o) => w.draw(P, k, { ...o, map }); };
+export const loadWorld = async (name, map = null, look = {}) => { if (name === "riverside") { const air = await loadAir(), { wx = 130, clouds = [] } = look; return (P, o) => air(P, { y: o.y, sea: o.y - (o.st ? 24 : 12), wx, t: o.t, low: 400, clouds }); }
+  if (name === "haze") { const air = await loadAir(), { x = 73, up = 27, clear = [30, 74], wx = 40 } = look; return (P, o) => air(P, { y: o.y, sea: o.y - (o.st ? 24 : 12), wx, t: o.t, low: o.low, haze: (a, b) => (Math.hypot(a - x, (b - o.y + up) * 1.05) - clear[0]) / (clear[1] - clear[0]) }); } const w = WORLDS[name]; if (!w) throw new Error(`no world "${name}" (${Object.keys(WORLDS).join(", ")})`); const k = await all(w.need); if (map) for (const n in k) k[n] = repaint(k[n], map); return (P, o) => w.draw(P, k, { ...o, map }); };

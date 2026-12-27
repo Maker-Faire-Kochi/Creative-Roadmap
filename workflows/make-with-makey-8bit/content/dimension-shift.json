@@ -16,8 +16,15 @@
   "captionsWhy": "One short caption per world so the switch reads without sound, and one naming the villain when he lands (critic, 2026-12-22). Draft wording, awaiting the user.",
   "card": {
     "spec": "register-now",
-    "poster": "w2-breathe-easy"
+    "poster": "w2-breathe-easy",
+    "makey": {
+      "k": 1,
+      "x": {
+        "story": 49
+      }
+    }
   },
+  "cardWhy": "Makey keeps his size from the pixel world on the end card (the user, 2026-12-28; he used to grow to the poster's 1.5). x puts his fingertip on the QR card at that size.",
   "copyWhy": "The reel ends on the Week 2 challenge poster (the user, 2026-12-27): the story of that poster, with its words and URL read from content/register-now.json. No dates.",
   "sfx": [
     {
@@ -58,51 +65,74 @@
       "trim": 1.2
     },
     {
-      "file": "glitch-3.mp3",
+      "chip": "glitch",
       "at": 7.65,
-      "vol": 0.4,
-      "trim": 0.5
-    },
-    {
-      "file": "key-press.mp3",
-      "at": 8.05,
       "vol": 0.5
     },
     {
-      "file": "click-soft.mp3",
-      "at": 9.15,
+      "chip": "blip",
+      "at": 8.05,
       "vol": 0.6
     },
     {
-      "file": "error.mp3",
-      "at": 9.2,
-      "vol": 0.35
+      "chip": "fizzle",
+      "at": 9.15,
+      "vol": 0.5
     },
     {
-      "file": "glitch-1.mp3",
+      "chip": "glitch",
       "at": 10.3,
-      "vol": 0.35,
-      "trim": 0.5
+      "vol": 0.5
     },
     {
-      "file": "whoosh.mp3",
-      "at": 10.6,
-      "vol": 0.35
+      "chip": "sweep",
+      "at": 10.55,
+      "vol": 0.5
     },
     {
-      "file": "impact-bass-2.mp3",
+      "chip": "step",
+      "at": 11.22,
+      "vol": 0.5
+    },
+    {
+      "chip": "blip",
       "at": 11.25,
       "vol": 0.45
     },
     {
-      "file": "click-soft.mp3",
-      "at": 12.2,
+      "chip": "build",
+      "at": 11.4,
+      "vol": 0.5
+    },
+    {
+      "chip": "step",
+      "at": 11.46,
+      "vol": 0.5
+    },
+    {
+      "chip": "step",
+      "at": 11.7,
+      "vol": 0.5
+    },
+    {
+      "chip": "coin",
+      "at": 12.0,
       "vol": 0.6
     },
     {
-      "file": "pop.mp3",
-      "at": 12.75,
-      "vol": 0.4
+      "chip": "drop",
+      "at": 12.2,
+      "vol": 0.5
+    },
+    {
+      "chip": "scan",
+      "at": 12.35,
+      "vol": 0.5
+    },
+    {
+      "chip": "select",
+      "at": 12.8,
+      "vol": 0.55
     }
   ],
   "music": {
@@ -110,7 +140,7 @@
     "vol": 0.55
   },
   "musicWhy": "The user asked for theme music (2026-12-22). No copyrighted track is downloaded or embedded here: the reel carries an original score (an ominous drone and timpani in the comic dimension, a chiptune in the pixel dimension, a D-major fanfare on the end card). A licensed track can still be picked in Instagram's own audio picker at posting time (render with --no-music for a clean SFX-only file).",
-  "sfxWhy": "From the machine config's sfxDir; no sparkle chime (user, 2026-12-16).",
+  "sfxWhy": "The sounds change with the world (the user, 2026-12-28): `file` cues, from the machine config's sfxDir, only in the comic dimension; from the moment the pictures turn to pixels (7.65 s) every sound is 8-bit (`chip`: src/chip.mjs), on the end card's own beats. No sparkle chime (user, 2026-12-16).",
   "kit": "Makey-8bit-Universe",
   "kitWhy": "The user's 8-bit kit, version 2 (2026-12-28), in the repo's assets folder. It replaces the earlier Makey 2 kit.",
   "villainPalette": "green",
