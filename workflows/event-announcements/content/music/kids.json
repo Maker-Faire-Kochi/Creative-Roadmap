@@ -1,0 +1,14 @@
+{
+  "title": "Corncob",
+  "artist": "Kevin MacLeod",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Corncob.mp3",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "d546a652535c68a7eb3c6f306dde60cff0cb19afb4600abd7d9c7afe7efe8331",
+  "start": 21.9,
+  "musicDb": -3,
+  "fadeIn": 0.03,
+  "fadeOut": 0.6,
+  "why": "set 3",
+  "alignment": "film beat 0.4082 s = the track's beat from 21.9 s; start chosen so the film's key moments fall on the track's strongest onsets"
+}

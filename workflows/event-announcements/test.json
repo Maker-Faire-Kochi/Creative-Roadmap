@@ -1,0 +1,18 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/event-announcements call-for-makers net",
+  "extra": "Build the scratch stills and stop at gate 1: nobody answers, so nothing is built into the default folder and no film is rendered.",
+  "why": "A headline other than the approved one, in both formats: covers the fitted layout, the shared stage, the solid letters, Makey, the lockup and the decoded QR.",
+  "commands": [
+    { "node": "workflows/event-announcements/src/build.mjs", "args": ["call-for-makers", "--idea=net"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js"],
+  "stateAlso": ["workflows/make-with-makey-fusion/src", "workflows/makey-animations/src/moves/common.js"],
+  "timeoutMinutes": 5,
+  "compare": { "rules": [] },
+  "phase2": [
+    "Strict: the net stills were byte-identical across runs on one machine. The stripes idea can differ by one colour level on a pixel or two, and a film has not been compared across two runs."
+  ]
+}

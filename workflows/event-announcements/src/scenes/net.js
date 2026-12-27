@@ -1,0 +1,37 @@
+// Fort Kochi's Chinese fishing net: the crew has hauled the headline's last line up out of the water. Takes any 2–4 short lines; the last one is a single word of 3–8 letters.
+import { THREE, KIT, C, solids, weight } from "/ann/solid.js";
+/** the lines above the net: [text, x, y, w, h]; a short last one leaves room for the poles' crossing at x = 560 */
+export function tops(lines, y0, big) {
+  const top = lines.slice(0, -1), n = top.length, H1 = big ? 190 : 150, H2 = big ? 104 : 84, G = big ? 22 : 18, tail = top[n - 1], short = n > 1 && tail.length * H2 * 1.111 <= 440;
+  const full = short ? n - 1 : n, room = short ? H1 : H1 + (n > 1 ? H2 * 0.5 : 0), h = (room - G * (full - 1)) / full;
+  return top.map((l, i) => (i < full ? [l, 56, y0 + i * (h + G), Math.min(968, l.length * h * 1.15), h] : [l, 56, y0 + H1 + G, Math.min(330, Math.round(l.length * H2 * (big ? 1.058 : 1.111))), H2]));
+}
+export async function create(S, { fmt, mods, link, lines, small, info }) {
+  const { W, H, rd } = S, st = fmt === "story", K = solids(S), { sc, cam, box, put, letters, man, flat } = K, { g } = flat; S.P.style.background = C.cyan; rd.domElement.style.display = "none"; g.lineCap = g.lineJoin = "round";
+  const o = st ? 250 : 0, L = st ? { ap: [560, 540], bl: [170, 960], br: [950, 960], fl: [-50, 1080], fr: [1130, 1080], sag: 360, op: [96, 900, 888, 370], sea: 1420, s: 48 } : { ap: [560, 262], bl: [190, 580], br: [930, 580], fl: [-40, 690], fr: [1120, 690], sag: 290, op: [110, 520, 860, 330], sea: 1062, s: 44 };
+  const bez = (a, b, c, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(...b, ...c); g.stroke(); }, pole = (a, b, c, w) => { bez(a, b, c, "#1b1b1b", w + 7); bez(a, b, c, C.red, w); };
+  const P = (u, v) => { const q = (i) => (1 - u) * (1 - v) * L.bl[i] + u * (1 - v) * L.br[i] + (1 - u) * v * L.fl[i] + u * v * L.fr[i]; return [q(0), q(1) + L.sag * (16 * u * (1 - u) * v * (1 - v)) ** 0.8]; };
+  const mesh = (v0, v1, col = "#fff", lw = 3, n = 20) => { g.strokeStyle = col; g.lineWidth = lw; const path = (f) => { g.beginPath(); for (let i = 0; i <= 40; i++) g.lineTo(...f(i / 40)); g.stroke(); }; for (let i = 0; i <= n; i++) path((t) => P(i / n, v0 + (v1 - v0) * t)); for (let j = 0; j <= n; j++) if (j / n >= v0 - 1e-6 && j / n <= v1 + 1e-6) path((t) => P(t, j / n)); };
+  const snap = () => { rd.render(sc, cam); g.drawImage(rd.domElement, 0, 0, W, H); sc.clear(); };
+  const top = tops(lines, st ? 250 : 50, st), word = lines.at(-1); top.forEach(([l, ...r], i) => flat.word(l, ...r, C.white, weight(l, r[2], r[3], i ? 0.66 : 0.85))); L.ap[1] = Math.max(L.ap[1], ...top.filter((r) => r[1] + r[3] > 500).map((r) => r[2] + r[4] + 40));
+  const bow = (p, k) => [(L.ap[0] + p[0]) / 2 + (p[0] - L.ap[0]) * k, (L.ap[1] + p[1]) / 2 - (p[1] - L.ap[1]) * 0.42];
+  // far poles, far half of the net, the catch, near half, near poles
+  pole(L.ap, bow(L.bl, 0.24), L.bl, 13); pole(L.ap, bow(L.br, 0.24), L.br, 13); mesh(0, 1); for (const f of [(t) => P(t, 0), (t) => P(t, 1), (t) => P(0, t), (t) => P(1, t)]) { g.lineWidth = 8; g.beginPath(); for (let i = 0; i <= 40; i++) g.lineTo(...f(i / 40)); g.stroke(); }
+  const rope = (pts) => { for (const [c, w] of [["#1b1b1b", 15], ["#fff", 8]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach((p) => g.lineTo(...p)); g.stroke(); } };
+  rope([L.ap, [W - 36, L.sea + (st ? 60 : 44) - L.s * 2.6 - 14]]);
+  
+  const [ox, oy, ow, oh] = L.op, n = word.length, wide = (ch) => ({ N: 1.15, M: 1.4, W: 1.4, I: 0.5 })[ch] || 1, lw = (ow - 10 * (n - 1)) / [...word].reduce((a, ch) => a + wide(ch), 0), tilt = n === 4 ? [-0.13, 0.07, -0.05, 0.12] : [...word].map((_, i) => (i === 0 ? -0.1 : i === n - 1 ? 0.1 : i % 2 ? 0.05 : -0.04)), dy = n === 4 ? [6, 44, 50, 4] : [...word].map((_, i) => 4 + 46 * Math.sin((Math.PI * i) / (n - 1))), on = Math.min(n - 1, Math.floor(n * 0.6)); let x = ox; [...word].forEach((ch, i) => { const w = lw * wide(ch), p = new THREE.Group(), t = new THREE.Group(), m = letters(ch, w, oh, 60, { top: C.white, a: "#b60021", b: "#6a060d", pressure: weight(ch, w, oh, 0.8) }); m.position.set(-w / 2, oh / 2, 0); t.add(m); t.rotation.x = -0.5; p.add(t); p.rotation.z = -tilt[i]; put(sc, p, x + w / 2, H - oy - oh / 2 - dy[i], 0); x += w + 10; }); put(sc, man(st ? 44 : 38, { face: "starry", arms: [{ raise: 2.6 }, { raise: 2.75 }], legs: [{ splay: 0.12 }, { splay: 0.12 }], turn: -0.12 }), ox + ow * 0.6, H - oy - dy[on] - 6, 90); snap();
+  g.save(); g.beginPath(); g.rect(0, oy + oh * 0.9, W, H); g.clip(); mesh(0.15, 0.95, "#0079a8", 8); mesh(0.15, 0.95); g.restore(); pole(L.ap, bow(L.fl, 0.2), L.fl, 19); pole(L.ap, bow(L.fr, 0.2), L.fr, 19);
+  const sea = L.sea; g.fillStyle = C.red; g.beginPath(); g.moveTo(0, sea); for (let i = 0; i <= 12; i++) g.quadraticCurveTo((i + 0.5) * 90, sea + (i % 2 ? 26 : -26), (i + 1) * 90, sea); g.lineTo(W, H); g.lineTo(0, H); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 7; g.beginPath(); g.moveTo(0, sea); for (let i = 0; i <= 12; i++) g.quadraticCurveTo((i + 0.5) * 90, sea + (i % 2 ? 26 : -26), (i + 1) * 90, sea); g.stroke();
+  // the jetty, the pulley, the rope and the crew leaning on it
+  const s = L.s, jy = sea + (st ? 60 : 44), px = W - 44, ry = jy - s * 2.6; g.fillStyle = "#1b1b1b"; g.fillRect(346, jy - 4, W, 34); g.fillStyle = "#fff"; g.fillRect(350, jy, W, 26);
+  g.fillStyle = "#1b1b1b"; g.fillRect(px - 12, ry - 10, 24, jy - ry + 8);  g.beginPath(); g.arc(px, ry, 24, 0, 7); g.fillStyle = "#1b1b1b"; g.fill(); g.beginPath(); g.arc(px, ry, 10, 0, 7); g.fillStyle = "#fff"; g.fill();
+  const hands = [], crew = [["joy", 0.36, 0.55, 0.62], ["happy", 0.24, 0.35, 0.85], ["starry", 0.3, 0.6, 0.72]]; crew.forEach(([face, lean, lift, turn], i) => { const m = man(s, { face, arms: [{ raise: 0.2, forward: 1.3 }, { raise: 0.2, forward: 1.12 }], legs: [{ lift, foot: 0 }, { lift: -0.3, foot: 0 }], turn }), p = new THREE.Group(); p.add(m); p.rotation.z = lean; put(sc, p, 470 + i * s * 4.1, H - jy + 2, 0); sc.updateMatrixWorld(true); const h = []; m.traverse((e) => e.name === "grip" && h.push(e.localToWorld(new THREE.Vector3(0, -0.18, 0)))); h.sort((a, b) => a.x - b.x).forEach((v) => hands.push([v.x, H - v.y])); });
+  { hands.sort((a, b) => a[0] - b[0]); const n = hands.length, mx = hands.reduce((t, p) => t + p[0], 0) / n, my = hands.reduce((t, p) => t + p[1], 0) / n, k = (ry - 20 - my) / (px - mx); hands.forEach((p) => (p[1] = my + k * (p[0] - mx))); }
+  const line = [[hands[0][0] - s * 2.6, jy - 6], ...hands.sort((a, b) => a[0] - b[0]), [px, ry - 20]]; snap(); rope(line);
+  // fingers over the rope: a red knuckle on every grip
+  for (const [a, b] of hands) { g.beginPath(); g.roundRect(a - s * 0.24, b - s * 0.36, s * 0.48, s * 0.72, s * 0.16); g.fillStyle = C.red; g.fill(); g.strokeStyle = "#1b1b1b"; g.lineWidth = 3; g.stroke(); }
+  g.beginPath(); g.arc(...L.ap, 20, 0, 7); g.fillStyle = "#1b1b1b"; g.fill(); g.beginPath(); g.arc(...L.ap, 13, 0, 7); g.fillStyle = "#fff"; g.fill();
+  const Q = st ? 250 : 210, qy = st ? sea + 60 : H - Q - 40; flat.qr(mods, 56, qy, Q); flat.anton(link, W - 56, st ? sea + 262 : H - 48, 560, C.white, "right", 84); await S.logo("border", W - 56 - (st ? 330 : 280), st ? sea + 118 : 1166, st ? 330 : 280); flat.info([small, ...(info || [])].filter(Boolean), st ? 56 : 292, st ? sea + 330 : 1150, st ? 400 : 420, st ? 50 : 42);
+  return { T: 1, still: 0.5, sfx: [], frame() {} };
+}

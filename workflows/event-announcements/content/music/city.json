@@ -1,0 +1,14 @@
+{
+  "title": "Blue Ska",
+  "artist": "Kevin MacLeod",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Blue%20Ska.mp3",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "d2635c46d6c2f1acdf23952d708a0b300628ba6dbaf374f7d7285bed2ad28568",
+  "start": 2.02,
+  "musicDb": -3,
+  "fadeIn": 0.03,
+  "fadeOut": 0.8,
+  "why": "round 2",
+  "alignment": "112 BPM: he lands on two letters on every beat, every second beat from ONS on; E and N on beat 12"
+}

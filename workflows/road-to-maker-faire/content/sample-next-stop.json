@@ -1,0 +1,26 @@
+{
+  "slug": "sample-next-stop",
+  "status": "SAMPLE, NOT A REAL EVENT (2026-12-27). It shows the general version of the look for any stop: no date, venue or partner is known. Copy it for a real stop; never post it.",
+  "event": false,
+  "series": "ROAD TO MAKER FAIRE KOCHI",
+  "place": "THRISSUR",
+  "headline": "BRING SOMETHING YOU MADE. MEET OTHER MAKERS NEARBY.",
+  "when": "COMING SOON",
+  "where": "",
+  "label": "Sample, not a real event",
+  "formats": ["post", "story"],
+  "ideas": {
+    "road": {
+      "rows": [["BRING SOMETHING", "YOU MADE."], ["MEET OTHER MAKERS", "NEARBY."]],
+      "load": "beams",
+      "music": "i-got-a-stick",
+      "opening": "The Road to Maker Faire Kochi goes through Thrissur."
+    }
+  },
+  "caption": {
+    "body": "Bring something you made. Meet other makers nearby.\n\nDate and venue coming soon.",
+    "keywords": "[MakerFaireKochi, Maker, Thrissur, Kerala]",
+    "hashtags": "#MakerFaireKochi #MakerFaire #Kerala"
+  },
+  "sources": ["None: sample words and a sample place, written for this workflow"]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "trivandrum",
+  "status": "Draft 2026-12-25 (v3). Four ideas shown to the user; none is selected yet and the captions are not approved. The words are the user's own copy; they cut the paragraph and the dates line from the artwork (\"too much text\").",
+  "event": true,
+  "series": "ROAD TO MAKER FAIRE KOCHI",
+  "place": "TRIVANDRUM",
+  "headline": "BRING SOMETHING TO MAKE. WALK OUT WITH IT PRINTED.",
+  "when": "27 DECEMBER, 11 AM TO 1 PM",
+  "where": "CLEAR IAS ACADEMY",
+  "label": "3D printing with Toy Tour",
+  "formats": ["post", "story"],
+  "ideas": {
+    "road": {
+      "rows": [["BRING SOMETHING", "TO MAKE."], ["WALK OUT WITH IT", "PRINTED."]],
+      "load": "printer",
+      "music": "i-got-a-stick",
+      "opening": "The Road to Maker Faire Kochi goes through Trivandrum."
+    },
+    "layers": {
+      "rows": [["BRING SOMETHING", "TO MAKE."], ["WALK OUT", "WITH IT", "PRINTED."]],
+      "tune": {
+        "why": "Hand-set sizes, [height, inset] a line.",
+        "post": [[126, 0], [112, 350], [176, 0], [146, 340], [242, 150]],
+        "story": [[156, 0], [140, 330], [226, 0], [194, 310], [280, 190]]
+      },
+      "music": "voxel-revolution",
+      "opening": "Plan it in outline. Print it in red."
+    },
+    "lighthouse": {
+      "rows": [["BRING SOMETHING", "TO MAKE."], ["WALK OUT WITH IT", "PRINTED."]],
+      "music": "paradise-found",
+      "opening": "Vizhinjam Lighthouse, one layer at a time."
+    },
+    "walkout": {
+      "rows": [["BRING", "SOMETHING", "TO MAKE."], ["WALK OUT", "WITH IT", "PRINTED."]],
+      "tune": {
+        "why": "Hand-set heights, a line.",
+        "post": [[82], [73], [73], [82], [73], [104]],
+        "story": [[108], [96], [96], [108], [96], [130]]
+      },
+      "music": "goblin-tinker-soldier-spy",
+      "opening": "Makey didn't wait for the last layer."
+    }
+  },
+  "caption": {
+    "body": "Bring something to make. Walk out with it printed.\n\nToy Tour's 3D printer is set up in a public space, open to everyone. Come learn 3D printing and print something to take home.\n\n27 December, 11 AM to 1 PM\nClear IAS Academy, Trivandrum\n\nWith Toy Tour. Maker Faire Kochi 2027, 5 and 6 February.",
+    "keywords": "[MakerFaireKochi, 3D printing, Toy Tour, Trivandrum, Maker, Kerala]",
+    "hashtags": "#MakerFaireKochi #MakerFaire #3DPrinting #Kerala"
+  },
+  "sources": ["The user's supplied copy, 2026-12-25 (place, venue, date, hours, partner)"]
+}

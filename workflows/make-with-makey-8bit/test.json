@@ -1,0 +1,16 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/make-with-makey-8bit register-now main w1-capture-the-conversation",
+  "extra": "Build the scratch pictures and stop at gate 1: nobody answers, so nothing is built into the default folder and no film is rendered.",
+  "why": "Two posters in both formats: the large title and a headline poster, two worlds, the kit loader, the pixel fonts, the QR window with its decoded QR, the contact sheet and qa.json.",
+  "commands": [
+    { "node": "workflows/make-with-makey-8bit/src/build.mjs", "args": ["register-now", "--only=main,w1-capture-the-conversation"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": [{ "input": "Makey-8bit-Universe" }],
+  "stateAlso": ["workflows/make-with-makey-fusion/src/browser.mjs"],
+  "timeoutMinutes": 5,
+  "compare": { "rules": [] },
+  "phase2": ["The films and the dimension-shift reel are not run by the test; the reel also depends on the fusion workflow's 3D Makey."]
+}

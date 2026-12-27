@@ -1,0 +1,53 @@
+// Stripes: flat op-art lines that Makey pushes up through. Every band is a vector polygon painted back to front
+// (hidden-line relief), so nothing tears. The bands thicken to solid red where the words sit. Takes any 2–4 short lines: the last one or two sit under him, the rest above.
+import { weight } from "/ann/solid.js"; import { THREE, C, clamp, lerp, sm as sm3, hermite } from "/ann/stage.js";
+const sm = (k) => sm3(0, 1, k);
+const T = 13, still = 10.6, HIT = 5.7;
+const sfx = [["impact-bass-1.mp3", 1.1, 0.5], ["impact-bass-1.mp3", 1.7, 0.55], ["riser.mp3", 2.1, 0.3], ["pop.mp3", 3.75, 0.4], ["click-soft.mp3", 4.2, 0.3], ["click-soft.mp3", 4.65, 0.3], ["impact-bass-2.mp3", HIT, 0.6], ["impact-bass-1.mp3", HIT + 0.35, 0.45], ["impact-bass-2.mp3", HIT + 0.6, 0.5], ["pop.mp3", 7.1, 0.45]];
+/** [text, x, y, w, h] for each line */
+export function auto(lines, st) {
+  const nb = lines.length > 2 ? 2 : 1, top = lines.slice(0, -nb), bot = lines.slice(-nb), [x, y, w, h] = st ? [64, 372, 952, 206] : [56, 128, 968, 190], [by, bw, bh, gap] = st ? [1318, 952, 226, 30] : [1036, 702, 198, 26], th = (h - 14 * (top.length - 1)) / top.length;
+  const len = bot.map((l) => l.length + 0.4), sum = len.reduce((a, b) => a + b, 0); let bx = x; return [...top.map((l, i) => [l, x, y + i * (th + 14), w, th]), ...bot.map((l, i) => { const q = ((bw - gap * (nb - 1)) * len[i]) / sum, r = [l, bx, by, q, bh]; bx += q + gap; return r; })];
+}
+export async function create(S, { fmt, mods, link, lines, layout, action, small: extra, info }) {
+  const { W, H } = S, st = fmt === "story", D = S.rd.getPixelRatio(), { red, white, paper } = C, c = document.createElement("canvas"); c.width = W * D; c.height = H * D; c.className = "abs"; c.style.cssText = `width:${W}px;height:${H}px`; const g = c.getContext("2d"); S.under.appendChild(c); S.rd.domElement.style.display = "none";
+  // page plan: solid top block to A, bands between, solid bottom block from B
+  const A = st ? 590 : 330, B = st ? 1290 : 1000, s0 = st ? 208 : 194, FY = st ? 1700 : 1400, P = 27, words = layout?.[fmt]?.map((r, i) => [lines[i], ...r]) || auto(lines, st), nTop = words.length > 2 ? words.length - 2 : 1;
+  const light = (t, w, h) => S.letters(t, w, h, white, weight(t, w, h, 0.72)).material.map.image; // same canvas size: 10 px of margin at 2×
+  const wc = words.map(([t, x, y, w, h]) => [weight(t, w, h, 0.72) < 0.72 ? light(t, w, h) : S.lettersCanvas([[t, 10, 10, w, h, white]], w + 20, h + 20), x, y, w, h]);
+  const Q = st ? 172 : 230, qx = st ? 64 : W - 56 - Q, qy = st ? 1566 : 1036, logo = await S.logo("border", st ? 64 : 56, st ? 232 : 40, st ? 330 : 270);
+  const label = (t, x, y, z, a = "left", max = 1e9) => { if (!t) return; do g.font = `500 ${z}px 'IBM Plex Mono'`; while (Math.max(...t.split("\n").map((l) => g.measureText(l).width)) > max && z--); g.fillStyle = white; g.textAlign = a; g.textBaseline = "top"; t.split("\n").forEach((l, i) => g.fillText(l, x, y + i * z * 1.2)); };
+  const depthMat = new THREE.ShaderMaterial({ vertexShader: "varying float z; void main(){ vec4 w=modelMatrix*vec4(position,1.); z=w.z; gl_Position=projectionMatrix*viewMatrix*w; }", fragmentShader: `varying float z; void main(){ gl_FragColor=vec4(vec3(clamp((z+${(s0 * 0.7).toFixed(1)})/${(s0 * 1.7).toFixed(1)},0.,1.)),1.); }`, side: THREE.FrontSide });
+  const cl = (v, a, b) => Math.min(b, Math.max(a, v)), G = 4, gw = W / G, gh = Math.ceil(H / G), small = document.createElement("canvas"); small.width = gw; small.height = gh; const sg = small.getContext("2d", { willReadFrequently: true });
+  let f = new Float32Array(gw * gh), f2 = new Float32Array(gw * gh);
+  const box = (a, b, r, dx, dy, n, m) => { for (let j = 0; j < m; j++) { let sum = 0; const at = (i) => a[cl(i, 0, n - 1) * dx + j * dy]; for (let i = -r; i <= r; i++) sum += at(i); for (let i = 0; i < n; i++) { b[i * dx + j * dy] = sum / (2 * r + 1); sum += at(i + r + 1) - at(i - r); } } };
+  const H0 = (x, y) => { const u = cl(x / G, 0, gw - 1.01), v = cl(y / G, 0, gh - 1.01), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * gw + i; return (f[k] * (1 - a) + f[k + 1] * a) * (1 - b) + (f[k + gw] * (1 - a) + f[k + gw + 1] * a) * b; };
+  const act = hermite([[0, { up: -0.05, aR: 0.25, aL: 0.25, hY: 0, hR: 0, eye: 0, dx: 0, z: 0 }], [2.3, { up: 0, aR: 0.25, aL: 0.25, hY: 0, hR: 0, eye: 0, dx: 0, z: 0 }], [3.1, { up: 1.05, aR: 0.25, aL: 0.25, hY: 0, hR: 0, eye: 0, dx: 0, z: 1 }], [3.45, { up: 1, aR: 0.25, aL: 0.25, hY: 0, hR: 0, eye: 0, dx: 0, z: 1 }], [3.75, { up: 1, aR: 0.25, aL: 0.25, hY: 0, hR: 0, eye: 0.02, dx: 0, z: 1 }], [3.88, { up: 1.02, aR: 0.25, aL: 0.25, hY: 0, hR: 0, eye: 1.25, dx: 0, z: 1 }], [4.1, { up: 1, aR: 0.25, aL: 0.25, hY: -0.05, hR: 0, eye: 1, dx: 0, z: 1 }], [4.3, { up: 1, aR: 0.25, aL: 0.3, hY: -0.7, hR: 0.06, eye: 1, dx: -40, z: 1 }], [4.55, { up: 1, aR: 0.25, aL: 0.3, hY: -0.7, hR: 0.06, eye: 1, dx: -40, z: 1 }], [4.8, { up: 1, aR: 0.3, aL: 0.25, hY: 0.7, hR: -0.06, eye: 1, dx: 40, z: 1 }], [5.05, { up: 0.98, aR: 0.3, aL: 0.25, hY: 0.6, hR: -0.06, eye: 1, dx: 40, z: 1 }], [5.4, { up: 0.72, aR: 0.1, aL: 0.1, hY: 0, hR: 0, eye: 0.35, dx: 0, z: 1.0 }], [5.55, { up: 0.72, aR: 0.1, aL: 0.1, hY: 0, hR: 0, eye: 0.35, dx: 0, z: 1.0 }], [HIT + 0.05, { up: 1.1, aR: 2.95, aL: 2.95, hY: 0, hR: 0, eye: 1.3, dx: 0, z: 1.2 }], [6.1, { up: 1, aR: 2.85, aL: 2.85, hY: 0, hR: 0, eye: 1.1, dx: 0, z: 1 }], [T, { up: 1, aR: 2.85, aL: 2.85, hY: 0, hR: 0, eye: 1.1, dx: 0, z: 1 }]]);
+  const v3 = new THREE.Vector3();
+  return { T, still, sfx, frame(t) {
+    const p = act(t), beat = Math.max(0, t - 7), k7 = sm(clamp(beat / 0.6)), bob = k7 * Math.sin((t - 7) * Math.PI * 2 / 0.93), blink = [8.6, 11.4].some((b) => Math.abs(t - b) < 0.07) ? 0.08 : 1, eye = Math.max(0.05, p.eye) * blink;
+    S.clearDyn(); const fy = FY + (1 - p.up) * 900 - 10 * Math.abs(bob), m = S.makey({ aR: p.aR + 0.14 * bob, aL: p.aL - 0.14 * bob, zR: 0.05, zL: 0.05, turn: 0, hY: p.hY, hR: p.hR + 0.07 * bob, sp: 0 }, { x: W / 2 + p.dx + 14 * bob, y: fy, s: s0, face: { sc: 0.02 } });
+    m.position.y = S.Y(fy); m.updateMatrixWorld(true); let head; m.traverse((o) => { if (o.name === "head") head = o; }); const pr = (o, x, y, z) => { v3.set(x, y, z); o.localToWorld(v3); return [v3.x, H - v3.y]; };
+    const e1 = pr(head, -0.41, 0.45, 0.55), e2 = pr(head, 0.41, 0.45, 0.55), ec = pr(head, 0, 0.45, 0.62), dc = pr(head.parent, 0, 0, 0.54);
+    S.scene.overrideMaterial = depthMat; S.render(); sg.clearRect(0, 0, gw, gh); sg.fillStyle = "#000"; sg.fillRect(0, 0, gw, gh); sg.drawImage(S.rd.domElement, 0, 0, gw, gh); S.scene.overrideMaterial = null; const im = sg.getImageData(0, 0, gw, gh).data;
+    for (let i = 0; i < f.length; i++) f[i] = im[i * 4] / 255; for (let q = 0; q < 3; q++) { box(f, f2, 4, 1, gw, gw, gh); box(f2, f, 4, gw, 1, gh, gw); }
+    // knocks before he comes, and the ring that runs out when the words land
+    const bump = (x, y) => { let z = 0; for (const [t0, a] of [[1.1, 46], [1.7, 62]]) { const u = t - t0; if (u > 0 && u < 1.2) { const r = Math.hypot(x - W / 2, (y - (A + B) / 2 - 60) * 1.5); z += a * Math.exp(-u * 3.2) * Math.exp(-((r - u * 700) ** 2) / 14000) + a * 1.2 * Math.exp(-u * 7) * Math.exp(-(r * r) / 26000); } } const u = t - HIT; if (u > 0 && u < 1.6) { const r = Math.hypot(x - W / 2, y - (A + B) / 2); z += 60 * Math.exp(-u * 2) * Math.exp(-((r - u * 1100) ** 2) / 16000); } return z; };
+    const amp = 150 * p.z, h = (x, y) => amp * H0(x, y) + (t < 7.4 ? bump(x, y) : 0) + 5 * Math.sin(x / 190 + t * 1.3) * Math.sin(y / 240 - t);
+    const k1 = sm(clamp((t - HIT) / 0.22)), k2 = sm(clamp((t - HIT - 0.3) / 0.22)), duty = (y) => { const a = sm(clamp((A + 40 - y) / 130)) * k1, b = sm(clamp((y - B + 60) / 90)) * k2; return Math.max(0.46, a > 0 ? lerp(0.46, 1.02, a) : 0, b > 0 ? lerp(0.46, 1.02, b) : 0); };
+    g.setTransform(D, 0, 0, D, 0, 0); g.fillStyle = paper; g.fillRect(0, 0, W, H); const drift = (t * 27) % P, step = D > 1 ? 4 : 6;
+    const edge = (y, col) => { g.beginPath(); g.moveTo(0, H + 400); for (let x = 0; x <= W; x += step) g.lineTo(x, y - h(x, y)); g.lineTo(W, H + 400); g.closePath(); g.fillStyle = col; g.fill(); };
+    for (let y = -P * 2 + drift; y < H + 260; y += P) { edge(y, red); const d = duty(y); if (d < 0.86) edge(y + P * d, paper); }
+    // eyes and badge ride on the relief
+    const disc = ([x, y], rx, ry, ring) => { const Y = y - h(x, y); g.fillStyle = red; g.beginPath(); g.ellipse(x, Y, rx + ring, ry + ring, 0, 0, 7); g.fill(); g.fillStyle = "#fbfbf9"; g.beginPath(); g.ellipse(x, Y, rx, ry, 0, 0, 7); g.fill(); return Y; };
+    const vis = p.z * clamp(p.up * 1.4); if (p.eye > 0.01) { const er = s0 * 0.2, sq = Math.cos(p.hY); g.save(); for (const e of [e1, e2]) disc([e[0], e[1] + s0 * 0.2], er * (0.75 + 0.25 * sq) * Math.min(1.12, Math.max(0.9, p.eye)), er * Math.min(1.15, eye), 13); g.restore(); }
+    if (vis > 0.5) { const r = s0 * 0.56 * clamp((vis - 0.5) * 2), Y = disc(dc, r, r, 13); g.save(); g.translate(dc[0], Y); g.scale(r / 100, r / 100); g.fillStyle = red; g.beginPath(); [[-58, 50], [-58, -50], [-24, -50], [0, 8], [24, -50], [58, -50], [58, 50], [33, 50], [33, -14], [9, 50], [-9, 50], [-33, -14], [-33, 50]].forEach(([x, y], i) => g[i ? "lineTo" : "moveTo"](x, y)); g.fill(); g.restore(); }
+    // the bottom block always sits in front of him
+    if (k2 > 0) { g.fillStyle = red; g.globalAlpha = 1; const y = lerp(H + 10, B, k2); g.fillRect(0, y, W, H - y + 1); }
+    const slam = ([cv, x, y, w, hh], t0) => { const u = t - t0; if (u < 0) return; const k = 1 + 0.7 * (1 - clamp(u / 0.14)) ** 2 - 0.05 * Math.exp(-u * 9) * Math.sin(u * 40), cx = x + w / 2, cy = y + hh / 2; g.save(); g.translate(cx, cy); g.scale(k, k); g.drawImage(cv, -w / 2 - 10, -hh / 2 - 10, w + 20, hh + 20); g.restore(); };
+    wc.forEach((w, i) => slam(w, HIT + (i < nTop ? i * 0.15 : [0.35, 0.6][i - nTop])));
+    logo.style.opacity = t > HIT ? 1 : 0; const u = clamp((t - 7.1) / 0.3); if (u > 0) { const q = Q * (1 + 0.12 * Math.sin(u * Math.PI)) * sm(u), x = qx + (Q - q) / 2, y = qy + (Q - q) / 2, n = mods.length + 8, e = q / n; g.fillStyle = white; g.fillRect(x, y, q, q); g.fillStyle = "#1b1b1b"; mods.forEach((R, j) => R.forEach((v, i) => v && g.fillRect(x + (i + 4) * e, y + (j + 4) * e, e + 0.12, e + 0.12)));
+      g.globalAlpha = u; if (st) { label(action, 262, 1568, 42, "left", 754); label(link, 262, 1624, 42, "left", 754); label(extra, 262, 1680, 42, "left", 754); } else { label(link, 56, 1262, 44, "left", 700); label(extra, W - 56, 1280, 38, "right", 260); } if (info?.length) label(info.join("\n"), W - 56, st ? 232 : 40, st ? 42 : 34, "right", 600); g.globalAlpha = 1; }
+    S.clearDyn();
+  } };
+}

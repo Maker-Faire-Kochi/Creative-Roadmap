@@ -140,7 +140,12 @@ function doBrief() {
       say(fill(section("Paper brief"), { workflow: wf, typed: req.typed, extra: req.extra || "None.", run, n: req.id }));
       say("\n---\n");
     }
-  } else say(fill(section("Run brief"), { workflow: wf, typed: decl.typed, extra: decl.extra || "None.", run }));
+  } else {
+    // where output goes comes from the declaration, so the brief can't contradict what the runs are compared with
+    const outs = [...new Set(decl.commands.flatMap((c) => Object.entries(c.outEnv || {}).map(([k, v]) => `\`${k}="$RUN/${wf}/${typeof v === "string" ? v : v.path}"\``)))].join(" and ");
+    const caches = (decl.sharedCaches || []).length ? `, with one exception: the download and voice cache${decl.sharedCaches.length > 1 ? "s" : ""} ${decl.sharedCaches.map((c) => `\`${c}\``).join(", ")}. The runs share it on purpose, so leave it where it is and don't set \`MFK_CACHE\`` : "";
+    say(fill(section("Run brief"), { workflow: wf, typed: decl.typed, extra: decl.extra || "None.", run, outputs: outs, caches }));
+  }
   return 0;
 }
 

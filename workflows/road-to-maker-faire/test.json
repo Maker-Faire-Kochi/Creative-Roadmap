@@ -1,0 +1,24 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/road-to-maker-faire trivandrum road lighthouse",
+  "extra": "Stills only: no film and no frames.",
+  "why": "Two ideas in both formats: road covers the solid letters, the lanes and the autorickshaw; lighthouse covers the projected lettering, the printed cut, the print head and the narrow place plate. Both use the shared stage, the details block, the captions, the review page and QA.",
+  "commands": [
+    { "node": "workflows/road-to-maker-faire/src/build.mjs", "args": ["trivandrum", "--idea=road,lighthouse"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": [
+    "workflows/motion-posters/vendor/poster-studio/src/treatment.js",
+    "workflows/event-announcements/src/stage.js"
+  ],
+  "stateAlso": ["workflows/event-announcements/src/stage.js", "workflows/make-with-makey-fusion/src/makey", "workflows/make-with-makey-fusion/src/browser.mjs", "workflows/makey-animations/src/moves/common.js"],
+  "timeoutMinutes": 10,
+  "compare": {
+    "rules": []
+  },
+  "phase2": [
+    "Strict: the stills were byte-identical across runs on one machine (2026-12-27). A GPU or Chrome change between runs may need an image tolerance, set only from measured runs.",
+    "The film (--film) is not in the test: it needs the SFX library and downloads its track."
+  ]
+}

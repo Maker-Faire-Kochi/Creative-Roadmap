@@ -1,0 +1,58 @@
+{
+  "voxel-revolution": {
+    "title": "Voxel Revolution",
+    "artist": "Kevin MacLeod",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Voxel%20Revolution.mp3",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "9977d93c698abacc29e5da7ff0bccee2b8f6de47ed7e567cb0f1ed9b7564f74e",
+    "idea": "layers",
+    "start": 31.1,
+    "musicDb": -3,
+    "fadeIn": 0.03,
+    "fadeOut": 0.8,
+    "alignment": "the last letter is finished at 8.05 s on the track's strongest hit (39.15 s)"
+  },
+  "paradise-found": {
+    "title": "Paradise Found",
+    "artist": "Kevin MacLeod",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Paradise%20Found.mp3",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "7ea20dd113983ecaab67f774da1f0699114b3a6f93a386c202b977a2cb9e00a2",
+    "idea": "lighthouse",
+    "start": 3.1,
+    "musicDb": -3,
+    "fadeIn": 0.03,
+    "fadeOut": 0.8,
+    "alignment": "the quiet intro plays while the tower prints; the band comes in (8.06 s) as the lamp lights at 4.95 s"
+  },
+  "goblin-tinker-soldier-spy": {
+    "title": "Goblin Tinker Soldier Spy",
+    "artist": "Kevin MacLeod",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Goblin%20Tinker%20Soldier%20Spy.mp3",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "5e2d25fda4309de800a8128e5d4c74fdbcd056ce646bbfa02850b6551b511e81",
+    "idea": "walkout",
+    "start": 6.01,
+    "musicDb": -3,
+    "fadeIn": 0.03,
+    "fadeOut": 0.8,
+    "alignment": "the thread snaps at 5.9 s on the hit at 11.91 s"
+  },
+  "i-got-a-stick": {
+    "title": "I Got a Stick (Arr. Bryan Teoh)",
+    "artist": "Kevin MacLeod",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/I%20Got%20a%20Stick%20Arr%20Bryan%20Teoh.mp3",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a66c1c5bf09ec21c5f6bd6b749b774eaf696cd38851c751e97311ce4054d2eea",
+    "idea": "road",
+    "start": 11.25,
+    "musicDb": -3,
+    "fadeIn": 0.03,
+    "fadeOut": 0.8,
+    "alignment": "the auto stops at 7.4 s on the hit at 18.65 s, after the track's own break"
+  }
+}
