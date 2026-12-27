@@ -33,16 +33,16 @@ export function dress(root, { THREE, K, style, t = 0, glow = 1, cape = 0 }) {
     for (const a of [0, Math.PI / 2]) { const sl = new THREE.Mesh(new THREE.BoxGeometry(r * 1.5, r * 0.3, 0.02), ink); sl.rotation.z = a + 0.4; sl.position.z = 0.016; g.add(sl); }
     g.position.set(x, y, z); g.rotation.y = ry; parent.add(g); return g; };
   const isRed = (m) => m?.uniforms?.uB?.value?.getHexString?.() === "ea002a", isDark = (m) => ["a3121b", "2b2b2b"].includes(m?.uniforms?.uB?.value?.getHexString?.()) || m?.color?.getHexString?.() === "2b2b2b";
-  // plate everything but his grippers: Makey's own red hands show at the cuffs (critic, 2026-12-22: "let his red show")
-  const plate = (grp) => { const keep = new Set(); grp.traverse((o) => { if (o.name === "grip") o.traverse((q) => keep.add(q)); });
-    grp.traverse((o) => { if (!o.isMesh || keep.has(o)) return; if (isRed(o.material)) o.material = steel; else if (isDark(o.material)) o.material = darkM; }); };
+  // plate everything, the hands too: steel gauntlets that match the outfit (the user, 2026-12-27; they were Makey's own red)
+  const plate = (grp) => { grp.traverse((o) => { if (!o.isMesh) return; if (isRed(o.material)) o.material = steel; else if (isDark(o.material)) o.material = darkM; }); };
   const tape = mat("#e9d58c", "#b9a35a", "#7a6a30"); // masking tape: the home-made cue
   // ---- every limb in sheet steel: arms (shoulder pod to gripper) and legs (thigh to foot), screws on the plates ----
   const arms = torso.children.filter((o) => o.userData.grip), legs = body.children.filter((o) => o !== waist);
   for (const a of arms) { plate(a); const elbow = a.userData.grip.parent;
     for (const [x, y] of [[-0.18, -0.16], [0.18, -0.16], [-0.18, -0.7], [0.18, -0.7]]) screw(elbow, x, y, 0.315);
     for (const y of [0.2, -0.18]) screw(a, 0, y, 0.41);
-    const band = P(new THREE.CylinderGeometry(0.235, 0.235, 0.08, 24), darkM, 0.02); band.position.set(0, -0.42, 0); a.add(band); }
+    const band = P(new THREE.CylinderGeometry(0.235, 0.235, 0.08, 24), darkM, 0.02); band.position.set(0, -0.42, 0); a.add(band);
+    const cuff = P(K.box(0.7, 0.16, 0.7, 0.05), darkM, 0.02); cuff.position.set(0, -0.86, 0); elbow.add(cuff); } // a dark cuff where the gauntlet starts
   for (const l of legs) { plate(l); for (const x of [-0.17, 0.17]) screw(l, x, -0.3, 0.29);
     const knee = l.children.find((o) => o.isGroup && Math.abs(o.position.y + 0.6) < 1e-3); if (knee) { for (const x of [-0.16, 0.16]) screw(knee, x, -0.3, 0.33);
       if (l.position.x > 0) { const tp = P(K.box(0.56, 0.12, 0.04, 0.01), tape, 0.015); tp.position.set(0, -0.48, 0.36); tp.rotation.z = 0.35; knee.add(tp); } } } // tape round one shin

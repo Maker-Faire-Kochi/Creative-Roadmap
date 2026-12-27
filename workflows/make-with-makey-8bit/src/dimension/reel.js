@@ -8,9 +8,10 @@
 //             (cells snap 5 → 10 → 20 → 10), glitch slices.
 //  E 8.0–11.1 the 8-bit dimension, in the pixel kit's Doomsday world: Makey (the kit's sprite) startled, thinking,
 //             laughing. The villain, the same sprite re-dressed cell by cell (px.js evil), tries his power again: a one-cell
-//             puff. He glitches and is gone, and the dead world drops away block by block to the fair behind it.
-//  F 11.1–16  the end card is the 8-bit register-now story itself (poster.js): the title builds, the window opens with the
-//             QR, the URL, the border logo.
+//             puff. He glitches and is gone, and the dead world drops away block by block to daylight: the backwater
+//             of the Week 2 poster. Makey stays in front, cheering.
+//  F 11.1–16  he powers up (three steps, on the score's four notes) into the end card, which is the Week 2 challenge story
+//             itself (the spec's `card`, drawn by poster.js): the headline builds, he points at the QR card, the URL.
 // Everything is drawn into one 2D canvas per frame (so the whole picture can be pixelated); the logo and the QR are
 // never pixelated.
 import * as THREE from "three";
@@ -61,7 +62,7 @@ export async function setup(spec, { m, qr, fps }) {
     const step = 18, ang = 0.26, ca = Math.cos(ang), sa = Math.sin(ang), far = Math.hypot(W, H) * 0.7, cx = W / 2, cy = 1050; g.fillStyle = C.deep;
     for (let v = -H; v < H * 1.6; v += step) for (let u = -W; u < W * 1.6; u += step) { const x = u * ca - v * sa, y = u * sa + v * ca; if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
       const t = Math.min(1, Math.hypot(x - cx, y - cy) / far) * 0.95; if (t <= 0.05) continue; g.beginPath(); g.arc(x, y, step * 0.5 * Math.sqrt(t), 0, Math.PI * 2); g.fill(); } }
-  const CELL = 10, ROW = 129, PF = ROW + 18, pw = page(W, H, 1), dead = await loadWorld("doom", VC.world), title = await type("Title-for-dark-backgrounds"); // the 8-bit world's grid, horizon and foot row (poster.js, story)
+  const CELL = 10, ROW = 129, PF = ROW + 18, pw = page(W, H, 1), dead = await loadWorld("doom", VC.world), title = await type("1-Make-with-Makey/Poster-title-yellow"); // the 8-bit world's grid, horizon and foot row (poster.js, story)
   const drawPixelGround = (g, t) => { dead(pw, { y: ROW, t, low: 54, top: 26, px: 34 }); g.drawImage(pw.cv, 0, 0); };
 
   // ---- the 3D: one renderer, an orthographic camera with x = 0 at the middle and y = 0 on the floor ----
@@ -106,7 +107,8 @@ export async function setup(spec, { m, qr, fps }) {
   const M8 = {}; for (const n of ["Wave", "Jump", "Think", "Cheer", "Thumbs-up"]) M8[n] = (await motion(n)).map((f) => marks(f, YEL)); // yellow marks: black ones vanish in this world
   const left = await motion("Wave", "Front-left"), point = await motion("Point", "Front-left"), L = { turn: -1 }, ev = { stand: evil(left[0], VC, L), raise: evil(point[20], VC, L), down: evil(left[0], VC, { eyes: "down", ...L }) }; // the two are turned to each other, three-quarter
   const mk8 = { startled: await faceTurned(M8.Wave[0], "Surprised", 1), think: await Promise.all(M8.Think.map((f) => f)), laugh: M8.Cheer };
-  const end = await poster.setup({ ...spec.words, world: "fair", title: true, motion: "Thumbs-up", url: spec.url, urlShown: spec.urlShown }, { fmt: "story", dpr: 1, qr, VC });
+  const end = await poster.setup(spec.cardPoster, { fmt: "story", dpr: 1, qr }); // a poster of another spec, words and all (reel.mjs reads it)
+  const hero0 = await motion(spec.cardPoster.motion); // his first frame on the card, for the power-up
   const order = Array.from({ length: 9 * 16 }, (_, i) => [i % 9, Math.floor(i / 9), r()]); // the blocks the dead world falls away in: 120 px each
 
   // ---- words ----
@@ -155,7 +157,9 @@ export async function setup(spec, { m, qr, fps }) {
 
   function pixelWorld(t) { // E–F into `stage`
     sg.clearRect(0, 0, W, H);
-    if (t >= tCTA) { end.frame(poster.BEATS.run[1] + (t - tCTA)); sg.drawImage(end.P.cv, 0, 0); return; }
+    if (t >= tCTA) { const j = Math.floor((t - tCTA) / 0.09), grow = [1, 1.25, 1, 1.25, 1.5]; // he powers up in steps, as an 8-bit hero does, and stands where the card has him
+      end.frame(poster.BEATS.run[1] + (t - tCTA), { actor: j >= grow.length }); if (j < grow.length) { const q = (grow[j] - 1) / (end.k - 1); end.P.actor(hero0[0], Math.round(lerp(PHX, end.cx, q)), Math.round(lerp(PF, end.feet, q)), { k: grow[j] }); }
+      sg.drawImage(end.P.cv, 0, 0); return; }
     drawPixelGround(pw.g, t); const gone = sm(10.3, 10.65, t), step = Math.floor((t - tSnap) * 12.5);
     // the villain gloats, tries his power again, looks down; gone in a glitch
     if (gone < 1) { const f = t < 8.95 ? ev.stand : t < 9.65 ? ev.raise : ev.down, bob = t > 8.1 && t < 8.85 && Math.floor(t * 9) % 2 ? 1 : 0;
@@ -164,10 +168,10 @@ export async function setup(spec, { m, qr, fps }) {
         const r2 = rng(spec.seed + "c"); for (let i = 0; i < 60; i++) { const x = EVX + (r2() - 0.5) * 34, y = PF - r2() * 40 - gone * (16 + r2() * 40); if (r2() < gone + 0.2) pw.rect(x, y, 1, 1, i % 3 ? VC.glowPx : VC.hoodLight); } }
       if (t > 9.1 && t < 9.6) { const k = (t - 9.1) / 0.5, x = EVX - 26 - Math.round(k * 5), y = PF - 24 - Math.round(k * 5); pw.rect(x, y, 2, 2, k < 0.5 ? VC.glowPx : VC.puff); if (k > 0.25) { pw.rect(x - 2, y - 2, 1, 1, VC.puff); pw.rect(x + 2, y - 4, 1, 1, VC.puff); } } } // his second try: a puff
     const hop = t < 8.2 ? Math.round(Math.sin(((t - tSnap) / 0.2) * Math.PI) * 4) : 0, me = t < 8.8 ? mk8.startled : t < 9.6 ? mk8.think[14 + (step % 12)] : mk8.laugh[Math.max(0, Math.floor((t - 9.6) * 12.5)) % 24];
-    pw.actor(me, PHX, PF - hop); pw.g.drawImage(title, 0, 0, 177, 77, 60, 260, 177 * 2.5, 77 * 2.5); if (t > tSnap + 0.2) pw.tag(spec.captions.pixel, 65, 480, 2.5);
+    pw.actor(me, PHX, PF - hop); pw.g.drawImage(title, 0, 0, 177, 77, 60, 260, 177 * 2.5, 77 * 2.5); if (t > tSnap + 0.2) pw.tag(spec.captions.pixel, 60, 480, 46);
     sg.drawImage(pw.cv, 0, 0);
-    // the dead world falls away, block by block: the fair is behind it
-    if (t > tTear) { const k = (t - tTear) / (tCTA - tTear - 0.05); end.frame(poster.BEATS.run[1]); for (const [i, j, w] of order) if (w * 0.7 + (j / 16) * 0.3 < k) sg.drawImage(end.P.cv, i * 120, j * 120, 120, 120, i * 120, j * 120, 120, 120); }
+    // the dead world falls away, block by block: the daylight is behind it, and Makey stays in front
+    if (t > tTear) { const k = (t - tTear) / (tCTA - tTear - 0.05); end.frame(poster.BEATS.run[1], { actor: false }); for (const [i, j, w] of order) if (w * 0.7 + (j / 16) * 0.3 < k) sg.drawImage(end.P.cv, i * 120, j * 120, 120, 120, i * 120, j * 120, 120, 120); pw.g.clearRect(0, 0, W, H); pw.actor(me, PHX, PF - hop); sg.drawImage(pw.cv, 0, 0); }
   }
 
   const frame = (f) => {
