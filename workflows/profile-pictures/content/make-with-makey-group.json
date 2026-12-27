@@ -1,0 +1,310 @@
+{
+ "slug": "make-with-makey-group",
+ "for": "The Make with Makey participants' chat group",
+ "look": "fusion",
+ "status": "Made 2026-12-23. 07 and 08 are the user's own layout; which ground is still the user's to pick. 01–06 are exploratory.",
+ "default": ["07-left-indigo", "08-left-red"],
+ "options": {
+  "01-eyes": {
+   "string": "g9WHD0YJVV0bvRcAmjs0KASs",
+   "saw": "0 … 0: two round eyes. His face fills the circle.",
+   "centre": [540, 640],
+   "burst": 640,
+   "points": 18,
+   "actors": [
+    {
+     "over": {
+      "face": "happy",
+      "turn": -0.12,
+      "noDisc": true,
+      "arms": [
+       {
+        "raise": 0.2
+       },
+       {
+        "raise": 0.2
+       }
+      ]
+     },
+     "dot": 34,
+     "head": [540, 690],
+     "HR": 455,
+     "rot": -6
+    }
+   ]
+  },
+  "02-wink": {
+   "string": "eIglKP4csQJSye52JaXdRpbY",
+   "saw": "Sye: an eye, winking. He leans in and waves hello.",
+   "centre": [430, 560],
+   "burst": 500,
+   "points": 20,
+   "actors": [
+    {
+     "over": {
+      "face": "wink",
+      "fx3": [],
+      "turn": -0.15,
+      "arms": [
+       {
+        "raise": 0.12
+       },
+       {
+        "raise": 2.35,
+        "bendZ": 0.45
+       }
+      ]
+     },
+     "head": [405, 560],
+     "HR": 215,
+     "rot": -8
+    }
+   ]
+  },
+  "03-crew": {
+   "string": "3IPZMOHrJulWsvxIDT0Ysgq9",
+   "saw": "3 … OH: three of them, excited. The group itself.",
+   "fill": true,
+   "centre": [540, 540],
+   "actors": [
+    {
+     "over": {
+      "face": "happy",
+      "turn": 0.05,
+      "noDisc": true,
+      "arms": [
+       {
+        "raise": 0.2
+       },
+       {
+        "raise": 0.2
+       }
+      ]
+     },
+     "head": [280, 400],
+     "HR": 185,
+     "rot": -8
+    },
+    {
+     "over": {
+      "face": "happy",
+      "turn": -0.2,
+      "noDisc": true,
+      "arms": [
+       {
+        "raise": 0.2
+       },
+       {
+        "raise": 0.2
+       }
+      ]
+     },
+     "head": [800, 400],
+     "HR": 185,
+     "rot": 8
+    },
+    {
+     "over": {
+      "face": "starry",
+      "turn": -0.08,
+      "arms": [
+       {
+        "raise": 0.2
+       },
+       {
+        "raise": 0.2
+       }
+      ]
+     },
+     "head": [540, 610],
+     "HR": 235,
+     "ow": 34
+    }
+   ]
+  },
+  "04-five": {
+   "string": "Q5zJoi1qQXxmwdqj5fORRf9R",
+   "saw": "5, Joi(n): five join in, each with a feeling of their own.",
+   "flat": true,
+   "ground": "#3a3b9f",
+   "centre": [540, 540],
+   "actors": [
+    {
+     "over": {
+      "face": "happy",
+      "turn": 0,
+      "headOnly": true
+     },
+     "head": [335, 325],
+     "HR": 198,
+     "ow": 18
+    },
+    {
+     "over": {
+      "face": "starry",
+      "turn": 0,
+      "headOnly": true
+     },
+     "head": [745, 325],
+     "HR": 198,
+     "ow": 18
+    },
+    {
+     "over": {
+      "face": "laugh",
+      "turn": 0,
+      "headOnly": true
+     },
+     "head": [540, 548],
+     "HR": 198,
+     "ow": 18
+    },
+    {
+     "over": {
+      "face": "wink",
+      "turn": 0,
+      "headOnly": true
+     },
+     "head": [335, 770],
+     "HR": 198,
+     "ow": 18
+    },
+    {
+     "over": {
+      "face": "surprised",
+      "turn": 0,
+      "headOnly": true
+     },
+     "head": [745, 770],
+     "HR": 198,
+     "ow": 18
+    }
+   ]
+  },
+  "05-words": {
+   "string": "wMgoHntfHoCelBy9o2Riuuro",
+   "saw": "wM: With Makey. The name alone, as in the campaign teasers.",
+   "ground": "#ea002a",
+   "centre": [540, 540],
+   "words": "MAKE\nWITH\nMAKEY",
+   "rect": [135, 250, 810, 580],
+   "actors": []
+  },
+  "06-tools": {
+   "string": "YlKiLg9jSOHUvIDLQIv0BgnS",
+   "saw": "Y: an arm thrown up, with a spanner in the claw.",
+   "centre": [700, 610],
+   "burst": 500,
+   "points": 20,
+   "actors": [
+    {
+     "over": {
+      "face": "starry",
+      "turn": -0.1,
+      "tools": true,
+      "arms": [
+       {
+        "raise": 2.15,
+        "bendZ": 0.85
+       },
+       {
+        "raise": 0.55,
+        "bendZ": -1.75,
+        "forward": 0.1
+       }
+      ]
+     },
+     "head": [645, 665],
+     "HR": 164,
+     "rot": 0
+    }
+   ]
+  },
+  "07-left-indigo": {
+   "string": "wMgoHntfHoCelBy9o2Riuuro",
+   "saw": "The user's own layout; the string only seeds the burst.",
+   "lines": [
+    [
+     "MAKEWITH",
+     [125, 262, 830, 182]
+    ],
+    [
+     "MAKEY",
+     [125, 466, 519, 182]
+    ]
+   ],
+   "centre": [690, 830],
+   "actors": [
+    {
+     "over": {
+      "face": "happy",
+      "turn": -0.1,
+      "driver": true,
+      "arms": [
+       {
+        "raise": 0.55,
+        "bendZ": -1.75,
+        "forward": 0.1
+       },
+       {
+        "raise": 2.3,
+        "bendZ": 0.82
+       }
+      ]
+     },
+     "head": [675, 822],
+     "HR": 124,
+     "ow": 20
+    }
+   ],
+   "plates": [
+    ["#ea002a", 9, 7],
+    ["#00aeef", -6, -4],
+    ["#fff", 0, 0]
+   ],
+   "burst": 235,
+   "points": 20
+  },
+  "08-left-red": {
+   "string": "wMgoHntfHoCelBy9o2Riuuro",
+   "saw": "The user's own layout; the string only seeds the burst.",
+   "lines": [
+    [
+     "MAKEWITH",
+     [125, 262, 830, 182]
+    ],
+    [
+     "MAKEY",
+     [125, 466, 519, 182]
+    ]
+   ],
+   "centre": [690, 830],
+   "actors": [
+    {
+     "over": {
+      "face": "happy",
+      "turn": -0.1,
+      "driver": true,
+      "arms": [
+       {
+        "raise": 0.55,
+        "bendZ": -1.75,
+        "forward": 0.1
+       },
+       {
+        "raise": 2.3,
+        "bendZ": 0.82
+       }
+      ]
+     },
+     "head": [675, 822],
+     "HR": 124,
+     "ow": 20
+    }
+   ],
+   "ground": "#ea002a",
+   "burst": 235,
+   "points": 20
+  }
+ }
+}

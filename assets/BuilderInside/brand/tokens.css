@@ -1,0 +1,134 @@
+/* BuilderInside — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #000000; /* Page and canvas background. Black is the brand's home ground; light is for print, documents and the website's reading pages. */
+  --surface-100: #121212; /* Cards, caption boxes and carousel text panels sitting on bg. */
+  --surface-200: #1e1e1e; /* Raised or hovered surfaces, input fields. */
+  --line: #2e2e2e; /* Hairline dividers and quiet borders. Never for control borders (use fg-muted). */
+  --fg: #ffffff; /* Primary text, wordmark, subtitles. Passes 4.5:1 on bg, surface-100 and surface-200 in both themes. */
+  --fg-muted: #a3a3a3; /* Secondary text: place and craft lines, metadata, taglines. 4.5:1+ on bg and surface-100. */
+  --lime: #c9fa3c; /* Builder Lime, the signature colour. Logo, primary buttons, the one highlighted word in a caption. About 10% of any design. As a fill in both themes; as text only on dark grounds. */
+  --on-lime: #0b0b0b; /* Text and icons placed on a lime fill (16:1). */
+  --lime-text: #c9fa3c; /* Lime used as text or a link. In light theme it darkens to an olive so it still passes 4.5:1 on white; never put #c9fa3c text on white. */
+  --rec-red: #e5493d; /* Record Red. The record dot in the logo and the viewfinder pattern, and NEW / LIVE tags only. Under 5% of a design; never for errors in brand content. */
+  --earth: #d08048; /* Clay / laterite tone for craft, farm and rural stories, so the feed is not only 'tech'. Category tag fills and accent lines on craft stories. */
+  --on-earth: #0b0b0b; /* Text on an earth fill. */
+  --scrim: rgba(0, 0, 0, 0.72); /* Soft black box behind subtitles and name cards over video. Same in both themes because it always sits on footage. */
+}
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface-100: #f3f4ef;
+  --surface-200: #e6e8e0;
+  --line: #d9dbd3;
+  --fg: #0b0b0b;
+  --fg-muted: #5a5a55;
+  --lime-text: #4a6600;
+  --earth: #9c4f1f;
+  --on-earth: #ffffff;
+}
+:root {
+  --space-1: 4px; /* Icon to label gap. */
+  --space-2: 8px; /* Chip padding, tight stacks. */
+  --space-3: 12px; /* Button vertical padding, name card inner gap. */
+  --space-4: 16px; /* Card padding on phones, default gap. */
+  --space-6: 24px; /* Card padding, gap between cards. */
+  --space-8: 32px; /* Section gaps on small screens. */
+  --space-12: 48px; /* Section gaps on desktop. */
+  --canvas-margin: 72px; /* Safe margin on a 1080 px social canvas. Keep text and the logo inside it; Instagram UI covers the edges. */
+  --radius-sm: 6px; /* Chips, subtitle scrim box. */
+  --radius-md: 12px; /* Buttons, inputs, name cards. Matches the soft corners of the B mark. */
+  --radius-lg: 24px; /* Cards, carousel panels, video thumbnails. */
+  --radius-pill: 999px; /* Pills and the highlight-cover discs. */
+  --bracket-ui: 3px; /* Viewfinder brackets in UI and on the website. */
+  --bracket-canvas: 8px; /* Viewfinder brackets on a 1080 px social canvas. */
+  --font-display: "Plus Jakarta Sans", "Poppins", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-malayalam: "Noto Sans Malayalam", "Plus Jakarta Sans", system-ui, sans-serif;
+  --text-display-xl: 800 64px/64px var(--font-display); /* Website hero, YouTube banner. */
+  --text-display-l: 800 44px/48px var(--font-display); /* Section headings, end cards. */
+  --text-heading: 700 24px/30px var(--font-display); /* Card and panel headings. */
+  --text-slide-title: 800 96px/92px var(--font-display); /* Carousel cover and Reel cover title, 2-3 words, one word in lime. */
+  --text-slide-body: 600 44px/56px var(--font-display); /* Carousel text slides. Max 25 words a slide. */
+  --text-subtitle: 700 48px/60px var(--font-display); /* Burned-in Reel subtitles on a scrim box. 2 lines, 32 characters a line at most. */
+  --text-body: 400 16px/24px var(--font-sans); /* Website and document body text. */
+  --text-body-sm: 500 14px/20px var(--font-sans); /* Metadata, place and craft lines. */
+  --text-label: 700 12px/16px var(--font-sans); /* Uppercase tags, eyebrows and category chips. */
+  --text-ml-subtitle: 600 44px/64px var(--font-malayalam); /* Malayalam line of a dual subtitle, set under the English line. Taller leading for the script. */
+  --text-ml-body: 400 16px/28px var(--font-malayalam); /* Malayalam body text in captions, carousels and the website. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+.display-l {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.slide-title {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 92px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+.slide-body {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 56px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.subtitle {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.ml-subtitle {
+  font-family: var(--font-malayalam);
+  font-size: 44px;
+  line-height: 64px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ml-body {
+  font-family: var(--font-malayalam);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

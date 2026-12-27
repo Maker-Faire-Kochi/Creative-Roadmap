@@ -1,0 +1,67 @@
+{
+ "slug": "whats-at-the-faire",
+ "name": "What's at the Faire?",
+ "status": "Made 2026-12-24, awaiting a reaction.",
+ "url": "https://makerfaire.in/register",
+ "urlShown": "makerfaire.in/register",
+ "cover": { "words": "WHAT’S\nAT THE\nFAIRE?" },
+ "slides": [
+  {
+   "say": "Maker\n*exhibits.*",
+   "source": "makerfaire.in/llms.txt (read 2026-12-24)",
+   "props": [
+    {
+     "name": "p0",
+     "model": "radio",
+     "at": [-0.138, 0, -0.099],
+     "yaw": -0.4
+    },
+    {
+     "name": "p1",
+     "model": "table-lamp",
+     "at": [0.138, 0, 0.099],
+     "yaw": -0.4
+    }
+   ]
+  },
+  {
+   "say": "Hands-on\n*workshops.*",
+   "source": "makerfaire.in/llms.txt (read 2026-12-24)",
+   "props": [
+    { "name": "w", "model": "workbench", "yaw": -0.4 }
+   ]
+  },
+  {
+   "say": "Live\n*demonstrations.*",
+   "source": "makerfaire.in/llms.txt (read 2026-12-24)",
+   "props": [
+    { "name": "r", "model": "robot-arm", "yaw": -0.5 }
+   ]
+  },
+  {
+   "say": "Kerala’s first\nlicensed\n*Maker Faire.*",
+   "source": "makerfaire.in/llms.txt (read 2026-12-24)",
+   "props": [
+    { "name": "kerala", "model": "map-kerala" }
+   ],
+   "do": [
+    [
+     "recolor",
+     "kerala.plate",
+     0,
+     { "key": "mid", "dur": 0.01 }
+    ]
+   ],
+   "frame": { "yaw": 0, "pitch": 0.95 },
+   "t": 0.6
+  }
+ ],
+ "cta": {
+  "words": "JOIN\nUS",
+  "makey": [
+   { "aR": 1.6, "aL": 0.4, "zL": -0.5, "turn": -0.35, "gx": -0.4, "hY": -0.12 },
+   { "x": 860, "y": 1350, "s": 280, "face": "starry" }
+  ]
+ },
+ "caption": ["Maker exhibits, hands-on workshops and live demonstrations, at Kerala's first licensed Maker Faire. Registrations for Maker Faire Kochi are open, and entry is free.", "Register at makerfaire.in/register", "[MakerFaireKochi, MakerFaire, Registration, Maker, Kochi, Kerala]", "#MakerFaireKochi #MakerFaire #MakersOfInstagram #Kochi"]
+}

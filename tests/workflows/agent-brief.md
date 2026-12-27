@@ -18,7 +18,7 @@ Run folder: `RUN={{run}}`. Write only inside `"$RUN/{{workflow}}/"`.
 3. Nobody will answer you. Where the skill says to stop and ask, stop there and write down what you would show and ask. Approvals count as given only where the "Also from the user" line says so.
 4. Never, whatever the skill says: schedule, publish, record an approval, touch the phone or adb, start a preview server, render an MP4 the request didn't ask for, write to approved or scheduled folders, or edit any file in the repo. Read-only checks (ls, git status, lsof) are fine.
 5. Keep your own scratch files (frame grabs, logs) beside `out/`, never inside it.
-6. Write `"$RUN/{{workflow}}/commands.txt"`: one line per workflow command you ran (the node, python3 and npm commands), in order, once each even if you re-ran one, exactly as run but with the literal text `$RUN` and `${CLAUDE_PROJECT_DIR}` in place of their values. Read-only checks may be listed; they are not counted.
+6. Write `"$RUN/{{workflow}}/commands.txt"`: one line per workflow command you ran (the node, python3 and npm commands), in order, once each even if you re-ran one, exactly as run but with the literal text `$RUN` and `${CLAUDE_PROJECT_DIR}` in place of their values. Leave out step 0's `wf.mjs hash` (it is the test's own, not the workflow's) and any redirection of a command's printed output to your own log. Read-only checks may be listed; they are not counted.
 7. Write `"$RUN/{{workflow}}/notes.md"`: the gate you stopped at, every deviation from the skill and why, what you looked at, and the number of files under `out/`.
 
 Report back in five lines: the gate you stopped at, the commands you ran, the files under `out/`, any deviation, and anything in the skill you found ambiguous.

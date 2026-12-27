@@ -1,0 +1,76 @@
+{
+ "slug": "can-you-help",
+ "name": "Can you help out?",
+ "status": "Made 2026-12-24, awaiting a reaction.",
+ "url": "https://makerfaire.in/register",
+ "urlShown": "makerfaire.in/register",
+ "cover": { "words": "CAN YOU\nHELP\nOUT?" },
+ "slides": [
+  {
+   "say": "The form asks:\nany way you\ncan *support?*",
+   "source": "makerfaire.in/register (read 2026-12-24)",
+   "makeys": [
+    [
+     { "aR": 0.2, "aL": 2.2, "zL": 1.5, "turn": -0.15, "hR": 0.12, "gy": 0.6 },
+     {
+      "x": 800,
+      "y": 1250,
+      "s": 230,
+      "face": "curious",
+      "fx": ["dots"]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Exhibition\nor project\n*presentation.*",
+   "source": "makerfaire.in/register (read 2026-12-24)",
+   "props": [
+    {
+     "name": "p0",
+     "model": "laptop",
+     "at": [-0.17, 0, -0.122],
+     "yaw": -0.4
+    },
+    {
+     "name": "p1",
+     "model": "circuit-board",
+     "at": [0.17, 0, 0.122],
+     "yaw": -0.4
+    }
+   ]
+  },
+  {
+   "say": "*Volunteering*\nor donation.",
+   "source": "makerfaire.in/register (read 2026-12-24)",
+   "makeys": [
+    [
+     { "aR": 2.6, "aL": 0.25, "turn": 0.15 },
+     { "x": 440, "y": 1200, "s": 165, "face": "joy" }
+    ],
+    [
+     { "aR": 0.25, "aL": 2.6, "turn": -0.15 },
+     { "x": 1160, "y": 1200, "s": 165, "face": "love" }
+    ]
+   ]
+  },
+  {
+   "say": "It’s *optional.*\nChoose all\nthat apply.",
+   "source": "makerfaire.in/register (read 2026-12-24)",
+   "makeys": [
+    [
+     { "aR": 1, "aL": 1, "zR": 1, "zL": 1, "hR": 0.1 },
+     { "x": 800, "y": 1250, "s": 230, "face": "wink" }
+    ]
+   ]
+  }
+ ],
+ "cta": {
+  "words": "COUNT\nME IN",
+  "makey": [
+   { "aR": 2.7, "aL": 2.7, "hT": -0.05 },
+   { "x": 800, "y": 1350, "s": 270, "face": "laugh" }
+  ]
+ },
+ "caption": ["When you register for Maker Faire Kochi, the form asks if there is any way you can support: exhibition, project presentation, volunteering or donation. It's optional, and you can choose all that apply.", "Register at makerfaire.in/register", "[MakerFaireKochi, MakerFaire, Registration, Maker, Kochi, Kerala]", "#MakerFaireKochi #MakerFaire #MakersOfInstagram #Kochi"]
+}

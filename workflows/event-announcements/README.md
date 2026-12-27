@@ -1,6 +1,6 @@
 # Event announcements
 
-Callout posters, stories and motion stories for Maker Faire Kochi's general news: registrations, a call for makers,
+Callout posters, stories, carousels and motion stories for Maker Faire Kochi's general news: registrations, a call for makers,
 workshops, volunteer calls, updates. One spec per announcement (`content/<slug>.json`) sets the words, the link and
 the idea; the build renders it and decodes every QR back.
 
@@ -80,10 +80,21 @@ timing of each film is cut to its track. The user asked for music in the films (
 
 ## Carousels
 
-Not built here. An announcement carousel uses the normal carousel look: words and pictures through
-[awareness-carousels](../awareness-carousels/README.md) or the composer in
-[make-with-makey-pre-event](../make-with-makey-pre-event/README.md). The registrations carousels made on 2026-12-24
-were one-off scripts and were not brought over.
+```bash
+node workflows/event-announcements/src/carousel.mjs <set> [--formats=post,story]
+```
+
+A General carousel in the look the awareness carousels use: a Studio Sans cover on red, one Anton statement and one picture per inside slide in the red clipped-corner frame, then a call to action with the link, the QR (decoded back), the border lockup and Makey. The slide composer is imported from [make-with-makey-pre-event](../make-with-makey-pre-event/README.md), so run `npm install` there too; it also needs the 3D stage that `node assets/setup.mjs` builds.
+
+| Set (`content/carousels/<set>.json`) | Slides | Status |
+|---|---|---|
+| `registrations-open` | Free entry, the pass by email, up to five children | Made 2026-12-24, awaiting the user's reaction |
+| `whats-at-the-faire` | Exhibits, workshops, demonstrations, Kerala's first licensed Maker Faire | Made 2026-12-24, awaiting the user's reaction |
+| `can-you-help` | The ways to support the event that the registration form asks about | Made 2026-12-24, awaiting the user's reaction |
+
+Output goes to `MFK_OUT`, else `<outputRoot>/event-announcements/<set>-carousel/`: a PNG per slide, a strip per format, `caption.md` (a draft) and `qa.json`.
+
+In the spec, `cover.words` and `cta.words` are the lettering (`cover.tall` stretches the letters; avoid a three-letter row, whose letters go so heavy that an E closes up), and each of `slides` has `say` (line breaks as written; `*word*` is red), a `source` for its fact, and either `props` (design-system models) or `makeys` (posed Makeys). A slide without a source isn't finished.
 
 ## Checks
 

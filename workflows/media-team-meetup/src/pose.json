@@ -1,0 +1,34 @@
+{
+ "style": "flat",
+ "face": "happy",
+ "turn": -0.3,
+ "hand": 1,
+ "arms": [
+  {
+   "raise": 0.55,
+   "bendZ": -1.75,
+   "forward": 0.1
+  },
+  {
+   "raise": 2.3,
+   "bendZ": 0.35
+  }
+ ],
+ "headYaw": -0.1,
+ "headTilt": -0.08,
+ "gaze": [
+  -0.3,
+  0.1
+ ],
+ "open": 0.42,
+ "gripAt": [
+  0.12,
+  0.12
+ ],
+ "clapZ": 0.2,
+ "clapYaw": 0.2,
+ "clapTilt": 0.15,
+ "cx": 1475,
+ "top": 64,
+ "height": 880
+}

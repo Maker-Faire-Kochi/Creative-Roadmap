@@ -1,0 +1,16 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/media-team-meetup 2026-12-22",
+  "extra": "Build the scratch pictures and stop at gate 2: nobody answers, so nothing is built into the default folder.",
+  "why": "The one meetup so far, on both grounds.",
+  "commands": [
+    { "node": "workflows/media-team-meetup/src/build.mjs", "args": ["2026-12-22"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js"],
+  "stateAlso": ["workflows/make-with-makey-fusion/src"],
+  "timeoutMinutes": 5,
+  "compare": { "rules": [] },
+  "phase2": []
+}

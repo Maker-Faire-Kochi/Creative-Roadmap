@@ -1,7 +1,7 @@
 ---
 name: event-announcements
-description: "Builds Maker Faire Kochi's general announcements from one spec each: registrations, a call for makers, workshops, volunteer calls and other event updates, as a post (1080x1350) and a story (1080x1920) in the General direction, with the QR decoded back. Four ideas take any headline of two to four words (snake boats, a Fort Kochi fishing net, op-art stripes, solid letter blocks); motion stories with sound are rendered only when the user asks. Use when the user asks to announce something about the event, or to write, change or render an announcement."
-argument-hint: "[slug] [boats | net | stripes | city] [post | story] [film]"
+description: "Builds Maker Faire Kochi's general announcements from one spec each: registrations, a call for makers, workshops, volunteer calls and other event updates, as a post (1080x1350) and a story (1080x1920) in the General direction, with the QR decoded back. Four ideas take any headline of two to four words (snake boats, a Fort Kochi fishing net, op-art stripes, solid letter blocks); carousels (cover, one fact per slide, call to action) in the awareness look; motion stories with sound only when the user asks. Use when the user asks to announce something about the event, or to write, change or render an announcement or its carousel."
+argument-hint: "[slug] [boats | net | stripes | city] [post | story] [film] [carousel <set>]"
 ---
 # Event announcements
 
@@ -27,6 +27,7 @@ Direction: **General**. Say so in the report. Not for the Make with Makey sprint
 | `boats`, `net`, `stripes`, `city` | `--idea=<name>`. None: leave the flag out; the spec's own idea is used |
 | `post` or `story` | `--formats=post` or `--formats=story`. None: leave the flag out; both are built |
 | `film` | `--film` (gate 5), after `--film --at=<seconds>` |
+| `carousel <set>`, e.g. `carousel registrations-open` | Step 7 with `content/carousels/<set>.json`. The word after `carousel` is always a carousel set, never a poster slug |
 
 `/event-announcements call-for-makers net` builds `call-for-makers --idea=net`.
 
@@ -34,7 +35,7 @@ Direction: **General**. Say so in the report. Not for the Make with Makey sprint
 
 Read-only checks; set up only what is missing:
 - `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists. Else `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
-- `node_modules` exists in `design-system/` and `workflows/make-with-makey-fusion/`. Else `npm --prefix "<that folder>" install`.
+- `node_modules` exists in `design-system/` and `workflows/make-with-makey-fusion/`; for a carousel also in `workflows/make-with-makey-pre-event/`, and `workflows/motion-posters/build/stage.js` exists (else `node "${CLAUDE_PROJECT_DIR}/assets/setup.mjs"`). Else `npm --prefix "<that folder>" install`.
 - Read the spec, its `status` included, and README § The spec, § The ideas and § What the user has said.
 
 ## Steps
@@ -50,9 +51,13 @@ Read-only checks; set up only what is missing:
    - Makey is the official one, with no mouth or clothing;
    - the words, link and small lines are the spec's, and no date or venue appears that the user didn't give;
    - `qa.json` shows each QR read as the spec's `url`.
-4. **Gate 1.** Give the absolute paths and what you checked, and ask.
+4. **Gate 1.** Give the absolute paths and what you checked, and ask. If a poster and a carousel were asked for together, build both to scratch first and stop once.
 5. **On a yes:** the same command without `MFK_OUT`.
 6. **Film**, only when asked: add `--film --at=1,3,5,7,9,11` and look, then `--film` alone. Give the music credit line for the caption.
+7. **Carousel**, when asked. Every slide's fact needs its `source` in the spec (gate 2). Build to scratch, look at both strips and then each slide as in step 3, and stop at gate 1; on a yes, the same command without `MFK_OUT`:
+   ```bash
+   MFK_OUT="output/event-announcements-scratch-carousel" node "${CLAUDE_PROJECT_DIR}/workflows/event-announcements/src/carousel.mjs" <set> [--formats=<post|story>]
+   ```
 
 ## Report
 
