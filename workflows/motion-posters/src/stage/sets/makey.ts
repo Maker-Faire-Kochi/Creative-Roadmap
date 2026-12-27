@@ -1,11 +1,11 @@
-// Makey for the posters: the website's robot (createMakey) on the paper, framed close and kept at the centre.
+// Makey for the posters: the official Makey (../makey.ts) on the paper, framed close and kept at the centre.
 // Unlike its lab scene it never wanders off by itself; the storyboard's cues make it act:
 // wave, hop, shove, tumble (falls, gets up, dusts off, waves), and walk (a few steps toward the viewer and back).
 import * as THREE from 'three'
 import { addLights, fitOrtho } from '../../../vendor/website/app/three/core/kit'
 import type { SceneContext, SceneInstance } from '../../../vendor/website/app/three/core/stage'
 import type { RobotCommand } from '../../../vendor/website/app/three/robots/types'
-import { createMakey } from '../../../vendor/website/app/three/robots/makey/makey'
+import { createMakey } from '../makey'
 
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x))
@@ -16,7 +16,7 @@ export default async function create(ctx: SceneContext, opts: { view?: number })
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20)
   camera.position.set(1.9, 1.45, 2.9)
   camera.lookAt(0, 0.17, 0)
-  const makey = createMakey(ctx, { accent: 'accent', seed: 31, posterMode: false })
+  const makey = createMakey({ seed: 31 })
   scene.add(makey.root)
   const camYaw = Math.atan2(camera.position.x, camera.position.z)
   makey.placeAt(0, 0, camYaw - 0.35)

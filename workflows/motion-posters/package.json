@@ -2,7 +2,7 @@
   "name": "mfk-motion-posters",
   "private": true,
   "type": "module",
-  "description": "Maker Faire Kochi awareness motion posters: topic stories in the Poster Studio letters, acted out by design-system 3D (CC0 models, the beam kit) and the makerfaire.in actors",
+  "description": "Maker Faire Kochi awareness motion posters: topic stories in the Poster Studio letters, acted out by design-system 3D (CC0 models, the beam kit), the official Makey and the makerfaire.in actors",
   "scripts": {
     "build:stage": "node src/stage/bundle.mjs",
     "render:general": "node src/render.mjs --look=general",

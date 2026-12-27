@@ -3,7 +3,7 @@
   "outputRoot": "output",
   "cacheRoot": "output",
   "inputDirs": ["input"],
-  "sfxDir": null,
+  "sfxDir": "assets/sfx",
   "whisperModel": null,
   "chrome": null,
   "automation": {

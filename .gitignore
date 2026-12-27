@@ -9,6 +9,9 @@ awareness-carousels-*/
 config/local.json
 input/
 
+# Sound effects: downloaded by assets/setup.mjs, their licence doesn't allow sharing the files (assets/README.md)
+assets/sfx/
+
 # Personal Claude Code settings (the skills in .claude/skills/ are tracked)
 .claude/settings.local.json
 

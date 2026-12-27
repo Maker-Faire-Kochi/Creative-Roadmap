@@ -14,7 +14,6 @@ node workflows/make-with-makey-8bit/src/build.mjs register-now                  
 node workflows/make-with-makey-8bit/src/build.mjs register-now --only=main --formats=post   # one picture
 node workflows/make-with-makey-8bit/src/build.mjs register-now --only=main --at=0.6,1.6,4   # film frames to review
 node workflows/make-with-makey-8bit/src/build.mjs register-now --only=main --film           # plus the motion story (8 s, SFX)
-node workflows/make-with-makey-8bit/src/build.mjs evil-makey                                # the villain's teaser
 node workflows/make-with-makey-8bit/src/dimension/reel.mjs --at=2,5,7.2,9,10.8,15.9         # review frames of the reel
 node workflows/make-with-makey-8bit/src/dimension/reel.mjs                                  # the reel (16 s)
 ```
@@ -23,7 +22,7 @@ Output: `MFK_OUT`, else `<outputRoot>/make-with-makey-8bit/<slug>/`. Exit 0 all 
 
 ## The kit
 
-`Makey-8bit-Universe` is an outside input: unpack the zip into a folder listed in `inputDirs` ([Machine config](../README.md#machine-config)). It isn't in this public repo; adding it is the user's decision. It holds 16 motions in 8 directions, 16 expressions, 168 world pieces, the title art and the pixel fonts (OFL; keep the licences with them). The kit's pictures are used as drawn, in its own colours (its red is `#F31D23`; the campaign's `#EA002A` stays in the comic half).
+The kit comes with the repo: `assets/Makey-8bit-Universe` (added at the user's request, 2026-12-27). It holds 16 motions in 8 directions, 16 expressions, 168 world pieces, the title art and the pixel fonts (OFL; keep the licences with them). The kit's pictures are used as drawn, in its own colours (its red is `#F31D23`; the campaign's `#EA002A` stays in the comic half).
 
 ## Rules of the grid
 
@@ -42,7 +41,8 @@ Output: `MFK_OUT`, else `<outputRoot>/make-with-makey-8bit/<slug>/`. Exit 0 all 
 | `space` | week 1 | planet, comet, moon ground, crystals |
 | `backwater` | week 2 | sunset, hills, water, houseboat |
 | `workshop` | week 3 | brick wall, desk, 3D printer |
-| `doom` | Evil Makey only | the portal, ruins, dead grid, warning sign |
+
+`doom` (the portal, ruins, dead grid) is the reel's, not a poster's.
 
 A new world is one entry: the pieces it needs and a `draw`. The kit also has a haunted night and a galaxy.
 
@@ -57,14 +57,16 @@ A new world is one entry: the pieces it needs and a `draw`. The kit also has a h
 - The kit draws its 16 expressions straight on only: `faceTurned()` in `px.js` puts one on a turned frame. The villain's costume turns with him (`turn` in `evil()`).
 - The 3D Makey of the comic world follows the same rule: 20 to 30 degrees.
 
-## Evil Makey
+## Evil Makey (the reel only)
+
+He is part of the dimension shift and nothing else: no poster, set or campaign of his own (the user, 2026-12-27; his teaser poster was removed that day).
 
 Makey in a home-made costume: a hood, an iron faceplate with slit eyes, steel limbs, a cloak; his red hands and the M patch still show. In the comic world he is 3D (`dimension/costume.js`); in pixels he is Makey's own frames re-dressed cell by cell (`evil()` in `px.js`), so he has every front and three-quarter motion.
 
-`villainPalette` is `green` (the user's choice, 2026-12-27): his hood, cloak and tunic, and with them the whole doom world: sky, portal, ruins, grid, lightning, and the bar and letter shadows. The greens are one colour-for-colour map (`DOOM_GREEN` in `dimension/costume.js`); orange, red and yellow stay as accents. `magenta` keeps the kit's own colours. The colour is all he takes: he keeps Makey's shape, red hands and M patch. Never name, quote or dress him as an existing character, and use no copyrighted theme music: the reel's score is our own (`dimension/score.mjs`; `--no-music` leaves only the SFX).
+`villainPalette` is `green` (the user's choice, 2026-12-27): his hood, cloak and tunic, and with them the whole doom world: sky, portal, ruins, grid and lightning. The greens are one colour-for-colour map (`DOOM_GREEN` in `dimension/costume.js`); orange, red and yellow stay as accents. `magenta` keeps the kit's own colours. The colour is all he takes: he keeps Makey's shape, red hands and M patch. Never name, quote or dress him as an existing character, and use no copyrighted theme music: the reel's score is our own (`dimension/score.mjs`; `--no-music` leaves only the SFX).
 
 ## The spec (`content/<slug>.json`)
 
-`words` (shared: `url`, `urlShown`, `action`; `qr: false` for none) and `posters`, each: `id`, `world`, `title: true` (the kit's large MAKE WITH MAKEY) or `headline` lines (the last in yellow), `kicker`, `motion` (a kit motion's name), `still` (the frame used in the picture), and optionally `x`, `dir` (see The angle), `villain`. The challenge names come from the fusion workflow's `register-now.json`; no dates unless the user gives them. `dimension-shift.json` (`kind: "reel"`) holds the reel's captions, URL and sound cues.
+`words` (shared: `url`, `urlShown`, `action`; `qr: false` for none) and `posters`, each: `id`, `world`, `title: true` (the kit's large MAKE WITH MAKEY) or `headline` lines (the last in yellow), `kicker`, `motion` (a kit motion's name), `still` (the frame used in the picture), and optionally `x`, `dir` (see The angle). The challenge names come from the fusion workflow's `register-now.json`; no dates unless the user gives them. `dimension-shift.json` (`kind: "reel"`) holds the reel's captions, URL and sound cues.
 
 `src/px.js` is the grid and the kit's loader, `src/poster.js` draws stills and film with one function, `src/dimension/reel.js` holds the storyboard; its end card is the `main` story. Shared from other workflows: the browser helper, the 3D Makey and the paint (`make-with-makey-fusion`), the pose keys (`makey-animations`).

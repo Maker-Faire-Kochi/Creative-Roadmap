@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" shape-rendering="crispEdges">
+<title>Star</title>
+<g id="Star">
+<path fill="#FDE305" d="M32 0H40V16H32ZM24 16H48V24H24ZM0 24H72V32H0ZM8 32H64V40H8ZM16 40H56V56H16ZM8 56H32V64H8ZM40 56H64V64H40ZM8 64H16V72H8ZM56 64H64V72H56Z"/>
+</g>
+</svg>

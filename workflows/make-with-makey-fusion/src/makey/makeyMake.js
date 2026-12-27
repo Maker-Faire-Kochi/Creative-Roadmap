@@ -69,11 +69,12 @@ function part(geo, mat, t = LINE) {
 const at = (o, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); return o; };
 const box = (w, h, d, r = 0.08) => new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3));
 
+const CHEST_M = [[129, 137.5], [202.6, 137.5], [257, 300.3], [309.4, 137.5], [383, 137.5], [383, 372], [334.25, 372], [334.25, 203.5], [276.1, 372], [236.2, 372], [177.75, 205], [177.75, 372], [129, 372]];
 function chestTexture() {
   const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d");
   g.fillStyle = MK.white; g.fillRect(0, 0, 512, 512);
-  g.fillStyle = MK.red; g.textAlign = "center"; g.textBaseline = "alphabetic";
-  g.font = "900 330px 'Helvetica Neue', Helvetica, Arial, sans-serif"; g.fillText("M", 256, 372);
+  // the M as a shape, not a font, so it is the same on every computer
+  g.fillStyle = MK.red; g.beginPath(); CHEST_M.forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; return t;
 }
 

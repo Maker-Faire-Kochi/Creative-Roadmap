@@ -21,7 +21,7 @@ const read = (file, w, h) => { const raw = execFileSync("ffmpeg", ["-v", "error"
 const b = await launch();
 const open = async (p, fmt, dpr) => { const H = fmt === "story" ? 1920 : 1350, pg = await b.newPage({ viewport: { width: 1080, height: H }, deviceScaleFactor: 1 }); pg.on("pageerror", (e) => console.error("page error:", e.message));
   await route(pg, { "/kit/": KIT, "/px/": SRC, "/anim/": ANIM }); await pg.goto("http://mfk.local/"); const o = { ...spec.words, ...p }; if (o.qr === false) o.urlShown = o.urlShown || "";
-  await pg.evaluate(async (a) => { const m = await import("/px/poster.js"), { villain } = await import("/px/dimension/costume.js"); const c = await m.setup(a.o, { fmt: a.fmt, dpr: a.dpr, qr: a.qr, VC: villain(a.pal) }); window.__c = c; window.__png = (t) => { c.frame(t); return c.P.cv.toDataURL("image/png"); }; }, { o, fmt, dpr, qr: o.qr === false ? null : mods(o.url), pal: spec.villainPalette });
+  await pg.evaluate(async (a) => { const m = await import("/px/poster.js"), c = await m.setup(a.o, { fmt: a.fmt, dpr: a.dpr, qr: a.qr }); window.__c = c; window.__png = (t) => { c.frame(t); return c.P.cv.toDataURL("image/png"); }; }, { o, fmt, dpr, qr: o.qr === false ? null : mods(o.url) });
   return { pg, H, o, shot: async (t) => Buffer.from((await pg.evaluate((t) => window.__png(t), t)).split(",")[1], "base64") }; };
 const check = (id, file, H, o) => { if (o.qr === false) return; const got = read(file, 1080, H); qa.push({ id, qr: got, ok: got === o.url }); console.log(`${got === o.url ? "QR ok     " : "QR FAILED "} ${id}`); };
 const jobs = flags.at ? [] : posters.flatMap((p) => formats.map((fmt) => [p, fmt])); sheet.push(...jobs.map(([p, fmt]) => path.join(OUT, `${p.id}-${fmt}.png`)));

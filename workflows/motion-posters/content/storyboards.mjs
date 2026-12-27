@@ -434,10 +434,11 @@ const COGS = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], k) => ({ name: `c
 // Makey at work (22–25): one arm lowered so the tool meets the part: the screwdriver on a circuit board ("fix"), or
 // the spanner on a cog's bolt ("bolt"). The tools are seen in use, not only held up.
 const workMakey = (name, job) => {
-  const low = [-0.55, 0.05, -0.25, 0, 0], up = [-0.9, 0.15, -1.1, 0, 0];
-  const fix = job === "fix", part = fix ? { name: `${name}-board`, model: "circuit-board", at: [0.03, 0, 0.13], yaw: -0.3, scale: 0.6 } : { name: `${name}-cog`, model: "cog", at: [-0.05, 0, 0.13], yaw: -0.2, scale: 0.7 };
+  const fix = job === "fix";
+  const low = [-0.85, fix ? -0.05 : 0.05, -0.1, 0, 0], up = [-0.9, 0.15, -1.1, 0, 0];
+  const part = fix ? { name: `${name}-board`, model: "circuit-board", at: [-0.1, 0, 0.1], yaw: -0.3, scale: 0.6 } : { name: `${name}-cog`, model: "cog", at: [0.07, 0, 0.108], yaw: -0.2, scale: 0.5 };
   return {
-    actors: [{ name, kind: "makey", at: [0, 0, 0], yaw: -0.3, arms: fix ? [...up, ...low] : [...low, ...up], hold: [{ prop: `${name}-sp`, hand: "left", offset: [0, fix ? -0.03 : -0.07, 0.012] }, { prop: `${name}-sd`, hand: "right", offset: [0, fix ? -0.06 : -0.025, 0.012] }] }],
+    actors: [{ name, kind: "makey", at: [0, 0, 0], yaw: -0.3, arms: fix ? [...up, ...low] : [...low, ...up], hold: [{ prop: `${name}-sp`, hand: "left", down: !fix, offset: fix ? [0, -0.03, 0.01] : [0, 0.022, 0] }, { prop: `${name}-sd`, hand: "right", down: fix, offset: fix ? [0, 0.03, 0] : [0, -0.025, 0.01] }] }],
     props: [{ name: `${name}-sp`, model: "tool-spanner" }, { name: `${name}-sd`, model: "tool-screwdriver" }, part],
     act: [["look", name, 0, lookAt(part.at, 0)]],
     frame: { at: [0, 0.08, 0.06], view: 0.44, pitch: 0.4 },

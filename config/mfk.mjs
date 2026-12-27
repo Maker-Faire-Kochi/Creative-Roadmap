@@ -105,11 +105,16 @@ export const outDir = (...parts) => path.join(get("outputRoot"), ...parts);
 /** A folder under the cache root (default output/), e.g. cacheDir("live-action-v2", "_cache"). */
 export const cacheDir = (...parts) => path.join(get("cacheRoot"), ...parts);
 
+/** A file that comes with the repo (assets/README.md): its path, or null when it isn't there. e.g. bundled("music", "blue-ska.mp3") */
+export const bundled = (...parts) => { const f = path.join(REPO, "assets", ...parts); return fs.existsSync(f) ? f : null; };
+/** The file name a music track has in assets/music. */
+export const trackFile = (title) => `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.mp3`;
+
 /** A configured path that must exist (sfxDir, whisperModel …); stops with a message naming the key when it doesn't. */
 export function need(key, what = key) {
   const p = get(key);
   if (!p) fail(`${what}: not configured; ${howToSet(key)}`);
-  if (!fs.existsSync(p)) fail(`${what} missing: ${p} (config "${key}" from ${config.source[key]}); ${howToSet(key)}`);
+  if (!fs.existsSync(p)) fail(`${what} missing: ${p} (config "${key}" from ${config.source[key]}); ${howToSet(key)}${key === "sfxDir" ? ", or run: node assets/setup.mjs" : ""}`);
   return p;
 }
 

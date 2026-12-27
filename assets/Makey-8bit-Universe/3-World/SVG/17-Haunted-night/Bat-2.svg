@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="40" viewBox="0 0 88 40" shape-rendering="crispEdges">
+<title>Bat-2</title>
+<g id="Bat-2">
+<path fill="#241C38" d="M32 0H40V8H32ZM48 0H56V8H48ZM16 8H72V16H16ZM0 16H40V24H0ZM48 16H88V24H48ZM0 24H16V32H0ZM32 24H56V32H32ZM72 24H88V32H72ZM0 32H8V40H0ZM40 32H48V40H40ZM80 32H88V40H80Z"/>
+<path fill="#FF2A2A" d="M40 16H48V24H40Z"/>
+</g>
+</svg>
