@@ -1,6 +1,6 @@
 {
   "title": "Types of events: what's the difference?",
-  "status": "Trial (2026-11-04), not approved. Wording drafted by Claude for the user's review; the Malayalam needs a fluent speaker's review before release. Makey (the makerfaire.in robot, vendor/website) is used as on the end cards. The photos stand for the event types, not for Maker Faire Kochi (content/photos.json).",
+  "status": "Trial (2026-11-04), not approved. Wording drafted by Claude for the user's review; the Malayalam needs a fluent speaker's review before release. Makey (the official Make: robot, vendor/website) is used as on the end cards. The photos stand for the event types, not for Maker Faire Kochi (content/photos.json).",
   "label": "WHAT'S THE DIFFERENCE?",
   "lead": 0.35,
   "trial": ["seminar-workshop", "exhibition-hackathon", "conference-meetup", "techfair-makerfaire"],

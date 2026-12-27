@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="56" viewBox="0 0 88 56" shape-rendering="crispEdges">
+<title>Moon-rock</title>
+<g id="Moon-rock">
+<path fill="#0C1443" d="M8 0H80V8H8ZM0 8H8V48H0ZM80 8H88V48H80ZM8 48H80V56H8Z"/>
+<path fill="#C3C7F2" d="M8 8H80V16H8Z"/>
+<path fill="#8E94D2" d="M8 16H64V48H8Z"/>
+<path fill="#6F75BE" d="M64 16H80V48H64Z"/>
+</g>
+</svg>

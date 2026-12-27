@@ -1,7 +1,7 @@
 // Motion posters: one short story per awareness topic × format (post 4:5, story 9:16), in one of four looks.
 // Each slide of the topic becomes a beat: its full sentence in the Poster Studio's letters (vendor/poster-studio,
 // used unmodified), over a 3D tableau that acts the sentence out: CC0 props from design-system/3d and the
-// makerfaire.in actors and scenes (vendor/website), bundled into build/stage.js. Every text change moves the
+// official Makey, and the makerfaire.in actors and scenes (vendor/website), bundled into build/stage.js. Every text change moves the
 // camera; the transition looks also change the whole ground's colour. Frames are drawn one at a time in headless
 // Chrome (src/page.mjs) and ffmpeg encodes them, so a render repeats exactly.
 // usage: npm run build:stage, then node src/render.mjs --look=general|noise|colour|noise-shift|weave [--place=text-top|model-top] [topicPrefix ...]

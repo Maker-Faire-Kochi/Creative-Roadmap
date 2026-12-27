@@ -7,6 +7,7 @@
 // <outputRoot>/road-to-maker-faire/<slug>. Exit 0 all well; 1 (after writing everything) something failed QA;
 // 2 usage error, a missing spec or a missing input.
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { execFileSync } from "node:child_process";
+import { bundled, trackFile } from "../../../config/mfk.mjs";
 import { ROOT, CONTENT, EXTRA, out, cache, sfxDir, rel } from "./paths.mjs";
 import { launch, route } from "../../make-with-makey-fusion/src/browser.mjs";
 import { mix } from "./mix.mjs";
@@ -61,8 +62,8 @@ for (const n of ideas) { const dir = path.join(OUT, n); fs.mkdirSync(dir, { recu
 }
 await browser.close(); if (errors.length) { console.error(`${errors.length} page error(s)`); process.exit(1); } if (at) process.exit(0);
 
-/** the track, from the cache or its source, checked against its recorded hash */
-async function track(t) { const dir = path.join(cache(OUT), "music"), f = path.join(dir, `${t.sha256.slice(0, 12)}.mp3`), sha = (b) => crypto.createHash("sha256").update(b).digest("hex"); if (fs.existsSync(f) && sha(fs.readFileSync(f)) === t.sha256) return f;
+/** the track, from assets/music, the cache or its source, checked against its recorded hash */
+async function track(t) { const dir = path.join(cache(OUT), "music"), f = bundled("music", trackFile(t.title)) || path.join(dir, `${t.sha256.slice(0, 12)}.mp3`), sha = (b) => crypto.createHash("sha256").update(b).digest("hex"); if (fs.existsSync(f) && sha(fs.readFileSync(f)) === t.sha256) return f;
   const r = await fetch(t.source).catch((e) => ({ ok: false, status: e.message })); if (!r.ok) { console.error(`music: ${t.source}: ${r.status} (use --no-music to go without)`); process.exit(2); } const b = Buffer.from(await r.arrayBuffer()); if (sha(b) !== t.sha256) { console.error(`music: ${t.title}: the file at its source changed (sha256 ${sha(b)})`); process.exit(2); } fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(f, b); return f; }
 function tile(files, to, w, h, cols) { const k = files.length, rows = Math.ceil(k / cols), fc = files.map((_, i) => `[${i}]scale=${w}:${h}:force_original_aspect_ratio=decrease:flags=lanczos,pad=${w}:${h}:(ow-iw)/2:0:0x222222[s${i}]`).join(";") + ";" + (k > 1 ? files.map((_, i) => `[s${i}]`).join("") + `xstack=inputs=${k}:layout=${files.map((_, i) => `${(i % cols) * (w + 12)}_${Math.floor(i / cols) * (h + 12)}`).join("|")}:fill=0x222222` : "[s0]null"); ff([...files.flatMap((f) => ["-i", f]), "-filter_complex", `${fc},pad=${cols * (w + 12) + 12}:${rows * (h + 12) + 12}:12:12:0x222222`, "-frames:v", "1", "-fflags", "+bitexact", "-flags:v", "+bitexact", to]); }
 

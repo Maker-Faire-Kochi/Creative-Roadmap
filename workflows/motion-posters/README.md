@@ -6,7 +6,7 @@ A beat has two layers:
 - **The sentence:** the slide's full sentence in the [Poster Studio](https://github.com/niyamax/maker-faire-kochi-poster-studio)'s letters, one carousel line per row, rows coming in at reading pace.
 - **The tableau:** 3D objects that act the sentence out as it is read. They come from three places:
   - CC0 models and the beam kit from [`design-system/`](../../design-system/README.md)
-  - the makerfaire.in actors (Makey, the duck, the dog, the balancer and the people)
+  - the actors: the official Make: Makey (`src/stage/makey.ts`: the fusion workflow's model on the website's walk, wave and fall) and the makerfaire.in duck, dog, balancer and people
   - where a scene is the subject, a makerfaire.in scene (the backwater, the electronics bench)
 
   On "Fixed a fan?" the fan's blades go back on and spin. On "The broken print." a printed cog cracks in two.
@@ -22,7 +22,7 @@ git submodule update --init                     # vendor/poster-studio and vendo
 (cd ../../design-system && npm install && node 3d/fetch.mjs --check)
 cd workflows/motion-posters
 npm install                                     # playwright-core, three, esbuild; uses your Google Chrome; encoding needs ffmpeg
-npm run build:stage                             # bundles the 3D stage into build/stage.js (git-ignored); re-run after changing src/stage/, design-system/3d/src or the website pin
+npm run build:stage                             # bundles the 3D stage into build/stage.js (git-ignored); re-run after changing src/stage/, design-system/3d/src, the fusion Makey or the website pin
 ```
 
 ## Commands
@@ -95,7 +95,7 @@ Per topic: `place` (`text-top` or `model-top`), then per beat:
 | `bubble` | Per topic: an actor's name. The sentence is said in a speech bubble whose tail points at that actor's head through every camera move; the end card's bubble is the sign-off Makey's. General look and `text-top` only |
 | `set`, `opts`, `shot`, `act` | Cut to a makerfaire.in scene instead |
 
-Times are seconds from the beat's start, or `"r1"` (when row 1 comes in), `"r1+0.3"`, or `"end-0.4"`. `END_STAGE` is the sign-off on every poster: Makey, the makerfaire.in robot, pops up and waves under COMING SOON (it was the beam kit's open gesture until 2026-11-02).
+Times are seconds from the beat's start, or `"r1"` (when row 1 comes in), `"r1+0.3"`, or `"end-0.4"`. `END_STAGE` is the sign-off on every poster: the official Makey pops up and waves under COMING SOON (it was the beam kit's open gesture until 2026-11-02).
 
 ### One-off specials
 
@@ -141,6 +141,7 @@ The one-off special writes to its own `MFK_OUT` folder, `output/motion-posters-g
 - Don't hand-edit the MP4s; change the storyboard, the slide copy or the library, and re-render.
 - **Poster Studio:** code MIT (Studio Sans included), fonts OFL (notices in `vendor/poster-studio/licenses/`).
 - **3D models:** CC0, credited in `design-system/3d/CREDITS.md`. The beam kit is the design system's own.
+- **Makey** is the official Make: Makey, our own geometry (`../make-with-makey-fusion/src/makey/makeyMake.js`). The website's drawing of him (antennae, visor, amber eyes) was retired by the user on 2026-12-27 and is never drawn; the `hero` set, which showed it, was removed. Films rendered before that date still show it.
 - **The makerfaire.in actors and scenes** are by Shaan Shoukath and twilighty-abhi ([Maker-Faire-Kochi/Website](https://github.com/Maker-Faire-Kochi/Website)). That repository has **no licence file**. It is used here, within the same organisation, as a pinned submodule and is not copied into this repo, and a licence has been requested.
 - Never use the website's `machines` scene: it shows the live countdown to the event date.
 - The Maker Faire Kochi logo and marks are covered by no licence here.

@@ -6,7 +6,6 @@ import backwater from '../../../vendor/website/app/three/scenes/backwater/index'
 import { scrollShot } from '../../../vendor/website/app/three/scenes/backwater/shots'
 import electronics from '../../../vendor/website/app/three/scenes/electronics/index'
 import { scrollShot as benchShot } from '../../../vendor/website/app/three/scenes/electronics/shots'
-import hero from '../../../vendor/website/app/three/scenes/hero'
 import workshop from '../../../vendor/website/app/three/scenes/workshop/index'
 import people from '../../../vendor/website/app/three/people/lab'
 import makey from './makey'
@@ -67,8 +66,6 @@ export const SETS = {
     const inst = await tableau(ctx, opts as never)
     return { inst, cue: (name, arg) => (name === 'edges' ? (inst.edges(arg !== false), 'edges') : null), anchor: (name, out) => inst.anchor(name, out) }
   },
-  /** The hero playground: Makey, ducks, the balancer and the dog playing football (plays by itself). */
-  hero: async ctx => ({ inst: await hero(ctx), cue: null }),
 } satisfies Record<string, SetFactory>
 
 export type SetName = keyof typeof SETS

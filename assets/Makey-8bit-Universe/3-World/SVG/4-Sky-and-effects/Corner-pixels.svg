@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" shape-rendering="crispEdges">
+<title>Corner-pixels</title>
+<g id="Corner-pixels">
+<path fill="#FDE305" d="M0 0H80V80H0ZM160 0H200V40H160ZM120 40H160V80H120ZM80 80H120V120H80ZM40 120H80V160H40ZM0 160H40V200H0Z"/>
+</g>
+</svg>

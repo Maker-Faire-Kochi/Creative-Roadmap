@@ -35,7 +35,7 @@ export function missingRequirement(root, cfg, r) {
     if (cfg.errors[r.config]) return `missing input: ${cfg.errors[r.config]}`;
     const v = cfg.values[r.config];
     if (!v) return `missing input: config "${r.config}" is not set; set it in config/local.json (workflows/README.md § Machine config)`;
-    return exists(v) ? null : `missing input: ${v} (config "${r.config}", from ${cfg.source[r.config]}) does not exist`;
+    return exists(v) ? null : `missing input: ${v} (config "${r.config}", from ${cfg.source[r.config]}) does not exist${r.config === "sfxDir" ? "; run: node assets/setup.mjs" : ""}`;
   }
   if (r && r.input) { const f = findInput(r.input, cfg); return f.error ? `missing input: ${f.error}` : null; }
   return `missing input: ${JSON.stringify(r)} is not a path, {"config": key} or {"input": name}`;

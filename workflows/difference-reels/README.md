@@ -1,6 +1,6 @@
 # Difference reels
 
-A **trial** series of reels in the "what's the difference?" trend. Makey, the makerfaire.in robot, stands under two labelled pictures and goes through them pair by pair: "This is X.", "This is Y.", "What's the difference?", then each definition. One reel is one language, Malayalam or English, voiced line by line by a text-to-speech engine or a human recording. The output is 1080×1920, 30 fps, with sound, assembled and rendered with [HyperFrames](https://hyperframes.heygen.com), pinned to `hyperframes@0.8.229` in `src/build.mjs`.
+A **trial** series of reels in the "what's the difference?" trend. The official Makey stands under two labelled pictures and goes through them pair by pair: "This is X.", "This is Y.", "What's the difference?", then each definition. One reel is one language, Malayalam or English, voiced line by line by a text-to-speech engine or a human recording. The output is 1080×1920, 30 fps, with sound, assembled and rendered with [HyperFrames](https://hyperframes.heygen.com), pinned to `hyperframes@0.8.229` in `src/build.mjs`.
 
 Read the repo-root `AGENTS.md` first. Direction: **General** (paper ground, Anton labels, ink hairline plates, red only for the question).
 
@@ -31,7 +31,7 @@ Each pair has up to five lines, one voice clip per line, so every cue hangs off 
 ## Setup
 
 ```bash
-git submodule update --init                                     # workflows/motion-posters/vendor/website (Makey) and vendor/poster-studio
+git submodule update --init                                     # workflows/motion-posters/vendor/website (Makey's moves) and vendor/poster-studio
 (cd ../motion-posters && npm install && npm run build:stage)    # build/stage.js, Makey's 3D stage, if it is missing
 (cd ../live-action && npm install)                              # the end card module (src/end-card.mjs) and its dependencies
 npm install                                                     # here: playwright-core
@@ -137,7 +137,7 @@ With only the engine named, the voice comes from the spec's `voices`, then from 
 ## Credits
 
 - Photos: per reel, in its `CREDITS.md` (from `content/photos.json`).
-- Makey: the makerfaire.in robot (`workflows/motion-posters/vendor/website`), drawn with the motion posters' stage.
+- Makey: the official Make: Makey (`workflows/make-with-makey-fusion/src/makey/makeyMake.js`), drawn with the motion posters' stage.
 - Indic Parler-TTS: AI4Bharat, Apache 2.0.
 - SFX: media-use library, Pixabay licence (its `CREDITS.md`).
 - Fonts: OFL (Anton, IBM Plex Mono, Noto Sans Malayalam, Baloo Chettan 2; `guidelines/` and `brand/fonts/`).

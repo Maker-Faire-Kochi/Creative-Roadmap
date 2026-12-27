@@ -379,7 +379,7 @@ test("declarations: requires names a config key or an input, never a place; a mi
   let r = wf(root, ["repro", "demo"]);
   assert.equal(r.status, 2, r.stdout);
   assert.match(r.stdout, /missing input: "shoot\/IMG_1\.MOV" is in none of inputDirs[\s\S]*set "inputDirs" in config\/local\.json/);
-  assert.match(r.stdout, /missing input: config "sfxDir" is not set; set it in config\/local\.json/);
+  assert.match(r.stdout, /missing input: .*assets\/sfx \(config "sfxDir", from defaults\) does not exist; run: node assets\/setup\.mjs/);
   write(root, "input/shoot/IMG_1.MOV", "x");
   write(root, "sfx/pop.mp3", "x");
   write(root, "config/local.json", JSON.stringify({ sfxDir: "sfx" }));

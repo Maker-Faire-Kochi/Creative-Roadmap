@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="64" viewBox="0 0 280 64" shape-rendering="crispEdges">
+<title>Pencil</title>
+<g id="Pencil">
+<path fill="#0C1443" d="M40 0H272V8H40ZM24 8H40V16H24ZM272 8H280V56H272ZM8 16H24V24H8ZM0 24H24V40H0ZM8 40H24V48H8ZM24 48H40V56H24ZM40 56H272V64H40Z"/>
+<path fill="#F0B982" d="M40 8H56V16H40ZM24 16H56V48H24ZM40 48H56V56H40Z"/>
+<path fill="#FDE305" d="M56 8H224V40H56Z"/>
+<path fill="#C9CBF2" d="M224 8H240V56H224Z"/>
+<path fill="#F02B33" d="M240 8H272V56H240Z"/>
+<path fill="#F2A900" d="M56 40H224V56H56Z"/>
+</g>
+</svg>

@@ -9,6 +9,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { bundled } from "../../../config/mfk.mjs";
 
 const TOOLS = path.join(path.dirname(fileURLToPath(import.meta.url)), "tools");
 const sha256 = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -23,10 +24,12 @@ function tool(name, cache) {
   return bin;
 }
 
-/** Downloads photo `id` into <cache>/photos (once), checks its sha256 and returns the original's path. */
+/** The original of photo `id`, checked by sha256: from assets/photos, else downloaded once into <cache>/photos. */
 export async function fetchPhoto(id, photo, cache) {
   if (!photo) throw new Error(`photo "${id}" is not in content/photos.json`);
   const dir = path.join(cache, "photos"); fs.mkdirSync(dir, { recursive: true });
+  const own = bundled("photos", `${id}.jpg`);
+  if (own && sha256(own) === photo.sha256) return own;
   const orig = path.join(dir, `${photo.sha256}${path.extname(new URL(photo.url).pathname) || ".jpg"}`);
   if (!fs.existsSync(orig)) {
     const res = await fetch(photo.url, { headers: { "User-Agent": "mfk-live-action-v2/1.0 (campaign build)" } });

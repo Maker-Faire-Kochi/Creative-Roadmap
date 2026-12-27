@@ -25,7 +25,7 @@ A teaser is one idea at a glance. It has four things and nothing else:
 - **White on red.** The cyan ground was rejected.
 - **COMING SOON is red on white**, as a block, not the Studio's supporting line.
 - **Content.** No dates, and the four challenges stay unnamed until the user releases them. Don't add a venue, a deadline or a prize.
-- Makey is an illustration (the makerfaire.in robot from the motion posters' stage). Never mirror the cut-out: the M badge would read backwards.
+- Makey is an illustration (the official Make: Makey, from the motion posters' stage). Never mirror the cut-out: the M badge would read backwards.
 
 ## Make a teaser
 

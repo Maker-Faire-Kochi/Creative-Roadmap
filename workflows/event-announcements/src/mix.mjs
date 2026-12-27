@@ -1,12 +1,13 @@
 // The film's music. track(): content/music/<film>.json names the song, its source, licence, sha256 and start; the file is
-// downloaded once into the cache and must match the sha256. mix(): lays it under the film's sound effects (it dips under
+// in assets/music, else downloaded once into the cache and must match the sha256. mix(): lays it under the film's sound effects (it dips under
 // each one), -14 LUFS, peak about -1.5 dBTP; the picture is copied untouched.
+import { bundled, trackFile } from "../../../config/mfk.mjs";
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { spawnSync } from "node:child_process";
 const run = (c, a) => { const r = spawnSync(c, a, { encoding: "utf8", maxBuffer: 64 << 20 }); if (r.status !== 0) throw new Error(`${c}: ${r.stderr.slice(-800)}`); return r; };
 export async function track(file, cache) {
-  const s = JSON.parse(fs.readFileSync(file, "utf8")), f = path.join(cache, "music", `${s.sha256.slice(0, 16)}.mp3`), sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
+  const s = JSON.parse(fs.readFileSync(file, "utf8")), f = bundled("music", trackFile(s.title)) || path.join(cache, "music", `${s.sha256.slice(0, 16)}.mp3`), sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
   if (!fs.existsSync(f)) { console.log(`  downloading "${s.title}" from ${new URL(s.source).host}`); const r = await fetch(s.source); if (!r.ok) throw new Error(`${s.source}: HTTP ${r.status}`); const b = Buffer.from(await r.arrayBuffer()); if (sha(b) !== s.sha256) throw new Error(`${s.title}: sha256 is ${sha(b)}, expected ${s.sha256}`); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, b); }
-  else if (sha(fs.readFileSync(f)) !== s.sha256) throw new Error(`the cached "${s.title}" doesn't match its sha256: delete it and rebuild`);
+  else if (sha(fs.readFileSync(f)) !== s.sha256) throw new Error(`${path.basename(f)} ("${s.title}") doesn't match its sha256: delete it and rebuild`);
   return { ...s, path: f };
 }
 export function mix(src, s, out) {

@@ -1,6 +1,6 @@
 ---
 name: make-with-makey-8bit
-description: "Builds Make with Makey artwork in its 8-bit dimension from one spec per set: pixel-art posts, stories and 8-second motion stories with the kit's Makey in five worlds (fair, space, backwater, workshop, doom), and the dimension-shift reel, where the villain Evil Makey blasts the comic Makey into pixels. Checks every QR by decoding it. Films only when the user asks. Use when the user asks for an 8-bit, pixel or retro-game Make with Makey poster, story, film, a new world, Evil Makey, or the dimension shift."
+description: "Builds Make with Makey artwork in its 8-bit dimension from one spec per set: pixel-art posts, stories and 8-second motion stories with the kit's Makey in four worlds (fair, space, backwater, workshop), and the dimension-shift reel, where the villain Evil Makey blasts the comic Makey into pixels. Checks every QR by decoding it. Films only when the user asks. Use when the user asks for an 8-bit, pixel or retro-game Make with Makey poster, story, film, a new world, or the dimension shift."
 argument-hint: "[slug] [poster ids] [film]"
 disable-model-invocation: true
 ---
@@ -18,7 +18,7 @@ Direction: **Make with Makey, 8-bit dimension**. Say so in the report. For the c
 2. **Words.** Only the spec's words. Show any change and get a yes. No dates, prizes or deadlines unless the user gives them.
 3. **Films.** Render `--film` or the full reel only when the user asks for a film. Review frames (`--at`) are fine.
 4. **A QR fails.** Exit 1: stop and report `qa.json`. Never hand over a picture with a failing code.
-5. **The villain.** Keep `villainPalette` on `green`, which also turns his world green (the user's choice, 2026-12-27); `magenta` only if the user asks. Never name, quote or copy an existing character.
+5. **The villain** is part of the dimension-shift reel only (the user, 2026-12-27). Asked for him in a poster or a set of his own, say so and ask. Keep `villainPalette` on `green`, which also turns his world green (the user's choice, 2026-12-27); `magenta` only if the user asks. Never name, quote or copy an existing character.
 
 ## Arguments
 
@@ -36,7 +36,7 @@ Direction: **Make with Makey, 8-bit dimension**. Say so in the report. For the c
 
 Read-only checks; set up only what is missing:
 - `node_modules` exists in `workflows/make-with-makey-fusion/` and `design-system/`. Else `npm --prefix "<that folder>" install`.
-- The kit: the build stops with a message naming `inputDirs` if `Makey-8bit-Universe` isn't there. Tell the user; don't look for a replacement.
+- The kit is in the repo: `assets/Makey-8bit-Universe`. Sounds for a film: `node "${CLAUDE_PROJECT_DIR}/assets/setup.mjs"` downloads them.
 - Read the spec, its `status` included.
 
 ## Steps
@@ -67,5 +67,5 @@ Slug, `status`, the pictures built, each QR's result from `qa.json`, absolute pa
 
 - Don't edit a PNG or the kit; change the spec, a world or the composer and rebuild.
 - Don't draw a new Makey, a mouth or clothes, or use smooth motion, blur or gradients.
-- Don't use Evil Makey in registration posters, or name or model him on an existing character.
+- Don't use Evil Makey outside the reel, or name or model him on an existing character.
 - Don't write a caption as final or post anything; the user approves every caption.

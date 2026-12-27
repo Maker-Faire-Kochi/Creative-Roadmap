@@ -1,0 +1,23 @@
+MAKEY 8-BIT UNIVERSE
+
+1-Makey             Character sheet, hero, turnaround, expressions, 16 poses, hands and props (PNG and SVG)
+2-Makey-in-motion   16 looping motions in 8 directions: GIFs on yellow, transparent GIFs and frame strips
+3-World             168 world pieces (PNG and SVG), 8 finished scenes without Makey, and grid sheets
+4-Text              Make with Makey title, MAKEY alone and the tagline (PNG and SVG), plus the Maker Faire Kochi logo
+5-Fonts             Pixel fonts you can install (TTF), with their licences
+
+PUTTING THEM TOGETHER
+- Scenes are 1920 x 1080 px, and one drawn pixel is 8 x 8 px. Move pieces in steps of 8 px.
+- The motion GIFs are already at that size. Use the ones in GIF-Transparent.
+- The frame strips use 4 px per drawn pixel, so scale them to 200%.
+- The still poses use 12 px per drawn pixel, so scale the SVGs to 66.67% to match.
+- Turn image smoothing off when you resize.
+
+FONTS
+- Press Start 2P: section headings on the character sheet.
+- Jersey 10: labels on the character sheet, and the tagline.
+- MWM 8bit fonts: the pixel versions of Libre Franklin, IBM Plex Mono and Dela Gothic One made for the 8-bit website.
+  MWM 8bit Rupee only adds the rupee sign.
+- All of them are under the SIL Open Font License, so they can be used in print and online. Keep the licence files with them.
+- They cover English. None of them has Malayalam letters.
+- The big MAKE WITH MAKEY letters are drawings, not a font.

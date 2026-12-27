@@ -1,4 +1,4 @@
-// Renders the motion posters' end beat on its own, on any ground: Makey (the makerfaire.in robot) pops up and waves
+// Renders the motion posters' end beat on its own, on any ground: the official Makey pops up and waves
 // in the model-top window, with the footer (lockup + labels) drawn by the ground. It reuses the motion-posters
 // render page (workflows/motion-posters/src/page.mjs) and 3D stage (build/stage.js) unmodified; the plan below
 // mirrors what workflows/motion-posters/src/render.mjs builds for a General story's last beat, with no lettering

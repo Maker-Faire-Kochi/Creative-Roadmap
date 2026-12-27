@@ -22,9 +22,10 @@ const SIZE = 1400; // px, the square canvas a still is drawn on before trimming
 // Near-frontal camera so Makey faces the viewer and the raised hand reads left or right.
 const FRAME = { yaw: 0, pitch: 0.12 };
 // Makey's own left arm (wave side +1) is on the viewer's right when it faces the camera.
+// A small turn: his eyes sit wide on the dome, so a bigger one hides the far eye.
 const gesture = (side) => ({
-  actors: [{ name: "makey", kind: "makey", yaw: 0.4 * side }],
-  act: [["look", "makey", 0, { at: [1.2 * side, 1.1, 0.8] }], ["wave", "makey", 0.2, { side }]],
+  actors: [{ name: "makey", kind: "makey", yaw: 0.3 * side }],
+  act: [["look", "makey", 0, { at: [0.3 * side, 0.5, 2] }], ["wave", "makey", 0.2, { side }]],
   frame: FRAME, t: 1.0,
 });
 export const POSES = {

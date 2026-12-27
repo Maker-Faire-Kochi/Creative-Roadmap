@@ -61,7 +61,7 @@ Colour stays purposeful (AGENTS.md): red is Makey and emphasis, yellow is the on
   - a white M disc with a seam;
   - shoulder pods, C-grippers and square legs.
 
-  Not the makerfaire.in or repo model (antennae, visor, amber eyes), and not a character drawn from the paintings.
+  Not the makerfaire.in model (antennae, visor, amber eyes; retired from every workflow on 2026-12-27), and not a character drawn from the paintings.
 - **No clothing:** no mundu or other costume (rejected 2026-12-15). Always red; never recoloured.
 - **Print shading** (`style: "comic"`): flat colour where lit. Turning away from the light, a screen-space halftone
   (45° screen, 21 px dots, 30 px for close-ups), then hatching, then cross-hatching in the deepest shadow. No specular

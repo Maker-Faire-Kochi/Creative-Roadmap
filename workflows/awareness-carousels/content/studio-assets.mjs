@@ -1,7 +1,7 @@
 // The carousels' illustrations: one 3D still per slide, in slide order (src/build.mjs draws them with
 // src/studio-stills.mjs on the motion posters' 3D stage, workflows/motion-posters/build/stage.js). Each still is one
 // image event that shows the slide's sentence: CC0 props from design-system/3d/manifest.json, the beam kit (and
-// Makey's spanner and screwdriver), the Natural Earth Kerala plate and the makerfaire.in actors (Makey, the people),
+// Makey's spanner and screwdriver), the Natural Earth Kerala plate and the actors (the official Makey, the makerfaire.in people),
 // all to design-system/3d/STANDARD.md. They are illustrations, never evidence (design-system/README.md).
 //
 //   props   [{ name, model, at: [x, y, z] metres, yaw, scale }]   (models: design-system/3d/manifest.json or a beam id)
@@ -212,7 +212,7 @@ export const STUDIO_ASSETS = {
     // "Our makers. A place in a global network.": Makeys along the Kerala plate (illustrative positions).
     art("kerala-spaces"),
     // "A chance to share what we make beyond our circles.": Makey with its tools by its robot arm, two Makeys come to look.
-    { actors: [M3.actor, { name: "a", kind: "makey", at: [-0.32, 0, 0.12], yaw: 0.9, seed: 43 }, { name: "b", kind: "makey", at: [-0.4, 0, 0.45], yaw: 0.5, seed: 44 }],
+    { actors: [M3.actor, { name: "a", kind: "makey", at: [-0.32, 0, 0.12], yaw: -0.15, seed: 43 }, { name: "b", kind: "makey", at: [-0.4, 0, 0.45], yaw: -0.1, seed: 44 }],
       props: [...M3.props, { name: "arm", model: "robot-arm", at: [0.05, 0, -0.15], yaw: -0.4 }], act: [look("a", [0.05, 0.3, -0.15]), look("b", [0.05, 0.3, -0.15])], t: 0.8 },
     CTA_ART,
   ],
@@ -220,8 +220,8 @@ export const STUDIO_ASSETS = {
     null,
     // "Then someone asks a question you hadn't considered.": a visitor points at the board Makey is working on.
     { actors: [{ name: "v", kind: "person", variant: "headscarf", seed: 10, at: [-0.95, 0, 0.05], yaw: 1.3 }, { ...art("makey-fix").actors[0], at: [0.02, BENCH_TOP, -0.08] }],
-      props: [{ name: "bench", model: "workbench", yaw: -0.5 }, art("makey-fix").props[0], art("makey-fix").props[1], { ...art("makey-fix").props[2], at: [0.05, BENCH_TOP, 0.05] }],
-      act: [["point", "v", 0.2, { target: { x: 0.05, y: BENCH_TOP, z: 0.05 } }], look("makey", [-0.95, 1.5, 0.05])], t: 1.4 },
+      props: [{ name: "bench", model: "workbench", yaw: -0.5 }, art("makey-fix").props[0], art("makey-fix").props[1], { ...art("makey-fix").props[2], at: [-0.08, BENCH_TOP, 0.02] }],
+      act: [["point", "v", 0.2, { target: { x: -0.08, y: BENCH_TOP, z: 0.02 } }], look("makey", [-0.95, 1.5, 0.05])], t: 1.4 },
     // "Swap an idea. Compare approaches. Meet another maker.": two Makeys meet, each with a project: a lamp and a cog.
     { actors: [{ name: "a", kind: "makey", at: along(0, 2, 0.34), yaw: 0.2, seed: 35 }, { name: "b", kind: "makey", at: along(1, 2, 0.34), yaw: -1.4, seed: 36 }],
       props: [{ name: "lamp", model: "table-lamp", at: [along(0, 2, 0.34)[0] - 0.15, 0, along(0, 2, 0.34)[2] - 0.1] }, { name: "cog", model: "cog", at: [along(1, 2, 0.34)[0] + 0.12, 0, along(1, 2, 0.34)[2] + 0.1], scale: 1.6 }],
