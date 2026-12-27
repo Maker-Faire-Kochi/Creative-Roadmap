@@ -18,7 +18,7 @@ One look, General direction, status **draft for review**. The design-track explo
 2. **Copy changes.** Show the diff to `content/pieces.mjs` (or the specials in `workflows/awareness-carousels/content/topics.mjs`) and get the user's yes before rendering a changed line. Studio Sans stays on callouts and CTAs only. Malayalam waits for a fluent speaker.
 3. **Video only when asked.** Rendering the motion posters or the callout loop is a video render; do it only when the user's message asks for video, a motion poster or an MP4.
 4. **QA fails.** If the build exits 1 or you see a problem QA can't (Makey mirrored or touching letters, the logo cropped or overlapped, a statement unreadable), stop and report it with the file's path and a proposed change.
-5. **Nothing is published.** This workflow makes artwork and a share file only; uploading, captions and scheduling are the user's call (`instagram-scheduling`, `social-scheduling`).
+5. **Nothing is published.** This workflow makes artwork and a share file only; uploading and captions are the user's call (there is no scheduling workflow).
 
 ## Arguments
 
