@@ -2,7 +2,7 @@
 
 Make with Makey has two looks, and Makey crosses between them (the user, 2026-12-27):
 
-- **The comic print**: `make-with-makey-fusion/` (posters), `make-with-makey-carousels/`, `makey-animations/`.
+- **The comic print**: `make-with-makey/` (posters, session covers, carousels), `makey-animations/`.
 - **The 8-bit dimension**: this workflow. The same Makey, redrawn on a pixel grid, in worlds built from the 8-bit kit.
 
 The **dimension shift** is how he gets there: the villain, Evil Makey, breaks into the comic page and blasts it into pixels (the `dimension-shift` reel).
@@ -110,4 +110,4 @@ Makey in a home-made costume: a hood, an iron faceplate with slit eyes, steel li
 
 `words` (shared: `url`, `urlShown`, `action`; `qr: false` for none) and `posters`, each: `id`, `world`, `title: true` (the kit's large MAKE WITH MAKEY) or `headline` lines (the last in yellow), `kicker`, `motion` (a kit motion's name), `still` (the frame used in the picture), and optionally `loop` (`[from, to]`: the frames he stays in once he gets there, so a point holds), `action` (a poster's own label, e.g. OPEN NOW), `tagBeside: true` (the label beside the headline's last line) with `line` (one plain line under the headline), `x` (`{ "post": …, "story": … }`, cells), `dir` (see The angle). The challenge names come from the fusion workflow's `register-now.json`; no dates unless the user gives them. `dimension-shift.json` (`kind: "reel"`) holds the reel's captions, sound cues and `card`: which poster it ends on (`register-now`, `w2-breathe-easy`), whose words, URL and QR it takes.
 
-`src/px.js` is the grid and the kit's loader, `src/poster.js` draws stills and film with one function, `src/dimension/reel.js` holds the storyboard; its end card is the story of the `card` poster: the dead world falls away to that poster's world, and Makey walks to his place on it **at the size he already has** (`card.makey`: `k` and `x`; he grew to the poster's size until the user asked for it to stop, 2026-12-28). Shared from other workflows: the browser helper, the 3D Makey and the paint (`make-with-makey-fusion`), the pose keys (`makey-animations`).
+`src/px.js` is the grid and the kit's loader, `src/poster.js` draws stills and film with one function, `src/dimension/reel.js` holds the storyboard; its end card is the story of the `card` poster: the dead world falls away to that poster's world, and Makey walks to his place on it **at the size he already has** (`card.makey`: `k` and `x`; he grew to the poster's size until the user asked for it to stop, 2026-12-28). Shared from other workflows: the browser helper, the 3D Makey and the paint (`make-with-makey`), the pose keys (`makey-animations`).

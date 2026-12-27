@@ -148,7 +148,7 @@
   "held": [
     {
       "what": "Every date but one: the warm-up, the weekly releases, the deadline and the Maker Faire Kochi dates (the sprint's start, 15 December, was released by the user on 2026-12-04)",
-      "why": "The teaser rule (workflows/make-with-makey/README.md) and the repo rule: COMING SOON instead of a date. The event page and registration are not launched yet (doc p. 9)."
+      "why": "The teaser rule and the repo rule: COMING SOON instead of a date. The event page and registration are not launched yet (doc p. 9)."
     },
     {
       "what": "The challenge names and briefs",

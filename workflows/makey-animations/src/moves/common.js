@@ -1,4 +1,4 @@
-// The motion kit every move shares (runs in the page). DESIGN.md § 9 of the fusion workflow is the reference:
+// The motion kit every move shares (runs in the page). DESIGN.md § 9 of make-with-makey is the reference:
 // pose to pose through Hermite curves, follow-through on damped springs driven by Makey's own acceleration, eyes that
 // tween lid curve to lid curve (shapes swap behind a blink), and white world marks with the model's ink line.
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

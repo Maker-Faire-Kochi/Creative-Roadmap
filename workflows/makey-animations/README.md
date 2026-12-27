@@ -1,7 +1,7 @@
 # Makey animations and CTA end cards
 
 Two kinds of output, both in the Make with Makey fusion look
-([make-with-makey-fusion/DESIGN.md](../make-with-makey-fusion/DESIGN.md) § 8–9):
+([make-with-makey/DESIGN.md](../make-with-makey/DESIGN.md) § 8–9):
 
 1. **Moves.** The official Make: Makey acting out a move on a **transparent ground**, as files to drop into any
    edit: WebM (VP9 alpha), HEVC .mov with alpha, ProRes 4444, GIF and APNG. Run `src/animate.mjs`.
@@ -15,13 +15,13 @@ Two kinds of output, both in the Make with Makey fusion look
    They close a live-action video. Run `src/cta.mjs`.
 
 **Direction:** General, Make with Makey fusion variant. The model, its print shading, the fusion helpers and the
-browser are shared with [`make-with-makey-fusion`](../make-with-makey-fusion/README.md). This workflow has no
+browser are shared with [`make-with-makey`](../make-with-makey/README.md). This workflow has no
 packages of its own and uses that workflow's `node_modules`.
 
 ## Requirements
 
 - Node 24+, Google Chrome (or the machine config's `chrome`), `ffmpeg`/`ffprobe`. The HEVC-with-alpha encode needs macOS (VideoToolbox); elsewhere it is skipped.
-- `npm install` in `workflows/make-with-makey-fusion/` and in `design-system/`; the Poster Studio submodule (`git submodule update --init`).
+- `npm install` in `workflows/make-with-makey/` and in `design-system/`; the Poster Studio submodule (`git submodule update --init`).
 - Sound on cards: the machine config's `sfxDir` ([workflows/README.md § Machine config](../README.md#machine-config)). Without it, or with `--silent`, the MP4 has no audio track.
 
 ## Moves

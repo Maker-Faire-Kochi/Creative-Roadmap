@@ -15,7 +15,7 @@ Direction: **General**. Say so in the report. Not for the Make with Makey sprint
 
 1. **Scratch first.** Build to a scratch `MFK_OUT` (step 2), show the user the pictures and ask before building into the default folder, `output/event-announcements/<slug>/`.
 2. **Facts.** Never invent a date, venue, mentor, deadline, price or requirement. What the user hasn't given is left out or says COMING SOON. For a new announcement, ask for the link if there is none; open the page and check it is the right one.
-3. **Words.** Show new or changed wording, the caption included, and get a yes. A caption is a draft until the user approves it.
+3. **Words.** Show new or changed wording on the artwork and get a yes. The Instagram caption needs no approval; posting is the user's.
 4. **A QR fails or a check fails.** If the build exits 1, or a word is cropped, covered or misread, stop and report the file.
 5. **Films.** Render one only when the user asks. Show its moments (`--at`) first.
 
@@ -35,7 +35,7 @@ Direction: **General**. Say so in the report. Not for the Make with Makey sprint
 
 Read-only checks; set up only what is missing:
 - `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists. Else `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
-- `node_modules` exists in `design-system/` and `workflows/make-with-makey-fusion/`; for a carousel also in `workflows/make-with-makey-pre-event/`, and `workflows/motion-posters/build/stage.js` exists (else `node "${CLAUDE_PROJECT_DIR}/assets/setup.mjs"`). Else `npm --prefix "<that folder>" install`.
+- `node_modules` exists in `design-system/` and `workflows/make-with-makey/`; for a carousel also in `workflows/make-with-makey-pre-event/`, and `workflows/motion-posters/build/stage.js` exists (else `node "${CLAUDE_PROJECT_DIR}/assets/setup.mjs"`). Else `npm --prefix "<that folder>" install`.
 - Read the spec, its `status` included, and README § The spec, § The ideas and § What the user has said.
 
 ## Steps

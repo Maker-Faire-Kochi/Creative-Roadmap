@@ -1,24 +1,75 @@
 {
   "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
   "kind": "run",
-  "typed": "/how-things-work laser-cutter",
-  "extra": "Build only: no snapshots, no preview, no render.",
-  "why": "The newest episode: voice cuts, captions, a machine module and the event end card.",
+  "typed": "/how-things-work laser-cutter, and carousel laser-cutter post",
+  "extra": "Build only: no snapshots, no preview, no render. Build the carousel to scratch and stop there: nobody answers.",
+  "why": "The newest episode: voice cuts, captions, a machine module and the event end card. The carousel covers the machine stills, the cover, the CTA and its QR.",
   "commands": [
-    { "node": "workflows/how-things-work/src/build.mjs", "args": ["laser-cutter"], "outEnv": { "MFK_OUT": "out" } }
+    {
+      "node": "workflows/how-things-work/src/build.mjs",
+      "args": [
+        "laser-cutter"
+      ],
+      "outEnv": {
+        "MFK_OUT": "out/episode"
+      }
+    },
+    {
+      "node": "workflows/how-things-work/src/carousel.mjs",
+      "args": [
+        "laser-cutter",
+        "--formats=post"
+      ],
+      "outEnv": {
+        "MFK_OUT": "out/carousel"
+      }
+    }
   ],
   "probes": [],
   "requires": [
-    { "input": "IMG_4686.MOV" }, { "input": "IMG_4687.MOV" }, { "input": "IMG_4688.MOV" }, { "input": "IMG_4689.MOV" },
-    { "input": "IMG_4690.MOV" }, { "input": "IMG_4693.MOV" }, { "input": "IMG_4694.MOV" }, { "input": "IMG_4695.MOV" },
-    { "config": "sfxDir" }
+    {
+      "input": "IMG_4686.MOV"
+    },
+    {
+      "input": "IMG_4687.MOV"
+    },
+    {
+      "input": "IMG_4688.MOV"
+    },
+    {
+      "input": "IMG_4689.MOV"
+    },
+    {
+      "input": "IMG_4690.MOV"
+    },
+    {
+      "input": "IMG_4693.MOV"
+    },
+    {
+      "input": "IMG_4694.MOV"
+    },
+    {
+      "input": "IMG_4695.MOV"
+    },
+    {
+      "config": "sfxDir"
+    },
+    "workflows/motion-posters/build/stage.js"
   ],
   "timeoutMinutes": 30,
   "compare": {
     "rules": []
   },
-  "stateAlso": ["workflows/live-action/src", "workflows/builder-inside/src"],
-  "sharedCaches": ["output/builder-inside/_cache"],
+  "stateAlso": [
+    "workflows/live-action/src",
+    "workflows/builder-inside/src",
+    "workflows/event-announcements/src",
+    "workflows/make-with-makey-pre-event/src",
+    "workflows/make-with-makey/src"
+  ],
+  "sharedCaches": [
+    "output/builder-inside/_cache"
+  ],
   "network": "Once per computer: the voice cleaner's model (221 MB, checked by sha256) and its Python packages download. The voice never leaves the computer.",
   "phase2": [
     "The cleaned voice is kept in the shared cache by the hash of its input, so a second run may use the first one's. Cleaned three times without the cache, a voice came out byte-identical (2026-12-27).",

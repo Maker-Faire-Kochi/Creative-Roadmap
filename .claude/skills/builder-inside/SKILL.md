@@ -1,9 +1,9 @@
 ---
 name: builder-inside
-description: "Makes BuilderInside x Maker Faire Kochi reels from a maker's clips and socials: transcribes the clips, keeps the chosen parts, stitches them, removes the noise from the voice, adds the BuilderInside frame, the name and socials card and live word-by-word captions, and ends on the call to action (1080x1920, with sound). Use when the user gives videos of a maker for a BuilderInside reel, or asks to change, draft or render one. Builds a half-size draft; renders full size only when the user asks."
-argument-hint: "[slug | sample] [<clips> and the maker's socials] [render]"
+description: "Makes BuilderInside x Maker Faire Kochi reels, and Instagram carousels of the same maker, from a maker's clips and socials: transcribes the clips, keeps the chosen parts, stitches them, removes the noise from the voice, adds the BuilderInside frame, the name and socials card and live word-by-word captions, and ends on the call to action (1080x1920, with sound). Use when the user gives videos of a maker for a BuilderInside reel, or asks to change, draft or render one, or for a BuilderInside carousel. Builds a half-size draft; renders full size only when the user asks."
+argument-hint: "[slug | sample] [<clips> and the maker's socials] [render] | carousel <slug>"
 ---
-# BuilderInside reels
+# BuilderInside reels and carousels
 
 Request (may be empty): $ARGUMENTS
 
@@ -17,7 +17,7 @@ The order is always: clips and socials, transcribe, choose the parts, stitch, so
 2. **Names and socials.** The card's name, craft, handle and spelling come from the user, never from the transcript or a guess. Ask for what is missing.
 3. **Captions are machine-heard.** Show them all with the draft. The user, and a fluent speaker for Malayalam, checks them before release.
 4. **Full size only when asked.** Add `--render` only when the user's message asks for the final file.
-5. **The Instagram caption** is a draft until the user approves it. Posting is the user's.
+5. **Posting is the user's.** The Instagram caption needs no approval; it says only what the reel says.
 6. **Private.** Clips, specs, transcripts and reels of real people never go into git or to an online service.
 
 ## Arguments
@@ -28,12 +28,13 @@ The order is always: clips and socials, transcribe, choose the parts, stitch, so
 | a slug with a spec | Steps 4–5 for that spec |
 | clips and socials | A new reel: steps 1–5. The slug is the maker's first name in lower case, unless the user gives one |
 | `render` | Step 6 |
+| `carousel <slug>`, e.g. `carousel sample` | Step 7 only: slides from that maker's clips. No reel is built |
 | nothing | List `sample` and the specs in `builder-inside/` under each of the config's `inputDirs`, and ask |
 
 ## Before you start
 
 Read-only checks; set up only what is missing:
-- `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists, and `node_modules` exists in `workflows/live-action/` and `workflows/make-with-makey-fusion/`. Else `node "${CLAUDE_PROJECT_DIR}/assets/setup.mjs"`, which also gets the sound effects.
+- `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists, and `node_modules` exists in `workflows/live-action/` and `workflows/make-with-makey/`. Else `node "${CLAUDE_PROJECT_DIR}/assets/setup.mjs"`, which also gets the sound effects.
 - For new clips: `whisper-cli`, and `whisperModel` in the machine config. For the default voice cleaner: `uv` and a Mac with Apple silicon; elsewhere set `"clean": "afftdn"` in the spec.
 
 ## Steps
@@ -59,14 +60,19 @@ Read-only checks; set up only what is missing:
    - no piece starts or ends inside a word (compare with the transcript's times; you can't hear it, so ask the user to listen to the joins and the cleaned voice);
    - the ending shows both logos whole and the right link.
 
-   Show the draft, the captions and the caption draft (gates 3 and 5), and stop.
+   Show the draft, the captions and the Instagram caption (gate 3), and stop.
 6. **Full size,** only when asked (gate 4): the same command with `--render`.
+7. **Carousel,** only when asked: write the `carousel` key in the maker's spec (README § [Carousel](../../../workflows/builder-inside/README.md#carousel)) with the maker's own words from the transcript, show the words and get a yes (skip both for `sample`, whose key exists), then:
+   ```bash
+   node "${CLAUDE_PROJECT_DIR}/workflows/builder-inside/src/carousel.mjs" <slug>
+   ```
+   Look at every slide: eyes open, no words on a face, no logo or caption already burnt into the picture, the name as the user spelled it, the QR `ok`. Exit 1: fix the named slide.
 
 ## Report
 
 - Absolute paths of the draft or the reel, the sheet and `caption.md`.
 - The length, the pieces, the ending used, the `sound:` line and every note in `qa.json`.
-- What still waits for the user: names, captions, the Instagram caption, full size.
+- What still waits for the user: names, captions, full size.
 
 ## Don't
 

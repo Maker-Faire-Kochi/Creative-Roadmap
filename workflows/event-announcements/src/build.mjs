@@ -9,7 +9,7 @@
 // Exit 0 all well; 1 (after writing everything) a QR didn't decode or a page threw; 2 usage error or a bad spec.
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process";
 import { SRC, CONTENT, ANIM, req, out, cache, sfxDir, rel } from "./paths.mjs";
-import { launch, route } from "../../make-with-makey-fusion/src/browser.mjs";
+import { launch, route } from "../../make-with-makey/src/browser.mjs";
 import { mix, track } from "./mix.mjs";
 const QR = req("qrcode"), jsQR = req("jsqr"), IDEAS = ["boats", "net", "stripes", "city"], ANY = ["stripes", "city"], FIXED = ["pull", "open", "days", "kids"], FORMATS = { post: 1350, story: 1920 }, W = 1080, FPS = 30;
 
@@ -70,6 +70,6 @@ if (!film) {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 await b.close();
-if (spec.caption) { const f = path.join(OUT, "caption.md"); fs.writeFileSync(f, `# Caption (DRAFT, not approved)\n\n${spec.caption.join("\n")}\n`); said(f); }
+if (spec.caption) { const f = path.join(OUT, "caption.md"); fs.writeFileSync(f, `# Caption\n\n${spec.caption.join("\n")}\n`); said(f); }
 fs.writeFileSync(qaFile, JSON.stringify(qa, null, 2) + "\n"); said(qaFile);
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }

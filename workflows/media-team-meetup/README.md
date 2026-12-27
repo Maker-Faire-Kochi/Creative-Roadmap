@@ -12,7 +12,7 @@ node workflows/media-team-meetup/src/build.mjs <slug> [--date=YYYY-MM-DD] [--tim
 
 The flags try a change without editing the spec. Output goes to `MFK_OUT`, else `<outputRoot>/media-team-meetup/<slug>/`: `media-team-meetup-<date>-<ground>.png` and `qa.json`. Exit 1 means something doesn't fit or the page threw; 2 is a usage or spec error.
 
-Requirements: Node 24+, Google Chrome, and `node assets/setup.mjs` after a fresh clone (the Poster Studio submodule and `workflows/make-with-makey-fusion`'s packages).
+Requirements: Node 24+, Google Chrome, and `node assets/setup.mjs` after a fresh clone (the Poster Studio submodule and `workflows/make-with-makey`'s packages).
 
 ## The spec
 

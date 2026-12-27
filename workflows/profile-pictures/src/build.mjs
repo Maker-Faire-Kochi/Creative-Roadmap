@@ -4,8 +4,8 @@
 // Writes, under MFK_OUT (else <outputRoot>/profile-pictures/<slug>): <option>.png and sheet.png.
 // Exit 0 all well; 1 the page threw; 2 usage error or a bad spec.
 import fs from "node:fs"; import path from "node:path";
-import { launch, route } from "../../make-with-makey-fusion/src/browser.mjs";
-import { POSES } from "../../make-with-makey-fusion/src/makey/poses.mjs";
+import { launch, route } from "../../make-with-makey/src/browser.mjs";
+import { POSES } from "../../make-with-makey/src/makey/poses.mjs";
 import { REPO, outDir } from "../../../config/mfk.mjs";
 import { closeUp } from "./makey-close.mjs";
 const HERE = import.meta.dirname, CONTENT = path.resolve(HERE, "../content"), rel = (f) => path.relative(REPO, f);
@@ -16,7 +16,7 @@ const [slug] = pos, file = path.join(CONTENT, `${slug}.json`); if (!fs.existsSyn
 let spec; try { spec = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { usage(`${rel(file)}: ${e.message}`); }
 const names = Object.keys(spec.options), ids = all ? names : (only || spec.default).map((o) => names.find((n) => n === o || n.startsWith(`${o}-`)) || usage(`no option "${o}" (${names.join(", ")})`));
 const OUT = path.resolve(REPO, process.env.MFK_OUT || outDir("profile-pictures", slug)); fs.mkdirSync(OUT, { recursive: true });
-const model = closeUp(fs.readFileSync(path.join(REPO, "workflows/make-with-makey-fusion/src/makey/makeyMake.js"), "utf8")), problems = [], b = await launch();
+const model = closeUp(fs.readFileSync(path.join(REPO, "workflows/make-with-makey/src/makey/makeyMake.js"), "utf8")), problems = [], b = await launch();
 for (const id of ids) {
   const s = spec.options[id], p = await b.newPage({ viewport: { width: 1080, height: 1080 }, deviceScaleFactor: 2 }); p.on("pageerror", (e) => { problems.push(`${id}: ${e.message}`); });
   await route(p, { "/dp/": HERE }); await p.route("**/src/makey/makeyMake.js", (r) => r.fulfill({ body: model, contentType: "text/javascript" })); await p.goto("http://mfk.local/");

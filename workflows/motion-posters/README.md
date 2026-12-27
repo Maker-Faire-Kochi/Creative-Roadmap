@@ -6,7 +6,7 @@ A beat has two layers:
 - **The sentence:** the slide's full sentence in the [Poster Studio](https://github.com/niyamax/maker-faire-kochi-poster-studio)'s letters, one carousel line per row, rows coming in at reading pace.
 - **The tableau:** 3D objects that act the sentence out as it is read. They come from three places:
   - CC0 models and the beam kit from [`design-system/`](../../design-system/README.md)
-  - the actors: the official Make: Makey (`src/stage/makey.ts`: the fusion workflow's model on the website's walk, wave and fall) and the makerfaire.in duck, dog, balancer and people
+  - the actors: the official Make: Makey (`src/stage/makey.ts`: make-with-makey's model on the website's walk, wave and fall) and the makerfaire.in duck, dog, balancer and people
   - where a scene is the subject, a makerfaire.in scene (the backwater, the electronics bench)
 
   On "Fixed a fan?" the fan's blades go back on and spin. On "The broken print." a printed cog cracks in two.
@@ -103,7 +103,7 @@ Times are seconds from the beat's start, or `"r1"` (when row 1 comes in), `"r1+0
 
 **20 · What makes Makey different** (General, `model-top`, 2026-11-17) is five beats plus the sign-off, 16.2 s. The duck, dog and balancer hold a still pose with `accent: "dark"` (their head shells are neutral; the red on their drive parts stays, by [`STANDARD.md`](../../design-system/3d/STANDARD.md)); Makey waves, works a red crank, tumbles, gets up and waves again. It is not an awareness topic and has no speech bubble. `npm run wording:makey-different` writes its wording table; `npm run render:makey-different` writes `output/motion-posters-general-makey-different/`. It depicts no other event's mascot or any trademarked character: the other robots are makerfaire.in's own actors standing in for generic mascots.
 
-**21 · Make with Makey** (2026-11-29) was tried here as a five-beat sentence story and **rejected** by the user: too much text for a COMING SOON teaser. It was redone in the Poster Studio itself (headline MAKE WITH MAKEY, supporting text “Coming soon”, Makey as an Object cut-out, the studio's 8-second loop); the code was removed here, and the rejected render is kept in `output/motion-posters-general-make-with-makey/`. The teaser now has its own workflow: [`../make-with-makey/`](../make-with-makey/README.md).
+**21 · Make with Makey** (2026-11-29) was tried here as a five-beat sentence story and **rejected** by the user: too much text for a COMING SOON teaser. It was redone in the Poster Studio itself (headline MAKE WITH MAKEY, supporting text “Coming soon”, Makey as an Object cut-out, the studio's 8-second loop); the code was removed here, and the rejected render is kept in `output/motion-posters-general-make-with-makey/`. That teaser's workflow was retired on 2026-12-28; it is in git history.
 
 **Status:** the pilot topics 05, 06 and 12 are staged, and 02 (Makey tells it in a speech bubble beside the Kerala map plate; General look; 2026-11-16, awaiting review). The one-off 20 is staged (General; rendered for review). The other topics have their wording (and any rewrites) but no stage yet, and the renderer skips them with "no stage" until they are built.
 
@@ -136,12 +136,12 @@ The one-off special writes to its own `MFK_OUT` folder, `output/motion-posters-g
 
 ## Rules and credits
 
-- The same content rules as the carousels: no event date (COMING SOON), no invented places or claims, clear words, captions approved before scheduling. There is no Manglish edition, because the letters are Latin only.
+- The same content rules as the carousels: no event date (COMING SOON), no invented places or claims, clear words. There is no Manglish edition, because the letters are Latin only.
 - **All 3D is illustration**: never documentation of real makers, exhibits or Kerala participants.
 - Don't hand-edit the MP4s; change the storyboard, the slide copy or the library, and re-render.
 - **Poster Studio:** code MIT (Studio Sans included), fonts OFL (notices in `vendor/poster-studio/licenses/`).
 - **3D models:** CC0, credited in `design-system/3d/CREDITS.md`. The beam kit is the design system's own.
-- **Makey** is the official Make: Makey, our own geometry (`../make-with-makey-fusion/src/makey/makeyMake.js`). The website's drawing of him (antennae, visor, amber eyes) was retired by the user on 2026-12-27 and is never drawn; the `hero` set, which showed it, was removed. Films rendered before that date still show it.
+- **Makey** is the official Make: Makey, our own geometry (`../make-with-makey/src/makey/makeyMake.js`). The website's drawing of him (antennae, visor, amber eyes) was retired by the user on 2026-12-27 and is never drawn; the `hero` set, which showed it, was removed. Films rendered before that date still show it.
 - **The makerfaire.in actors and scenes** are by Shaan Shoukath and twilighty-abhi ([Maker-Faire-Kochi/Website](https://github.com/Maker-Faire-Kochi/Website)). That repository has **no licence file**. It is used here, within the same organisation, as a pinned submodule and is not copied into this repo, and a licence has been requested.
 - Never use the website's `machines` scene: it shows the live countdown to the event date.
 - The Maker Faire Kochi logo and marks are covered by no licence here.

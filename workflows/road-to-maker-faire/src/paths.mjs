@@ -2,7 +2,7 @@
 // (config/mfk.mjs; workflows/README.md § Machine config):
 //   MFK_OUT    this run's output folder. Default: <outputRoot>/road-to-maker-faire/<slug>.
 //   MFK_CACHE  the music cache. Default: <MFK_OUT>/_cache when MFK_OUT is set, else <cacheRoot>/road-to-maker-faire/_cache.
-// No packages of its own: the browser helper and Makey come from make-with-makey-fusion, the move helpers from
+// No packages of its own: the browser helper and Makey come from make-with-makey, the move helpers from
 // makey-animations, and the shared stage from event-announcements.
 import path from "node:path";
 import { outDir, cacheDir, need } from "../../../config/mfk.mjs";

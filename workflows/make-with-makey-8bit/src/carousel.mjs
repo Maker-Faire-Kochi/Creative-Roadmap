@@ -4,7 +4,7 @@
 // slide-NN.png, sheet.png, strip.png (the slides side by side, as one landscape) and qa.json. Exit 1: the QR failed; 2: usage.
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process";
 import { SRC, CONTENT, ANIM, req, out, kitDir, rel } from "./paths.mjs";
-import { launch, route } from "../../make-with-makey-fusion/src/browser.mjs";
+import { launch, route } from "../../make-with-makey/src/browser.mjs";
 const QR = req("qrcode"), jsQR = req("jsqr"), DIR = path.join(CONTENT, "carousels"), sets = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
 const args = process.argv.slice(2), set = args.find((a) => !a.startsWith("--")), only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",").map(Number);
 if (!sets.includes(set) || args.some((a) => a.startsWith("--") && !/^--only=\d+(,\d+)*$/.test(a))) { console.error(`usage: node workflows/make-with-makey-8bit/src/carousel.mjs <set> [--only=1,4] (sets: ${sets.join(", ")})`); process.exit(2); }

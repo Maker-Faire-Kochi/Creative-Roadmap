@@ -79,7 +79,7 @@ Read-only checks first; set up only what is missing (README § Setup):
 - Absolute paths: `<out>`, its `index.html` gallery, and each rendered topic's `post.mp4` and `story.mp4`.
 - QA for your topics, quoted from the report: rendered and clean, rendered with issues (list them), or skipped (and why).
 - Which wording you showed and whether the user approved it; which frames you actually looked at.
-- What is still open: wording approvals, caption approval before scheduling. Say plainly that nothing was scheduled.
+- What is still open: wording approvals. Say plainly that nothing was posted.
 
 ## Don't
 

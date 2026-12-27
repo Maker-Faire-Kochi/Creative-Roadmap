@@ -12,6 +12,13 @@
   "cutaways": [{ "clip": "bench", "from": 2.6, "at": 4.0, "for": 1.6 }],
   "facts": [{ "title": "Fact card", "text": "One plain line about a part, only when needed.", "at": 4.1, "for": 2.2 }],
   "cta": "register",
+  "carousel": {
+    "cover": { "clip": "talk", "at": 1.2, "say": "One line that makes people *stop.*" },
+    "slides": [
+      { "clip": "talk", "at": 4.0, "say": "The maker's own words go here, with one *phrase in lime.*" },
+      { "clip": "bench", "at": 3.1, "say": "One point *per slide.*" }
+    ]
+  },
   "clean": "afftdn",
   "caption": ["DRAFT. The hook, in one line.", "Name (@handle), what they do and where, and what they made.", "BuilderInside × Maker Faire Kochi", "Registrations are open, and entry is free: makerfaire.in/register", "[MakerFaireKochi, BuilderInside, Maker, Kochi, Kerala]", "#MakerFaireKochi #MakerFaire #MakersOfInstagram #Kochi"]
 }

@@ -1,81 +1,89 @@
 ---
 name: make-with-makey
-description: "Builds the Make with Makey sprint teasers by driving the Poster Studio: MAKE WITH MAKEY in white on red, a Makey cut-out and a COMING SOON block, as post and story stills, plus the 8-second loop when video is asked for. Use when the user asks to build, change or re-export a Make with Makey teaser."
-argument-hint: "[slug] [video]"
+description: "Builds Make with Makey posters in the fusion look (DESIGN.md): the official Make: Makey in halftone print with a light-blue brush outline on the painting's indigo ground, REGISTER NOW with misregistered red and cyan plates, yellow caption boxes, sparkles, QR and the official lockup, as post and story stills from one spec, and session covers (Luma 1:1, 16:9) with the mentor's photo, and Instagram carousels (cover and CTA in the fusion look, clean white pages inside). Use when the user asks to build, change or re-layout a Make with Makey poster, session cover or carousel, or asks what the Make with Makey design guideline says."
+argument-hint: "[slug | session name] [poster ids] [post|story] [new layouts] | carousel [set] [carousel ids] [slides <n,n>]"
 disable-model-invocation: true
 ---
-# Make with Makey
+# Make with Makey: posters, session covers and carousels
 
 Request (may be empty): $ARGUMENTS
 
-Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook, the reference for every detail: [workflows/make-with-makey/README.md](../../../workflows/make-with-makey/README.md). `AGENTS.md` wins if anything here disagrees.
+Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook: [workflows/make-with-makey/README.md](../../../workflows/make-with-makey/README.md). Carousels: [CAROUSELS.md](../../../workflows/make-with-makey/CAROUSELS.md). Design guideline: [DESIGN.md](../../../workflows/make-with-makey/DESIGN.md). `AGENTS.md` wins if anything here disagrees.
 
-Direction: **General**, as a Poster Studio callout (Air treatment, white on maker red). Say so in the report.
-
-The approved files live in `${CLAUDE_PROJECT_DIR}/output/make-with-makey/`. A build without `MFK_OUT` overwrites them, and so do `npm run build` and `npm run render`. This skill therefore never uses the npm scripts, and every build goes to a scratch folder first.
+Direction: **General, Make with Makey fusion variant**. Say so in the report. For the pixel look use `/make-with-makey-8bit`. The brand lead's sign-off on the indigo ground is still open.
 
 ## Stop and ask (gates)
 
-1. **Scratch first, then ask.** Every build writes to a scratch `MFK_OUT` (step 2). Show the user both stills and ask before writing to `output/make-with-makey/`. That holds for a spec change and for a plain re-export alike.
-2. **Video only when asked.** Add `--video` only when the user's message asks for video, the loop or an MP4.
-3. **Words.** Only MAKE WITH MAKEY and COMING SOON. No dates, no challenge names (they stay unnamed until the user releases them), no venue, deadline or prize, and no body copy. If a request needs other words, stop and ask: text-heavy versions were rejected (README § Rules (from the user's reviews, 2026-11-29)).
-4. **Spec changes.** Before building, show the diff to `content/<slug>.json` and get the user's yes. White on red stays (the cyan ground was rejected), and the block stays red on white. Record a new direction's `status` as exploratory until the user selects it.
-5. **Visual check fails.** If the block touches the logo, Makey covers a letter, or Makey is mirrored, stop. Report it with the still's path and propose a `formats.<format>.cutout` or `makey` change. Never replace the approved files with a failing still.
+1. **Scratch first.** Every build goes to a scratch `MFK_OUT` (step 2). Show the user the stills and ask before building into the default folder, `output/make-with-makey/<slug>/`.
+2. **New layouts.** Add `--reroll` only when the user asks for new layouts. It rewrites the spec's random strings. Show the new stills and ask whether to keep them; if not, restore the spec with `git checkout -- "workflows/make-with-makey/content/<slug>.json"`.
+3. **Words.** Only the spec's words (label, headline, kicker, track name, URL). No dates, deadlines, prizes, venues or eligibility unless the user gives them; the `challenge-1` brief's "FINAL DEADLINE / 20 JAN, 23:59 IST" line needs the user's own yes. Show the spec diff and get a yes before building with changed words.
+4. **QR fails.** If the build exits 1 (a QR didn't decode to the spec's URL), stop and report `qa.json`. Never hand a poster with a failing code.
+5. **Visual check fails.** If Makey covers the logo, the QR, the label or the text block, has a mouth-like shape, the logo is not intact, or a carousel's inside slide shows a logo or cropped text, stop and report the still's path.
 
 ## Arguments
 
 | Typed | Becomes |
 |---|---|
-| a slug, e.g. `coming-soon` | The positional slug: `content/<slug>.json`, whose `slug` field must match the file name |
-| no slug | List `workflows/make-with-makey/content/*.json`. If there is exactly one spec, use it and name it in the report; if there are several, ask. Always pass the slug explicitly |
-| `video` | `--video` (stills plus the Studio's 8-second loops). Gate 2 |
-| `headed` | `HEADED=1` (shows the Studio while it is driven; for debugging) |
-
-`STUDIO_URL` points the build at a Studio that is already running. Set it only when the user gives one. Without it, the build serves the Studio's `dist/` itself on a port the OS picks and closes it afterwards.
+| a slug, e.g. `register-now` | `content/<slug>.json`; its `slug` must match. No slug: list `content/*.json`; use the only one, or ask if there are several |
+| poster ids, e.g. `main w1-capture-the-conversation` | `--only=main,w1-capture-the-conversation` |
+| `post` or `story` | `--formats=post` or `--formats=story` (default both) |
+| `new layouts` | `--reroll` (gate 2) |
+| a session name, e.g. `prompt-to-project` (a file in `content/sessions/`) | A session cover: `src/session.mjs <name>` (README § Session covers); a 1:1 and a 16:9 are separate names |
+| `carousel <set>`, e.g. `carousel challenge-1` | § Carousels, with `content/carousels/<set>.json`. No set: list them and ask. The word after `carousel` is always a set, never a poster slug |
+| `carousel challenge-1 challenge-1-start slides 1,3,8` | `carousel.mjs challenge-1 --only=challenge-1-start --slides=1,3,8` |
 
 ## Before you start
 
-Read-only checks; set up only what is missing (README § Make a teaser lists the commands):
-- `workflows/motion-posters/vendor/poster-studio/dist/index.html` exists. Else run `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`, then `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters/vendor/poster-studio" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters/vendor/poster-studio" run build`.
-- `workflows/motion-posters/build/stage.js` exists (Makey's 3D stage). Else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" install` and `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`.
+Read-only checks; set up only what is missing:
+- `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists. Else `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
 - `node_modules` exists in `design-system/` and `workflows/make-with-makey/`. Else `npm --prefix "<that folder>" install`.
-- `ffmpeg` is on the PATH; Google Chrome is installed at the standard place, or the machine config's `chrome` names it ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
-- Read `content/<slug>.json`, its `status` included, and README § The format.
+- `ffmpeg` and `ffprobe` are on the PATH; Chrome is at the standard place or set in the machine config ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
+- Read the spec, its `status` included, and DESIGN.md § 1–7.
 
 ## Steps
 
-1. **Edit the spec** (only when asked): `content/<slug>.json`, keys in README § The spec. Gates 3 and 4.
+1. **Edit the spec** (only when asked): keys in README § The spec. Gate 3.
 2. **Build to scratch:**
    ```bash
-   MFK_OUT="output/make-with-makey-scratch" node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey/src/build.mjs" <slug> [--video]
+   MFK_OUT="output/make-with-makey-scratch/<slug>" node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey/src/build.mjs" <slug> [--only=<ids>] [--formats=<post,story>] [--reroll]
    ```
-   A relative `MFK_OUT` resolves against the repo root. The build prints `→ <file>` for each output. It stops with an error if the spec is missing, its `slug` doesn't match, the Studio isn't built, the 3D stage is missing, the Studio's direction differs from `studio.direction`, or no logo plate is found.
-3. **Check both stills yourself** (Read the images): `output/make-with-makey-scratch/make-with-makey-<slug>-post.png` and `-story.png`.
-   - The COMING SOON block sits on the logo's left edge, just above it, and clear of it.
-   - Makey is clear of every letter, bottom right in the free space, and waving.
-   - Makey isn't mirrored: the M badge reads the right way.
-   - The logo is the official lockup, intact.
-   - There are no other words.
+   It prints `→ <file>  <archetype>  QR ok` per still and writes `qa.json`. Gate 4 on exit 1.
+3. **Check every still yourself** (Read the images) against DESIGN.md:
+   - the logo is intact and uncovered, and the QR has its white quiet zone;
+   - Makey is the official one (no mouth, antennae or clothing), clear of the words;
+   - the light blue appears only as his outline;
+   - there are no krackle dots, and the sparkles sit off the words.
 
-   With `--video`, also grab a frame of each loop into the scratchpad (`ffmpeg -ss 4 -i "<mp4>" -frames:v 1 <scratchpad>/<name>.png`) and check it the same way.
-4. **Gate 1.** Give the user both stills' absolute paths and what you checked, and ask whether to replace the approved files.
-5. **On a yes**, build the same slug again without `MFK_OUT` (it writes `output/make-with-makey/`):
+   Gate 5.
+4. **Gate 1.** Give the absolute paths and what you checked; ask whether to build into the default folder.
+5. **On a yes:** the same command without `MFK_OUT`. Then `cmp` against the scratch stills and say if any differ.
+
+**Session covers.** Same gates (scratch first; only the spec's words; the date and time come from the user). Build with `MFK_OUT="output/make-with-makey-scratch/sessions" node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey/src/session.mjs" <name> [<name> …]`. Check that the logo, title, date and time are clear of the photo, the balloon and Makey, and that the backdrop's code bars never touch the mentor. A new mentor's photo is an input (README § Session covers); cut it out with the lift tool and say where it came from.
+
+## Carousels
+
+Same gates. Also needs `node_modules` in `workflows/make-with-makey-pre-event/` and `workflows/motion-posters/build/stage.js` (else `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run build:stage`).
+
+1. **Words** (only when asked to change them): the set's file; keys in CAROUSELS.md § The content file.
+2. **Build to scratch.** It writes `<carousel id>/<carousel id>-NN.png`, a contact sheet per carousel, `index.html` and `qa.json`. Exit 1 is a failed QA or QR (gate 4):
    ```bash
-   node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey/src/build.mjs" <slug> [--video]
+   MFK_OUT="output/make-with-makey-scratch/carousels" node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey/src/carousel.mjs" <set> [--only=<ids>] [--slides=<n,n>]
    ```
-   Then `cmp` the new stills against the scratch ones. If they differ, say so and show them.
+3. **Look at the contact sheets, then each slide:**
+   - cover and CTA: as step 3 above; the CTA's QR decodes, and the cover has none;
+   - inside slides: the illustration whole on the paper, clear of the frame and its cut corner; nothing comic (no halftone, balloons, sparkles or caption box); one red word in the statement; the support line, tag, label and counter legible; no logo and no QR;
+   - each slide's words equal the content file's.
+4. **Gate 1,** then the same command without `MFK_OUT` (it goes to `output/make-with-makey/carousels/<set>/`), and `cmp` against the scratch slides.
 
 ## Report
 
-- The slug, its `status` from the spec, the direction, and whether video was made.
-- Absolute paths of the stills (and loops), scratch and, if replaced, approved; plus `_studio/<slug>.project.json` for hand adjustment in the Studio.
-- The visual check, item by item, saying which images or frames you actually looked at.
-- Whether the approved files were replaced, and on whose word.
+- Slug, `status`, direction, the archetype per poster, the QR result from `qa.json`.
+- Absolute paths of the stills (scratch, and default if built).
+- The visual check, saying which images you looked at.
 
 ## Don't
 
-- Don't run `npm run build`, `npm run render`, or `build.mjs` without `MFK_OUT` before the user approves the scratch stills.
-- Don't hand-edit the PNGs or MP4s, or paint over an export. Change the spec and rebuild.
-- Don't change the Poster Studio submodule or the motion-posters stage to fix a teaser.
-- Don't put COMING SOON in the Studio's supporting line (`detail` stays empty); the block says it.
-- Don't recolour, crop or overlap the logo.
+- Don't hand-edit or paint over a PNG; change the spec or the composer and rebuild.
+- Don't change the Poster Studio submodule to fix a poster.
+- Don't recolour Makey, add clothing, or use light blue anywhere but his outline.
+- Don't post anything; posting is the user's.

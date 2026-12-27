@@ -66,7 +66,7 @@ Below, `<out>` is the output folder: `${CLAUDE_PROJECT_DIR}/output/awareness-car
 - Absolute output paths: `<out>`, the gallery `<out>/index.html` and the contact sheets if packaged, and `<out>/ml/copy-deck.md` if written.
 - The QA result, quoted from the report file: its `issues` count, and whether that report came from a full or a filtered run. If it came from a filtered run, say it doesn't cover the whole set.
 - What you looked at, and anything QA can't catch that you saw.
-- What was not done, and what is still open: copy approval, the fluent-speaker review of the Manglish, caption approval before scheduling.
+- What was not done, and what is still open: copy approval, the fluent-speaker review of the Manglish.
 
 ## Don't
 

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Request (may be empty): $ARGUMENTS
 
-Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook: [workflows/makey-animations/README.md](../../../workflows/makey-animations/README.md). The look: [make-with-makey-fusion/DESIGN.md](../../../workflows/make-with-makey-fusion/DESIGN.md) § 8–9. `AGENTS.md` wins if anything here disagrees.
+Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook: [workflows/makey-animations/README.md](../../../workflows/makey-animations/README.md). The look: [make-with-makey/DESIGN.md](../../../workflows/make-with-makey/DESIGN.md) § 8–9. `AGENTS.md` wins if anything here disagrees.
 
 Direction: **General, Make with Makey fusion variant**. Say so in the report.
 
@@ -34,7 +34,7 @@ Direction: **General, Make with Makey fusion variant**. Say so in the report.
 ## Before you start
 
 Read-only checks; set up only what is missing:
-- `node_modules` exists in `workflows/make-with-makey-fusion/` and `design-system/`. Else `npm --prefix "<that folder>" install`.
+- `node_modules` exists in `workflows/make-with-makey/` and `design-system/`. Else `npm --prefix "<that folder>" install`.
 - `workflows/motion-posters/vendor/poster-studio/src/treatment.js` exists. Else `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
 - `ffmpeg` and `ffprobe` on the PATH; Chrome at the standard place or in the machine config. For card sound, `node "${CLAUDE_PROJECT_DIR}/config/mfk.mjs" get sfxDir` names a folder; if not, say the MP4 will be silent.
 
@@ -65,5 +65,5 @@ Read-only checks; set up only what is missing:
 ## Don't
 
 - Don't hand-edit frames or MP4s; change the move or the spec and render again.
-- Don't change the shared model in `make-with-makey-fusion` for a card: posters depend on it (use the move's options, e.g. `liveLegs`).
+- Don't change the shared model in `make-with-makey` for a card: posters depend on it (use the move's options, e.g. `liveLegs`).
 - Don't put light blue anywhere but Makey's outline, and don't draw anything over the logo or the QR.

@@ -3,7 +3,7 @@
 // time over the mentor's cut-out photo, a backdrop, and Makey's torso with a speech balloon (DESIGN.md § 8). The spec's
 // size picks the format (Luma's square by default; 16:9 for banners). Saved at 2×.
 // The photo is an input, named relative to the machine config's inputDirs or as output/… (the output root).
-// Output: MFK_OUT, else <outputRoot>/make-with-makey-fusion/sessions/<name>.png.
+// Output: MFK_OUT, else <outputRoot>/make-with-makey/sessions/<name>.png.
 import fs from "node:fs"; import path from "node:path";
 import { ROOT, rel } from "./paths.mjs";
 import { launch, route } from "./browser.mjs";
@@ -12,7 +12,7 @@ import { resolveInput, outDir } from "../../../config/mfk.mjs";
 const names = process.argv.slice(2).filter((a) => !a.startsWith("--")), DIR = path.join(ROOT, "content/sessions");
 const all = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
 if (!names.length || names.some((n) => !all.includes(n))) { console.error(`usage: node src/session.mjs <name> …   sessions: ${all.join(", ")}`); process.exit(2); }
-const OUT = path.resolve(ROOT, "../..", process.env.MFK_OUT || outDir("make-with-makey-fusion", "sessions")); fs.mkdirSync(OUT, { recursive: true });
+const OUT = path.resolve(ROOT, "../..", process.env.MFK_OUT || outDir("make-with-makey", "sessions")); fs.mkdirSync(OUT, { recursive: true });
 // Makey for a session: torso in the corner, both arms up cheering, star eyes, burst lines (the default; a spec may change it)
 const MAKEY = { turn: 0.42, face: "starry", arms: [{ raise: 2.6, bendZ: 0.25 }, { raise: 2.6, bendZ: 0.25 }], headYaw: 0.2, headTilt: -0.1, gaze: [0.45, 0.2], fx3: ["burst", "sparkle"], legs: [{}, {}] };
 

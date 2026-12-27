@@ -4,7 +4,7 @@
 // Writes, under MFK_OUT (else <outputRoot>/media-team-meetup/<slug>): media-team-meetup-<date>-<ground>.png and qa.json.
 // Exit 0 all well; 1 (after writing everything) something doesn't fit or the page threw; 2 usage error or a bad spec.
 import fs from "node:fs"; import path from "node:path";
-import { launch, route } from "../../make-with-makey-fusion/src/browser.mjs";
+import { launch, route } from "../../make-with-makey/src/browser.mjs";
 import { REPO, outDir } from "../../../config/mfk.mjs";
 const HERE = import.meta.dirname, CONTENT = path.resolve(HERE, "../content"), rel = (f) => path.relative(REPO, f);
 const usage = (m) => { if (m) console.error(m); console.error('usage: node workflows/media-team-meetup/src/build.mjs <slug> [--date=YYYY-MM-DD] [--time="8 PM – 9:30 PM"] [--venue="…"] [--grounds=red,white]'); process.exit(2); };

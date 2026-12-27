@@ -1,7 +1,7 @@
 ---
 name: how-things-work
-description: "Builds episodes of the How things work series: a presenter shows one machine, each topic is a live Three.js illustration followed by real footage, with his voice, English Anton captions, the HOW THINGS WORK opener with the EP stamp, CTA variants, the event end card and a grid cover. Use when the user asks to survey or transcribe clips for an episode, write a machine module or episode spec, build, preview, make a cover or CTA variant, or render and save a version. Renders only when the user asks."
-argument-hint: "[slug] [ingest|transcribe <clips>] [--variant=a,b] [--cover=2.3] [render --save=<label>]"
+description: "Builds episodes of the How things work series: a presenter shows one machine, each topic is a live Three.js illustration followed by real footage, with his voice, English Anton captions, the HOW THINGS WORK opener with the EP stamp, CTA variants, the event end card and a grid cover; and Instagram carousels of an episode's 3D machine. Use when the user asks to survey or transcribe clips for an episode, write a machine module or episode spec, build, preview, make a cover, a CTA variant or a carousel, or render and save a version. Renders only when the user asks."
+argument-hint: "[slug] [ingest|transcribe <clips>] [--variant=a,b] [--cover=2.3] [render --save=<label>] | carousel <slug>"
 ---
 # How things work
 
@@ -30,6 +30,7 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; outside Cla
 | `transcribe <clips>` | Step 2 for those clips (about 10 minutes per 5 minutes of speech) |
 | `--variant=a,b` | Pass through: the spec's `variants` laid over it in order; output goes to `<slug>-a-b/` |
 | `--cover=2.3` | Pass through: a still at that time as `cover.png` (with `--variant=grid` for the profile grid) |
+| `carousel <slug>`, e.g. `carousel laser-cutter` | Step 9 only: slides from that episode's machine. No episode is built and no footage is needed |
 | `render --save=<label>` | Step 7. `render` without a label: ask for one (gate 1) |
 
 ## Before you start
@@ -76,6 +77,11 @@ The full order (survey, transcribe, research, story, module, spec, build, render
    ```
    A `frames: FAULT` line is a stutter to fix before release (README § [Rules (from the user's reviews)](../../../workflows/how-things-work/README.md#rules-from-the-users-reviews)). To recheck a file on its own: `node "${CLAUDE_PROJECT_DIR}/workflows/how-things-work/src/tools/frames.mjs" "<video.mp4>"`.
 8. **Studio edits.** If the user edited the timeline in Studio, carry the edits into the spec before the next build (README step 10).
+9. **Carousel** (only when asked). An episode without a `carousel` key needs one first: README § [Carousel](../../../workflows/how-things-work/README.md#carousel); take each line from his checked captions, name it in `source`, show the words and get a yes. Build to scratch, look at every slide, then ask before building into the default folder:
+   ```bash
+   MFK_OUT="output/how-things-work-scratch/<slug>-carousel" node "${CLAUDE_PROJECT_DIR}/workflows/how-things-work/src/carousel.mjs" <slug> [--formats=post,story]
+   ```
+   Check that the machine is whole (or a deliberate close-up), the ILLUSTRATION tag shows, and the picture shows what the words say. Exit 1: fix the named slide.
 
 ## Report
 

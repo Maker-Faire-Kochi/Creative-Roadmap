@@ -1,5 +1,5 @@
 {
-  "//": "Photos for the difference reels: free licences only (CC0/public domain first; CC BY and CC BY-SA with credit). Each is pinned by the sha256 of the original. The build shows each whole, as a framed plate (live-action-v2/src/photos.mjs plateFor), and writes CREDITS.md. Sourced from Wikimedia Commons, 2026-11-04. plate.focus [x, y] moves the square crop.",
+  "//": "Photos for the difference reels: free licences only (CC0/public domain first; CC BY and CC BY-SA with credit). Each is pinned by the sha256 of the original. The build shows each whole, as a framed plate (live-action/src/photos.mjs plateFor), and writes CREDITS.md. Sourced from Wikimedia Commons, 2026-11-04. plate.focus [x, y] moves the square crop.",
   "photos": {
     "seminar-podium": {
       "title": "Other view of the Commons Seminar audience",

@@ -7,7 +7,7 @@
 // A spec with `kind: "reel"` (dimension-shift) is built by dimension/reel.mjs instead.
 import fs from "node:fs"; import path from "node:path"; import { execFileSync, spawn } from "node:child_process";
 import { SRC, CONTENT, ANIM, FUSION, REPO, req, out, kitDir, rel } from "./paths.mjs";
-import { launch, route } from "../../make-with-makey-fusion/src/browser.mjs"; import { chipTrack, storyCues } from "./chip.mjs";
+import { launch, route } from "../../make-with-makey/src/browser.mjs"; import { chipTrack, storyCues } from "./chip.mjs";
 const QR = req("qrcode"), jsQR = req("jsqr"), USAGE = "usage: node workflows/make-with-makey-8bit/src/build.mjs <slug> [--only=<ids>] [--formats=post,story] [--film] [--at=<seconds,…>]";
 const usage = (m) => { if (m) console.error(m); console.error(USAGE); process.exit(2); };
 const flags = {}, pos = []; for (const a of process.argv.slice(2)) { if (!a.startsWith("--")) { pos.push(a); continue; } const [k, v] = a.slice(2).split("="); if (!["only", "formats", "film", "at"].includes(k) || (k === "film") === (v !== undefined) || v === "") usage(`unknown or empty option: ${a}`); flags[k] = v ?? true; }

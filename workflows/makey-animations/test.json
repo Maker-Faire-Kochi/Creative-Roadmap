@@ -8,7 +8,7 @@
     { "node": "workflows/makey-animations/src/animate.mjs", "args": ["slide", "--style=flat", "--frames-only"], "outEnv": { "MFK_OUT": "out" } }
   ],
   "probes": [],
-  "stateAlso": ["workflows/make-with-makey-fusion/src"],
+  "stateAlso": ["workflows/make-with-makey/src"],
   "timeoutMinutes": 10,
   "compare": {
     "rules": []

@@ -32,7 +32,7 @@ export async function fetchPhoto(id, photo, cache) {
   if (own && sha256(own) === photo.sha256) return own;
   const orig = path.join(dir, `${photo.sha256}${path.extname(new URL(photo.url).pathname) || ".jpg"}`);
   if (!fs.existsSync(orig)) {
-    const res = await fetch(photo.url, { headers: { "User-Agent": "mfk-live-action-v2/1.0 (campaign build)" } });
+    const res = await fetch(photo.url, { headers: { "User-Agent": "mfk-live-action/1.0 (campaign build)" } });
     if (!res.ok) throw new Error(`photo "${id}": HTTP ${res.status} for ${photo.url}`);
     fs.writeFileSync(orig, Buffer.from(await res.arrayBuffer()));
   }

@@ -124,7 +124,7 @@ drawn pixels clear them.
 - **No dates** unless the user asks for a dated piece (the Luma covers are dated). Never invent deadlines, prizes,
   venues or eligibility.
 - Use clear, full words: CODING, not CODE.
-- Captions follow AGENTS.md: a keywords line, then 3–5 hashtags from the pool. The user approves every caption.
+- Captions follow AGENTS.md: a keywords line, then 3–5 hashtags from the pool. A caption needs no approval; the user posts.
 
 ## 7. QR and logo
 
@@ -139,7 +139,7 @@ drawn pixels clear them.
 | Post | 1080×1350, saved 2160×2700 | As § 1 | `node src/build.mjs <slug>` (this workflow) |
 | Story | 1080×1920, saved 2160×3840 | Text inside y 210–1715 | Same |
 | Session cover (Luma, banners) | 2160×2160 for Luma (square, ≥800 px, Luma rounds the corners); 3840×2160 for 16:9 | § 8.1. Dates allowed (asked) | `node src/session.mjs <name>` (this workflow) |
-| Carousel | 1080×1350, saved 2160×2700 | Cover and CTA in this look (§ 1–7; the CTA has the QR, the cover none); inside slides as clean pages (white paper in the indigo clipped-corner frame, the flat-style Makey with CC0 models, Anton statement), no logo inside | [`make-with-makey-carousels`](../make-with-makey-carousels/README.md): `node src/build.mjs <slug>` |
+| Carousel | 1080×1350, saved 2160×2700 | Cover and CTA in this look (§ 1–7; the CTA has the QR, the cover none); inside slides as clean pages (white paper in the indigo clipped-corner frame, the flat-style Makey with CC0 models, Anton statement), no logo inside | `node src/carousel.mjs <slug>` (this workflow, [CAROUSELS.md](CAROUSELS.md)) |
 | CTA end card | 1080×1920, 6 s, 30 fps, MP4 | The fusion ground with headline, text block, QR and logo. Makey enters with a move (§ 9) and lands on the words | [`makey-animations`](../makey-animations/README.md): `node src/cta.mjs <slug>` |
 | Makey animation | 1080×1080, 24 fps, transparent | WebM (VP9 alpha), HEVC .mov with alpha, ProRes 4444, GIF, APNG | [`makey-animations`](../makey-animations/README.md): `node src/animate.mjs <move>` |
 

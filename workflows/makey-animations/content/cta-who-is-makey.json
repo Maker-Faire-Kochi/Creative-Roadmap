@@ -2,7 +2,7 @@
   "slug": "cta-who-is-makey",
   "status": "Draft 2026-12-16: the CTA end card for the Who is Makey? live-action video, asked for by the user (Makey lands on a parachute). Not yet reviewed.",
   "for": "Who is Makey? (live-action video)",
-  "direction": "Make with Makey fusion (workflows/make-with-makey-fusion/DESIGN.md)",
+  "direction": "Make with Makey fusion (workflows/make-with-makey/DESIGN.md)",
   "move": "parachute",
   "style": "comic",
   "seconds": 6,
@@ -15,7 +15,7 @@
   "name": "ONLINE\nBUILD SPRINT",
   "url": "https://makerfaire.in/makewithmakey/register",
   "urlShown": "makerfaire.in/makewithmakey/register",
-  "copyWhy": "The REGISTER NOW poster's own words (content/register-now.json in make-with-makey-fusion). No dates.",
+  "copyWhy": "The REGISTER NOW poster's own words (content/register-now.json in make-with-makey). No dates.",
   "makey": {
     "x": 500,
     "scale": 104,

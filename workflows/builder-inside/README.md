@@ -1,4 +1,4 @@
-# BuilderInside reels
+# BuilderInside reels and carousels
 
 Turns a maker's clips into a BuilderInside × Maker Faire Kochi reel (1080×1920, 30 fps, with sound). You bring the videos and the maker's socials; the workflow transcribes, keeps the parts you choose, stitches them, cleans the voice, adds the name and socials card and live captions, and ends on a call to action.
 
@@ -8,7 +8,7 @@ Turns a maker's clips into a BuilderInside × Maker Faire Kochi reel (1080×1920
 
 ## Requirements
 
-Node 24+, Google Chrome, `ffmpeg`, and after a fresh clone `node assets/setup.mjs` (the Poster Studio submodule, `workflows/live-action` and `workflows/make-with-makey-fusion` packages, the sound effects). Transcribing needs `whisper-cli` and `whisperModel`. The default voice cleaner needs `uv` and a Mac with Apple silicon.
+Node 24+, Google Chrome, `ffmpeg`, and after a fresh clone `node assets/setup.mjs` (the Poster Studio submodule, `workflows/live-action` and `workflows/make-with-makey` packages, the sound effects). Transcribing needs `whisper-cli` and `whisperModel`. The default voice cleaner needs `uv` and a Mac with Apple silicon.
 
 ## Make a reel
 
@@ -30,7 +30,7 @@ Node 24+, Google Chrome, `ffmpeg`, and after a fresh clone `node assets/setup.mj
    ```
 6. **Full size,** only when the user asks: the same with `--render`.
 
-Output goes to `MFK_OUT`, else `<outputRoot>/builder-inside/<slug>/`: `<slug>-draft.mp4` (or `<slug>.mp4`), `<slug>-sheet.jpg` (a frame per caption, card and ending), `captions.srt`, `caption.md` (a draft) and `qa.json`. Exit 1 means everything was written but a check failed; 2 is a usage or spec error.
+Output goes to `MFK_OUT`, else `<outputRoot>/builder-inside/<slug>/`: `<slug>-draft.mp4` (or `<slug>.mp4`), `<slug>-sheet.jpg` (a frame per caption, card and ending), `captions.srt`, `caption.md` and `qa.json`. Exit 1 means everything was written but a check failed; 2 is a usage or spec error.
 
 ## The spec
 
@@ -48,7 +48,7 @@ Copy `content/sample.json`. Times in `cut` and `captions` are seconds **in the c
 | `cta` | `register` (default), `make-with-makey` or `none`, from `content/cta.json` |
 | `clean`, `even` | The voice cleaner: `mossformer2` (default), `afftdn`, `none`. `even: false` keeps each person's own level |
 | `frame` | `false` leaves out the brackets and the logo, for a clip that already has them |
-| `caption[]` | The Instagram caption, one paragraph per item. A draft until the user approves it |
+| `caption[]` | The Instagram caption, one paragraph per item. It needs no approval; the user posts it |
 
 ## The sound
 
@@ -62,6 +62,27 @@ Copy `content/sample.json`. Times in `cut` and `captions` are seconds **in the c
 ## The ending
 
 The last frame dims, BuilderInside × Maker Faire Kochi appears with STORIES OF BUILDERS, and at 2.7 s the red card sweeps up with the call to action (8 s in all; `none` stops before the sweep, 3.6 s). A change of words goes in `content/cta.json`, with the user's yes.
+
+## Carousel
+
+`src/carousel.mjs` makes an Instagram carousel (1080×1350, saved 2160×2700) from the same clips and the same private spec, in the reel's look.
+
+```bash
+node workflows/builder-inside/src/carousel.mjs <slug>      # try it with: sample
+```
+
+- **Slides:** the cover (a moment of a clip, the hook, the name card from `makers`), one point a slide in the maker's own words, and the reel's call to action with its link and a QR that is decoded back.
+- **Files:** `<slug>-NN.png`, `<slug>-sheet.png`, `qa.json` and, when the key has a `caption`, `caption.md`, in `MFK_OUT`, else `<outputRoot>/builder-inside/<slug>-carousel/`. Exit 1: words that don't fit or a QR that doesn't read. Exit 2: a spec error.
+
+| Key in `carousel` | |
+|---|---|
+| `cover` | `{ clip, at, say, focus? }`, or `photo` (a file under `inputDirs`) in place of `clip` and `at` |
+| `slides[]` | The same keys, 1 to 18 of them. `at` is the second **in the clip**; `focus: [x, y]` (0–1) is the part to keep when the picture is cropped |
+| `cta` | As in the reel; the reel's own when left out |
+| `maker` | Which entry of `makers` is on the cover (0) |
+| `caption[]` | The Instagram caption, one paragraph per item |
+
+One phrase per slide in `*stars*` turns lime. Take the moment from the raw clip, never from a finished reel, which already carries a logo and captions. Pick a frame where the eyes are open and the words don't cover the face.
 
 ## The caption
 

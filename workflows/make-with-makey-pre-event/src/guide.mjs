@@ -3,7 +3,7 @@
 // the campaign folder (CAMPAIGN, the parent of this workflow's MFK_OUT):
 //   carousels/<piece>/…                 this workflow (src/build.mjs)
 //   motion/<special>/{post,story}…      motion-posters specials 22–25 (MFK_OUT=<campaign>/motion, MFK_KEYFRAMES=1)
-//   teaser/…coming-soon-tools…          the make-with-makey teaser, spec coming-soon-tools (MFK_OUT=<campaign>/teaser)
+//   teaser/…coming-soon-tools…          the finished Coming soon callout; its workflow was retired 2026-12-28, so these files are kept, not made
 // Used by src/review.mjs (the local page, linking the files) and src/share.mjs (one self-contained file). No
 // scripts in the page (the host doesn't run them), no paths, account ids or personal names.
 import fs from "node:fs";

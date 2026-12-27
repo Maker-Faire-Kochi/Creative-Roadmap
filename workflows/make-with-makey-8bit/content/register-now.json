@@ -4,7 +4,7 @@
   "direction": "Make with Makey, 8-bit dimension",
   "kit": "Makey-8bit-Universe",
   "words": { "url": "https://makerfaire.in/makewithmakey/register", "urlShown": "makerfaire.in/makewithmakey/register", "action": "REGISTER NOW", "tagline": "Build · Tinker · Create · Share" },
-  "wordsWhy": "Challenge names, FREE and 4 WEEKS as in workflows/make-with-makey-fusion/content/register-now.json. No dates. OPEN NOW on week 2 is from the user's picture (2026-12-27). The tagline is the kit's own words, set in Plex.",
+  "wordsWhy": "Challenge names, FREE and 4 WEEKS as in workflows/make-with-makey/content/register-now.json. No dates. OPEN NOW on week 2 is from the user's picture (2026-12-27). The tagline is the kit's own words, set in Plex.",
   "posters": [
     { "id": "main", "world": "fair", "title": true, "motion": "Thumbs-up", "still": 34 },
     { "id": "w1-capture-the-conversation", "world": "space", "kicker": "WEEK 1 CHALLENGE", "headline": ["CAPTURE THE", "CONVERSATION"], "motion": "Microphone", "still": 20 },

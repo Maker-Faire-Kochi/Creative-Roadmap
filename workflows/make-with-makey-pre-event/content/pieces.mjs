@@ -2,7 +2,7 @@
 // keep one look so the brand isn't diluted: the Poster Studio callout and CTA, and inside, the media team's frame
 // (a red clipped-corner frame) holding one 3D illustration, the subject only, whole, on the slide's ground, and one short statement a slide.
 // The motion posters of the same pieces are motion-posters specials 22–25; the Coming soon callout is the
-// make-with-makey teaser spec coming-soon-tools.json. Change copy here and re-render; never edit a render.
+// kept callout, whose workflow was retired 2026-12-28. Change copy here and re-render; never edit a render.
 //
 // Every slide names the facts it carries (ids from facts.json). Studio Sans (the Poster Studio's letters) sets only
 // `callout` and `cta`; everything else is Anton and IBM Plex Mono. `*word*` marks the one red word of a statement.

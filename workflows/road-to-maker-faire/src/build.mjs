@@ -9,7 +9,7 @@
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { execFileSync } from "node:child_process";
 import { bundled, trackFile } from "../../../config/mfk.mjs";
 import { ROOT, CONTENT, EXTRA, out, cache, sfxDir, rel } from "./paths.mjs";
-import { launch, route } from "../../make-with-makey-fusion/src/browser.mjs";
+import { launch, route } from "../../make-with-makey/src/browser.mjs";
 import { mix } from "./mix.mjs";
 
 // what each idea needs from a headline: how many lines (in two parts), and whether it must end on a full stop
@@ -71,7 +71,7 @@ const stills = qa.items.filter((x) => x.still), sheet = path.join(OUT, "sheet.pn
 // the captions: the idea's opening line, the stop's body, the music credit (for the film), then the two tag lines
 const c = spec.caption || {}, credit = (n) => { const t = TRACKS[spec.ideas[n].music]; return t ? `Music: "${t.title}" by ${t.artist} (incompetech.com), ${t.licence}` : ""; };
 const caption = (n) => [spec.ideas[n].opening, c.body, credit(n), [c.keywords, c.hashtags].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
-const capFile = path.join(OUT, "captions.md"); fs.writeFileSync(capFile, `# ${spec.place}: captions (DRAFTS, not approved)\n\n${spec.event ? "" : "SAMPLE, NOT A REAL EVENT: never post these.\n\n"}The music line is for the film; leave it out when posting a still.\n\n${ideas.map((n) => `## ${n}\n${caption(n)}\n`).join("\n")}`); said(capFile);
+const capFile = path.join(OUT, "captions.md"); fs.writeFileSync(capFile, `# ${spec.place}: captions\n\n${spec.event ? "" : "SAMPLE, NOT A REAL EVENT: never post these.\n\n"}The music line is for the film; leave it out when posting a still.\n\n${ideas.map((n) => `## ${n}\n${caption(n)}\n`).join("\n")}`); said(capFile);
 const qaFile = path.join(OUT, "qa.json"); fs.writeFileSync(qaFile, JSON.stringify(qa, null, 2) + "\n"); said(qaFile);
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), page = path.join(OUT, "index.html");
 fs.writeFileSync(page, `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Road to Maker Faire Kochi: ${esc(spec.place)}</title><style>body{font:16px/1.5 "IBM Plex Mono",ui-monospace,monospace;background:#f6f6f3;color:#222;margin:32px}h1{margin:0}.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}img,video{height:560px;width:auto;border:1px solid #222}pre{white-space:pre-wrap;max-width:70ch;font:inherit}.no{background:#ea002a;color:#fff;padding:8px 14px;display:inline-block}.bad{color:#ea002a}</style>
