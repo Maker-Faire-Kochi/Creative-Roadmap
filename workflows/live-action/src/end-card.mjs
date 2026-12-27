@@ -19,7 +19,7 @@ const CHROME = chromePath(); // the machine config (workflows/README.md § Machi
 const FPS = 30, WARM = 1.5;
 
 // From workflows/motion-posters/src/render.mjs (GROUNDS, LOGOS, FORMATS.story, PAD, LOOKS.general): keep in step.
-const C = { paper: "#F6F6F3", ink: "#222222", red: "#ED1C24", cyan: "#00AEEF", yellow: "#FFE86C", blue: "#2B19D9", white: "#FFFFFF" };
+const C = { paper: "#F6F6F3", ink: "#222222", red: "#EA002A", cyan: "#00AEEF", yellow: "#FFE86C", blue: "#2B19D9", white: "#FFFFFF" };
 export const GROUNDS = {
   paper: { bg: C.paper, fg: C.ink, accent: C.red, strike: C.red, logo: "long", edges: true },
   red: { bg: C.red, fg: C.white, accent: C.ink, strike: C.ink, logo: "border", edges: true },
@@ -79,7 +79,7 @@ export async function renderEndCard({ ground = "blue", seconds = 6, label, signo
   await page.evaluate((p) => window.poster.init(p), plan);
 
   const frames = Math.round(seconds * FPS);
-  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", "-preset", "slow", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", "-preset", "slow", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, fail) => ff.on("close", (code) => (code ? fail(new Error(`ffmpeg ${code}`)) : ok())));
   for (let i = 0; i < frames; i++) {
     const url = await page.evaluate((n) => window.poster.frame(n), i);

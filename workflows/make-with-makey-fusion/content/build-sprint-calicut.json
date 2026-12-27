@@ -1,0 +1,27 @@
+{
+  "slug": "build-sprint-calicut",
+  "status": "Draft 2026-12-24: the Week 1 overnight BuildSprint at TinkerSpace Calicut, asked for by the user. Awaiting the user's review.",
+  "direction": "Make with Makey fusion (DESIGN.md)",
+  "label": "MAKE WITH\nMAKEY",
+  "headline": "BUILD\nSPRINT",
+  "url": "https://makerfaire.in/makewithmakey/register",
+  "urlShown": "makerfaire.in/makewithmakey/register",
+  "copyWhy": "Name, venue and hours (Saturday 8 PM to Sunday 6 AM) from the user, 2026-12-24. The dates 26-27 Dec: the Saturday of Week 1, which makerfaire.in/makewithmakey (read 2026-12-24) lists as the Week 1 build day. The URL is the sprint's registration; no separate event page was given.",
+  "strings": {
+    "why": "Random strings (DESIGN.md § 5), kept so the poster re-renders the same. The six archetypes were each rendered once (output callout/tries) and peek was picked by eye; round was then drawn until it dealt peek. The poster's string is the one drawn for that try.",
+    "round": "SY3sSJBA",
+    "posters": {
+      "main": "GaD7Thtr"
+    }
+  },
+  "posters": [
+    {
+      "id": "main",
+      "kicker": "WEEK 1 · 26–27 DEC",
+      "name": "SAT 8 PM – SUN 6 AM\nTINKERSPACE CALICUT",
+      "pose": "cheer",
+      "fx3": [],
+      "backdrop": "moon"
+    }
+  ]
+}

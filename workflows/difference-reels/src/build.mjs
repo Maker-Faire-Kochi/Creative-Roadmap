@@ -23,7 +23,7 @@ const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(PKG, "../..");
 const HF = "hyperframes@0.8.229"; // pinned, as the live-action workflows
 const W = 1080, H = 1920, FPS = 30;
-const C = { paper: "#F6F6F3", ink: "#222222", red: "#ED1C24" };
+const C = { paper: "#F6F6F3", ink: "#222222", red: "#EA002A" };
 const ROLES = ["introX", "introY", "question", "defineX", "defineY"];
 // A pair may stop early (stopAfter: a role) and hold its last frame for `hold` s: the reel's cliffhanger ending.
 // An `outro` line (e.g. "Comment your answers.") follows the pair's last line; the hold comes after it.

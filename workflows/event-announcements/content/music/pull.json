@@ -1,0 +1,14 @@
+{
+  "title": "Le Grand Chase",
+  "artist": "Kevin MacLeod",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Le%20Grand%20Chase.mp3",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "7091f15317fb124af58c49cf8b620d2559e647863d579014758a5167476b7201",
+  "start": 4.48,
+  "musicDb": -3,
+  "fadeIn": 0.03,
+  "fadeOut": 0.5,
+  "why": "slapstick chase; unused in the current set",
+  "alignment": "film = track - 4.48, beat 0.3615 s: grab 3.25 = hit 7.73; heave 6.51 = hit 10.98; screen fills 7.23 = hit 11.70; peek 8.68 = hit 13.14; point 11.57 = hit 16.04; last point 14.82 = hit 19.30"
+}

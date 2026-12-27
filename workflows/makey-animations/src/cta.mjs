@@ -40,7 +40,7 @@ if (flags["frames-only"]) process.exit(got === spec.url ? 0 : 1);
 
 // sound on the beats, then the MP4
 const dir = flags.silent ? null : sfxDir(), cues = (spec.sfx || []).map((c) => ({ ...c, t: (typeof c.at === "number" ? c.at : info.events[c.at]) + (c.offset || 0) })).filter((c) => Number.isFinite(c.t));
-const vid = ["-framerate", String(fps), "-i", path.join(FR, "f%04d.png")], mp4 = path.join(OUT, `${slug}.mp4`), V = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "slow", "-r", String(fps)];
+const vid = ["-framerate", String(fps), "-i", path.join(FR, "f%04d.png")], mp4 = path.join(OUT, `${slug}.mp4`), V = ["-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "slow", "-r", String(fps)];
 if (dir && cues.length) {
   for (const c of cues) if (!fs.existsSync(path.join(dir, c.file))) { console.error(`sfx "${c.file}" not found in the configured sfxDir`); process.exit(2); }
   const ins = cues.flatMap((c) => ["-i", path.join(dir, c.file)]), fil = cues.map((c, i) => `[${i + 1}:a]aresample=48000,adelay=${Math.round(c.t * 1000)}|${Math.round(c.t * 1000)},volume=${c.vol ?? 0.5}[a${i}]`).join(";");

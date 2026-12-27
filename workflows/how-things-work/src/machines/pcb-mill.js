@@ -194,7 +194,7 @@ export function create(ds, { canvas, width: W, height: H, cues, shots }) {
   slider.add(cable);
   // the red sweep: the bit spinning (an action)
   const spin = new THREE.Group(); spin.position.set(0, COLLET_Y - 0.006, TOOL_Z); slider.add(spin);
-  const sweepMat = new THREE.MeshBasicMaterial({ color: "#ED1C24", transparent: true });
+  const sweepMat = new THREE.MeshBasicMaterial({ color: "#EA002A", transparent: true });
   for (let k = 0; k < 2; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.0075, 0.0008, 6, 24, Math.PI * 0.75).rotateX(Math.PI / 2), sweepMat); t.rotation.y = k * Math.PI; spin.add(t); }
 
   // bits: a V-bit (traces) and a flat end mill (outline); 1/8" shanks, built from the tip (local y = 0) up

@@ -1,0 +1,54 @@
+{
+  "slug": "challenge-1-motion",
+  "status": "Draft 2026-12-21: the Week 1 challenge motion poster, asked for by the user. Awaiting review.",
+  "for": "Week 1 challenge launch (standalone motion poster)",
+  "direction": "Make with Makey fusion (workflows/make-with-makey-fusion/DESIGN.md)",
+  "move": "listen",
+  "conceptWhy": "Random-string pick (string yJtKV02o) among four concepts that act out the brief, listening to and capturing a conversation: A, Makey swirls in (slide), lands, then listens as sound waves and empty speech balloons pop in round him; B, he drops in and catches speech balloons that fly toward him; C, speech balloons pop up one by one from the letters and he hops on and listens; D, the rocket landing into a listen. D was picked: he rockets in and lands on the letters, empty balloons pop in right, left, right while he turns to each and listens (sound waves), then he flings his arm out and the balloons zip into his gripper: he holds up the captured conversation.",
+  "style": "comic",
+  "seconds": 7.5,
+  "fps": 30,
+  "seed": "tZgHtims",
+  "seedWhy": "A random string (Lenny's Newsletter / Chimala technique) for the paint plate, splatter and sparkles; drawn once and kept.",
+  "label": "MAKE WITH\nMAKEY",
+  "headline": "CAPTURE\nTHE\nCONVERSATION",
+  "kicker": "WEEK 1 CHALLENGE",
+  "name": "OPEN NOW",
+  "url": "https://makerfaire.in/makewithmakey/challenges/1",
+  "urlShown": "makerfaire.in/makewithmakey/challenges/1",
+  "copyWhy": "The Week 1 challenge's title and page, as the user gave them (2026-12-21). No dates, deadlines or prizes.",
+  "makey": {
+    "x": 540,
+    "scale": 96,
+    "dot": 9,
+    "why": "He lands on top of CAPTURE in the middle, between the label and the logo; the balloons sit either side of him, under the label and the logo."
+  },
+  "layout": {
+    "headline": { "x": 40, "y": 760, "w": 1000, "h": 600 },
+    "text": [64, 1400],
+    "qr": [700, 1400, 270],
+    "urlSize": 23
+  },
+  "timing": {
+    "textAfterLand": 0.15,
+    "qrAt": 2.0
+  },
+  "sfx": [
+    { "file": "whoosh.mp3", "at": "launch", "offset": 0.05, "vol": 0.45 },
+    { "file": "whoosh-short.mp3", "at": "loop", "offset": 0.1, "vol": 0.4 },
+    { "file": "click.mp3", "at": "cut", "vol": 0.4 },
+    { "file": "click.mp3", "at": "cut", "offset": 0.07, "vol": 0.3 },
+    { "file": "impact-bass-2.mp3", "at": "land", "vol": 0.5 },
+    { "file": "pop.mp3", "at": "qr", "vol": 0.4 },
+    { "file": "pop.mp3", "at": "text", "vol": 0.35 },
+    { "file": "pop.mp3", "at": "b1", "vol": 0.35 },
+    { "file": "pop.mp3", "at": "b2", "vol": 0.35 },
+    { "file": "pop.mp3", "at": "b3", "vol": 0.35 },
+    { "file": "whoosh-short.mp3", "at": "capture", "vol": 0.4 },
+    { "file": "pop.mp3", "at": "caught", "vol": 0.5 }
+  ],
+  "sparkles": 4,
+  "splatter": 90,
+  "sfxWhy": "No sparkle chime (user, 2026-12-16: \"that clingy sound is not needed\"). A pop for each balloon, a whoosh as they are pulled in.",
+  "timingWhy": "The QR comes in while he hovers (2.0 s), so it is on screen for 5.5 s; the headline is on screen from 0.05 s."
+}

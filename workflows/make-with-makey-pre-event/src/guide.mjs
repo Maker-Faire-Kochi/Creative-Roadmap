@@ -72,8 +72,8 @@ export function campaignHtml({ img, video, note = "", scores = null }) {
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;background:#F6F6F3;color:#222}
 h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
-.top{background:#ED1C24;color:#fff;padding:24px clamp(14px,4vw,44px)}.top h1{font-size:clamp(30px,6vw,60px)}
-.draft{display:inline-block;background:#fff;color:#ED1C24;padding:4px 10px;margin:12px 0 6px;font-weight:500;letter-spacing:.05em}
+.top{background:#EA002A;color:#fff;padding:24px clamp(14px,4vw,44px)}.top h1{font-size:clamp(30px,6vw,60px)}
+.draft{display:inline-block;background:#fff;color:#EA002A;padding:4px 10px;margin:12px 0 6px;font-weight:500;letter-spacing:.05em}
 .top p{max-width:900px;margin:6px 0 0}
 nav{background:#222;white-space:nowrap;overflow-x:auto;padding:0 clamp(8px,3vw,40px)}nav a{color:#fff;text-decoration:none;display:inline-block;padding:9px 10px;font-size:13px}
 main{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,40px) 50px}

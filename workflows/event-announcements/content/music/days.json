@@ -1,0 +1,14 @@
+{
+  "title": "Divertimento K131",
+  "artist": "Kevin MacLeod",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Divertimento%20K131.mp3",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "ee64a4ef7dff03ae4699dbc5ee4f2853e771f45e635c7eb5a90dc3870ef31d1d",
+  "start": 17.339,
+  "musicDb": -3,
+  "fadeIn": 0.03,
+  "fadeOut": 0.6,
+  "why": "set 3",
+  "alignment": "film beat 0.4526 s = the track's beat from 17.339 s; start chosen so the film's key moments fall on the track's strongest onsets"
+}

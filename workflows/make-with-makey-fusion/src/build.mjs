@@ -34,7 +34,7 @@ const decode = (file) => { // the saved PNG, scaled to 1080 wide, through jsQR
 const browser = await launch(), qa = [];
 for (const [i, poster] of spec.posters.entries()) { if (only && !only.includes(poster.id)) continue;
   const arch = order[i % order.length], ps = spec.strings.posters[poster.id], mirror = arch === "peek" ? 1 : rng(ps)() < 0.5 ? -1 : 1;
-  const pose = archPose(poster.pose, arch), big = ["peek", "side", "closeup"].includes(arch);
+  const pose = { ...archPose(poster.pose, arch), ...(poster.fx3 ? { fx3: poster.fx3 } : {}) }, big = ["peek", "side", "closeup"].includes(arch);
   for (const fmt of formats) {
     const W = 1080, H = fmt === "post" ? 1350 : 1920, page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
     page.on("pageerror", (e) => console.error(poster.id, fmt, "page error:", e.message));
@@ -42,7 +42,7 @@ for (const [i, poster] of spec.posters.entries()) { if (only && !only.includes(p
     await page.evaluate(async (a) => {
       const m = await import("/src/makey/makeyMake.js"), rr = await m.renderMakeyMakeInfo({ ...a.pose, fx: a.pose.fx3, style: "comic", dot: a.big ? 30 : undefined, bodyMask: true }, a.big ? { w: 2200, h: 2800 } : { w: 1100, h: 1400 });
       return (await import("/src/compose.js")).compose({ ...a, makey: { src: rr.url, anchors: rr } });
-    }, { track: poster, copy: { label: spec.label, headline: spec.headline }, pose, big, arch, fmt, W, H, qrSVG, seed: ps + fmt, urlShown: spec.urlShown, mirror });
+    }, { track: poster, copy: { label: spec.label, headline: spec.headline }, pose, big, arch, fmt, W, H, qrSVG, seed: ps + fmt, urlShown: spec.urlShown, mirror, backdrop: poster.backdrop, makeyX: poster.makeyX });
     const file = path.join(OUT, `${poster.id}-${fmt}.png`);
     await page.locator("#poster").screenshot({ path: file }); await page.close();
     const got = decode(file); qa.push({ file: path.basename(file), arch, mirror, qr: got, qrOk: got === spec.url });

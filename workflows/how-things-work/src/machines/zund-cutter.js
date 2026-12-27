@@ -223,7 +223,7 @@ export function create(ds, { canvas, width: W, height: H, cues, shots }) {
   const drape = part(new THREE.BoxGeometry(0.004, 1, ROLL.len), "accent", { edge: 20 }); root.add(drape);   // roll → belt
 
   // the laser pointer's dot and the camera's found-mark ring
-  const dot = new THREE.Mesh(new THREE.CircleGeometry(0.008, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ED1C24" })); root.add(dot);
+  const dot = new THREE.Mesh(new THREE.CircleGeometry(0.008, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#EA002A" })); root.add(dot);
   const found = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.036, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#00AEEF", transparent: true, depthWrite: false })); root.add(found);
   // chips of cardboard flicked by the knife (seeded)
   const CH = 90, chips = new THREE.InstancedMesh(new THREE.BoxGeometry(0.006, 0.002, 0.004), m.face.woodDark, CH); chips.frustumCulled = false; root.add(chips);

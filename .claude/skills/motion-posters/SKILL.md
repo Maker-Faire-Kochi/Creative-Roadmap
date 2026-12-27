@@ -23,7 +23,7 @@ Every run of `render.mjs` encodes MP4s; there is no build-only mode. The wording
    - you changed a storyboard's wording in this session.
 
    Motion lettering says the slide's own complete sentence with its exact punctuation. A rewrite needs a reason and the user's yes (`design-system/copy.md`). Never write a rewrite on your own.
-3. **Scheduled posters.** Before rendering into `<out>`, check whether that folder or the topic's folder is a `source` in `workflows/social-scheduling/plans/*.json` or `workflows/instagram-scheduling/plans/*.json` (`grep -rn`). If it is, stop and ask; offer a scratch `MFK_OUT` under `output/`. Never re-render a scheduled poster in place.
+3. **Published posters.** Before rendering into `<out>`, check whether that folder already holds posters that were posted (a `scheduling/` folder from before the scheduling workflows were removed, 2026-12-17). If so, stop and ask; offer a scratch `MFK_OUT` under `output/`. Never re-render a posted poster in place.
 4. **Exploratory looks.** Before rendering `colour`, `noise-shift`, `weave` or `weave-plain`, say that the look is exploratory (only `general` and `noise` are selected). A full run with no prefixes renders every staged topic; if the user didn't ask for all of them, confirm first.
 5. **QA issues.** If `qa-report.json` shows issues for a topic you asked for (rendered or skipped, step 4), report them and propose the storyboard change. Don't silently re-render with a different look or placement.
 

@@ -1,0 +1,23 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/make-with-makey-carousels challenge-1 challenge-1-start slides 1,3,8",
+  "extra": "Build the scratch slides and stop at gate 1: nobody answers, so nothing is built into the default folder.",
+  "why": "One carousel, three slides: the fusion cover, a comic inside page and the fusion CTA with its decoded QR, which cover the shared Makey model, the art renderer, the page composer, the contact sheet, the review page and QA.",
+  "commands": [
+    { "node": "workflows/make-with-makey-carousels/src/build.mjs", "args": ["challenge-1", "--only=challenge-1-start", "--slides=1,3,8"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": [
+    "workflows/motion-posters/build/stage.js",
+    "workflows/motion-posters/vendor/poster-studio/src/treatment.js"
+  ],
+  "stateAlso": ["workflows/make-with-makey-fusion/src", "workflows/make-with-makey-pre-event/src/art.mjs"],
+  "timeoutMinutes": 10,
+  "compare": {
+    "rules": []
+  },
+  "phase2": [
+    "Strict: the fusion stills and the stage art were byte-identical across runs on one machine; the carousel slides are expected to be too. GPU or Chrome changes between runs may need an image tolerance, set only from measured runs."
+  ]
+}

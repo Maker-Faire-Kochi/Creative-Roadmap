@@ -9,7 +9,7 @@ import { layoutTreatment, appendTreatmentArtwork } from "/studio/src/treatment.j
 import { drawPosterScene } from "/studio/src/scene.js";
 import { canvas, load, alphaBox, starPath } from "/src/kit.js";
 import { rng, paintSVG } from "/src/paint.js";
-const C = { ind: "#3a3b9f", sky: "#9fd5f4", red: "#ed1c24", yel: "#fdc902", ink: "#141414", cyan: "#00aeef" };
+const C = { ind: "#3a3b9f", sky: "#9fd5f4", red: "#ea002a", yel: "#fdc902", ink: "#141414", cyan: "#00aeef" };
 const HS = { contrast: 0, variation: 0, pressure: 0.42 };
 function lettering(text, rect, W, H, fg, bg = C.ind) { const [c, g] = canvas(W, H); const L = layoutTreatment(text, rect, "air", 0, 1, { font: "original", layout: "stack", ...HS }, "smooth");
   const scene = { width: W, height: H, background: "rgba(0,0,0,0)", ops: [] }; appendTreatmentArtwork(scene, L, { fg, bg }, rect); drawPosterScene(g, scene); return c; }

@@ -18,7 +18,7 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; outside Cla
 3. **The bake-off voices about forty candidates** through Microsoft, Google, local Parler and Kokoro, and HeyGen when an id is given. Ask before running it, and always pass the slug (with none it builds `event-types`).
 4. **It is a trial: the wording is not approved.** The spec's `status` says so. Wording changes need the user; the Malayalam needs a fluent speaker's review before release. Never write an approval into `status` yourself.
 5. **Render only when the user's message asks for the MP4.** Otherwise stop after the build and the preview.
-6. **Before release:** a reel with a text-to-speech voice is scheduled with `--ai-label` (README § [Rules](../../../workflows/difference-reels/README.md#rules)). The photos stand for event types, never for Maker Faire Kochi; their licences require credit, and how the credit is shown with a published reel is for the user to settle. Keep `CREDITS.md` with the video.
+6. **Before release:** a reel with a text-to-speech voice must carry Instagram's AI label when the user posts it (README § [Rules](../../../workflows/difference-reels/README.md#rules)). The photos stand for event types, never for Maker Faire Kochi; their licences require credit, and how the credit is shown with a published reel is for the user to settle. Keep `CREDITS.md` with the video.
 
 ## Arguments
 

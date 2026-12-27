@@ -1,0 +1,11 @@
+{
+  "slug": "evil-makey",
+  "status": "Approved by the user 2026-12-27: a teaser for the dimension-shift reel. Not to be posted before the brand lead clears the villain (README).",
+  "direction": "Make with Makey, 8-bit dimension",
+  "kit": "Makey-8bit-Universe",
+  "villainPalette": "green",
+  "words": { "qr": false, "urlShown": "makerfaire.in/makewithmakey" },
+  "posters": [
+    { "id": "evil-makey", "world": "doom", "headline": ["EVIL MAKEY", "IS LOADING"], "motion": "Point", "still": 20, "villain": true, "k": 1 }
+  ]
+}

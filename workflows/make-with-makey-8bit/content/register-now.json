@@ -1,0 +1,15 @@
+{
+  "slug": "register-now",
+  "status": "Draft 2026-12-27: the first set in the 8-bit dimension, asked for by the user. Layouts and worlds await the user's review. The words are the fusion register-now posters' own (selected 2026-12-16).",
+  "direction": "Make with Makey, 8-bit dimension",
+  "kit": "Makey-8bit-Universe",
+  "words": { "url": "https://makerfaire.in/makewithmakey/register", "urlShown": "makerfaire.in/makewithmakey/register", "action": "REGISTER NOW" },
+  "wordsWhy": "Challenge names, FREE and 4 WEEKS as in workflows/make-with-makey-fusion/content/register-now.json. No dates. The tagline under the large title is the kit's own artwork.",
+  "posters": [
+    { "id": "main", "world": "fair", "title": true, "motion": "Cheer", "still": 8 },
+    { "id": "w1-capture-the-conversation", "world": "space", "kicker": "WEEK 1 CHALLENGE", "headline": ["CAPTURE THE", "CONVERSATION"], "motion": "Think", "still": 14 },
+    { "id": "w2-breathe-easy", "world": "backwater", "kicker": "WEEK 2 CHALLENGE", "headline": ["BREATHE", "EASY"], "motion": "Sit", "still": 8 },
+    { "id": "w3-build-a-desk-buddy", "world": "workshop", "kicker": "WEEK 3 CHALLENGE", "headline": ["BUILD A", "DESK BUDDY"], "motion": "Solder", "still": 8 },
+    { "id": "w4-know-your-neighbours", "world": "fair", "kicker": "WEEK 4 CHALLENGE", "headline": ["KNOW YOUR", "NEIGHBOURS"], "motion": "Wave", "still": 12 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Happy Alley",
+  "artist": "Kevin MacLeod",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Happy%20Alley.mp3",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "f598c8ee624f1db9a2cd38886524a40baff4ce730dcf999c0763791268fa8265",
+  "start": 23.476,
+  "musicDb": -3,
+  "fadeIn": 0.03,
+  "fadeOut": 0.6,
+  "why": "set 3",
+  "alignment": "film beat 0.5382 s = the track's beat from 23.476 s; start chosen so the film's key moments fall on the track's strongest onsets"
+}

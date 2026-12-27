@@ -75,7 +75,7 @@ node workflows/make-with-makey-fusion/src/session.mjs prompt-to-project prompt-t
 | `url`, `urlShown` | The QR's URL and the URL as printed. Check that the page loads before release |
 | `copyWhy` | Where the words come from |
 | `strings` | `round` (shuffles the archetypes) and `posters.<id>` (each poster's variations). Drawn once, kept |
-| `posters[]` | `id` (file name), `kicker` (the tag), `name` (the caption box, `\n` allowed) and `pose` (a name from `src/makey/poses.mjs`) |
+| `posters[]` | `id` (file name), `kicker` (the tag), `name` (the caption box, `\n` allowed) and `pose` (a name from `src/makey/poses.mjs`); optional `backdrop: "moon"` (a halftone moon in place of the burst and comet, for a night event) and `fx3` (replaces the pose's comic marks; `[]` for none) and `makeyX` (where he stands across the poster, 0 to 1, in place of the archetype's own) |
 
 ## Code
 

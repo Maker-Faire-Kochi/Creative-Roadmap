@@ -14,7 +14,7 @@ export const KEYS = {
   metal: '#C4C8CC',
   water: '#DCE6EC',
   leaf: '#8FA77E',
-  red: '#ED1C24',
+  red: '#EA002A',
   cyan: '#00AEEF',
   accent: '#225DAC',
 } as const

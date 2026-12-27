@@ -6,10 +6,10 @@
 // his anchors (head, hands, ground), the words, the QR and the logo, and never lets him cover the logo or the QR.
 import { layoutTreatment, appendTreatmentArtwork } from "/studio/src/treatment.js";
 import { drawPosterScene } from "/studio/src/scene.js";
-import { canvas, load, alphaBox, starPath } from "/src/kit.js";
+import { canvas, load, alphaBox, starPath, moonSVG } from "/src/kit.js";
 import { rng, paintSVG } from "/src/paint.js";
 
-const C = { ind: "#3a3b9f", sky: "#9fd5f4", red: "#ed1c24", yel: "#fdc902", paper: "#f4eedf", ink: "#141414", cyan: "#00aeef", mag: "#e6007e", white: "#ffffff" };
+const C = { ind: "#3a3b9f", sky: "#9fd5f4", red: "#ea002a", yel: "#fdc902", paper: "#f4eedf", ink: "#141414", cyan: "#00aeef", mag: "#e6007e", white: "#ffffff" };
 const HS = { contrast: 0, variation: 0, pressure: 0.42 };
 const css = (sk) => `
 @font-face{font-family:Plex;font-weight:500;src:url(/repo/guidelines/brand-guidelines/fonts/IBMPlexMono-Medium.ttf)}
@@ -63,11 +63,12 @@ function layout(arch, W, H, fmt, R, m, sk) {
   return L;
 }
 
-export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, W, H, qrSVG, seed, urlShown, mirror = 1, filler = "sparkle" }) {
+export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, W, H, qrSVG, seed, urlShown, mirror = 1, filler = "sparkle", backdrop = "burst", makeyX }) {
   const sk = SKINS[skin]; document.head.insertAdjacentHTML("beforeend", `<style>${css(sk)}</style>`);
   await document.fonts.load("500 20px Plex");
   const r = rng(seed), R = (a, b) => a + (b - a) * r(), m = mirror;
   const Lo = layout(arch, W, H, fmt, R, m, sk), A = makey.anchors;
+  if (makeyX != null) Lo.mk.at[0] = W * makeyX; // the spec's own place for him across the poster (0..1)
   const P = document.createElement("div"); P.className = "poster"; P.id = "poster"; P.style.cssText = `width:${W}px;height:${H}px;background:${sk.ground}`; document.body.appendChild(P);
   const svg = (inner, extra = "") => `<svg class="abs" style="left:0;top:0;overflow:visible${extra}" width="${W}" height="${H}">${inner}</svg>`;
   const img = await load(makey.src), b = alphaBox(img);
@@ -78,7 +79,7 @@ export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, 
   const anc = { head: [A.head[0], A.head[1]], hands: A.hands.reduce((s, p) => [s[0] + p[0] / A.hands.length, s[1] + p[1] / A.hands.length], [0, 0]), ground: A.ground, chest: [A.head[0], A.top[1] + (A.ground[1] - A.top[1]) * 0.45] };
   const bodyPx = A.ground[1] - A.top[1];
   let k = Lo.mk.HR ? Lo.mk.HR / A.head[2] : Lo.mk.feetTo ? (Lo.mk.feetTo - Lo.mk.at[1]) / (A.ground[1] - (A.hands[0][1] + A.hands[1][1]) / 2) : Lo.mk.bodyH / bodyPx, at = [...Lo.mk.at];
-  if (at[1] === "letters") at[1] = letterTop(head, at[0], Lo.head.y) + 4;
+  if (at[1] === "letters") at[1] = letterTop(head, at[0], Lo.head.y) + (makeyX != null ? -18 : 4); // -18: his outline stays off the letters
   const logoR = [Lo.logo[0] - 12, Lo.logo[1] - 12, Lo.logo[2] + 24, Lo.logo[2] * sk.logoAR + 24], qrR = [Lo.qrAt[0] - 10, Lo.qrAt[1] - 10, 220, 220];
   // the logo and the QR are never covered: shrink him (round his anchor) until his drawn pixels clear both
   const probe = document.createElement("canvas"); probe.width = W; probe.height = H; const pg = probe.getContext("2d");
@@ -90,7 +91,7 @@ export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, 
   for (let i = 0; i < 30 && clearOf.some(covered); i++) k *= 0.94;
   const p = place(), HX = at[0] + (A.head[0] - anc[Lo.mk.anchor][0]) * k, HY = at[1] + (A.head[1] - anc[Lo.mk.anchor][1]) * k, HR = A.head[2] * k;
   // (rotation moves the head a little; close enough for the paint and the lines centred on it)
-  const keepR = [logoR, qrR, [Lo.label[0] - 10, Lo.label[1] - 10, 440, 140], [Lo.head.x, Lo.head.y, Lo.head.w, Lo.head.h], [Lo.text[0] - 10, Lo.text[1] - 10, Lo.textW + 20, 220]];
+  const keepR = [logoR, qrR, [Lo.label[0] - 10, Lo.label[1] - 10, 440, 140], [Lo.head.x, Lo.head.y, Lo.head.w, Lo.head.h], [Lo.text[0] - 10, Lo.text[1] - 10, Lo.textW + 20, 220 + 60 * Math.max(0, track.name.split("\n").length - 2)]]; // a third caption line pushes the URL down
   const inKeep = (x, y, pad = 0) => keepR.some(([a, bb, w, h]) => x > a - pad && x < a + w + pad && y > bb - pad && y < bb + h + pad);
   const gauss = () => (r() + r() + r() - 1.5) / 1.5;
 
@@ -111,7 +112,8 @@ export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, 
     for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2 + R(-0.05, 0.05), r0 = HR * 2.4 + R(0, 120), r1 = 2400, w = i % 5 === 0 ? R(8, 13) : R(2, 5), nx = -Math.sin(a), ny = Math.cos(a);
       fu += `<path d="M${HX + Math.cos(a) * r0},${HY + Math.sin(a) * r0} L${HX + Math.cos(a) * r1 + nx * w},${HY + Math.sin(a) * r1 + ny * w} L${HX + Math.cos(a) * r1 - nx * w},${HY + Math.sin(a) * r1 - ny * w}Z" fill="#ffffff" opacity=".12"/>`; }
     let burst = ""; const BR = HR * R(1.9, 2.3); for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2 + R(-0.07, 0.07), rr = i % 2 ? BR * R(0.62, 0.74) : BR * R(0.92, 1.22); burst += `${i ? "L" : "M"}${(HX + Math.cos(a) * rr).toFixed(1)},${(HY + Math.sin(a) * rr * 0.92).toFixed(1)}`; }
-    fu += `<defs><pattern id="fb" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="${C.yel}"/><circle cx="5.5" cy="5.5" r="2.4" fill="#f39200"/></pattern></defs><path d="${burst}Z" fill="url(#fb)" stroke="${C.ink}" stroke-width="6"/>`;
+    if (backdrop === "moon") fu += moonSVG(HX + (arch === "peek" ? HR * 0.32 * m : 0), HY + (arch === "peek" ? HR * 0.16 : 0), arch === "peek" ? HR * 1.6 : BR * 0.76); // a night event (spec posters[].backdrop)
+    else fu += `<defs><pattern id="fb" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="${C.yel}"/><circle cx="5.5" cy="5.5" r="2.4" fill="#f39200"/></pattern></defs><path d="${burst}Z" fill="url(#fb)" stroke="${C.ink}" stroke-width="6"/>`;
     P.insertAdjacentHTML("beforeend", svg(fu));
   }
   // ---- headline (under Makey unless the archetype lays it over him) and Makey ----
@@ -135,7 +137,7 @@ export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, 
   if (Lo.headOver) drawHead();
 
   // ---- the painting's comet (art) round his head, on the side away from the words ----
-  if (!sk.comic) { const side = HX > W / 2 ? -1 : 1, a0 = Math.PI * 0.95, a1 = Math.PI * 1.7, erx = HR * 2.3, ery = HR * 0.6, th = -0.35 * side;
+  if (!sk.comic && backdrop !== "moon") { const side = HX > W / 2 ? -1 : 1, a0 = Math.PI * 0.95, a1 = Math.PI * 1.7, erx = HR * 2.3, ery = HR * 0.6, th = -0.35 * side;
     const ep = (a) => { const X = Math.cos(a) * erx, Y = Math.sin(a) * ery; return [HX + side * (X * Math.cos(th) - Y * Math.sin(th)), HY + 0.1 * HR + X * Math.sin(th) + Y * Math.cos(th)]; };
     const [sx, sy] = ep(a1), [tx, ty] = ep(a0);
     if (sx > 60 && sx < W - 60 && sy > 60 && !inKeep(sx, sy, 30)) { let d = ""; for (let i = 0; i <= 30; i++) { const [x, y] = ep(a0 + ((a1 - a0) * i) / 30); d += `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`; }
@@ -164,7 +166,7 @@ export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, 
   const tb = tag.getBoundingClientRect().bottom - P.getBoundingClientRect().top;
   const ttl = Tx(Lo.text[0], tb + 14, sk.comic || sk.fusion ? `<div class="cap">${track.name}</div>` : `<div class="title">${track.name}</div>`, `--t:${Lo.titleSize}px`);
   const ub = ttl.getBoundingClientRect().bottom - P.getBoundingClientRect().top;
-  Tx(Lo.text[0], ub + 14, `<div class="url">${urlShown}</div>`, `--u:${Lo.urlSize}px`);
+  Tx(Lo.text[0], ub + 14, `<div class="url">${urlShown}</div>`, `--u:${Lo.urlSize}px${backdrop === "moon" ? `;text-shadow:${[[2, 0], [-2, 0], [0, 2], [0, -2], [2, 2], [-2, -2], [2, -2], [-2, 2]].map(([x, y]) => `${x}px ${y}px 0 ${C.ind}`).join(",")}` : ""}`);
   { // the block must fit above the bottom edge (story: above the reply bar): lift tag, title and URL together if not
     const url = P.lastElementChild, bot = url.getBoundingClientRect().bottom - P.getBoundingClientRect().top, lim = (fmt === "story" ? 1715 : H) - 22;
     if (bot > lim) for (const el of [tag, ttl, url]) el.style.top = parseFloat(el.style.top) - (bot - lim) + "px"; }

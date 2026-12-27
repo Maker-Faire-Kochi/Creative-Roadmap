@@ -2,7 +2,7 @@
 
 Turns a piece of **live-action footage** (a maker or organiser talking to camera) into a Maker Faire Kochi story: 1080×1920, 30 fps, with sound. Each story has three parts:
 
-1. **Opener:** a question or headline in the [Poster Studio](https://github.com/niyamax/maker-faire-kochi-poster-studio)'s letters (Studio Sans, air mode), white on brand red `#ED1C24`, filling the frame. The rows squash up one after another, with a pop as each one lands. After 3 s it wipes up, uncovering the footage.
+1. **Opener:** a question or headline in the [Poster Studio](https://github.com/niyamax/maker-faire-kochi-poster-studio)'s letters (Studio Sans, air mode), white on brand red `#EA002A`, filling the frame. The rows squash up one after another, with a pop as each one lands. After 3 s it wipes up, uncovering the footage.
 2. **Footage:** played as shot, full length, with its own sound and a whoosh on the wipe. One **subtitle card** per spoken phrase:
    - red **Anton** (the General headline face) on a white rounded plate, set as live text, **at most two rows**, 70 px, capitals 60 px tall (down to 56 px before a card splits; a card kept whole with `subtitleSplit: false` sets smaller instead). Anton is proportional, so rows wrap by its advance widths, measured from the font at build time. `subtitleFace: "plex"` sets IBM Plex Mono Medium instead (64 → 50 px); `"studio"` brings back the earlier Studio Sans cards (60 → 48 px);
    - a new card at every voice break, and also wherever a phrase won't fit in two rows (**the two-row rule**: the card splits between words, at the quietest moment near where the words divide, each piece on screen at least 0.6 s; "MAKER FAIRE" never splits);

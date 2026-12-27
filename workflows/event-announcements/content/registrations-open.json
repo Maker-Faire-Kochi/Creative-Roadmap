@@ -1,0 +1,198 @@
+{
+  "slug": "registrations-open",
+  "status": "The snake boats are liked by the user (2026-12-24); the net, stripes, city and the films await a reaction. The caption is a draft.",
+  "direction": "General",
+  "headline": [
+    "REGISTRATIONS",
+    "ARE",
+    "OPEN"
+  ],
+  "url": "https://makerfaire.in/register",
+  "urlShown": "makerfaire.in/register",
+  "action": "SCAN TO REGISTER",
+  "small": "FREE ENTRY",
+  "smallIn": [
+    "stripes",
+    "city"
+  ],
+  "smallWhy": "The liked boats poster and the net carry no FREE ENTRY line.",
+  "copyWhy": "Free entry: makerfaire.in/llms.txt (read 2026-12-27).",
+  "idea": "boats",
+  "formats": [
+    "post",
+    "story"
+  ],
+  "film": "city",
+  "layout": {
+    "why": "The approved posters' own measures (2026-12-24), kept so they re-render the same. boats: [w, h, x, y, rowers, Makey size, options] per line; stripes: [x, y, w, h] per line. Other headlines leave layout out. city: [letter height, extrusion, gap below, weight] per line.",
+    "boats": {
+      "post": [
+        [
+          1010,
+          158,
+          70,
+          482,
+          7,
+          26,
+          {
+            "row": 1
+          }
+        ],
+        [
+          400,
+          124,
+          110,
+          745,
+          4,
+          25,
+          {
+            "end": 10,
+            "prow": true
+          }
+        ],
+        [
+          830,
+          280,
+          60,
+          1062,
+          5,
+          31,
+          {
+            "end": 130,
+            "near": true,
+            "row": -1
+          }
+        ]
+      ],
+      "story": [
+        [
+          1010,
+          205,
+          70,
+          720,
+          7,
+          30,
+          {
+            "row": 1
+          }
+        ],
+        [
+          500,
+          160,
+          120,
+          1060,
+          4,
+          29,
+          {
+            "end": 30,
+            "prow": true
+          }
+        ],
+        [
+          850,
+          330,
+          66,
+          1424,
+          5,
+          37,
+          {
+            "end": 130,
+            "near": true,
+            "row": -1
+          }
+        ]
+      ]
+    },
+    "stripes": {
+      "post": [
+        [
+          56,
+          128,
+          968,
+          190
+        ],
+        [
+          56,
+          1036,
+          210,
+          198
+        ],
+        [
+          292,
+          1036,
+          466,
+          198
+        ]
+      ],
+      "story": [
+        [
+          64,
+          372,
+          952,
+          206
+        ],
+        [
+          64,
+          1318,
+          290,
+          226
+        ],
+        [
+          384,
+          1318,
+          632,
+          226
+        ]
+      ]
+    },
+    "city": {
+      "walls": "ink",
+      "post": [
+        [
+          440,
+          100,
+          150,
+          0.5
+        ],
+        [
+          220,
+          100,
+          70,
+          0.6
+        ],
+        [
+          780,
+          210,
+          150,
+          0.62
+        ]
+      ],
+      "story": [
+        [
+          560,
+          110,
+          150,
+          0.5
+        ],
+        [
+          330,
+          110,
+          70,
+          0.6
+        ],
+        [
+          900,
+          230,
+          150,
+          0.62
+        ]
+      ]
+    }
+  },
+  "caption": [
+    "All together now. Registrations for Maker Faire Kochi are open, and entry is free.",
+    "Register at makerfaire.in/register",
+    "[MakerFaireKochi, MakerFaire, Registration, Maker, Kochi, Kerala]",
+    "#MakerFaireKochi #MakerFaire #MakersOfInstagram #Kochi"
+  ]
+}

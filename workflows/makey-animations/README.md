@@ -44,6 +44,7 @@ node workflows/makey-animations/src/animate.mjs parachute --frames-only
 | `slide` | Swirls in from below the frame with swirl rings, "!" at the top of the arc, folds into a sitting fall with a sweat drop, lands on his bottom (squash, hop, impact strokes, dust), slides laughing with speed lines, stops, star eyes, ta-da with sparkles. 4.2 s | **Selected** (2026-12-16; the flat version was the one handed over) |
 | `parachute` | Drifts down under a red and white canopy, swaying, legs kicking. Looks down, flares, lands in a deep squat (impact, dust), star eyes, lets go. A gust carries the canopy off; he points down to his left with a wink. 6 s | Draft (2026-12-16), the Who is Makey CTA |
 | `spring` | A jack-in-the-box. Squashed behind a CTA's QR plate while it rattles, he bursts up on a coiled spring (stretch, "!", star eyes). The spring overshoots, bobs and wobbles; he points down at the QR and waves, then looks up at the viewer. 6 s | Draft (2026-12-16), the What is Make with Makey CTA (picked by a random string, below) |
+| `rocket` | Blasts up from below the frame on two jets from his feet (comic flames in yellow and red, a white smoke trail), arms up; loops the loop (a full flip, joy eyes), brakes with arms out as the jets flare, hovers looking down, the jets sputter out ("!"), drops onto the letters (squat, impact strokes), star eyes, points at the QR and waves, looks up at the viewer. 6 s | Draft (2026-12-17), the Make with Makey sessions CTA (picked by a random string, below) |
 
 The floss dance was tried first and replaced by `slide` (2026-12-15).
 
@@ -95,6 +96,7 @@ node workflows/makey-animations/src/cta.mjs cta-make-with-makey --frames-only
 |---|---|---|---|
 | `cta-who-is-makey` | *Who is Makey?* | `parachute` | Draft (2026-12-16) |
 | `cta-make-with-makey` | *What is Make with Makey?* | `spring` | Draft (2026-12-16) |
+| `cta-make-with-makey-rocket` | *Make with Makey: pre-learning sessions* | `rocket` | Draft (2026-12-17) |
 
 **New concepts (the Lenny's Newsletter workflow):**
 1. Draw a random string in the shell. Don't show it.
@@ -107,6 +109,8 @@ node workflows/makey-animations/src/cta.mjs cta-make-with-makey --frames-only
 - parts snapping together;
 - springing out of the QR;
 - the slide.
+
+`cta-make-with-makey-rocket`'s concept was picked the same way (2026-12-17) from four not used before: a zipline down onto the letters, the rocket, a peekaboo from behind the letters, and a skateboard ollie.
 
 ## Code
 

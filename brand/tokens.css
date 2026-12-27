@@ -26,7 +26,7 @@
 :root {
   /* Official reference (logo colours; elsewhere only with a purpose: attention, state, contrast) */
   --mf-official-white: #ffffff;
-  --mf-official-red: #ed1c24;
+  --mf-official-red: #ea002a;
   --mf-official-cyan: #00aeef;
 
   /* General neutrals (upstream straight-beam palette, guidelines/references/illustration/beam-palette.json) */

@@ -57,7 +57,7 @@ export const LOOK = {
   fonts: { head: ["Anton"], body: ["IBM Plex Mono"], label: ["IBM Plex Mono"], ml: ["Baloo Chettan 2"] },
   weights: { head: ["400"], body: ["400"], label: ["500"], ml: ["800"] },
   css: { head: "400 1em/1.06 Anton", body: "400 1em/1.32 'IBM Plex Mono'", label: "500 1em/1.2 'IBM Plex Mono'", headCase: "uppercase", labelTrack: "0.06em" },
-  colours: { ground: "#FFFFFF", text: "#222222", studio: "#FFFFFF", cta: { fg: "#FFFFFF", plate: "#ED1C24" }, accent: "#ED1C24", frame: "#ED1C24", rule: "#ED1C24" },
+  colours: { ground: "#FFFFFF", text: "#222222", studio: "#FFFFFF", cta: { fg: "#FFFFFF", plate: "#EA002A" }, accent: "#EA002A", frame: "#EA002A", rule: "#EA002A" },
   logo: "long", frame: true, tall: 1.25, tagArt: true, status: "draft for review (agent, 2026-12-04)",
 };
 

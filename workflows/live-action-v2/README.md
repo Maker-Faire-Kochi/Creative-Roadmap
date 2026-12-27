@@ -42,6 +42,9 @@ A build regenerates the project. Edits made in Studio (a moved photo, a deleted 
 |---|---|
 | `transitions.between` | Between clips: `"flash"` (default: brand red builds, white peaks on the cut, both clear; whoosh-cinematic swelling to the cut) or `"sweep"` (v1's red panel) |
 | `transitions.end` | Into the end card: `"plate"` (the screen shrinks into a tilted plate, white edge and ink hairline, and flies out left, clear of the footer lockup; the end card starts 0.43 s before the footage ends), `"sweep"` (v1) or `"cut"` (default). v1's `end.transition` is still read |
+| `opener` | Optional in v2: leave it out and the story starts on the footage, with no Studio callout (2026-12-17) |
+| `end` (video) | `{ kind: "video", from }`: a finished end card played whole with its own sound, such as a makey-animations CTA card (`output/makey-animations/<slug>/<slug>.mp4`). Added 2026-12-17 (draft) |
+| footage | Footage that isn't H.264 at ≤1920 px and ≤30 fps (a phone's 4K HEVC at 60 fps) is converted once into the cache, covering 1080×1920 at 30 fps |
 | `moments[]` | `{ kind, clip, at, dur, says, why, … }`. `clip` (default 1), `at` and `dur` are seconds into that clip, like subtitles; `at` is when the layer starts (the entrance lands ~0.2–0.6 s later). `says`: the card it illustrates; `why`: the reason, for reviewers |
 
 ### Moments
@@ -54,6 +57,7 @@ Give a moment **only to a stressed word** that a picture makes clearer: a place,
 | `objects` | `items: [{ model, x, y, size, from }]` | design-system 3D on a transparent ground: a manifest model (`desk-fan`: blades spin, `robot-arm`: works its joints, others sway) or a beam-kit assembly (`beam-gesture`: the blue beam opens its joint, an open invitation). They swing in on arcs from the lower corners, staggered. **Never on a plate or card** (rejected) |
 | `year` | `text, color, x, y, width` | The year in 3D: CC0 digits (0, 1, 2, 6) in a palette colour (`red` default: the neutral digits blended into the wall). A 7, which has no CC0 model, is built from straight beams: its blue diagonal swings down on its pin and lands with a click. Any other missing digit stops the build. The digits rise in on a V |
 | `logo` | `lockup, x, y, width` | The official lockup (`brand/logo/official/MF_Kochi_Logo_<lockup>.png`, default `border` on footage), intact, never recoloured, cropped or covered. It pops in small and grows ("the biggest"), with no sound: the pop + sparkle and then the low bass swell were rejected |
+| `poster` | `image, x, y, width, tilt, alt` | One of our finished posters (e.g. a Make with Makey session cover), intact, with the sticker's white edge and ink hairline. `image` is named like `end.from` (`output/…` or relative to `inputDirs`). It pops up tilted on the session's name, holds through the line, and drops away. A pop in, a short whoosh out. Added 2026-12-17 (draft) |
 
 Placement:
 - Keep moments out of the face and off the subtitle plates.
