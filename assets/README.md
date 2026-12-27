@@ -14,6 +14,7 @@ Clone with git. GitHub's **Download ZIP** leaves out the Poster Studio and the w
 | Folder | What | Used by | Licence |
 |---|---|---|---|
 | `Makey-8bit-Universe/` | The 8-bit kit: Makey in 16 motions and 8 directions, 16 expressions, 168 world pieces, 8 scenes, the title art, 11 pixel font files. Its own guide is `Read-me.txt` | make-with-makey-8bit | Made for this campaign; fonts OFL (`5-Fonts/Licences/`) |
+| `BuilderInside/` | BuilderInside's own logos, colours and fonts (Plus Jakarta Sans, Anek Malayalam) | builder-inside only: never in other Maker Faire Kochi work | The logos are BuilderInside's; fonts OFL (texts beside them) |
 | `music/` | 10 tracks | the films of event-announcements and road-to-maker-faire | CC BY 4.0, Kevin MacLeod ([CREDITS.md](CREDITS.md)) |
 | `photos/` | 16 photos of event types and one of the Kochi metro | difference-reels, live-action-v2 | Creative Commons, one by one in [CREDITS.md](CREDITS.md) |
 | `sfx/` | 19 sound effects. **Not in git**: `setup.mjs` downloads them (list and hashes: `sfx.json`), because their licence allows use inside a film but not sharing the files on their own | every film with sound | [Pixabay Content License](https://pixabay.com/service/license-summary/) |

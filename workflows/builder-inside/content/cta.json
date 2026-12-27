@@ -1,0 +1,6 @@
+{
+  "$comment": "The endings a spec's `cta` can name. All start with BuilderInside × Maker Faire Kochi; `none` stops there, the others sweep up to a red card. Words here are the only place they are written; the user approves a change. FREE ENTRY: makerfaire.in/llms.txt (read 2026-12-27).",
+  "register": { "kicker": "MAKER FAIRE KOCHI", "headline": "REGISTRATIONS\nOPEN", "block": "FREE ENTRY", "link": "makerfaire.in/register", "linkSize": 64 },
+  "make-with-makey": { "kicker": "MAKE WITH MAKEY", "headline": "REGISTRATIONS\nOPEN", "block": "FREE ONLINE BUILD SPRINT", "link": "makerfaire.in/makewithmakey/register", "linkSize": 40 },
+  "none": {}
+}

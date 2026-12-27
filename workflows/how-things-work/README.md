@@ -115,7 +115,8 @@ git submodule update --init                               # Poster Studio (opene
 | `title`, `status` | The episode; its approval state and what is unverified |
 | `machine` | The module id in `src/machines/` |
 | `source` / `sources` | One clip (`source.src`, id `main`) or several: `{ id: path \| { src, videoEnd } }`. `videoEnd` is where a clip's picture turns black. A path is the clip's name relative to the machine config's `inputDirs` ([§ Machine config](../README.md#machine-config)), e.g. `IMG_4693.MOV` |
-| `voice.keep` | `[[from, to], …]` (one source) or `[{ src, from, to }, …]`, clip seconds, back to back with 30 ms joins. Several sources are levelled together (loudnorm) |
+| `voice.keep` | `[[from, to], …]` (one source) or `[{ src, from, to }, …]`, clip seconds, back to back with 30 ms joins |
+| `voice.clean` | The noise removal: `mossformer2` (default), `afftdn` or `none`. See *The voice* below |
 | `opener` | `text`, `seconds`, `loop`, `settings` (`pressure` sets the weight), `box` (`"4:5"`/`"3:4"`: letters inside that crop), `tag` |
 | `opener.tag` | `{ style: "stamp", text: "EP 2", size, anchor: [fx, fy], rotate, at, fill, color, edge? }` |
 | `sections[]` | `{ kind: "footage" \| "machine", from, to, why }`, voice seconds. The machine section is one long stretch; real footage comes in over it as inserts. `to: 999` = to the end |
@@ -128,6 +129,15 @@ git submodule update --init                               # Poster Studio (opene
 | `tag` | The illustration tag |
 | `end` | `{ kind: "event", …, lockupWhite, transition: "swipe-left" \| "blend", swipeLead, sfxShift }`, or `{ kind: "poster", from, label }` |
 | `variants` | `{ name: { opener, end, …, append: { "voice.keep": [], subtitles: [], wipes: [] } } }`. `--variant=a,b` lays them over the spec in order and builds to `<slug>-a-b/`. `append` adds to lists (a CTA at the end) |
+
+## The voice
+
+Every build takes the room and machine noise out of the voice, brings all the clips to one level and masters it to -16 LUFS (user, 2026-12-27). It is the BuilderInside reels' sound step ([`builder-inside/src/audio.mjs`](../builder-inside/README.md#the-sound)), imported, so both workflows sound alike.
+
+- `mossformer2` (default) is a speech-enhancement model that runs on this computer. It needs a Mac with Apple silicon and `uv`; the model (221 MB) downloads once. On the laser cutter's clips the pauses came out 12 dB quieter, with the timing unchanged.
+- `afftdn` is ffmpeg's own filter: milder (about 3–6 dB), and it runs on any computer.
+- 10% of the recording stays in, so the pauses don't go dead. If a word sounds thin or swallowed, compare with `"clean": "none"`.
+- Versions built before 2026-12-27 have the uncleaned voice. A rebuild cleans it, so listen before replacing a version the user has seen.
 
 ## Research
 

@@ -9,6 +9,13 @@
       "date": "2026-12-27",
       "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
+    "builder-inside": {
+      "state": "sha256:d4e0785cea87605d30f0d253c0d3ac41be1a5fe09b1d05789d7947e8c90bbe0d",
+      "verdict": "identical",
+      "how": "two-agent",
+      "date": "2026-12-27",
+      "summary": "out/: identical: 5 files, 5 identical, 0 equivalent, 0 different, 0 ignored"
+    },
     "difference-reels": {
       "state": "sha256:87dd0a9c7b7787e4bfb716ba53bdc6baafbeb899c4229993d8f5ad1d999a6e5f",
       "verdict": "identical",
@@ -17,16 +24,16 @@
       "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "event-announcements": {
-      "state": "sha256:306c4b1f671b167512a3410465ddd273d381db5dc17931705334e6c4b02c7af4",
+      "state": "sha256:a4e4f65dcb458e50d146762ea8be58e65a0e5cea4e3e731f0c7fc7a6f7ca5626",
       "verdict": "identical",
-      "how": "repro",
+      "how": "two-agent",
       "date": "2026-12-27",
-      "summary": "out/: identical: 5 files, 5 identical, 0 equivalent, 0 different, 0 ignored"
+      "summary": "out/: identical: 24 files, 24 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "how-things-work": {
-      "state": "sha256:eca7d1eb29a3cd1bbfbf523066a778e8b371546085dbf4530f5f11a3450d3d82",
+      "state": "sha256:5f500746668ff8e2b2cb08d3a6a7cfb1d02aedff407c45012b4e7a19639bfe3f",
       "verdict": "identical",
-      "how": "repro",
+      "how": "two-agent",
       "date": "2026-12-27",
       "summary": "out/: identical: 37 files, 33 identical, 0 equivalent, 0 different, 4 ignored"
     },
@@ -93,12 +100,26 @@
       "date": "2026-12-27",
       "summary": "out/: identical: 102 files, 102 identical, 0 equivalent, 0 different, 0 ignored"
     },
+    "media-team-meetup": {
+      "state": "sha256:309473887afb67d0c9702910cfe1b2ad5dcac9e0e42f49d591017bc8a067591f",
+      "verdict": "identical",
+      "how": "two-agent",
+      "date": "2026-12-27",
+      "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
+    },
     "motion-posters": {
       "state": "sha256:3992167af0916e70b6943d301ca8b3caed04a6e83e6bc0cd0406b25f364925d8",
       "verdict": "identical",
       "how": "repro",
       "date": "2026-12-27",
       "summary": "out/: identical: 7 files, 7 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
+    },
+    "profile-pictures": {
+      "state": "sha256:dd111ff6114812e75a92a1bff14e7d60e53e5a06b3681e72a8cb9b19267857f0",
+      "verdict": "identical",
+      "how": "two-agent",
+      "date": "2026-12-27",
+      "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "road-to-maker-faire": {
       "state": "sha256:16f8dc8d10ecb5ae93ea3fb09900608cdc9f815e1d2b84bf25f6b90d883e9b2e",

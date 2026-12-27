@@ -1,16 +1,17 @@
 {
   "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
   "kind": "run",
-  "typed": "/event-announcements call-for-makers net",
+  "typed": "/event-announcements call-for-makers net, and the carousel registrations-open",
   "extra": "Build the scratch stills and stop at gate 1: nobody answers, so nothing is built into the default folder and no film is rendered.",
-  "why": "A headline other than the approved one, in both formats: covers the fitted layout, the shared stage, the solid letters, Makey, the lockup and the decoded QR.",
+  "why": "A headline other than the approved one, in both formats: covers the fitted layout, the shared stage, the solid letters, Makey, the lockup and the decoded QR. The carousel covers the imported slide composer, models and Makeys.",
   "commands": [
-    { "node": "workflows/event-announcements/src/build.mjs", "args": ["call-for-makers", "--idea=net"], "outEnv": { "MFK_OUT": "out" } }
+    { "node": "workflows/event-announcements/src/build.mjs", "args": ["call-for-makers", "--idea=net"], "outEnv": { "MFK_OUT": "out/poster" } },
+    { "node": "workflows/event-announcements/src/carousel.mjs", "args": ["registrations-open"], "outEnv": { "MFK_OUT": "out/carousel" } }
   ],
   "probes": [],
-  "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js"],
-  "stateAlso": ["workflows/make-with-makey-fusion/src", "workflows/makey-animations/src/moves/common.js"],
-  "timeoutMinutes": 5,
+  "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js", "workflows/motion-posters/build/stage.js"],
+  "stateAlso": ["workflows/make-with-makey-fusion/src", "workflows/makey-animations/src/moves/common.js", "workflows/make-with-makey-pre-event/src"],
+  "timeoutMinutes": 10,
   "compare": { "rules": [] },
   "phase2": [
     "Strict: the net stills were byte-identical across runs on one machine. The stripes idea can differ by one colour level on a pixel or two, and a film has not been compared across two runs."

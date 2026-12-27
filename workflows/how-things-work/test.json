@@ -17,9 +17,12 @@
   "compare": {
     "rules": []
   },
-  "stateAlso": ["workflows/live-action/src"],
+  "stateAlso": ["workflows/live-action/src", "workflows/builder-inside/src"],
+  "sharedCaches": ["output/builder-inside/_cache"],
+  "network": "Once per computer: the voice cleaner's model (221 MB, checked by sha256) and its Python packages download. The voice never leaves the computer.",
   "phase2": [
-    "Measure voice.m4a (loudnorm-levelled cuts) and the footage MP4s between two builds; strict until then.",
+    "The cleaned voice is kept in the shared cache by the hash of its input, so a second run may use the first one's. Cleaned three times without the cache, a voice came out byte-identical (2026-12-27).",
+    "Measure the footage MP4s between two builds; strict until then.",
     "The clips are read from the machine config's inputDirs (git-ignored footage): the test runs only on a computer that has them."
   ]
 }

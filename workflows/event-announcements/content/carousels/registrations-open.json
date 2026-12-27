@@ -1,0 +1,65 @@
+{
+ "slug": "registrations-open",
+ "name": "Registrations open",
+ "status": "Made 2026-12-24 for the user, who asked for the existing carousel look. Awaiting a reaction. Any choose-a-day wording was removed on the user's word: don't bring it back.",
+ "url": "https://makerfaire.in/register",
+ "urlShown": "makerfaire.in/register",
+ "cover": { "words": "REGISTRATIONS\nARE OPEN", "tall": 4.2 },
+ "slides": [
+  {
+   "say": "Entry is *free*\nand open to\nthe public.",
+   "source": "makerfaire.in/llms.txt (read 2026-12-24)",
+   "makeys": [
+    [
+     { "aR": 2.6, "aL": 0.25, "turn": 0.15 },
+     { "x": 450, "y": 1200, "s": 160, "face": "joy" }
+    ],
+    [
+     { "aR": 0.25, "aL": 2.6, "turn": -0.15 },
+     { "x": 1150, "y": 1200, "s": 160, "face": "happy" }
+    ]
+   ]
+  },
+  {
+   "say": "Your pass\ncomes by\n*email.*",
+   "source": "makerfaire.in/register (read 2026-12-24)",
+   "props": [
+    { "name": "laptop", "model": "laptop", "yaw": -0.4 }
+   ]
+  },
+  {
+   "say": "Bringing your\nchildren? Add\nup to *five.*",
+   "source": "makerfaire.in/register (read 2026-12-24)",
+   "makeys": [
+    [
+     { "aR": 2.6, "aL": 0.25 },
+     { "x": 530, "y": 760, "s": 112, "z": 760, "face": "happy" }
+    ],
+    [
+     { "aR": 0.25, "aL": 2.6 },
+     { "x": 1070, "y": 760, "s": 112, "z": 760, "face": "joy" }
+    ],
+    [
+     { "aR": 0.2, "aL": 2.6 },
+     { "x": 250, "y": 1240, "s": 118, "z": 1240, "face": "joy" }
+    ],
+    [
+     { "aR": 2.6, "aL": 2.6 },
+     { "x": 800, "y": 1240, "s": 118, "z": 1240, "face": "starry" }
+    ],
+    [
+     { "aR": 2.6, "aL": 0.2 },
+     { "x": 1350, "y": 1240, "s": 118, "z": 1240, "face": "happy" }
+    ]
+   ]
+  }
+ ],
+ "cta": {
+  "words": "REGISTER\nNOW",
+  "makey": [
+   { "aR": 0.25, "aL": 2.55, "zL": 0.1, "turn": -0.12, "gx": -0.2, "gy": 0.3 },
+   { "x": 800, "y": 1350, "s": 290, "face": "happy" }
+  ]
+ },
+ "caption": ["Registrations for Maker Faire Kochi are open, and entry is free. Your pass comes by email. Bringing your children? Add up to five in the same form.", "Register at makerfaire.in/register", "[MakerFaireKochi, MakerFaire, Registration, Maker, Kochi, Kerala]", "#MakerFaireKochi #MakerFaire #MakersOfInstagram #Kochi"]
+}

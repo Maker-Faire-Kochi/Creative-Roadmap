@@ -1,0 +1,65 @@
+{
+ "slug": "maker-faire-kochi",
+ "for": "The event's own accounts",
+ "look": "General",
+ "status": "DRAFT, not approved. It replaces the November picture, which showed the retired Makey (antennae, amber eyes) and only part of the logo.",
+ "default": ["01-lockup", "02-wave"],
+ "options": {
+  "01-lockup": {
+   "string": "event",
+   "ground": "#ffffff",
+   "outline": false,
+   "flat": true,
+   "centre": [540, 540],
+   "logo": ["/repo/brand/logo/official/MF_Kochi_Logo_square.png", 345, 66, 390],
+   "actors": [
+    {
+     "over": {
+      "face": "happy",
+      "turn": -0.12,
+      "arms": [
+       {
+        "raise": 0.2
+       },
+       {
+        "raise": 0.2
+       }
+      ]
+     },
+     "head": [540, 660],
+     "HR": 185
+    }
+   ]
+  },
+  "02-wave": {
+   "string": "event",
+   "ground": "#ea002a",
+   "outline": "#ffffff",
+   "flat": true,
+   "centre": [540, 540],
+   "logo": ["/repo/brand/logo/official/MF_Kochi_Logo_square.png", 250, 130, 330],
+   "actors": [
+    {
+     "over": {
+      "face": "happy",
+      "turn": -0.12,
+      "arms": [
+       {
+        "raise": 0.55,
+        "bendZ": -1.75,
+        "forward": 0.1
+       },
+       {
+        "raise": 2.3,
+        "bendZ": 0.35
+       }
+      ]
+     },
+     "head": [470, 690],
+     "HR": 165,
+     "ow": 16
+    }
+   ]
+  }
+ }
+}

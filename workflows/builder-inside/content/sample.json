@@ -1,0 +1,17 @@
+{
+  "slug": "sample",
+  "status": "A stand-in with made-up clips, so the workflow can be tried and tested. Not a real person: copy its shape, not its words.",
+  "clips": { "talk": "sample:talk", "bench": "sample:bench" },
+  "makers": [{ "name": "Sample Maker", "craft": "Maker", "line": "@their.handle", "at": 0.5, "for": 3.2 }],
+  "cut": [
+    { "clip": "talk", "from": 0.3, "to": 2.5, "captions": [{ "from": 0.4, "to": 2.4, "say": "Hi, I'm a *sample maker*", "at": [0.4, 0.8, 1.0, 1.2, 1.6] }] },
+    { "clip": "talk", "from": 2.7, "to": 6.9, "captions": [{ "from": 2.8, "to": 4.7, "say": "and this shows where *captions* sit" }, { "from": 5.2, "to": 6.8, "say": "one *lime* word at a time" }] },
+    { "clip": "bench", "from": 0.5, "to": 2.5, "sound": "natural", "captions": [] },
+    { "clip": "talk", "from": 7.5, "to": 8.9, "captions": [{ "from": 7.6, "to": 8.8, "say": "Then the *ending.*" }] }
+  ],
+  "cutaways": [{ "clip": "bench", "from": 2.6, "at": 4.0, "for": 1.6 }],
+  "facts": [{ "title": "Fact card", "text": "One plain line about a part, only when needed.", "at": 4.1, "for": 2.2 }],
+  "cta": "register",
+  "clean": "afftdn",
+  "caption": ["DRAFT. The hook, in one line.", "Name (@handle), what they do and where, and what they made.", "BuilderInside × Maker Faire Kochi", "Registrations are open, and entry is free: makerfaire.in/register", "[MakerFaireKochi, BuilderInside, Maker, Kochi, Kerala]", "#MakerFaireKochi #MakerFaire #MakersOfInstagram #Kochi"]
+}

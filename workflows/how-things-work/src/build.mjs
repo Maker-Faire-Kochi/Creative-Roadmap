@@ -15,6 +15,7 @@ import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { openStudioPage, REPO } from "../../live-action/src/studio-page.mjs";
 import { wrap } from "../../live-action/src/browser/wrap.mjs";
+import { RATE, read, master } from "../../builder-inside/src/audio.mjs"; // the voice cleaner and mastering, shared with the BuilderInside reels
 import { get, need, outDir, resolveInput } from "../../../config/mfk.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -61,6 +62,8 @@ const fromRepo = (p) => path.resolve(REPO, p);
 // name relative to the machine config's inputDirs; a missing clip stops here, naming the key to set.
 const SOURCES = Object.fromEntries(Object.entries({ ...(spec.source ? { main: spec.source } : {}), ...(spec.sources ?? {}) })
   .map(([id, v]) => [id, typeof v === "string" ? { src: resolveInput(v, `source ${id}`) } : { ...v, src: resolveInput(v.src, `source ${id}`) }]));
+const CLEAN = spec.voice.clean ?? "mossformer2";
+if (!["mossformer2", "afftdn", "none"].includes(CLEAN)) { console.error(`voice.clean "${CLEAN}" is not mossformer2, afftdn or none`); process.exit(2); }
 const DEF = spec.source ? "main" : Object.keys(SOURCES)[0];
 const srcOf = (id) => { const s = SOURCES[id ?? DEF]; if (!s) throw new Error(`no source "${id}"`); return s; };
 const MACHINE = path.join(PKG, "src/machines", `${spec.machine}.js`);
@@ -116,12 +119,16 @@ for (const d of ["assets/sfx", "assets/fonts", "compositions"]) fs.mkdirSync(pat
 const ff = (a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a], { stdio: ["ignore", "inherit", "inherit"] });
 
 // ── Media ────────────────────────────────────────────────────────────────────
-// voice: the kept stretches, joined with 30 ms fades either side of each join
+// voice: the kept stretches, joined with 30 ms fades either side of each join, the noise taken out, every clip brought to
+// one level and mastered to -16 LUFS. voice.clean: "mossformer2" (default), "afftdn" (any computer) or "none".
 {
-  // one input per source; several sources are levelled together (loudnorm) so the clips match
-  const ids = [...new Set(keep.map((k) => k.src))];
-  const parts = keep.map(({ src, a, b }, i) => `[${ids.indexOf(src)}:a]atrim=${a}:${b},asetpts=PTS-STARTPTS,afade=t=in:d=${i ? 0.03 : 0.25},afade=t=out:st=${r3(b - a - (i === keep.length - 1 ? 0.12 : 0.03))}:d=${i === keep.length - 1 ? 0.12 : 0.03}[a${i}]`);
-  ff([...ids.flatMap((id) => ["-i", srcOf(id).src]), "-filter_complex", `${parts.join(";")};${keep.map((_, i) => `[a${i}]`).join("")}concat=n=${keep.length}:v=0:a=1,aresample=48000${ids.length > 1 || spec.voice.level ? ",loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000" : ""}[out]`, "-map", "[out]", "-c:a", "aac", "-b:a", "192k", path.join(OUT, "assets/voice.m4a")]);
+  const tmp = fs.mkdtempSync(path.join(OUT, "_voice-")), ms = (d) => Math.round(d * RATE);
+  const pieces = keep.map(({ src, a, b }, i) => { const x = read(srcOf(src).src, a, ms(b - a)), fin = ms(i ? 0.03 : 0.25), out = ms(i === keep.length - 1 ? 0.12 : 0.03);
+    return { sound: "voice", x: x.map((v, k) => v * Math.min(1, k / fin, (x.length - 1 - k) / out)) }; });
+  try {
+    console.log(`voice: ${await master(pieces, [], path.join(tmp, "master.wav"), tmp, { clean: CLEAN, lufs: -16 })}`);
+    ff(["-i", path.join(tmp, "master.wav"), "-c:a", "aac", "-b:a", "192k", path.join(OUT, "assets/voice.m4a")]);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 // Footage: silent video cut from the source (the voice is its own track), in voice time [v0, v1]. A stretch that
 // spans a voice cut becomes two pieces with a hard cut on the voice cut. Past source.videoEnd (where the source

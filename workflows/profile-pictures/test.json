@@ -1,0 +1,16 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/profile-pictures make-with-makey-group",
+  "extra": "Build the scratch pictures and stop at gate 1: nobody answers, so nothing is built into the default folder.",
+  "why": "The user's own layout on both grounds: covers the lettering, the close-up Makey, the burst and the sheet.",
+  "commands": [
+    { "node": "workflows/profile-pictures/src/build.mjs", "args": ["make-with-makey-group"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": [],
+  "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js"],
+  "stateAlso": ["workflows/make-with-makey-fusion/src"],
+  "timeoutMinutes": 5,
+  "compare": { "rules": [] },
+  "phase2": []
+}

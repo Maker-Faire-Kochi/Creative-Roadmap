@@ -38,6 +38,7 @@ There is no `package.json` here. The episode runs on `live-action`'s modules and
 - Submodules: `git -C "${CLAUDE_PROJECT_DIR}" submodule status`; a leading `-` means run `git -C "${CLAUDE_PROJECT_DIR}" submodule update --init`.
 - If `workflows/live-action/node_modules` is missing: `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/live-action" install`.
 - If `design-system/build/ds3d.js` is missing: `npm --prefix "${CLAUDE_PROJECT_DIR}/design-system" install`, then `npm --prefix "${CLAUDE_PROJECT_DIR}/design-system" run build`.
+- The voice cleaner needs `uv` and a Mac with Apple silicon; elsewhere put `"clean": "afftdn"` in the spec's `voice` (README § [The voice](../../../workflows/how-things-work/README.md#the-voice)).
 - For ingest and transcribe: `ffmpeg`, `whisper-cli` and `ggml-large-v3.bin` at the machine config's `whisperModel`.
 - The SFX library is not in the repo: the machine config's `sfxDir`. The spec's `sources` name clips relative to the config's `inputDirs` ([workflows/README.md § Machine config](../../../workflows/README.md#machine-config)).
 
@@ -59,6 +60,7 @@ The full order (survey, transcribe, research, story, module, spec, build, render
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/how-things-work/src/build.mjs" <slug> [--variant=a,b] [--cover=2.3]
    ```
+   It also removes the noise from the voice and levels it. The `voice:` line gives the levels; ask the user to listen when a cleaned voice replaces one they have heard.
    Output: `output/how-things-work/<name>/`, where `<name>` is `<slug>` or `<slug>-<variants>`; `--cover` writes `cover.png` there.
 5. **Snapshots** of each topic's illustration, its real footage, the wipes and the end card:
    ```bash
