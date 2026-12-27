@@ -1,0 +1,257 @@
+{
+  "slug": "build-sprint-calicut",
+  "status": "Draft 2026-12-24: the Week 1 overnight BuildSprint at TinkerSpace Calicut, asked for by the user. Awaiting the user's review.",
+  "direction": "Make with Makey (make-with-makey-fusion/DESIGN.md), split as the normal carousels are: the cover and the CTA are the full fusion posters; the inside slides are clean pages in the pre-event insides' structure (white paper in the media team's clipped-corner frame, here in indigo; one illustration of the official Makey in the flat style with CC0 models; an ink Anton statement with the one emphasised word in maker red). Nothing comic inside (the user, 2026-12-21: 'lose the comic theme for inside slides'). The indigo ground still needs the brand lead's sign-off.",
+  "label": "MAKE WITH\nMAKEY",
+  "labelInside": "MAKE WITH MAKEY",
+  "sources": {
+    "user": "the user's request, 2026-12-24 (name, venue, hours)",
+    "landing": "https://makerfaire.in/makewithmakey (read 2026-12-24)",
+    "challenge": "https://makerfaire.in/makewithmakey/challenges/1"
+  },
+  "copyRules": "`\\n` in a statement is a chosen line break, never a wording change. Statements are the page's own sentences, tightened only where a slide needs it; every change is listed in each slide's `change`. `*word*` marks the one emphasised word (yellow on the fusion slides, maker red on the inside pages). Anton statements are set in capitals by the composer; the source keeps sentence case.",
+  "stringsWhy": "Drawn once on 2026-12-24 and kept (make-with-makey-fusion/DESIGN.md § 5).",
+  "carousels": [
+    {
+      "id": "build-sprint-calicut",
+      "name": "Week 1 BuildSprint at TinkerSpace Calicut",
+      "round": "Ku5g5TUe",
+      "slides": [
+        {
+          "string": "ptQ7hpuh",
+          "kind": "cover",
+          "headline": "BUILD\nSPRINT",
+          "kicker": "SAT 8 PM – SUN 6 AM",
+          "name": "TINKERSPACE CALICUT",
+          "pose": {
+            "base": "cheer",
+            "headTilt": 0.05,
+            "fx3": []
+          },
+          "layout": "words-low",
+          "backdrop": "moon",
+          "source": "the user, 2026-12-24",
+          "change": "none"
+        },
+        {
+          "string": "u9Avydv5",
+          "kind": "inside",
+          "tag": "WHEN",
+          "text": "Build through\nthe *night.*",
+          "support": "Saturday 26 December, 8 PM, to Sunday 27 December, 6 AM.",
+          "art": {
+            "items": [
+              {
+                "still": "table-lamp",
+                "h": 0.62,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "aha",
+                  "headTilt": 0.05
+                }
+              }
+            ]
+          },
+          "source": "the user's hours; dates: makerfaire.in/makewithmakey (read 2026-12-24), Week 1 build day Sat 26 Dec",
+          "change": "The hours as a sentence; the statement describes them"
+        },
+        {
+          "string": "t7zA2eYs",
+          "kind": "inside",
+          "tag": "WHERE",
+          "text": "TinkerSpace\n*Calicut.*",
+          "support": "The Week 1 build sprint of Make with Makey.",
+          "art": {
+            "items": [
+              {
+                "makey": {
+                  "base": "cheer",
+                  "headTilt": 0.05
+                }
+              }
+            ],
+            "why": "One Makey, arms up: come here."
+          },
+          "source": "the user, 2026-12-24",
+          "change": "none"
+        },
+        {
+          "string": "tBPSjr4Y",
+          "kind": "inside",
+          "tag": "THE CHALLENGE",
+          "text": "Capture the *conversation.*",
+          "support": "Build a cheap, easy way to capture a discussion and turn it into something people can read later.",
+          "art": {
+            "items": [
+              {
+                "makey": "wave",
+                "turn": 0.7
+              },
+              {
+                "still": "radio",
+                "h": 0.4,
+                "label": true,
+                "dx": 0.05
+              },
+              {
+                "makey": "listen",
+                "turn": -0.7,
+                "dx": 0.05
+              }
+            ]
+          },
+          "source": "makerfaire.in/makewithmakey/challenges/1",
+          "change": "none"
+        },
+        {
+          "string": "97LnsZx3",
+          "kind": "inside",
+          "tag": "WHAT TO BUILD",
+          "text": "Hardware or software only:\n*both count.*",
+          "support": "An ESP32 with a microphone, a Raspberry Pi, or a phone or laptop app.",
+          "art": {
+            "items": [
+              {
+                "still": "circuit-board",
+                "h": 0.3,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "proud",
+                  "headTilt": 0.05
+                }
+              },
+              {
+                "still": "laptop",
+                "h": 0.48
+              }
+            ]
+          },
+          "source": "makerfaire.in/makewithmakey/challenges/1, starting points",
+          "change": "'an ESP32 with an I2S microphone, a Raspberry Pi running Whisper' shortened"
+        },
+        {
+          "string": "nGP6vPxw",
+          "kind": "inside",
+          "tag": "ON THE NIGHT",
+          "text": "Tools, components and *mentors.*",
+          "art": {
+            "items": [
+              {
+                "makey": "listen",
+                "turn": 0.5,
+                "h": 0.95
+              },
+              {
+                "still": "laptop",
+                "h": 0.45,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "point",
+                  "face": "happy"
+                }
+              }
+            ],
+            "fixed": true,
+            "why": "One Makey shows another something on the laptop: help from a mentor.",
+            "fixedWhy": "point raises his right arm to screen left, toward the laptop"
+          },
+          "source": "makerfaire.in/makewithmakey (read 2026-12-24): 'Saturday build days in Kochi and Calicut offer tools, components and help from mentors'",
+          "change": "Shortened",
+          "needsConfirmation": "The site promises this for the Saturday build days in Calicut. Confirm it holds for this overnight sprint at TinkerSpace."
+        },
+        {
+          "string": "9QdStNSi",
+          "kind": "cta",
+          "kicker": "SAT 8 PM – SUN 6 AM",
+          "name": "TINKERSPACE\nCALICUT",
+          "pose": {
+            "base": "cheer",
+            "face": "happy",
+            "headTilt": 0.05,
+            "fx3": []
+          },
+          "backdrop": "moon",
+          "url": "https://makerfaire.in/makewithmakey/register",
+          "urlShown": "makerfaire.in/makewithmakey/register",
+          "source": "the user; makerfaire.in/makewithmakey (read 2026-12-24)",
+          "change": "none",
+          "needsConfirmation": "The link is the sprint's registration (maker passport). Confirm there is no separate sign-up for this night.",
+          "headRows": [
+            [
+              "",
+              "REGISTER"
+            ],
+            [
+              "",
+              "NOW"
+            ]
+          ],
+          "layout": "cta",
+          "headWhy": "headRows picks the cta layout: the closeup archetype set REGISTER over Makey's M and hurt both."
+        }
+      ]
+    }
+  ],
+  "stills": {
+    "why": "CC0 library models (design-system/3d/manifest.json) drawn on the motion posters' stage in the 3D standard, via the pre-event workflow's renderArt. Illustrations, never evidence: labelled ILLUSTRATION on the slide.",
+    "laptop": {
+      "props": [
+        {
+          "name": "lap",
+          "model": "laptop",
+          "yaw": -0.5
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.3
+      }
+    },
+    "radio": {
+      "props": [
+        {
+          "name": "radio",
+          "model": "radio",
+          "yaw": -0.45
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.25
+      }
+    },
+    "circuit-board": {
+      "props": [
+        {
+          "name": "board",
+          "model": "circuit-board",
+          "yaw": -0.25
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.5
+      }
+    },
+    "table-lamp": {
+      "props": [
+        {
+          "name": "lamp",
+          "model": "table-lamp",
+          "yaw": 0.4
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.2
+      }
+    }
+  },
+  "insideFrame": "#3a3b9f"
+}

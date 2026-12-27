@@ -3,14 +3,14 @@
 // (the deep-research report on the official Makey, 2026-12-15), in head heights (H = 1):
 // dome head 1.9 W with two white eyes and no mouth, no antennae, no visor; rounded torso 2.1 × 1.5 × 1.0 with a white
 // disc (red M) and a white seam; shoulder pods, thin upper arms, forearm blocks, C-shaped grippers; square legs with a
-// knee band, flared shins and flat feet; about 4 H tall. All red #ed1c24 with white details and ink hairlines.
+// knee band, flared shins and flat feet; about 4 H tall. All red #ea002a with white details and ink hairlines.
 // The CC BY-SA STL (thingiverse 40212) is a proportion reference only, never used as geometry.
 import * as THREE from "/three/build/three.module.js";
 import { mergeVertices } from "/three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "/three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 THREE.ColorManagement.enabled = false;
-export const MK = { red: "#ed1c24", redShade: "#b8131b", white: "#fbfbf9", whiteShade: "#d6d6d0", ink: "#1b1b1b", dark: "#2b2b2b" };
+export const MK = { red: "#ea002a", redShade: "#b60021", white: "#fbfbf9", whiteShade: "#d6d6d0", ink: "#1b1b1b", dark: "#2b2b2b" };
 
 const L = new THREE.Vector3(-0.45, 0.65, 0.62).normalize();
 // ---- the comic style (Spider-Verse track): the same model, printed like a comic page ----
@@ -18,7 +18,7 @@ const L = new THREE.Vector3(-0.45, 0.65, 0.62).normalize();
 // halftone (Ben-Day dots on a 45° screen, dot size grows with the shadow), the deepest shadow gets diagonal ink
 // hatching, a hard-edged white highlight shape, and a cyan rim light on the shadow side. Dots are in render pixels.
 let STYLE = "flat", DOT = 9;
-const DOTS = { "#a3121b": "#4a0a2e", "#ed1c24": "#5b1a7a", "#fbfbf9": "#00aeef", "#2b2b2b": "#000000", "#fdc902": "#e8590c", "#9fd5f4": "#2f6fd6", "#c9c9c2": "#5a5a66" };
+const DOTS = { "#a3121b": "#4a0a2e", "#ea002a": "#5b1a7a", "#fbfbf9": "#00aeef", "#2b2b2b": "#000000", "#fdc902": "#e8590c", "#9fd5f4": "#2f6fd6", "#c9c9c2": "#5a5a66" };
 const COMIC_FS = `uniform vec3 uB,uS,uL,uInk,uRim; uniform float uDot, uTex; uniform sampler2D uT; varying vec3 vN; varying vec3 vV; varying vec2 vU;
   void main(){ vec3 n=normalize(vN); float d=dot(n,uL); vec3 base = uTex>0.5 ? texture2D(uT,vU).rgb : uB;
     float lit=smoothstep(-0.25,0.72,d);

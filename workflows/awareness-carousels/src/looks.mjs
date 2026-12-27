@@ -14,7 +14,7 @@ export const LOOKS = {
     name: "Pre-event look (General: Studio Sans callouts and CTAs, Anton, IBM Plex Mono)",
     base: PRE_LOOK,
     // Gallery and sheets (src/package.mjs).
-    page: { bg: "#FFFFFF", fg: "#222222", link: "#ED1C24" },
+    page: { bg: "#FFFFFF", fg: "#222222", link: "#EA002A" },
     font: { display: '"Anton"', label: '"IBM Plex Mono"', body: '"IBM Plex Mono"', displayWeight: 400, labelWeight: 500 },
   },
 };

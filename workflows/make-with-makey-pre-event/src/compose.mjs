@@ -51,7 +51,7 @@ function slide(t, f, s, A) {
   } else {
     // The CTA, as big as the column allows, its one line in Anton; Makey large. CTA first, or Makey first.
     // `plate`: the line set red on a white plate under the CTA, as the teaser's COMING SOON block.
-    const line = s.plate ? "margin-top:28px;color:#ED1C24;background:#FFFFFF;padding:6px 28px 2px;align-self:flex-start;width:auto" : "margin-top:24px;color:#FFFFFF";
+    const line = s.plate ? "margin-top:28px;color:#EA002A;background:#FFFFFF;padding:6px 28px 2px;align-self:flex-start;width:auto" : "margin-top:24px;color:#FFFFFF";
     // `ctaHead`: CTA words that aren't lettered in Studio Sans (the awareness carousels), set in Anton instead.
     const block = s.ctaHead
       ? H.head(s.ctaHead, { h: s.ctaH ?? 520, max: s.ctaMax ?? 150, min: 56, id: "cta", style: "color:#FFFFFF", hug: true, cls: s.headCls })

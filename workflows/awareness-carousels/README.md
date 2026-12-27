@@ -72,7 +72,6 @@ node src/package.mjs --docs-only    # just the docs and gallery
 
 `<topic>/pre-event/post|story/NN.png` and `<topic>/pre-event/_strip-post.jpg` / `_strip-story.jpg`; `ml/` holds the same tree for Manglish. After packaging: `index.html`, `_series-overview.jpg` (every cover), `_contact-post-NN.jpg` / `_contact-story-NN.jpg` (every slide, five topics a sheet), `README.md`, `manifest.json`, `captions.md`, `copy-deck.md`. `build/` holds `qa-report.json`, `qa-report-ml.json`, `look.json` and the stills cache.
 
-The scheduling scripts still read designs A–E's folder names (`instagram-scheduling/prepare.py`, `STYLES`); scheduling this set needs them to know `pre-event` first.
 
 ## QA
 
@@ -84,10 +83,9 @@ Renders repeat byte for byte (Chrome with one raster thread; the stage is determ
 
 1. Add the slides to `content/topics.mjs` (2–6 slides; the last has `cta: true`; no event date, say "coming soon"; clear descriptive words, `CODING` not `CODE`).
 2. Add one still per inside slide to `content/studio-assets.mjs` (`null` for the cover and stats; the CTA's picture last). Follow the topic's motion poster storyboard if it has one.
-3. Add its caption and `[Keyword, Keyword]` line to `content/captions.md` (see the instagram-scheduling runbook for the format).
+3. Add its caption and `[Keyword, Keyword]` line to `content/captions.md` (the format: AGENTS.md, captions).
 4. Add the Manglish version to `content/topics-ml.mjs`.
 5. Render English and Manglish, check QA and the contact sheets, run `node src/package.mjs`.
-6. `instagram-scheduling/prepare.py` asserts the topic set (`range(1, 20)` today); update that when topics are added.
 
 ## Manglish rules (the `--lang=ml` edition)
 
@@ -103,5 +101,5 @@ Renders repeat byte for byte (Chrome with one raster thread; the stage is determ
 ## Don't
 
 - Don't hand-edit PNGs, the gallery or anything in `output/`. Change the copy or the still and re-render.
-- Don't re-render creatives that are in a scheduling ledger unless you mean to: the ledger records each PNG's SHA-256 and `prepare.py` will stop with "Artwork changed".
+- Don't re-render creatives that were already posted unless you mean to (a set with a `scheduling/` ledger from before 2026-12-17 was posted).
 - Don't add a date, recolour the logo, or use the K as a logo (see `AGENTS.md`).

@@ -11,7 +11,7 @@ export function rng(seed) {
 
 export function paintSVG(W, H, seed, o = {}) {
   const r = rng(seed), R = (a, b) => a + (b - a) * r();
-  const ground = o.ground || "#ed1c24", tones = o.tones || ["#d9121b", "#f6363c", "#c80f17", "#ff4b4f"];
+  const ground = o.ground || "#ea002a", tones = o.tones || ["#d9121b", "#f6363c", "#c80f17", "#ff4b4f"];
   let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
     <filter id="bristle" x="-20%" y="-20%" width="140%" height="140%">

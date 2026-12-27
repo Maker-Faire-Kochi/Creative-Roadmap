@@ -1,0 +1,231 @@
+{
+  "title": "Make with Makey: pre-learning sessions",
+  "status": "Draft 2026-12-17 (opener removed at the user's request, same day), built while the user was away. Cards transcribed with breaks.mjs --whisper and cleaned by Claude (Manglish spellings, names SUNITH and ANURAG, A.K.A. TRUE VIBE CODER); the wording awaits the user's review, and the Manglish cards a fluent speaker's. Posters and end card as asked by the user (2026-12-17): the session covers pop up when each session is named; the Make with Makey REGISTER NOW CTA card (makey-animations cta-make-with-makey, itself a draft) closes it.",
+  "openerWhy": "No opener: the user (2026-12-17) said the initial callout is not needed; the story starts on his first line.",
+  "footage": {
+    "src": "IMG_5489.MP4",
+    "speaker": "Make with Makey host",
+    "language": "English with Manglish stretches"
+  },
+  "subtitles": [
+    {
+      "start": 0.35,
+      "end": 1.82,
+      "say": "NINGALKKU ORU IDEA UNDO?"
+    },
+    {
+      "start": 1.82,
+      "end": 3.58,
+      "say": "BUT HOW IS THAT A REAL WORLD PROJECT?"
+    },
+    {
+      "start": 3.58,
+      "end": 4.67,
+      "say": "ARIYILLE?"
+    },
+    {
+      "start": 4.97,
+      "end": 6.31,
+      "say": "WELL, WE HAVE GOT SOMETHING"
+    },
+    {
+      "start": 6.31,
+      "end": 7.15,
+      "say": "EXCITING FOR YOU."
+    },
+    {
+      "start": 7.6,
+      "end": 9.28,
+      "say": "MAKER FAIRE KOCHIYUDE / PART AAYITTULLA"
+    },
+    {
+      "start": 9.47,
+      "end": 11.26,
+      "say": "MAKE WITH MAKEY / IS A 4-WEEK"
+    },
+    {
+      "start": 11.26,
+      "end": 12.3,
+      "say": "ONLINE BUILD SPRINT,"
+    },
+    {
+      "start": 12.65,
+      "end": 13.46,
+      "say": "WHERE YOU GET TO TAKE ON"
+    },
+    {
+      "start": 13.46,
+      "end": 14.82,
+      "say": "REAL WORLD CHALLENGES,"
+    },
+    {
+      "start": 15.1,
+      "end": 16.36,
+      "say": "EXPERIMENT WITH YOUR IDEAS"
+    },
+    {
+      "start": 16.36,
+      "end": 18.4,
+      "say": "AND TURN THEM INTO ACTUAL PROJECTS."
+    },
+    {
+      "start": 18.85,
+      "end": 20.73,
+      "say": "BUT BEFORE WE JUMP INTO BUILDING,"
+    },
+    {
+      "start": 20.95,
+      "end": 21.82,
+      "say": "LET'S GET YOU READY."
+    },
+    {
+      "start": 22.15,
+      "end": 23.15,
+      "say": "ATHINU VENDIYAANU NAMMAL"
+    },
+    {
+      "start": 23.38,
+      "end": 24.19,
+      "say": "PRE-LEARNING SESSIONS"
+    },
+    {
+      "start": 24.19,
+      "end": 25.65,
+      "say": "ORGANISE CHEYTHIRIKKUNNATHU."
+    },
+    {
+      "start": 26.13,
+      "end": 26.55,
+      "say": "FIRST UP,"
+    },
+    {
+      "start": 26.88,
+      "end": 28.2,
+      "say": "WE HAVE HARDWARE IN MAKING,"
+    },
+    {
+      "start": 28.4,
+      "end": 29.92,
+      "say": "WHERE ANURAG WILL INTRODUCE"
+    },
+    {
+      "start": 29.92,
+      "end": 30.79,
+      "say": "YOU TO THE WORLD"
+    },
+    {
+      "start": 30.79,
+      "end": 32.25,
+      "say": "OF HARDWARE AND PROTOTYPING."
+    },
+    {
+      "start": 32.75,
+      "end": 33.08,
+      "say": "NEXT,"
+    },
+    {
+      "start": 33.42,
+      "end": 34.8,
+      "say": "WE HAVE PROMPT TO PROJECT,"
+    },
+    {
+      "start": 35.15,
+      "end": 36.6,
+      "say": "LED BY OUR VERY OWN SUNITH,"
+    },
+    {
+      "start": 36.8,
+      "end": 38.23,
+      "say": "A.K.A. TRUE VIBE CODER,"
+    },
+    {
+      "start": 38.5,
+      "end": 39.38,
+      "say": "WHERE WE'LL EXPLORE"
+    },
+    {
+      "start": 39.58,
+      "end": 40.7,
+      "say": "HOW TO USE AI TOOLS"
+    },
+    {
+      "start": 40.9,
+      "end": 42.98,
+      "say": "TO TURN YOUR IDEAS INTO ACTUAL PROJECTS."
+    },
+    {
+      "start": 43.88,
+      "end": 45.02,
+      "say": "AND GUESS WHAT?"
+    },
+    {
+      "start": 45.23,
+      "end": 47.05,
+      "say": "RANDU SESSIONSUM / ONLINE AAYIRIKKUM."
+    },
+    {
+      "start": 47.33,
+      "end": 49.15,
+      "say": "SO, IF YOU ARE READY TO LEARN,"
+    },
+    {
+      "start": 49.45,
+      "end": 51.3,
+      "say": "BUILD AND BRING YOUR IDEAS TO LIFE,"
+    },
+    {
+      "start": 51.6,
+      "end": 52.65,
+      "say": "DON'T FORGET TO REGISTER."
+    },
+    {
+      "start": 53.0,
+      "end": 54.77,
+      "say": "REGISTRATION DETAILS / CAPTION-IL UNDU."
+    },
+    {
+      "start": 55.1,
+      "end": 56.35,
+      "say": "SO, SEE YOU AT THE SESSION!"
+    }
+  ],
+  "transitions": {
+    "end": "plate"
+  },
+  "transitionsWhy": "One clip; the plate exit hands the screen over to the CTA card (Claude's pick, 2026-12-17; change on review).",
+  "moments": [
+    {
+      "kind": "poster",
+      "says": "WE HAVE HARDWARE IN MAKING,",
+      "image": "output/make-with-makey-register/luma/hardware-in-making.png",
+      "alt": "Hardware in Making: online workshop with Anurag",
+      "clip": 1,
+      "at": 26.75,
+      "dur": 5.6,
+      "x": 300,
+      "y": 120,
+      "width": 480,
+      "tilt": -4,
+      "why": "The user (2026-12-17): the session posters pop up when each session is named. Hardware in Making's Luma cover (selected 2026-12-15), above the head, through Anurag's line."
+    },
+    {
+      "kind": "poster",
+      "says": "WE HAVE PROMPT TO PROJECT,",
+      "image": "output/make-with-makey-register/luma/prompt-to-project.png",
+      "alt": "Prompt to Project: online session with Sunith",
+      "clip": 1,
+      "at": 33.3,
+      "dur": 9.8,
+      "x": 300,
+      "y": 120,
+      "width": 480,
+      "tilt": 4,
+      "why": "The user (2026-12-17): the session posters pop up when each session is named. Prompt to Project's cover (draft 2026-12-16), above the head, through Sunith's line."
+    }
+  ],
+  "end": {
+    "kind": "video",
+    "from": "output/makey-animations-scratch/cta-make-with-makey-rocket/cta-make-with-makey-rocket.mp4",
+    "why": "The user (2026-12-17): a new Make with Makey CTA animation. The rocket card (makey-animations cta-make-with-makey-rocket), from its scratch render until the user approves it; then point this at output/makey-animations/cta-make-with-makey-rocket/. QR decoded in its qa.json."
+  }
+}

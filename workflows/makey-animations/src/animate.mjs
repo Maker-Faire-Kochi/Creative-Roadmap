@@ -38,7 +38,7 @@ fs.writeFileSync(path.join(OUT, "index.html"), `<!doctype html><meta charset=utf
 .c video,.c img{width:100%;height:100%;object-fit:contain}.ck{background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/24px 24px}p{padding:0 16px}button{font:inherit;margin-left:16px}</style>
 <p>${move} · ${style}. Transparent ground on a checkerboard, indigo, red and black. The videos loop here for review; the files play once.</p>
 <button onclick="document.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play()})">Replay all</button>
-<div class=row>${["ck", "#3a3b9f", "#ed1c24", "#000"].map((bg) => `<div class="c ${bg === "ck" ? "ck" : ""}" style="${bg === "ck" ? "" : "background:" + bg}"><video autoplay loop muted playsinline>${vid.map((v) => v.endsWith(".mov") ? `<source src="${v}" type='video/mp4; codecs="hvc1"'>` : `<source src="${v}" type="video/webm">`).join("")}</video></div>`).join("")}</div>
+<div class=row>${["ck", "#3a3b9f", "#ea002a", "#000"].map((bg) => `<div class="c ${bg === "ck" ? "ck" : ""}" style="${bg === "ck" ? "" : "background:" + bg}"><video autoplay loop muted playsinline>${vid.map((v) => v.endsWith(".mov") ? `<source src="${v}" type='video/mp4; codecs="hvc1"'>` : `<source src="${v}" type="video/webm">`).join("")}</video></div>`).join("")}</div>
 <div class=row><div class="c ck"><img src="makey-${move}.gif"></div><div class="c ck"><img src="makey-${move}.apng"></div></div>`);
 for (const f of made) console.log(`→ ${rel(path.join(OUT, f))}`);
 console.log(`→ ${rel(path.join(OUT, "index.html"))}`);

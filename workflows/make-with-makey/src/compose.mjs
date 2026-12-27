@@ -35,7 +35,7 @@ export async function compose(browser, spec, exports, { out, tmp }) {
   await page.goto("http://mfk.local/r.html");
   const block = async (plateH, file) => {
     await page.setContent(`<link rel="stylesheet" href="http://mfk.local/brand/tokens.css"><style>html,body{margin:0;background:transparent}
-      b{display:inline-block;background:#fff;color:#ed1c24;font:400 ${(plateH * 0.98).toFixed(1)}px/1 Anton;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;padding:${(plateH * 0.24).toFixed(1)}px ${(plateH * 0.34).toFixed(1)}px ${(plateH * 0.2).toFixed(1)}px}</style><b></b>`);
+      b{display:inline-block;background:#fff;color:#ea002a;font:400 ${(plateH * 0.98).toFixed(1)}px/1 Anton;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;padding:${(plateH * 0.24).toFixed(1)}px ${(plateH * 0.34).toFixed(1)}px ${(plateH * 0.2).toFixed(1)}px}</style><b></b>`);
     await page.locator("b").evaluate((el, t) => { el.textContent = t; }, spec.block);
     await page.evaluate(() => document.fonts.ready);
     await page.locator("b").screenshot({ path: file, omitBackground: true });

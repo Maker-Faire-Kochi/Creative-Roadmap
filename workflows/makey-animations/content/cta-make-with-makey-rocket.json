@@ -1,0 +1,92 @@
+{
+  "slug": "cta-make-with-makey-rocket",
+  "status": "Draft 2026-12-17: a new CTA end card for the Make with Makey sessions live-action video, asked for by the user (\"come up with a new CTA makey animation\"). Concept picked by a random string from four new ones. Not yet reviewed.",
+  "for": "Make with Makey: pre-learning sessions (live-action-v2 make-with-makey-sessions)",
+  "direction": "Make with Makey fusion (workflows/make-with-makey-fusion/DESIGN.md)",
+  "move": "rocket",
+  "conceptWhy": "Random-string pick among four concepts not used before: zipline down onto the letters; rocket in on jets from his feet; peekaboo from behind the letters; skateboard ollie onto the letters. The rocket's loop and hover give the eye one long arc into REGISTER NOW before he lands on it.",
+  "style": "comic",
+  "seconds": 6,
+  "fps": 30,
+  "seed": "kJjhFUjy",
+  "seedWhy": "A random string (Lenny's Newsletter / Chimala technique) for the paint plate, splatter and sparkles; drawn once and kept.",
+  "label": "MAKE WITH\nMAKEY",
+  "headline": "REGISTER\nNOW",
+  "kicker": "FREE · 4 WEEKS",
+  "name": "ONLINE\nBUILD SPRINT",
+  "url": "https://makerfaire.in/makewithmakey/register",
+  "urlShown": "makerfaire.in/makewithmakey/register",
+  "copyWhy": "The REGISTER NOW poster's own words (content/register-now.json in make-with-makey-fusion), as cta-make-with-makey. No dates.",
+  "makey": {
+    "x": 540,
+    "scale": 96,
+    "dot": 9,
+    "why": "He lands on the top of REGISTER in the middle; the climb and the loop stay in the gap between the label and the logo."
+  },
+  "layout": {
+    "headline": {
+      "x": 40,
+      "y": 860,
+      "w": 1000,
+      "h": 480
+    },
+    "text": [
+      64,
+      1390
+    ],
+    "qr": [
+      700,
+      1390,
+      270
+    ],
+    "urlSize": 24
+  },
+  "timing": {
+    "textAfterLand": 0.15,
+    "qrAt": 2.3
+  },
+  "sfx": [
+    {
+      "file": "whoosh.mp3",
+      "at": "launch",
+      "offset": 0.05,
+      "vol": 0.45
+    },
+    {
+      "file": "whoosh-short.mp3",
+      "at": "loop",
+      "offset": 0.1,
+      "vol": 0.4
+    },
+    {
+      "file": "click.mp3",
+      "at": "cut",
+      "vol": 0.4
+    },
+    {
+      "file": "click.mp3",
+      "at": "cut",
+      "offset": 0.07,
+      "vol": 0.3
+    },
+    {
+      "file": "impact-bass-2.mp3",
+      "at": "land",
+      "vol": 0.5
+    },
+    {
+      "file": "pop.mp3",
+      "at": "text",
+      "vol": 0.4
+    },
+    {
+      "file": "pop.mp3",
+      "at": "qr",
+      "vol": 0.4
+    }
+  ],
+  "sparkles": 4,
+  "splatter": 90,
+  "sfxWhy": "No sparkle chime (user, 2026-12-16: \"that clingy sound is not needed\").",
+  "timingWhy": "The QR comes in while he hovers (2.3 s), so it is on screen for 3.7 s (critic, 2026-12-17)."
+}

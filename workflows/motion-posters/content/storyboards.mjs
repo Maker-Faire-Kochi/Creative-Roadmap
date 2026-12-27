@@ -135,7 +135,7 @@ export const STORYBOARDS = {
             { name: "tent", model: "tent", at: ON.tent, scale: sz(0.095), yaw: -0.3 },
           ],
           do: [["rise", "tent", "r2-0.1", { dur: 0.6 }]],
-          fx: [["ripple", "r2+0.2", { at: onMap(KOCHI), radius: sz(0.2), color: "#ED1C24", rings: 3, every: 0.5 }]],
+          fx: [["ripple", "r2+0.2", { at: onMap(KOCHI), radius: sz(0.2), color: "#EA002A", rings: 3, every: 0.5 }]],
           act: [["look", "makey", "r2", lookAt(ON.tent, 0.06)], ["hop", "makey", "r2+0.5"]],
           frame: KERALA_FRAME,
         },
@@ -505,7 +505,7 @@ export const SPECIAL_STORYBOARDS = {
         stage: {
           actors: [{ ...S_MAKEY_ACTOR, keep: true }],
           act: [["wave", "makey", "r1", { side: 0 }]],
-          fx: [["ripple", "r1+0.15", { at: [S_MAKEY[0], 0.005, S_MAKEY[2]], radius: 0.16, color: "#ED1C24", rings: 2, every: 0.55 }]],
+          fx: [["ripple", "r1+0.15", { at: [S_MAKEY[0], 0.005, S_MAKEY[2]], radius: 0.16, color: "#EA002A", rings: 2, every: 0.55 }]],
           frame: { at: [S_MAKEY[0], 0.14, S_MAKEY[2]], view: 0.75 },
         },
       },

@@ -1,7 +1,7 @@
 // Drives the real Poster Studio (workflows/motion-posters/vendor/poster-studio, its built dist/ served from this
 // process on a free local port) to set the teaser: the headline, the Makey cut-out as an Object, the palette, and
 // the cut-out's box per format. Exports the Studio's own PNG and, with video, its 8-second loop, plus the editable
-// project JSON. The Studio is used as it is; nothing in the submodule is changed.
+// project JSON. Nothing in the submodule is changed; its palette red is swapped as it is served.
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
@@ -19,6 +19,9 @@ async function serve() {
     const f = path.resolve(dist, p === "/" ? "index.html" : p.slice(1));
     if (!f.startsWith(dist + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream", "Cache-Control": "no-store" });
+    // The campaign red (guidelines/UPSTREAM.md § Local deviations): the pinned Studio still has #ED1C24 in its palettes.
+    // Only the palettes change; the logo artwork in the same bundle keeps its own red. Drop this once the submodule has it.
+    if (f.endsWith(".js")) return res.end(fs.readFileSync(f, "utf8").replace(/\b((?:bg|fg):\s*["'`])#ED1C24/gi, "$1#EA002A"));
     fs.createReadStream(f).pipe(res);
   });
   await new Promise((ok, no) => server.once("error", no).listen(0, "127.0.0.1", ok));

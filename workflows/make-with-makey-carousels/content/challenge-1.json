@@ -1,0 +1,546 @@
+{
+  "slug": "challenge-1",
+  "status": "Draft for review (agent, 2026-12-21): every line awaits the user's approval. Week 1 challenge published 2026-12-21.",
+  "direction": "Make with Makey (make-with-makey-fusion/DESIGN.md), split as the normal carousels are: the cover and the CTA are the full fusion posters; the inside slides are clean pages in the pre-event insides' structure (white paper in the media team's clipped-corner frame, here in indigo; one illustration of the official Makey in the flat style with CC0 models; an ink Anton statement with the one emphasised word in maker red). Nothing comic inside (the user, 2026-12-21: 'lose the comic theme for inside slides'). The indigo ground still needs the brand lead's sign-off.",
+  "label": "MAKE WITH\nMAKEY",
+  "labelInside": "MAKE WITH MAKEY",
+  "sources": {
+    "challenge": "https://makerfaire.in/makewithmakey/challenges/1 (page text as published 2026-12-21, quoted in the brief)",
+    "landing": "https://makerfaire.in/makewithmakey (free, four-week online build sprint, register at /register, Week 1 open now)"
+  },
+  "copyRules": "`\\n` in a statement is a chosen line break, never a wording change. Statements are the page's own sentences, tightened only where a slide needs it; every change is listed in each slide's `change`. `*word*` marks the one emphasised word (yellow on the fusion slides, maker red on the inside pages). Anton statements are set in capitals by the composer; the source keeps sentence case.",
+  "stringsWhy": "Random strings (make-with-makey-fusion/DESIGN.md § 5, Lenny's Newsletter / Chimala technique), drawn once in the shell on 2026-12-21 and kept so the slides re-render the same. A carousel's `round` decides the CTA's archetype (a seeded shuffle of the six, skipping hang, closeup and giant for a three-row headline), the cover's mirror and whether the first inside page has its picture on top (the pages then alternate). Each slide's `string` seeds its own variations: on the fusion slides the paint plate, halftone and sparkles; on an inside page which side the illustration's row starts from (unless the art is `fixed`) and each Makey's lean. Spare: Ka9J2nfr.",
+  "carousels": [
+    {
+      "id": "challenge-1-brief",
+      "name": "Week 1 · Capture the conversation: the brief (what to build)",
+      "round": "39tXAwDw",
+      "slides": [
+        {
+          "string": "Bo4dPwoE",
+          "kind": "cover",
+          "headline": "CAPTURE\nTHE\nCONVERSATION",
+          "kicker": "WEEK 1 CHALLENGE",
+          "name": "THE BRIEF",
+          "pose": {
+            "base": "listen",
+            "fx3": [
+              "sound",
+              "lines"
+            ]
+          },
+          "poseWhy": "listen with its sound waves; the music notes are dropped (this is speech, not music)",
+          "layout": "words-top",
+          "source": "challenge: title 'Week 1 · Capture the conversation'",
+          "change": "none (the title as the headline; THE BRIEF is a section name, not a fact)"
+        },
+        {
+          "string": "kTtR7Yr6",
+          "kind": "inside",
+          "tag": "THE BRIEF",
+          "text": "Talks, meetups and late-night discussions happen around us *every day.*",
+          "art": {
+            "items": [
+              {
+                "makey": "wave",
+                "turn": 0.6
+              },
+              {
+                "makey": "laugh",
+                "turn": -0.6,
+                "h": 0.92,
+                "dx": 0.12
+              },
+              {
+                "makey": "listen",
+                "turn": -0.3,
+                "h": 0.95,
+                "dx": 0.12
+              }
+            ],
+            "why": "Three official Makeys talking: the talks and meetups."
+          },
+          "source": "challenge: 'Talks, meetups and late-night discussions happen around us every day, and almost none of it is recorded.'",
+          "change": "The sentence is split in two slides at ', and'; this half ends with a full stop."
+        },
+        {
+          "string": "7nBPpG8t",
+          "kind": "inside",
+          "tag": "THE BRIEF",
+          "text": "Almost none of it is *recorded.*",
+          "art": {
+            "items": [
+              {
+                "makey": "sad",
+                "turn": 0.5
+              },
+              {
+                "still": "radio",
+                "h": 0.42,
+                "label": true
+              }
+            ],
+            "why": "Makey sad beside a radio nobody switched on: nothing recorded."
+          },
+          "source": "challenge: as slide 2",
+          "change": "'and almost none of it is recorded' → 'Almost none of it is recorded.' (second half of the split sentence)"
+        },
+        {
+          "string": "acd9tVV7",
+          "kind": "inside",
+          "tag": "THE BRIEF",
+          "text": "Build a cheap, easy way to capture a discussion and turn it into something people can *read later.*",
+          "art": {
+            "items": [
+              {
+                "still": "circuit-board",
+                "h": 0.32,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "aha",
+                  "headTilt": 0.05
+                }
+              },
+              {
+                "still": "open-book",
+                "h": 0.4
+              }
+            ],
+            "why": "A cheap board (capture) and an open book (read later), with Makey's idea between them.",
+            "neckWhy": "headTilt 0.05 (a slight nod) in place of the pose's tipped-back head: tipped back, the dark neck band under the dome read as a mouth (DESIGN.md § 3)"
+          },
+          "source": "challenge: 'Build a cheap, easy way to capture a discussion and turn it into something people can read later.'",
+          "change": "none"
+        },
+        {
+          "string": "Zabag3UY",
+          "kind": "inside",
+          "tag": "MUST HAVE 1/4",
+          "text": "Records a real *discussion.*",
+          "support": "2 minutes or more, several speakers. A readable record: a transcript or a timestamped summary.",
+          "art": {
+            "items": [
+              {
+                "makey": "wave",
+                "turn": 0.7
+              },
+              {
+                "still": "radio",
+                "h": 0.4,
+                "label": true,
+                "dx": 0.05
+              },
+              {
+                "makey": "listen",
+                "turn": -0.7,
+                "dx": 0.05
+              }
+            ],
+            "why": "Two Makeys facing each other with a radio between them: a real discussion, several speakers, recorded."
+          },
+          "source": "challenge, must have 1: 'Records a real discussion of 2 minutes or more with several speakers and produces a readable record (transcript or timestamped summary).'",
+          "change": "Split into a short statement and a support line; the parenthesis becomes 'a transcript or a timestamped summary'."
+        },
+        {
+          "string": "JQc5RQy5",
+          "kind": "inside",
+          "tag": "MUST HAVE 2/4",
+          "text": "A finished,\n*usable* tool.",
+          "support": "A packaged device or an app someone else can install, not a loose script.",
+          "art": {
+            "items": [
+              {
+                "still": "laptop",
+                "h": 0.55,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "proud",
+                  "headTilt": 0.05
+                }
+              }
+            ],
+            "why": "A finished tool someone can install: the laptop, Makey proud of it."
+          },
+          "source": "challenge, must have 2: 'A finished, usable tool: a packaged device or an app someone else can install, not a loose script.'",
+          "change": "Split at the colon into a statement and a support line."
+        },
+        {
+          "string": "ujSMsmnQ",
+          "kind": "inside",
+          "tag": "MUST HAVE 3/4",
+          "text": "Set up in under *5 minutes.*",
+          "support": "By an organiser who is not technical.",
+          "art": {
+            "items": [
+              {
+                "makey": "run",
+                "turn": 0.6
+              },
+              {
+                "still": "radio",
+                "h": 0.4,
+                "label": true
+              }
+            ],
+            "why": "Makey hurrying to the device: set up in minutes."
+          },
+          "source": "challenge, must have 3: 'An organiser who is not technical can set it up in under 5 minutes.'",
+          "change": "Turned round to lead with the requirement: 'Set up in under 5 minutes.' + 'By an organiser who is not technical.'"
+        },
+        {
+          "string": "ixsfwroz",
+          "kind": "inside",
+          "tag": "MUST HAVE 4/4",
+          "text": "Everyone can\nsee it is *on.*",
+          "support": "And everyone being recorded has agreed to it.",
+          "art": {
+            "items": [
+              {
+                "still": "table-lamp",
+                "h": 0.62,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "point",
+                  "face": "happy"
+                }
+              }
+            ],
+            "fixed": true,
+            "why": "Makey points at a light that is on: everyone can see it.",
+            "faceWhy": "not the point pose's wink: with his head turned, the shut eye's curve sat mid-face beside a sliver of the open eye and read as a smile (round 9)",
+            "fixedWhy": "point raises his right arm to screen left, so the lamp stays on the left"
+          },
+          "source": "challenge, must have 4: 'Everyone being recorded can see it is on and has agreed to it.'",
+          "change": "Split in two: 'Everyone can see it is on.' + 'And everyone being recorded has agreed to it.'"
+        },
+        {
+          "string": "mQ6SuNQx",
+          "kind": "cta",
+          "headRows": [
+            [
+              "",
+              "SUBMIT"
+            ],
+            [
+              "A",
+              "BUILD"
+            ]
+          ],
+          "layout": "cta",
+          "headWhy": "SUBMIT / A / BUILD in one Studio stack stretched the one-letter row into a flat arch that no longer read as A (round 5); A is set as a small yellow tag in front of BUILD, as the session covers set a joining word (DESIGN.md § 8.1).",
+          "kicker": "WEEK 1 CHALLENGE",
+          "name": "FINAL DEADLINE\n20 JAN, 23:59 IST",
+          "pose": {
+            "base": "aha",
+            "headTilt": 0.05
+          },
+          "poseWhy": "aha (star eyes, the bulb): an idea becomes a build. Not point: in the peek layout the comet covers his open eye and the shut wink curve alone could read as a mouth.",
+          "url": "https://makerfaire.in/makewithmakey/submit",
+          "urlShown": "makerfaire.in/makewithmakey/submit",
+          "needsConfirmation": "The deadline line is the challenge page's own ('Final deadline: Wed 20 Jan, 23:59 IST'; the weekday is dropped to fit). The repo's rule is no dates unless asked: the user must confirm this dated line before release.",
+          "source": "challenge: 'Final deadline: Wed 20 Jan, 23:59 IST.' and 'Submit a build → https://makerfaire.in/makewithmakey/submit'",
+          "change": "'Wed 20 Jan, 23:59 IST' → '20 JAN, 23:59 IST' (weekday dropped)"
+        }
+      ]
+    },
+    {
+      "id": "challenge-1-start",
+      "name": "Week 1 · Capture the conversation: where to start",
+      "round": "vHESjpmY",
+      "slides": [
+        {
+          "string": "uQRDLXUe",
+          "kind": "cover",
+          "headline": "WHERE\nTO\nSTART",
+          "kicker": "WEEK 1 CHALLENGE",
+          "name": "CAPTURE THE\nCONVERSATION",
+          "pose": {
+            "base": "think",
+            "headTilt": 0.05
+          },
+          "neckWhy": "headTilt 0.05 (a slight nod) in place of the pose's tipped-back head: tipped back, the dark neck band under the dome read as a mouth (DESIGN.md § 3; seen in round 8)",
+          "layout": "words-low",
+          "source": "challenge: 'Starting points'; title 'Capture the conversation'",
+          "change": "WHERE TO START is a heading for the page's 'Starting points' section (no new fact)"
+        },
+        {
+          "string": "moEbCtjm",
+          "kind": "inside",
+          "tag": "STARTING POINTS",
+          "text": "Hardware or software only:\n*both count.*",
+          "art": {
+            "items": [
+              {
+                "still": "circuit-board",
+                "h": 0.24,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "cheer",
+                  "headTilt": 0.05
+                }
+              },
+              {
+                "still": "laptop",
+                "h": 0.45
+              }
+            ],
+            "why": "Hardware on one side, software on the other, Makey cheering both.",
+            "neckWhy": "headTilt 0.05 (a slight nod) in place of the pose's tipped-back head (DESIGN.md § 3)"
+          },
+          "source": "challenge, starting points: 'Hardware or software-only entries both count'",
+          "change": "'Hardware or software-only entries both count' → 'Hardware or software only: both count.'"
+        },
+        {
+          "string": "MLxLu9QT",
+          "kind": "inside",
+          "tag": "STARTING POINTS",
+          "text": "An ESP32.\nA Raspberry Pi.\nA phone or laptop *app.*",
+          "support": "An ESP32 with an I2S microphone, a Raspberry Pi running Whisper, or a phone or laptop app.",
+          "art": {
+            "items": [
+              {
+                "still": "board-laptop",
+                "h": 0.6,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "point",
+                  "face": "focused"
+                },
+                "h": 0.85
+              }
+            ],
+            "fixed": true,
+            "why": "The CC0 circuit board and laptop (no ESP32, Raspberry Pi or microphone model exists in the library, and none is invented), Makey pointing at them.",
+            "faceWhy": "not the point pose's wink (round 9)",
+            "fixedWhy": "point raises his right arm to screen left"
+          },
+          "source": "challenge, starting points: 'an ESP32 with an I2S microphone, a Raspberry Pi running Whisper, or a phone or laptop app.'",
+          "change": "The list is shortened to three names for the statement; the full list is the support line. The picture is the CC0 circuit board and laptop, labelled ILLUSTRATION (no ESP32, Raspberry Pi or microphone model exists in the library, and none is invented)."
+        },
+        {
+          "string": "cyNYZYNL",
+          "kind": "inside",
+          "tag": "STRETCH",
+          "text": "Label the *speakers.* Work offline.",
+          "art": {
+            "items": [
+              {
+                "makey": "wave",
+                "turn": 0.6
+              },
+              {
+                "makey": {
+                  "base": "listen",
+                  "face": "happy"
+                },
+                "turn": 0,
+                "h": 0.95,
+                "dx": 0.14
+              },
+              {
+                "makey": "laugh",
+                "turn": -0.6,
+                "h": 0.92,
+                "dx": 0.14
+              }
+            ],
+            "why": "Three speakers, one Makey each (the laptop was dropped in round 4: four items made the row too small)."
+          },
+          "source": "challenge, stretch: 'Speaker labels / Works offline'",
+          "change": "'Speaker labels / Works offline' → 'Label the speakers. Work offline.' One emphasised word only (speakers)."
+        },
+        {
+          "string": "Ainsfj3a",
+          "kind": "inside",
+          "tag": "STRETCH",
+          "text": "Handle *Malayalam* and Manglish.",
+          "support": "A visible recording light for consent. Notes that publish automatically.",
+          "art": {
+            "items": [
+              {
+                "makey": "love",
+                "turn": 0.6
+              },
+              {
+                "makey": "wave",
+                "turn": -0.6
+              }
+            ],
+            "why": "Two Makeys in conversation: Malayalam and Manglish."
+          },
+          "source": "challenge, stretch: 'Handles Malayalam and Manglish / A visible \"recording\" light for consent / Publishes notes automatically'",
+          "change": "'Handles' → 'Handle'; the other two stretch goals as the support line in sentence form ('A visible recording light for consent. Notes that publish automatically.')."
+        },
+        {
+          "string": "ZrnsXvt5",
+          "kind": "inside",
+          "tag": "WHY IT MATTERS HERE",
+          "text": "Off-the-shelf tools still struggle with mixed *Malayalam* and English speech.",
+          "art": {
+            "items": [
+              {
+                "still": "laptop",
+                "h": 0.5,
+                "label": true
+              },
+              {
+                "makey": "dizzy",
+                "turn": -0.4
+              }
+            ],
+            "why": "Makey dizzy at the laptop: off-the-shelf tools struggle."
+          },
+          "source": "challenge, why it matters here: 'Off-the-shelf tools still struggle with mixed Malayalam and English speech.'",
+          "change": "none"
+        },
+        {
+          "string": "jxmZUZeA",
+          "kind": "inside",
+          "tag": "WHY IT MATTERS HERE",
+          "text": "A real local problem,\nnot a *toy* one.",
+          "art": {
+            "items": [
+              {
+                "still": "radio",
+                "h": 0.42,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "proud",
+                  "face": "focused",
+                  "headTilt": 0.05
+                }
+              }
+            ],
+            "why": "Makey proud beside a real recorder: a real problem, not a toy. (The CC0 workbench read as a crumpled box, the robot arm as a thin pole and the cog as a faceted slab at this size, rounds 1–4.)",
+            "neckWhy": "headTilt 0.05 (DESIGN.md § 3)"
+          },
+          "source": "challenge, why it matters here: 'This is a real local problem, not a toy one.'",
+          "change": "'This is a real local problem' → 'A real local problem'"
+        },
+        {
+          "string": "fzgBJSZb",
+          "kind": "cta",
+          "headline": "REGISTER\nNOW",
+          "kicker": "FREE · 4 WEEKS",
+          "name": "ONLINE\nBUILD SPRINT",
+          "pose": "wave",
+          "url": "https://makerfaire.in/makewithmakey/register",
+          "urlShown": "makerfaire.in/makewithmakey/register",
+          "source": "landing: free, four-week online build sprint, register at /register (the register-now poster's words, register-now.json)",
+          "change": "none"
+        }
+      ]
+    }
+  ],
+  "stills": {
+    "why": "CC0 library models (design-system/3d/manifest.json) drawn on the motion posters' stage in the 3D standard, via the pre-event workflow's renderArt. Illustrations, never evidence: labelled ILLUSTRATION on the slide.",
+    "laptop": {
+      "props": [
+        {
+          "name": "lap",
+          "model": "laptop",
+          "yaw": -0.5
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.3
+      }
+    },
+    "board-laptop": {
+      "props": [
+        {
+          "name": "lap",
+          "model": "laptop",
+          "at": [
+            0.08,
+            0,
+            -0.04
+          ],
+          "yaw": -0.5
+        },
+        {
+          "name": "board",
+          "model": "circuit-board",
+          "at": [
+            -0.2,
+            0,
+            0.12
+          ],
+          "yaw": -0.25,
+          "scale": 1.6
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.45
+      }
+    },
+    "radio": {
+      "props": [
+        {
+          "name": "radio",
+          "model": "radio",
+          "yaw": -0.45
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.25
+      }
+    },
+    "open-book": {
+      "props": [
+        {
+          "name": "book",
+          "model": "open-book",
+          "yaw": -0.3
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.5
+      }
+    },
+    "circuit-board": {
+      "props": [
+        {
+          "name": "board",
+          "model": "circuit-board",
+          "yaw": -0.25
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.5
+      }
+    },
+    "table-lamp": {
+      "props": [
+        {
+          "name": "lamp",
+          "model": "table-lamp",
+          "yaw": 0.4
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.2
+      }
+    }
+  },
+  "insideFrame": "#3a3b9f",
+  "insideFrameWhy": "The media team's clipped-corner frame as on the pre-event insides, in the Make with Makey indigo so the pages tie back to the indigo covers (the coordinator, 2026-12-21). Red was rendered beside it for comparison (carousels-v3/round-1-red)."
+}

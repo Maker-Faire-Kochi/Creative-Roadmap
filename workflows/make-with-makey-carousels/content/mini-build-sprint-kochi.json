@@ -1,0 +1,216 @@
+{
+  "slug": "mini-build-sprint-kochi",
+  "status": "Draft 2026-12-25: mini build sprint at TinkerSpace Kochi, Sat 26 Dec 2026, 10 AM to 2 PM (the user). Awaiting the user's review.",
+  "direction": "Make with Makey (make-with-makey-fusion/DESIGN.md), split as the normal carousels are: the cover and the CTA are the full fusion posters; the inside slides are clean pages in the pre-event insides' structure (white paper in the media team's clipped-corner frame, here in indigo; one illustration of the official Makey in the flat style with CC0 models; an ink Anton statement with the one emphasised word in maker red). Nothing comic inside (the user, 2026-12-21: 'lose the comic theme for inside slides'). The indigo ground still needs the brand lead's sign-off.",
+  "label": "MAKE WITH\nMAKEY",
+  "labelInside": "MAKE WITH MAKEY",
+  "sources": {
+    "user": "the user's request, 2026-12-25",
+    "landing": "https://makerfaire.in/makewithmakey"
+  },
+  "copyRules": "`\\n` in a statement is a chosen line break, never a wording change. Statements are the page's own sentences, tightened only where a slide needs it; every change is listed in each slide's `change`. `*word*` marks the one emphasised word (yellow on the fusion slides, maker red on the inside pages). Anton statements are set in capitals by the composer; the source keeps sentence case.",
+  "stringsWhy": "Drawn once on 2026-12-25 and kept (DESIGN.md § 5).",
+  "carousels": [
+    {
+      "id": "mini-build-sprint-kochi",
+      "name": "Mini build sprint at TinkerSpace Kochi",
+      "round": "7NxyZK2D",
+      "slides": [
+        {
+          "string": "FWcAjkU2",
+          "kind": "cover",
+          "headline": "MINI\nBUILD\nSPRINT",
+          "kicker": "SAT 26 DEC, 10 AM – 2 PM",
+          "name": "TINKERSPACE KOCHI",
+          "pose": {
+            "base": "aha",
+            "headTilt": 0.05,
+            "fx3": [
+              "linesR"
+            ]
+          },
+          "layout": "words-low",
+          "source": "the user, 2026-12-25",
+          "change": "none"
+        },
+        {
+          "string": "E3SLC66V",
+          "kind": "inside",
+          "tag": "FIRST",
+          "text": "See how\nit *works.*",
+          "support": "A look at the different technologies you can build with.",
+          "art": {
+            "items": [
+              {
+                "still": "board-laptop",
+                "h": 0.62,
+                "label": true
+              },
+              {
+                "makey": {
+                  "base": "point",
+                  "face": "happy"
+                }
+              }
+            ],
+            "fixed": true
+          },
+          "source": "the user, 2026-12-25",
+          "change": "'I can show them how it works, what all different technologies are there'"
+        },
+        {
+          "string": "EmbYhmux",
+          "kind": "inside",
+          "tag": "THEN",
+          "text": "Build something\n*yourself.*",
+          "support": "Pick what you want to try and start making.",
+          "art": {
+            "items": [
+              {
+                "makey": {
+                  "base": "starjump",
+                  "headTilt": 0.05
+                }
+              }
+            ]
+          },
+          "source": "the user, 2026-12-25",
+          "change": "'then we can ask them to build'"
+        },
+        {
+          "string": "pgeX4QpE",
+          "kind": "inside",
+          "tag": "SOFTWARE",
+          "text": "Sit down and\nkeep *building.*",
+          "support": "Working on software? Stay on after 2 PM and carry on.",
+          "art": {
+            "items": [
+              {
+                "makey": {
+                  "base": "proud",
+                  "headTilt": 0.05
+                }
+              },
+              {
+                "still": "laptop",
+                "h": 0.5,
+                "label": true
+              }
+            ]
+          },
+          "source": "the user, 2026-12-25",
+          "change": "'software people, if they want, can continue building sitting there'"
+        },
+        {
+          "string": "Ggbu7ctU",
+          "kind": "inside",
+          "tag": "HARDWARE",
+          "text": "Use it, then\n*return it.*",
+          "support": "Borrowed hardware goes back after 2 PM.",
+          "art": {
+            "items": [
+              {
+                "still": "circuit-board",
+                "h": 0.32,
+                "label": true
+              },
+              {
+                "makey": "wave",
+                "turn": -0.5
+              }
+            ]
+          },
+          "source": "the user, 2026-12-25",
+          "change": "'Hardware stuff, if they are using, after 2 tirich vakkam?'; 2 read as 2 PM, the end of the session (hours from the user)"
+        },
+        {
+          "string": "zQoz9vYc",
+          "kind": "cta",
+          "headRows": [
+            [
+              "",
+              "REGISTER"
+            ],
+            [
+              "",
+              "NOW"
+            ]
+          ],
+          "layout": "cta",
+          "kicker": "SAT 26 DEC, 10 AM – 2 PM",
+          "name": "TINKERSPACE\nKOCHI",
+          "pose": {
+            "base": "cheer",
+            "headTilt": 0.05,
+            "face": "happy",
+            "fx3": []
+          },
+          "url": "https://makerfaire.in/makewithmakey/register",
+          "urlShown": "makerfaire.in/makewithmakey/register",
+          "source": "the user, 2026-12-25; makerfaire.in/makewithmakey",
+          "change": "none",
+          "needsConfirmation": "The link is the general sprint registration. Confirm there is no separate sign-up."
+        }
+      ]
+    }
+  ],
+  "stills": {
+    "why": "CC0 library models (design-system/3d/manifest.json) drawn on the motion posters' stage in the 3D standard, via the pre-event workflow's renderArt. Illustrations, never evidence: labelled ILLUSTRATION on the slide.",
+    "laptop": {
+      "props": [
+        {
+          "name": "lap",
+          "model": "laptop",
+          "yaw": -0.5
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.3
+      }
+    },
+    "circuit-board": {
+      "props": [
+        {
+          "name": "board",
+          "model": "circuit-board",
+          "yaw": -0.25
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.5
+      }
+    },
+    "board-laptop": {
+      "props": [
+        {
+          "name": "lap",
+          "model": "laptop",
+          "at": [
+            0.08,
+            0,
+            -0.04
+          ],
+          "yaw": -0.5
+        },
+        {
+          "name": "board",
+          "model": "circuit-board",
+          "at": [
+            -0.2,
+            0,
+            0.12
+          ],
+          "yaw": -0.25,
+          "scale": 1.6
+        }
+      ],
+      "frame": {
+        "yaw": -0.3,
+        "pitch": 0.45
+      }
+    }
+  },
+  "insideFrame": "#3a3b9f"
+}

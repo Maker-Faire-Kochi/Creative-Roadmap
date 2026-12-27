@@ -52,7 +52,7 @@ export function create(ds, { canvas, width: W, height: H, cues, shots }) {
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 80);
   const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
   const lerp = (a, b, k) => a + (b - a) * k;
-  const RED = "#ED1C24", CYAN = "#00AEEF";
+  const RED = "#EA002A", CYAN = "#00AEEF";
 
   const part = (geo, key, { edge = 20, mat, lines = true } = {}) => {
     const g = new THREE.Group(); g.add(new THREE.Mesh(geo, mat ?? m.face[key]));

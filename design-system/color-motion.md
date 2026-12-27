@@ -19,13 +19,13 @@ Each ground fixes everything drawn on it:
 
 | Ground | Background | Letters | Accent | Strike | Logo | 3D ink edges |
 |---|---|---|---|---|---|---|
-| paper | `#F6F6F3` | ink `#222222` | red `#ED1C24` | red | long lockup | shown |
-| red | `#ED1C24` | white | ink | ink | border lockup | shown |
+| paper | `#F6F6F3` | ink `#222222` | red `#EA002A` | red | long lockup | shown |
+| red | `#EA002A` | white | ink | ink | border lockup | shown |
 | ink (defined, not in any rotation) | `#222222` | paper | cyan `#00AEEF` | red | border lockup | hidden |
 | cyan | `#00AEEF` | ink | white | red | border lockup | shown |
 | yellow | `#FFE86C` | blue `#2B19D9` | red | red | border lockup | shown |
 | blue | `#2B19D9` | yellow | white | red | border lockup | hidden |
-| red (Noise Shift) | `#ED1C24` | yellow | white | blue | border lockup | shown |
+| red (Noise Shift) | `#EA002A` | yellow | white | blue | border lockup | shown |
 
 In the Noise looks an accent word sits on a plate in the letters' colour, with its letters in the ground's colour (as in the carousels), and a strike cuts through in the ground's colour.
 

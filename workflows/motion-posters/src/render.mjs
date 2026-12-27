@@ -24,7 +24,7 @@ const DS = path.join(REPO, "design-system");
 const CHROME = chromePath(); // the machine config (workflows/README.md § Machine config)
 
 // ── Looks and grounds (design-system/color-motion.md) ─────────────────────────
-const C = { paper: "#F6F6F3", ink: "#222222", red: "#ED1C24", cyan: "#00AEEF", yellow: "#FFE86C", blue: "#2B19D9", white: "#FFFFFF" };
+const C = { paper: "#F6F6F3", ink: "#222222", red: "#EA002A", cyan: "#00AEEF", yellow: "#FFE86C", blue: "#2B19D9", white: "#FFFFFF" };
 // Each ground fixes its letters, accent and strike colours, its logo (the long lockup on paper only, the border
 // lockup on every coloured or dark ground) and whether the 3D's ink edges show on it.
 const GROUNDS = {
@@ -356,7 +356,7 @@ async function openPage() {
 
 function encode(file) {
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
-    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
+    "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, fail) => ff.on("close", (code) => (code ? fail(new Error(`ffmpeg exited ${code} for ${file}`)) : ok())));
   return { write: (buf) => new Promise((ok) => (ff.stdin.write(buf) ? ok() : ff.stdin.once("drain", ok))), end: () => (ff.stdin.end(), done) };
 }

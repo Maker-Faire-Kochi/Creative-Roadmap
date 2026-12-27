@@ -21,7 +21,7 @@ const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HF = "hyperframes@0.8.229"; // as workflows/live-action: pinned
 const W = 1080, H = 1920, FPS = 30;
 const WIPE = 0.4, TX = 0.5;
-const RED = "#ED1C24", WHITE = "#FFFFFF", INK = "#222222", PAPER = "#F6F6F3";
+const RED = "#EA002A", WHITE = "#FFFFFF", INK = "#222222", PAPER = "#F6F6F3";
 const OPENER = { margin: 44, bottomExtra: 40, rowGap: 0.16, inDur: 0.5, energy: 1, curve: "smooth" };
 const FACE = { max: 70, min: 56, lineHeight: 1.08, family: "Anton MF", font: "guidelines/brand-guidelines/fonts/Anton-Regular.ttf" };
 const SUB = { maxW: 760, maxRows: 2, LEAD: 0.05, HOLD: 0.5, TAIL: 0.3 };
@@ -229,7 +229,7 @@ const measure = (s, h) => [...s].reduce((w, ch) => w + (adv[ch] ?? 0.6), 0) * h;
 for (const c of cards) { const r = wrap(c.say, { maxW: SUB.maxW, maxH: FACE.max, maxRows: SUB.maxRows, ch: 0.47, measure, minH: 40 }); c.rows = r.rows; c.size = r.h; console.log(`${c.id} ${c.size}px  ${c.rows.join(" / ")}`); }
 
 function encode(file, frames, frameAt) {
-  const p = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
+  const p = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, fail) => p.on("close", (code) => (code ? fail(new Error(`ffmpeg ${code}`)) : ok())));
   return (async () => { for (let i = 0; i < frames; i++) { const b = await frameAt(i); if (!p.stdin.write(b)) await new Promise((ok) => p.stdin.once("drain", ok)); } p.stdin.end(); await done; })();
 }

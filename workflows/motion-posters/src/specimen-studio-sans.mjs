@@ -45,7 +45,7 @@ const url = await page.evaluate(async () => {
       marks.push(...L.cells.filter((cell) => cell.char === "?" || cell.char === "!"));
       for (const r of L.rows) r.cells = L.cells.filter((cell) => cell.row === r.index);
       appendTreatmentArtwork(scene, L, { fg: "#222222", bg: "#F6F6F3" }, rect);
-      for (const m of marks) for (const d of mark(m)) scene.ops.push({ kind: "path", d, fill: "#ED1C24" });
+      for (const m of marks) for (const d of mark(m)) scene.ops.push({ kind: "path", d, fill: "#EA002A" });
       x += rect.w + rowH * 0.3;
     }
     drawPosterScene(g, scene);

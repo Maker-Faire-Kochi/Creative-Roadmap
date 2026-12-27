@@ -10,7 +10,7 @@ import { drawPosterScene } from "/studio/src/scene.js";
 import { canvas, starPath } from "/src/kit.js";
 import { rng, paintSVG } from "/src/paint.js";
 
-const C = { ind: "#3a3b9f", deep: "#2a2b86", sky: "#9fd5f4", red: "#ed1c24", yel: "#fdc902", ink: "#141414", cyan: "#00aeef" };
+const C = { ind: "#3a3b9f", deep: "#2a2b86", sky: "#9fd5f4", red: "#ea002a", yel: "#fdc902", ink: "#141414", cyan: "#00aeef" };
 const W = 1080, H = 1920, HS = { contrast: 0, variation: 0, pressure: 0.42 };
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOutBack = (k, s = 1.9) => { const u = k - 1; return 1 + (s + 1) * u * u * u + s * u * u; };

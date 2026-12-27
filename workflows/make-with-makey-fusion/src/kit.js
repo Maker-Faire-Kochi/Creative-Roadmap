@@ -10,3 +10,12 @@ function alphaBox(img) { // tight box of the opaque pixels, in image px
 }
 const starPath = (x, y, r, rot) => { let d = ""; for (let i = 0; i < 10; i++) { const a = rot - Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.46 : r; d += `${i ? "L" : "M"}${(x + Math.cos(a) * rr).toFixed(1)},${(y + Math.sin(a) * rr).toFixed(1)}`; } return d + "Z"; };
 export { canvas, load, alphaBox, starPath };
+// the moon behind Makey for a night event (backdrop "moon", in place of the burst): the burst's yellow halftone page as
+// a disc with an ink edge, an orange shadow side and a few craters
+export function moonSVG(cx, cy, R) {
+  const craters = [[-0.62, -0.42, 0.15], [-0.74, 0.12, 0.09], [0.5, -0.66, 0.11], [0.74, -0.2, 0.15], [0.66, 0.36, 0.08], [-0.5, 0.58, 0.12], [-0.22, -0.8, 0.07]];
+  return `<defs><pattern id="mn" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#fdc902"/><circle cx="5.5" cy="5.5" r="1.7" fill="#f39200"/></pattern><pattern id="mn2" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#fdc902"/><circle cx="5.5" cy="5.5" r="4.2" fill="#f39200"/></pattern></defs>`
+    + `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#mn2)"/><path d="M${cx - R * 0.5},${cy + R * 0.866} A${R},${R} 0 1 1 ${cx + R * 0.866},${cy + R * 0.5} A${R * 1.05},${R * 1.05} 0 0 1 ${cx - R * 0.5},${cy + R * 0.866}Z" fill="url(#mn)"/>`
+    + craters.map(([x, y, s]) => `<circle cx="${cx + x * R}" cy="${cy + y * R}" r="${s * R}" fill="#f39200" stroke="#141414" stroke-width="4"/>`).join("")
+    + `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#141414" stroke-width="6"/>`;
+}

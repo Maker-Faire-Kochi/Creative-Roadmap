@@ -121,7 +121,7 @@ With only the engine named, the voice comes from the spec's `voices`, then from 
 - **Copy:** Malayalam grammar with the English maker words kept in English on screen (`lines.ml`), spelled in Malayalam script for the voice (`speak.ml`). "Maker Faire Kochi" stays in English. No event date: COMING SOON (`ഉടൻ വരുന്നു`).
 - **Voice:** an English voice is a neutral US voice unless the user asks for another (`voicesWhy`). Ask before using HeyGen; say when a line goes to Microsoft or Google.
 - **Render only when asked.** Build, then review in Studio.
-- **AI label:** a reel narrated by a text-to-speech voice is scheduled with `--ai-label` ([instagram-scheduling](../instagram-scheduling/README.md#trial-reels-from-a-phone-wireless-debugging)).
+- **AI label:** a reel narrated by a text-to-speech voice must carry Instagram's AI label when it is posted (posting is done by hand).
 - **Logo:** the official long lockup in the footer and the end card's lockup, intact.
 - **Output out of git:** the project, the cache, the bake-off and the MP4 all stay in `output/`.
 

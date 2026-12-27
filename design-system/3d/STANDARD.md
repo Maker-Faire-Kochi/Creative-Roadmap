@@ -24,7 +24,7 @@ Every 3D object in Maker Faire Kochi motion work looks like it belongs to one se
 | wood / woodDark | `#D9C4A1` / `#A88B63` | wood, card, cloth |
 | water | `#DCE6EC` | glass, pale blue |
 | leaf | `#8FA77E` | plants, circuit boards |
-| red | `#ED1C24` | **purpose only:** a drive input (crank, motor), an action, a fault (spark) |
+| red | `#EA002A` | **purpose only:** a drive input (crank, motor), an action, a fault (spark) |
 | cyan | `#00AEEF` | **purpose only:** a selection, a connection (links, a rejoined cable) |
 | accent | `#225DAC` | **one per scene:** the beam blue, or one figure's garment |
 

@@ -37,7 +37,7 @@ export async function init(o: StageOptions) {
   renderer.setPixelRatio(1)
   renderer.setSize(o.width, o.height, false)
   renderer.setClearColor(0x000000, 0)
-  const palette = readPalette()
+  const palette = { ...readPalette(), red: '#EA002A' } // the campaign red (guidelines/UPSTREAM.md § Local deviations); the website submodule still has #ED1C24
   const materials = createMaterials(palette)
   // No shadows: the website's actors and scenes lay a soft contact-shadow blob under everything standing; the
   // posters draw none (design-system/3d/STANDARD.md).

@@ -1,0 +1,20 @@
+{
+  "slug": "challenge-1",
+  "status": "Draft 2026-12-21: the Week 1 challenge callout, asked for by the user. Words from makerfaire.in/makewithmakey/challenges/1 (title) and makerfaire.in/makewithmakey ('open now'). Awaiting the user's review.",
+  "direction": "Make with Makey fusion (DESIGN.md)",
+  "label": "MAKE WITH\nMAKEY",
+  "headline": "CAPTURE\nTHE\nCONVERSATION",
+  "url": "https://makerfaire.in/makewithmakey/challenges/1",
+  "urlShown": "makerfaire.in/makewithmakey/challenges/1",
+  "copyWhy": "Headline 'Capture the conversation' and 'Week 1 challenge' from makerfaire.in/makewithmakey/challenges/1 (page returned 200 on 2026-12-21); 'open now' from makerfaire.in/makewithmakey. No dates, deadlines, prizes, venues or eligibility.",
+  "strings": {
+    "why": "Random strings (Lenny's Newsletter / Chimala technique), drawn once and kept so the posters re-render the same. round shuffles the six archetypes over the posters; each poster's string sets its variations. --reroll draws new ones.",
+    "round": "mM4D2f24",
+    "posters": {
+      "main": "k4bOyXxq"
+    }
+  },
+  "posters": [
+    { "id": "main", "kicker": "WEEK 1 CHALLENGE", "name": "OPEN NOW", "pose": "listen" }
+  ]
+}

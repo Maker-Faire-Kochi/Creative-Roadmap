@@ -31,7 +31,7 @@ const WIPE = 0.4, END = 2.6; // opener wipe; end card length (the motion posters
 // wipe in miniature, with a whoosh.
 const TX = 0.5;
 const QR_IN = 0.9; // cta end card: the QR plates pop in after Makey has landed and started to wave
-const RED = "#ED1C24", WHITE = "#FFFFFF";
+const RED = "#EA002A", WHITE = "#FFFFFF";
 // Opener lettering: margin round the frame, rows staggered by ROW_GAP, each squashing in over IN_DUR.
 const OPENER = { margin: 44, bottomExtra: 40, rowGap: 0.16, inDur: 0.5, energy: 1, curve: "smooth" };
 // Subtitle cards: up to 4 rows in 760 px (Studio Sans up to 60 px; Plex Mono per FACES below); a card opens LEAD before its phrase, holds
@@ -173,7 +173,7 @@ for (const c of cards) {
 await browser.close();
 
 function encode(file, frames, frameAt) {
-  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, fail) => ff.on("close", (code) => (code ? fail(new Error(`ffmpeg ${code}`)) : ok())));
   return (async () => {
     for (let i = 0; i < frames; i++) { const b = await frameAt(i); if (!ff.stdin.write(b)) await new Promise((ok) => ff.stdin.once("drain", ok)); }

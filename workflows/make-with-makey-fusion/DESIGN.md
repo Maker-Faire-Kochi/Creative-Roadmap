@@ -43,7 +43,7 @@ y 1715, clear of the reply bar, and nothing important sits above y 210.
 |---|---|---|
 | Indigo ground | `#3a3b9f` | The page. The paint plate's strokes stay tonal |
 | Deep indigo dots | `#2a2b86` | The halftone screen that darkens toward the edges (18 px screen at 15°), for depth |
-| Maker red | `#ed1c24` | Makey (always), the headline's red plate, splatter, the comet's rim |
+| Maker red | `#ea002a` | Makey (always), the headline's red plate, splatter, the comet's rim |
 | Cyan | `#00aeef` | The headline's cyan plate; the halftone in Makey's white parts |
 | Sky | `#9fd5f4` | **Only** Makey's brush outline and the URL. Never a splash or a halo, never round the comic marks (the team found light blue behind Makey "off", 2026-12-15) |
 | Yellow | `#fdc902` | Caption boxes, the burst (with `#f39200` dots), sparkles, the comet's core |
@@ -139,6 +139,7 @@ drawn pixels clear them.
 | Post | 1080×1350, saved 2160×2700 | As § 1 | `node src/build.mjs <slug>` (this workflow) |
 | Story | 1080×1920, saved 2160×3840 | Text inside y 210–1715 | Same |
 | Session cover (Luma, banners) | 2160×2160 for Luma (square, ≥800 px, Luma rounds the corners); 3840×2160 for 16:9 | § 8.1. Dates allowed (asked) | `node src/session.mjs <name>` (this workflow) |
+| Carousel | 1080×1350, saved 2160×2700 | Cover and CTA in this look (§ 1–7; the CTA has the QR, the cover none); inside slides as clean pages (white paper in the indigo clipped-corner frame, the flat-style Makey with CC0 models, Anton statement), no logo inside | [`make-with-makey-carousels`](../make-with-makey-carousels/README.md): `node src/build.mjs <slug>` |
 | CTA end card | 1080×1920, 6 s, 30 fps, MP4 | The fusion ground with headline, text block, QR and logo. Makey enters with a move (§ 9) and lands on the words | [`makey-animations`](../makey-animations/README.md): `node src/cta.mjs <slug>` |
 | Makey animation | 1080×1080, 24 fps, transparent | WebM (VP9 alpha), HEVC .mov with alpha, ProRes 4444, GIF, APNG | [`makey-animations`](../makey-animations/README.md): `node src/animate.mjs <move>` |
 
@@ -192,4 +193,5 @@ A workshop or session in the sprint gets one cover per format, from `content/ses
 | Session cover: a hook title (PROMPT TO PROJECT), not a plain description (VIBE CODING YOUR PROJECT) | **Selected** (2026-12-16, the team: "Vibe illa per") |
 | Session cover backdrop: the comic code window (random-string pick of five), in place of the burst | **Selected** (2026-12-16) |
 | Fun poses `starjump`, `disco`, `dab`; MAKE WITH MAKEY as the headline with REGISTER NOW small (`make-with-makey-headline`, the dab) | Exploratory (2026-12-16) |
+| Moon backdrop (`backdrop: "moon"`) in place of the burst and comet, for night events; first used on the Calicut BuildSprint | Exploratory (2026-12-24) |
 | Sparkles now measured against Makey's true size (they could land on him) | Fix (2026-12-16) |

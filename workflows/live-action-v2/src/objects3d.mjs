@@ -39,7 +39,7 @@ export async function render3d({ scene, out, width: W, height: H, dur, still }) 
   const frame = (t) => page.evaluate((t) => window.frame(t), t).then((d) => Buffer.from(d.split(",")[1], "base64"));
   if (still != null) fs.writeFileSync(out, await frame(still));
   else {
-    const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "18", "-auto-alt-ref", "0", out], { stdio: ["pipe", "inherit", "inherit"] });
+    const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "18", "-auto-alt-ref", "0", out], { stdio: ["pipe", "inherit", "inherit"] });
     const done = new Promise((ok, fail) => ff.on("close", (c) => (c ? fail(new Error(`ffmpeg ${c}`)) : ok())));
     for (let i = 0, n = Math.round(dur * FPS); i < n; i++) { const b = await frame(i / FPS); if (!ff.stdin.write(b)) await new Promise((ok) => ff.stdin.once("drain", ok)); }
     ff.stdin.end(); await done;

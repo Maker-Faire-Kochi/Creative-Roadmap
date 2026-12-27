@@ -2,7 +2,9 @@
 // Everything v1 does (workflows/live-action: the Poster Studio opener, the footage at its locked framing with Anton
 // subtitle cards, the end card), plus:
 //   moments[]   timed treatments on stressed words, one composition each (README: "Moments"):
-//               cutouts (photo stickers), objects (design-system 3D), year (3D digits), logo (the official lockup)
+//               cutouts (photo stickers), objects (design-system 3D), year (3D digits), logo (the official lockup),
+//               poster (one of our finished posters, e.g. a session cover, pops up when it is mentioned)
+//   end.kind "video": a finished end card MP4 played whole with its own sound (e.g. a makey-animations CTA card)
 //   transitions between clips ("flash" | "sweep") and into the end card ("plate" | "sweep" | "cut")
 // v1's library modules are imported unchanged; this file is a fork of v1's build.mjs (a script, not importable).
 // usage: node src/build.mjs <slug> [--render] [--no-check]
@@ -28,7 +30,7 @@ const WIPE = 0.4, END = 2.6;
 const TX = 0.5;       // sweep: the red panel's pass (v1)
 const EXIT = 0.43;    // plate: the end card starts this long before the footage ends, under the shrinking screen
 const QR_IN = 0.9;
-const RED = "#ED1C24", WHITE = "#FFFFFF", INK = "#222222";
+const RED = "#EA002A", WHITE = "#FFFFFF", INK = "#222222";
 const OPENER = { margin: 44, bottomExtra: 40, rowGap: 0.16, inDur: 0.5, energy: 1, curve: "smooth" };
 const SUB = { color: RED, maxW: 760, maxH: 60, maxRows: 4, lead: 0.22, pad: 0.1 };
 const SUB_TIME = { LEAD: 0.05, HOLD: 0.5, TAIL: 0.3 };
@@ -70,8 +72,11 @@ for (const [i, c] of clips.entries()) if (c.frame) {
   const f = c.frame;
   if (f.x > 0 || f.y > 0 || f.x + f.width < W || f.y + f.height < H) { console.error(`clips[${i}].frame leaves the frame uncovered`); process.exit(2); }
 }
+const probe = (file) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }));
+const r3 = (v) => Math.round(v * 1000) / 1000;
 const endSpec = { kind: "poster", ...spec.end };
-const END_SEC = endSpec.seconds ?? (endSpec.kind === "cta" ? 6 : END);
+const endFile = ["poster", "video"].includes(endSpec.kind) ? resolveInput(endSpec.from, "end.from") : null;
+const END_SEC = endSpec.kind === "video" ? r3(probe(endFile)) : endSpec.seconds ?? (endSpec.kind === "cta" ? 6 : END);
 // Transitions: between clips "flash" (default) or "sweep"; into the end card "plate", "sweep" or "cut" (default; v1's
 // end.transition "sweep" is still read).
 const TR = { between: spec.transitions?.between ?? "flash", end: spec.transitions?.end ?? endSpec.transition ?? "cut" };
@@ -81,17 +86,16 @@ const inputs = new Map(clips.map((c, i) => [c, resolveInput(c.src, `clips[${i}].
 const fromInputs = (c) => inputs.get(c);
 need("sfxDir", "SFX library");
 if (!fs.existsSync(LABEL_FONT)) { console.error(`label font missing: ${LABEL_FONT}`); process.exit(2); }
-const endFile = endSpec.kind === "poster" ? resolveInput(endSpec.from, "end.from") : null;
 if (endSpec.kind === "cta" && !(endSpec.qr?.length >= 1 && endSpec.qr.length <= 2)) { console.error("end.qr: one or two { url, caption }"); process.exit(2); }
 
-const probe = (file) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }));
-const r3 = (v) => Math.round(v * 1000) / 1000;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const flat = (say) => say.replace(/\s*\/\s*/g, " ");
 
 // ── Timeline ──────────────────────────────────────────────────────────────────
-const openerSec = spec.opener.seconds ?? 3, rows = spec.opener.text.split("\n").length;
-const footageAt = r3(openerSec - WIPE);
+// No `opener` key: the story starts on the footage (no Studio callout).
+const opener = spec.opener ?? null;
+const openerSec = opener ? opener.seconds ?? 3 : 0, rows = opener ? opener.text.split("\n").length : 0;
+const footageAt = opener ? r3(openerSec - WIPE) : 0;
 let run = 0;
 for (const [i, c] of clips.entries()) { c.n = i + 1; c.dur = r3(probe(fromInputs(c))); c.at = r3(run); run += c.dur; }
 const footageDur = r3(run), endAt = r3(footageAt + footageDur);
@@ -125,11 +129,13 @@ for (const d of ["assets/subs", "assets/sfx", "assets/fonts", "assets/moments", 
 const { browser, page, png } = await openStudioPage();
 await page.evaluate(async () => { window.O = await import("/x/opener.mjs"); window.S = await import("/x/subtitle.mjs"); });
 const M = OPENER.margin;
-await page.evaluate((p) => window.O.init(p), {
-  width: W, height: H, fps: FPS, loop: spec.opener.loop ?? 4, text: spec.opener.text, fg: WHITE, bg: RED, settings: spec.opener.settings ?? {},
-  rect: { x: M, y: M, w: W - 2 * M, h: H - 2 * M - OPENER.bottomExtra }, ...OPENER,
-});
-await encode(path.join(OUT, "assets/opener.mp4"), Math.round(openerSec * FPS), (i) => page.evaluate((n) => window.O.frame(n), i).then(png));
+if (opener) {
+  await page.evaluate((p) => window.O.init(p), {
+    width: W, height: H, fps: FPS, loop: opener.loop ?? 4, text: opener.text, fg: WHITE, bg: RED, settings: opener.settings ?? {},
+    rect: { x: M, y: M, w: W - 2 * M, h: H - 2 * M - OPENER.bottomExtra }, ...OPENER,
+  });
+  await encode(path.join(OUT, "assets/opener.mp4"), Math.round(openerSec * FPS), (i) => page.evaluate((n) => window.O.frame(n), i).then(png));
+}
 const sizes = {};
 let measure;
 if (FACE.font && FACE.ch !== 0.6) {
@@ -158,7 +164,7 @@ for (const c of cards) {
 await browser.close();
 
 function encode(file, frames, frameAt) {
-  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, fail) => ff.on("close", (code) => (code ? fail(new Error(`ffmpeg ${code}`)) : ok())));
   return (async () => {
     for (let i = 0; i < frames; i++) { const b = await frameAt(i); if (!ff.stdin.write(b)) await new Promise((ok) => ff.stdin.once("drain", ok)); }
@@ -168,11 +174,31 @@ function encode(file, frames, frameAt) {
 }
 
 // ── Media: footage, end card, SFX, label font ───────────────────────────────
-for (const c of clips) fs.copyFileSync(fromInputs(c), path.join(OUT, `assets/footage-${c.n}.mp4`));
+// Footage that isn't already H.264 at the story's size and rate (a phone's 4K HEVC at 60 fps) is converted once, into
+// the cache, to cover the 1080×1920 frame at 30 fps; framing (clips[].frame) is in frame px, so it is unchanged.
+for (const c of clips) {
+  const src = fromInputs(c), dst = path.join(OUT, `assets/footage-${c.n}.mp4`);
+  const v = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name,width,height,r_frame_rate", "-of", "json", src], { encoding: "utf8" })).streams[0];
+  if (v.codec_name === "h264" && Math.max(v.width, v.height) <= 1920 && v.r_frame_rate.split("/").reduce((a, b) => a / b) <= 30.5) { fs.copyFileSync(src, dst); continue; }
+  const st = fs.statSync(src), conv = path.join(CACHE, "footage", `${path.basename(src, path.extname(src))}-${st.size}-${Math.round(st.mtimeMs)}.mp4`);
+  if (!fs.existsSync(conv)) {
+    fs.mkdirSync(path.dirname(conv), { recursive: true });
+    console.log(`footage ${c.n}: ${v.codec_name} ${v.width}×${v.height} ${v.r_frame_rate} → H.264 ${W}×${H} ${FPS} fps (cached)`);
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", src, "-vf", `scale=${W}:${H}:force_original_aspect_ratio=increase:flags=lanczos,fps=${FPS}`, "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", conv + ".part.mp4"]);
+    fs.renameSync(conv + ".part.mp4", conv);
+  }
+  fs.copyFileSync(conv, dst);
+}
 const qrs = [];
 if (endSpec.kind === "poster") {
   const endSrc = endFile;
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", String(probe(endSrc) - END), "-i", endSrc, "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", "-r", String(FPS), path.join(OUT, "assets/end.mp4")]);
+} else if (endSpec.kind === "video") {
+  // A finished card, played whole: picture in the end composition, its own sound as a track in the main timeline.
+  execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", endFile, "-an", "-vf", `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${FPS}`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", path.join(OUT, "assets/end.mp4")]);
+  const hasAudio = execFileSync("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", endFile], { encoding: "utf8" }).trim();
+  if (hasAudio) execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", endFile, "-vn", "-c:a", "aac", "-b:a", "192k", path.join(OUT, "assets/end-audio.m4a")]);
+  endSpec.audio = !!hasAudio;
 } else {
   const r = await renderEndCard({ ground: endSpec.ground ?? "blue", seconds: END_SEC, label: endSpec.label, out: path.join(OUT, "assets/end.mp4") });
   endSpec.fg = r.ground.fg; endSpec.accent = r.ground.accent; endSpec.light = ["paper", "yellow", "cyan"].includes(endSpec.ground ?? "blue");
@@ -270,7 +296,24 @@ for (const m of moments) {
     tl.to("#${id}-in", { scale: 1, duration: ${grow}, ease: "power2.out" }, 0.44);
     tl.to("#${id}-in", { scale: 0, duration: 0.24, ease: "power3.in" }, ${out(0.3)});`));
     // No sound: the user removed the bass swell (2026-11-05); the pop + sparkle before it was rejected (2026-11-04).
-  } else { console.error(`moments: unknown kind "${m.kind}" (cutouts, objects, year, logo)`); process.exit(2); }
+  } else if (m.kind === "poster") {
+    // One of our finished posters (a session cover), intact: white edge + ink hairline, pops up tilted, drops away.
+    const src = resolveInput(m.image, `moments[${id}].image`), file = `assets/moments/${id}${path.extname(src)}`;
+    fs.copyFileSync(src, path.join(OUT, file));
+    credits.push({ poster: true, file, src: m.image });
+    const tilt = m.tilt ?? 0, w = m.width ?? 640;
+    write(`compositions/${id}.html`, composition(id,
+      `    #${id}-box { position: absolute; left: ${m.x ?? (W - w) / 2}px; top: ${m.y ?? 200}px; width: ${w}px; }
+    #${id}-in { transform-origin: 50% 100%; border-radius: 28px; overflow: hidden; line-height: 0;
+      box-shadow: 0 0 0 12px ${WHITE}, 0 0 0 15px ${INK}, 0 24px 48px rgba(0, 0, 0, 0.35); }
+    #${id}-in img { display: block; width: 100%; height: auto; }`,
+      `    <!-- ${said}the poster ${esc(m.image)}, intact -->
+    <div id="${id}-box"><div id="${id}-in"><img src="${file}" alt="${esc(m.alt ?? m.says ?? "poster")}" /></div></div>`,
+      `    tl.fromTo("#${id}-in", { y: 260, scale: 0.4, rotation: ${tilt * 4}, opacity: 0 }, { y: 0, scale: 1, rotation: ${tilt}, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.15);
+    tl.to("#${id}-in", { y: 1400, rotation: ${tilt * 3 || -8}, duration: 0.35, ease: "power3.in" }, ${out(0.38)});`));
+    sound(`sfx-${id}-in`, 0, SFX.pop, 0.45, reel + 0.3);
+    sound(`sfx-${id}-out`, reel + out(0.45), SFX.short, 0.28);
+  } else { console.error(`moments: unknown kind "${m.kind}" (cutouts, objects, year, logo, poster)`); process.exit(2); }
   console.log(`moment ${id}: ${m.kind} ${reel}–${r3(reel + dur)} s`);
 }
 
@@ -279,11 +322,12 @@ const cuts = clips.slice(1).map((c) => r3(footageAt + c.at));
 const sweeps = [...(TR.between === "sweep" ? cuts : []), ...(TR.end === "sweep" ? [endAt] : [])];
 const flashes = TR.between === "flash" ? cuts : [];
 for (const [r, i] of Array.from({ length: rows }, (_, i) => [i, i])) sound(`sfx-pop-${r + 1}`, 0.24 + i * OPENER.rowGap, SFX.pop, POP_VOLUMES[r % 4]);
-sound("sfx-whoosh", footageAt + 0.06, SFX.whoosh, 0.45);
+if (opener) sound("sfx-whoosh", footageAt + 0.06, SFX.whoosh, 0.45);
 sweeps.forEach((c, i) => sound(`sfx-sweep-${i + 1}`, c - 0.13, SFX.whoosh, 0.36));
 flashes.forEach((c, i) => sound(`sfx-flash-${i + 1}`, 0, SFX.cinematic, 0.26, c - 1 / FPS));
 if (TR.end === "plate") sound("sfx-plate", endStart + 0.1, SFX.whoosh, 0.4);
 if (endSpec.kind === "poster") sound("sfx-pop-end", endStart + 0.833, SFX.pop, 0.5);
+else if (endSpec.kind === "video") { /* the card carries its own sound */ }
 else { sound("sfx-pop-end", endStart + 0.24, SFX.pop, 0.5); sound("sfx-pop-qr", endStart + QR_IN + 0.24, SFX.pop, 0.42); }
 // Lanes: the sound effects share a few Studio rows, none overlapping in a row.
 const lanes = [];
@@ -329,9 +373,9 @@ write("index.html", `<!doctype html>
          0–${openerSec} s opener (wipes up at ${footageAt} s) · ${footageAt}–${endAt} s footage + subtitles · ${endStart}–${total} s end card
 ${moments.map((m) => `         ${m.reel} s  ${m.kind}${m.says ? `: ${esc(m.says)}` : ""}`).join("\n")} -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="${W}" data-height="${H}" data-motion-blur="on">
-      <div id="opener" data-composition-id="opener" data-composition-src="compositions/opener.html"
+${opener ? `      <div id="opener" data-composition-id="opener" data-composition-src="compositions/opener.html"
         data-start="0" data-duration="${openerSec}" data-track-index="0" data-track-kind="graphics" data-width="${W}" data-height="${H}"></div>
-      <div id="screen">
+` : ""}      <div id="screen">
 ${clips.map((c, i) => {
   const last = i === clips.length - 1;
   const fades = `data-fade-in="${i === 0 ? 0.25 : 0.06}"${!last ? ` data-fade-out="0.06"` : TR.end === "sweep" ? ` data-fade-out="0.06"` : TR.end === "plate" ? ` data-fade-out="0.12"` : ""}`;
@@ -347,7 +391,7 @@ ${sweeps.map((c, i) => `      <div id="tx-${i + 1}" class="clip tx" data-start="
 ${flashes.map((c, i) => `      <div id="flash-${i + 1}" class="clip flash" data-start="${r3(c - 0.3)}" data-duration="0.75" data-track-index="0" data-layout-allow-overflow><div class="flash-red"></div><div class="flash-white"></div></div>`).join("\n")}
       <div id="end" data-composition-id="end" data-composition-src="compositions/end.html"
         data-start="${endStart}" data-duration="${END_SEC}" data-track-index="4" data-track-kind="graphics" data-width="${W}" data-height="${H}"></div>
-${sfx.map((x) => `      <audio id="${x.id}" class="clip" data-start="${x.at}" data-duration="${x.s.dur}" data-track-index="${x.lane}" src="assets/sfx/${x.s.file}" data-volume="${x.vol}"></audio>`).join("\n")}
+${endSpec.audio ? `      <audio id="end-audio" class="clip" data-start="${endStart}" data-duration="${END_SEC}" data-track-index="5" src="assets/end-audio.m4a" data-volume="1"></audio>\n` : ""}${sfx.map((x) => `      <audio id="${x.id}" class="clip" data-start="${x.at}" data-duration="${x.s.dur}" data-track-index="${x.lane}" src="assets/sfx/${x.s.file}" data-volume="${x.vol}"></audio>`).join("\n")}
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -370,14 +414,14 @@ ${TR.end === "plate" ? `      // plate: the screen shrinks into a tilted white-e
 </html>
 `);
 
-write("compositions/opener.html", `<template>
+if (opener) write("compositions/opener.html", `<template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
     #opener-slide { position: absolute; inset: 0; background: ${RED}; }
     #opener-video { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; object-fit: cover; }
   </style>
   <div id="root" data-composition-id="opener" data-width="${W}" data-height="${H}">
-    <!-- ${esc(spec.opener.text.replace(/\n/g, " "))}: the Poster Studio letters (assets/opener.mp4); wipes up at ${footageAt} s. -->
+    <!-- ${esc(opener?.text.replace(/\n/g, " "))}: the Poster Studio letters (assets/opener.mp4); wipes up at ${footageAt} s. -->
     <div id="opener-slide" data-layout-allow-overflow>
       <video id="opener-video" class="clip" data-start="0" data-duration="${openerSec}" data-track-index="0" src="assets/opener.mp4" muted playsinline></video>
     </div>
@@ -428,7 +472,21 @@ ${cards.map((c, i) => `    <!-- ${esc(subLang === "en" ? `said: ${c.spoken}` : c
 
 const QR_PLATE = 420, QR_PAD = 18, QR_TOP = 960;
 const qrCols = qrs.length === 2 ? [70, 590] : [(W - QR_PLATE) / 2];
-if (endSpec.kind === "cta") write("compositions/end.html", `<template>
+if (endSpec.kind === "video") write("compositions/end.html", `<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #end-video { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="${W}" data-height="${H}">
+    <!-- The finished end card ${esc(endSpec.from)}, played whole (its sound is the main timeline's end-audio track) -->
+    <video id="end-video" class="clip" data-start="0" data-duration="${END_SEC}" data-track-index="0" src="assets/end.mp4" muted playsinline></video>
+  </div>
+  <script>
+    window.__timelines["end"] = gsap.timeline({ paused: true });
+  </script>
+</template>
+`);
+else if (endSpec.kind === "cta") write("compositions/end.html", `<template>
   <style>
     @font-face { font-family: "IBM Plex Mono MF"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
     #root { position: absolute; inset: 0; }
@@ -486,7 +544,7 @@ const ss = (t) => t.toFixed(2);
 write("SUBTITLES.md", `# ${spec.title}: subtitles\n\n${spec.status ?? ""}\n\n${clips.map((c) => `- Clip ${c.n}: \`${c.src}\`, reel ${ss(footageAt + c.at)}–${ss(footageAt + c.at + c.dur)} s`).join("\n")}\n\nClip time is seconds into that clip.\n\n| # | Clip | Reel time | Clip time | On screen${subLang === "en" ? " (English)" : ""} | ${subLang === "en" ? "Spoken" : "Means"} |\n|---|---|---|---|---|---|\n${cards.map((c, i) => `| ${i + 1} | ${c.clip} | ${ss(c.start + footageAt)}–${ss(c.end + footageAt)} | ${ss(c.src.start)}–${ss(c.src.end)} | ${c.say} | ${subLang === "en" ? c.spoken : c.means ?? ""}${c.split ? ` (part ${c.split})` : ""} |`).join("\n")}\n\n## Moments\n\n| Reel | Kind | On | Clip time |\n|---|---|---|---|\n${moments.map((m) => `| ${ss(m.reel)}–${ss(m.reel + m.dur)} | ${m.kind} | ${m.says ?? ""} | ${m.clip.n}: ${ss(m.at)}–${ss(m.at + m.dur)} |`).join("\n")}\n`);
 // Credits for what this story shows (photos with their licences; 3D and SFX are credited in the README).
 const seen = new Set();
-write("CREDITS.md", `# ${spec.title}: credits\n\nPhotos (cut out with macOS Vision, white sticker edge + ink hairline added):\n\n${credits.filter((c) => !seen.has(c.url) && seen.add(c.url)).map((c) => `- \`${c.file}\`: ${c.title ?? ""}, ${c.page}, ${c.author}, ${c.licence}, sha256 ${c.sha256}${c.note ? `. ${c.note}` : ""}`).join("\n") || "- none"}\n\n3D: design-system/3d (Kenney CC0 models, the beam kit). Logo: brand/logo/official, intact. SFX: media-use library, Pixabay licence.\n`);
+write("CREDITS.md", `# ${spec.title}: credits\n\nPhotos (cut out with macOS Vision, white sticker edge + ink hairline added):\n\n${credits.filter((c) => !c.poster && !seen.has(c.url) && seen.add(c.url)).map((c) => `- \`${c.file}\`: ${c.title ?? ""}, ${c.page}, ${c.author}, ${c.licence}, sha256 ${c.sha256}${c.note ? `. ${c.note}` : ""}`).join("\n") || "- none"}${credits.some((c) => c.poster) ? `\n\nPosters (ours, shown intact):\n\n${credits.filter((c) => c.poster).map((c) => `- \`${c.file}\`: ${c.src}`).join("\n")}` : ""}\n\n3D: design-system/3d (Kenney CC0 models, the beam kit). Logo: brand/logo/official, intact. SFX: media-use library, Pixabay licence.\n`);
 console.log(`project: ${path.relative(REPO, OUT)}  (${total} s: opener 0–${openerSec}, footage ${footageAt}–${endAt}, end ${endStart}–${total})`);
 
 // ── Check and render ─────────────────────────────────────────────────────────

@@ -21,4 +21,5 @@ export function preflight() {
   for (const [what, f, fix] of [["the Poster Studio submodule", path.join(STUDIO, "src/treatment.js"), "git submodule update --init"], ["Three.js", path.join(THREE_DIR, "build/three.module.js"), "npm --prefix design-system install"]])
     if (!fs.existsSync(f)) throw new Error(`${what} is missing (${path.relative(REPO, f)}): run ${fix}`);
 }
-export const launch = () => { preflight(); return chromium.launch({ executablePath: CHROME, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] }); };
+// the last two flags make the page's drawing repeatable: without them about one render in six differed by 0.07% of its pixels (2026-12-27)
+export const launch = () => { preflight(); return chromium.launch({ executablePath: CHROME, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "--num-raster-threads=1", "--disable-gpu-rasterization"] }); };

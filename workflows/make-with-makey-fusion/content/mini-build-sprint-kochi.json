@@ -1,0 +1,27 @@
+{
+  "slug": "mini-build-sprint-kochi",
+  "status": "Draft 2026-12-25: mini build sprint at TinkerSpace Kochi, Sat 26 Dec 2026, 10 AM to 2 PM (the user). Awaiting the user's review.",
+  "direction": "Make with Makey fusion (DESIGN.md)",
+  "label": "MAKE WITH\nMAKEY",
+  "headline": "MINI\nBUILD\nSPRINT",
+  "url": "https://makerfaire.in/makewithmakey/register",
+  "urlShown": "makerfaire.in/makewithmakey/register",
+  "copyWhy": "Name, venue and format (see the technologies, then build) from the user, 2026-12-25. Date (Sat 26 Dec) and hours (10 AM to 2 PM) from the user, 2026-12-25. The URL is the sprint's registration; no separate event page was given.",
+  "strings": {
+    "why": "Random strings (DESIGN.md § 5), kept so the poster re-renders the same. giant (a small Makey on huge words) was chosen for a mini sprint; round was drawn until it dealt giant.",
+    "round": "7NxyZK2D",
+    "posters": {
+      "main": "nDeGXxvm"
+    }
+  },
+  "posters": [
+    {
+      "id": "main",
+      "kicker": "SEE HOW IT WORKS, THEN BUILD",
+      "name": "SAT 26 DEC\n10 AM – 2 PM\nTINKERSPACE KOCHI",
+      "pose": "proud",
+      "fx3": [],
+      "makeyX": 0.555
+    }
+  ]
+}
