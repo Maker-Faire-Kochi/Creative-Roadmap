@@ -61,10 +61,14 @@ export const LOOK = {
   logo: "long", frame: true, tall: 1.25, tagArt: true, status: "draft for review (agent, 2026-12-04)",
 };
 
+/** Make with Makey's own: the look plus the TinkerSpace logo on the closing slide (user, 2026-12-28). Not in LOOK, which
+ *  the awareness and event-announcement carousels reuse. */
+const CAMPAIGN = { ...LOOK, partner: true };
+
 /** The carousels: cover (the callout), one statement a slide, the CTA. */
 export const PIECES = {
   "who-is-makey": {
-    n: 1, name: "Who is Makey", ...LOOK,
+    n: 1, name: "Who is Makey", ...CAMPAIGN,
     copy: {
       carousel: [
         { kind: "cover", callout: "WHO IS\nMAKEY?", art: "makey-tools", flip: true, facts: [] },
@@ -77,19 +81,19 @@ export const PIECES = {
     },
   },
   "stay-tuned": {
-    n: 2, name: "Make with Makey: stay tuned", ...LOOK,
+    n: 2, name: "Make with Makey: stay tuned", ...CAMPAIGN,
     copy: {
       carousel: [
         { kind: "cover", callout: MWM3, textOnly: true, facts: ["name"] },
         { kind: "point", head: "A pre-event of *Maker Faire Kochi.*", art: "kerala-kochi", facts: ["pre-event"] },
         { kind: "point", head: "With maker spaces across *Kerala.*", art: "kerala-spaces", flip: true, facts: ["partner-spaces"] },
         { kind: "point", head: "A build sprint. Starts *15 December.*", art: "makey-fix", facts: ["sprint", "start-date"] },
-        { flip: true, kind: "cta", cta: ST, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
+        { flip: true, kind: "cta", ctaMaxh: 500, cta: ST, body: "Make with Makey.", art: "makey-tools", facts: ["name"] },
       ],
     },
   },
   "explainer": {
-    n: 3, name: "Make with Makey: what it is", ...LOOK,
+    n: 3, name: "Make with Makey: what it is", ...CAMPAIGN,
     copy: {
       carousel: [
         { kind: "cover", callout: MWM3, textOnly: true, facts: ["name"] },

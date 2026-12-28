@@ -63,6 +63,8 @@ export const H = {
     `<div class="body" data-qa="body" id="${id}" data-fit="${max}" data-min="${min}"${hug ? " data-hug" : ""} style="height:${h}px;flex:none;${style}">${esc(plain(text))}</div>`,
   label: (text, { h, max, id = "label", style = "", min = 14 } = {}) =>
     `<div class="label" data-qa="label" id="${id}" data-fit="${max}" data-min="${min}" style="height:${h}px;line-height:${h}px;flex:none;${style}">${esc(text)}</div>`,
+  /** TinkerSpace by TinkerHub (brand/logo/partners), black on a white plate of the border lockup's height `h`. */
+  partner: (h) => `<div data-qa="logo" id="partner" style="height:${h}px;width:${Math.round(h / 0.215)}px;flex:none;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><img src="/brand/logo/partners/tinkerspace-by-tinkerhub-black.png" style="height:${Math.round(h * 0.72)}px;width:auto" alt="TinkerSpace by TinkerHub"></div>`,
   logo: (variant, h, { id = "logo", style = "" } = {}) =>
     `<img data-qa="logo" id="${id}" src="/brand/logo/official/${LOGOS[variant]}" style="height:${h}px;width:auto;flex:none;${style}" alt="Maker Faire Kochi">`,
   /** Art fills its container (contain), aligned by ax/ay (0..1), at `fill` of the container. */

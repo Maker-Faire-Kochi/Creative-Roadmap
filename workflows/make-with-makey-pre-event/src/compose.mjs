@@ -57,9 +57,11 @@ function slide(t, f, s, A) {
       ? H.head(s.ctaHead, { h: s.ctaH ?? 520, max: s.ctaMax ?? 150, min: 56, id: "cta", style: "color:#FFFFFF", hug: true, cls: s.headCls })
       : signoff(t, s, { maxh: s.ctaMaxh ?? (s.ml ? 300 : 640), plate: null, fg: "#FFFFFF" });
     const cta = block + (s.body ? H.head(s.body, { h: 260, max: 120, min: 56, style: line, hug: true, id: "cta-line" }) : "");
-    inner = s.flip
-      ? `<div class="grow" style="margin-bottom:10px">${H.art(A(s.art), { sticker: true, ax: 0.85, ay: 0.4, fill: 1 })}</div>${cta}<div style="height:0;flex:none"></div>${logoRow("<div></div>", "border")}`
-      : `${cta}<div class="row grow" style="align-items:flex-end;justify-content:space-between;gap:40px"><div style="flex:none">${H.logo("border", L.border)}</div><div class="grow" style="height:100%">${H.art(A(s.art), { sticker: true, ax: 0.9, fill: 1 })}</div></div>`;
+    // Make with Makey (`partner`): TinkerSpace at the top right, the lockup always at the bottom left (user, 2026-12-28).
+    const top = t.partner ? `<div class="row" style="justify-content:flex-end;flex:none;margin-bottom:16px">${H.partner(L.border)}</div>` : "";
+    inner = top + (s.flip
+      ? `<div class="grow" style="margin-bottom:10px">${H.art(A(s.art), { sticker: true, ax: 0.85, ay: 0.4, fill: 1 })}</div>${cta}<div style="height:0;flex:none"></div>${t.partner ? `<div class="row" style="flex:none">${H.logo("border", L.border)}</div>` : logoRow("<div></div>", "border")}`
+      : `${cta}<div class="row grow" style="align-items:flex-end;justify-content:space-between;gap:40px"><div style="flex:none">${H.logo("border", L.border)}</div><div class="grow" style="height:100%">${H.art(A(s.art), { sticker: true, ax: 0.9, fill: 1 })}</div></div>`);
   }
   return `${panel}<div class="col" style="left:${P}px;top:${PT}px;width:${W}px;height:${f.h - PT - PB}px;gap:20px">${inner}</div>`;
 }

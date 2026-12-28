@@ -130,7 +130,7 @@ drawn pixels clear them.
 
 - **QR:** the register URL with its 4-module quiet zone on a white plate, never recoloured or covered. Every build
   decodes each saved PNG and stops if a code doesn't read back the spec's URL (`qa.json`).
-- **Logo:** the border lockup on indigo, intact: original proportions and colours, never overlapped (AGENTS.md).
+- **Logo:** the border lockup on indigo, intact: original proportions and colours, never overlapped (AGENTS.md). It stands at the bottom left, under the caption block (under the QR in `peek` and `side`), and the black TinkerSpace logo on a white plate of its size at the top right (`partnerPlate` in `src/kit.js`; user, 2026-12-28).
 
 ## 8. Applications
 

@@ -7,7 +7,7 @@
 // (dataset.layer) for a layer editor.
 import { layoutTreatment, appendTreatmentArtwork } from "/studio/src/treatment.js";
 import { drawPosterScene } from "/studio/src/scene.js";
-import { canvas, load, alphaBox, starPath } from "/src/kit.js";
+import { canvas, load, alphaBox, starPath, mfLogo, partnerPlate } from "/src/kit.js";
 import { rng, paintSVG } from "/src/paint.js";
 const C = { ind: "#3a3b9f", sky: "#9fd5f4", red: "#ea002a", yel: "#fdc902", ink: "#141414", cyan: "#00aeef" };
 const HS = { contrast: 0, variation: 0, pressure: 0.42 };
@@ -126,7 +126,7 @@ export async function compose({ s, makey, photo, seed }) {
     if (lead) { const el = T(tb.x, tb.y + i * rh + rh * 0.3, `<div class="tag" style="font-size:34px;background:${C.yel};color:${C.ink}">${lead}</div>`); lean(el); el.style.transformOrigin = `${origin[0] - tb.x}px ${origin[1] - (tb.y + i * rh + rh * 0.3)}px`; } });
   layer = "mentor"; { const [mx0, my0] = s.mentorAt || [70, 600]; T(mx0, my0, `<div class="tag">MENTOR</div>`); T(mx0, my0 + 52, `<div class="cap">${s.mentor}</div>`); }
   layer = "date and time"; T(...(s.whenAt || [70, 862]), `<div class="when"><b>${s.day}</b>\n${s.time}</div>`);
-  layer = "logo"; P.insertAdjacentHTML("beforeend", `<img class="abs" src="/repo/brand/logo/official/MF_Kochi_Logo_border.png" style="left:${W - 70 - 300}px;top:70px;width:300px">`);
+  layer = "logo"; P.insertAdjacentHTML("beforeend", mfLogo(70, H - 54 - 300 * 0.215, 300)); layer = "TinkerSpace logo"; P.insertAdjacentHTML("beforeend", partnerPlate(W - 70 - 300, 70, 300)); // the lockup at the bottom left, in front of Makey; TinkerSpace at the top right
   await Promise.all([...P.querySelectorAll("img")].map((i) => i.decode()));
   return { FX, FY };
 }

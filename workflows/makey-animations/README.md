@@ -9,7 +9,7 @@ Two kinds of output, both in the Make with Makey fusion look
    - REGISTER NOW with its misregistered plates;
    - the burst that pops when he lands;
    - the tag, caption box and URL;
-   - the QR and the logo;
+   - the QR, the Maker Faire Kochi lockup under the text block at the bottom left, and the TinkerSpace logo on a white plate at the top right;
    - sparkles.
 
    They close a live-action video. Run `src/cta.mjs`.

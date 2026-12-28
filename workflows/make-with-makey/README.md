@@ -8,7 +8,7 @@ Each poster has:
 - the official Make: Makey in Three.js, with halftone print shading and a light-blue brush outline;
 - the painting's indigo ground with a comic layer;
 - REGISTER NOW in the Poster Studio letters, with misregistered red and cyan plates;
-- a white tag, a yellow caption box, sparkles, the QR and the official lockup.
+- a white tag, a yellow caption box, sparkles, the QR, the official lockup at the bottom left and the TinkerSpace logo on a white plate at the top right.
 
 **Carousels are in this workflow too:** `src/carousel.mjs` with `content/carousels/<slug>.json`, in the same look. Their runbook is [CAROUSELS.md](CAROUSELS.md).
 

@@ -30,10 +30,8 @@
     1150,
     380
   ],
-  "whenAt": [
-    70,
-    756
-  ],
+  "mentorAt": [70, 572],
+  "whenAt": [70, 716],
   "auraR": 320,
   "auraOff": [
     16,
@@ -58,22 +56,11 @@
     ]
   ],
   "photoErode": 17,
-  "makeyHead": [
-    172,
-    962
-  ],
+  "makeyHead": [172, 908],
   "makeyHR": 44,
   "makeyRot": 9,
   "callout": "THE\nGOAT!!",
   "calloutSize": 42,
-  "bubble": [
-    300,
-    872,
-    260,
-    130
-  ],
-  "bubbleTail": [
-    228,
-    936
-  ]
+  "bubble": [300, 818, 260, 130],
+  "bubbleTail": [228, 882]
 }

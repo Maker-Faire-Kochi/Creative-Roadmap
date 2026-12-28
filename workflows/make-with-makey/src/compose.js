@@ -6,7 +6,7 @@
 // his anchors (head, hands, ground), the words, the QR and the logo, and never lets him cover the logo or the QR.
 import { layoutTreatment, appendTreatmentArtwork } from "/studio/src/treatment.js";
 import { drawPosterScene } from "/studio/src/scene.js";
-import { canvas, load, alphaBox, starPath, moonSVG } from "/src/kit.js";
+import { canvas, load, alphaBox, starPath, moonSVG, partnerPlate } from "/src/kit.js";
 import { rng, paintSVG } from "/src/paint.js";
 
 const C = { ind: "#3a3b9f", sky: "#9fd5f4", red: "#ea002a", yel: "#fdc902", paper: "#f4eedf", ink: "#141414", cyan: "#00aeef", mag: "#e6007e", white: "#ffffff" };
@@ -36,30 +36,35 @@ function letterTop(cv, x, fallback) { const g = cv.getContext("2d"), d = g.getIm
   for (let y = 0; y < cv.height; y++) for (let xx = x0; xx < x1; xx++) if (d[(y * cv.width + xx) * 4 + 3] > 128) return y / 2; return fallback; }
 
 // ---- the six archetypes: where everything goes (post 1080×1350; story 1080×1920 keeps text inside y 200–1720) ----
-function layout(arch, W, H, fmt, R, m, sk) {
+function layout(arch, W, H, fmt, R, m, sk, lines) { // lines: of the caption box
   const T = fmt === "story" ? 210 : 0, B = fmt === "story" ? 1715 : H, hgt = B - T, LW = sk.comic ? 400 : 330, LH = LW * sk.logoAR;
   const L = { label: [64, T + 54], logo: [W - 64 - LW, T + 58, LW], qr: 176, tagSize: 26, titleSize: 46, urlSize: 22 };
+  const mfY = B - 64 - LH, block = 216 + 49 * Math.max(0, lines - 2), wordsTo = mfY - 24; // the lockup stands at the bottom left (user, 2026-12-28); the caption block above it is about `block` high
   const mx = (x, w = 0) => (m > 0 ? x : W - x - w); // mirror a rect's x
   if (arch === "peek") { // his giant head rising over the bottom corner, claws on the edge, looking up at the words
     Object.assign(L, { head: { x: mx(60, 760), y: T + 190, w: 760, h: hgt * 0.34 }, headRot: -3 * m, text: [mx(64, 520), T + 190 + hgt * 0.34 + 46], qrAt: [mx(64, 200), B - 64 - 200], textW: 520,
       mk: { anchor: "head", at: [mx(W * 0.74), H - W * 0.2 - (fmt === "story" ? 150 : 0)], HR: W * R(0.2, 0.23), rot: R(-14, -8) * m } });
   } else if (arch === "hang") { // dangling from the top edge by his claws, feet just above the full-width words (about to drop on them)
-    const hy = T + hgt * 0.55;
-    Object.assign(L, { label: [mx(W - 64 - 400, 400), T + 54], logo: [mx(W - 64 - LW, LW), T + 54 + 140, LW], head: { x: 64, y: hy, w: 952, h: hgt * 0.27 }, headRot: -2 * m, text: [64, hy + hgt * 0.27 + 34], qrAt: [W - 64 - 200, B - 64 - 200], textW: 600,
+    const hh = hgt * 0.24, hy = wordsTo - block - 34 - hh;
+    Object.assign(L, { label: [mx(W - 64 - 400, 400), T + 54], logo: [mx(W - 64 - LW, LW), T + 54 + 140, LW], head: { x: 64, y: hy, w: 952, h: hh }, headRot: -2 * m, text: [64, hy + hh + 34], qrAt: [W - 64 - 200, B - 64 - 200], textW: 600,
       mk: { anchor: "hands", at: [mx(W * R(0.3, 0.36)), -6], feetTo: hy + 26, rot: R(-5, 5) } });
   } else if (arch === "leap") { // a diagonal jump across the poster
-    Object.assign(L, { head: { x: 64, y: B - 540, w: 952, h: 290 }, headRot: -6 * m, text: [64, B - 220], qrAt: [W - 64 - 200, B - 248], textW: 600,
-      mk: { anchor: "chest", at: [mx(W * 0.6), T + hgt * 0.38], bodyH: hgt * R(0.46, 0.52), rot: R(-18, -11) * m } });
+    Object.assign(L, { head: { x: 64, y: wordsTo - block - 300, w: 952, h: 270 }, headRot: -6 * m, text: [64, wordsTo - block], qrAt: [W - 64 - 200, B - 248], textW: 600,
+      mk: { anchor: "chest", at: [mx(W * 0.6), T + hgt * 0.34], bodyH: hgt * R(0.46, 0.52), rot: R(-18, -11) * m } });
   } else if (arch === "giant") { // the words are the hero; Makey small, standing on them
-    Object.assign(L, { head: { x: 40, y: T + hgt * 0.3, w: 1000, h: hgt * 0.42 }, headRot: 0, text: [64, T + hgt * 0.3 + hgt * 0.42 + 40], qrAt: [W - 64 - 200, B - 64 - 200], textW: 600,
+    const hh = Math.min(hgt * 0.39, wordsTo - block - 40 - T - hgt * 0.3); Object.assign(L, { head: { x: 40, y: T + hgt * 0.3, w: 1000, h: hh }, headRot: 0, text: [64, T + hgt * 0.3 + hh + 40], qrAt: [W - 64 - 200, B - 64 - 200], textW: 600,
       mk: { anchor: "ground", at: [mx(W * R(0.66, 0.8)), "letters"], bodyH: hgt * R(0.27, 0.32), rot: 0 } });
   } else if (arch === "side") { // leaning in from one edge at mid height
     Object.assign(L, { head: { x: mx(330, 690), y: T + 200, w: 690, h: hgt * 0.3 }, headRot: 2 * m, text: [mx(430, 600), T + 200 + hgt * 0.3 + 40], qrAt: [mx(W - 64 - 200, 200), B - 64 - 200], textW: 600,
       mk: { anchor: "head", at: [mx(W * 0.1), T + hgt * 0.66], HR: W * R(0.22, 0.26), rot: R(6, 12) * m } });
   } else { // closeup: his face fills the top; the words sit over his body
-    Object.assign(L, { head: { x: 64, y: T + hgt * 0.47, w: 952, h: hgt * 0.24 }, headRot: -2, headOver: true, text: [64, T + hgt * 0.47 + hgt * 0.24 + 30], qrAt: [W - 64 - 200, B - 64 - 200], textW: 600,
+    Object.assign(L, { head: { x: 64, y: T + hgt * 0.455, w: 952, h: hgt * 0.24 }, headRot: -2, headOver: true, text: [64, T + hgt * 0.695 + 30], qrAt: [W - 64 - 200, B - 64 - 200], textW: 600,
       mk: { anchor: "head", at: [W * R(0.36, 0.44), T + hgt * 0.27], HR: W * R(0.36, 0.42), rot: R(-6, 6) } });
   }
+  // peek and side put the QR in the free bottom corner: it moves up and the lockup goes under it (at the bottom right only when Makey himself fills the left corner)
+  const own = arch === "peek" || arch === "side"; if (own) L.qrAt[1] -= LH + 22;
+  L.mf = [own ? (L.qrAt[0] < W / 2 ? 64 : W - 64 - LW) : 64, mfY, LW];
+  L.textLim = own ? (L.text[0] < W / 2 === L.qrAt[0] < W / 2 ? L.qrAt[1] : B) : mfY;
   return L;
 }
 
@@ -67,7 +72,7 @@ export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, 
   const sk = SKINS[skin]; document.head.insertAdjacentHTML("beforeend", `<style>${css(sk)}</style>`);
   await document.fonts.load("500 20px Plex");
   const r = rng(seed), R = (a, b) => a + (b - a) * r(), m = mirror;
-  const Lo = layout(arch, W, H, fmt, R, m, sk), A = makey.anchors;
+  const Lo = layout(arch, W, H, fmt, R, m, sk, track.name.split("\n").length), A = makey.anchors;
   if (makeyX != null) Lo.mk.at[0] = W * makeyX; // the spec's own place for him across the poster (0..1)
   const P = document.createElement("div"); P.className = "poster"; P.id = "poster"; P.style.cssText = `width:${W}px;height:${H}px;background:${sk.ground}`; document.body.appendChild(P);
   const svg = (inner, extra = "") => `<svg class="abs" style="left:0;top:0;overflow:visible${extra}" width="${W}" height="${H}">${inner}</svg>`;
@@ -80,18 +85,18 @@ export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, 
   const bodyPx = A.ground[1] - A.top[1];
   let k = Lo.mk.HR ? Lo.mk.HR / A.head[2] : Lo.mk.feetTo ? (Lo.mk.feetTo - Lo.mk.at[1]) / (A.ground[1] - (A.hands[0][1] + A.hands[1][1]) / 2) : Lo.mk.bodyH / bodyPx, at = [...Lo.mk.at];
   if (at[1] === "letters") at[1] = letterTop(head, at[0], Lo.head.y) + (makeyX != null ? -18 : 4); // -18: his outline stays off the letters
-  const logoR = [Lo.logo[0] - 12, Lo.logo[1] - 12, Lo.logo[2] + 24, Lo.logo[2] * sk.logoAR + 24], qrR = [Lo.qrAt[0] - 10, Lo.qrAt[1] - 10, 220, 220];
+  const logoR = [Lo.logo[0] - 12, Lo.logo[1] - 12, Lo.logo[2] + 24, Lo.logo[2] * sk.logoAR + 24], mfR = [Lo.mf[0] - 12, Lo.mf[1] - 12, Lo.mf[2] + 24, Lo.mf[2] * sk.logoAR + 24], qrR = [Lo.qrAt[0] - 10, Lo.qrAt[1] - 10, 220, 220];
   // the logo and the QR are never covered: shrink him (round his anchor) until his drawn pixels clear both
   const probe = document.createElement("canvas"); probe.width = W; probe.height = H; const pg = probe.getContext("2d");
   const place = () => { const a = anc[Lo.mk.anchor]; return { x: at[0] - a[0] * k, y: at[1] - a[1] * k, ox: a[0] * k, oy: a[1] * k }; };
   const covered = (rect) => { const p = place(); pg.setTransform(1, 0, 0, 1, 0, 0); pg.clearRect(0, 0, W, H); pg.translate(p.x + p.ox, p.y + p.oy); pg.rotate((Lo.mk.rot * Math.PI) / 180); pg.drawImage(img, -p.ox, -p.oy, img.width * k, img.height * k);
     const [x, y, w, h] = rect.map(Math.round), d = pg.getImageData(Math.max(0, x), Math.max(0, y), Math.max(1, Math.min(w, W - x)), Math.max(1, Math.min(h, H - y))).data; for (let i = 3; i < d.length; i += 16) if (d[i] > 30) return true; return false; };
   const labR = [Lo.label[0] - 8, Lo.label[1] - 8, 420, 130], txtR = [Lo.text[0] - 8, Lo.text[1] - 8, Lo.textW + 16, 200], hdR = [Lo.head.x + 20, Lo.head.y + 20, Lo.head.w - 40, Lo.head.h - 40];
-  const clearOf = [logoR, qrR, labR, txtR, ...(Lo.headOver || arch === "giant" || arch === "hang" ? [] : [hdR])];
+  const clearOf = [logoR, mfR, qrR, labR, txtR, ...(Lo.headOver || arch === "giant" || arch === "hang" ? [] : [hdR])];
   for (let i = 0; i < 30 && clearOf.some(covered); i++) k *= 0.94;
   const p = place(), HX = at[0] + (A.head[0] - anc[Lo.mk.anchor][0]) * k, HY = at[1] + (A.head[1] - anc[Lo.mk.anchor][1]) * k, HR = A.head[2] * k;
   // (rotation moves the head a little; close enough for the paint and the lines centred on it)
-  const keepR = [logoR, qrR, [Lo.label[0] - 10, Lo.label[1] - 10, 440, 140], [Lo.head.x, Lo.head.y, Lo.head.w, Lo.head.h], [Lo.text[0] - 10, Lo.text[1] - 10, Lo.textW + 20, 220 + 60 * Math.max(0, track.name.split("\n").length - 2)]]; // a third caption line pushes the URL down
+  const keepR = [logoR, mfR, qrR, [Lo.label[0] - 10, Lo.label[1] - 10, 440, 140], [Lo.head.x, Lo.head.y, Lo.head.w, Lo.head.h], [Lo.text[0] - 10, Lo.text[1] - 10, Lo.textW + 20, 220 + 60 * Math.max(0, track.name.split("\n").length - 2)]]; // a third caption line pushes the URL down
   const inKeep = (x, y, pad = 0) => keepR.some(([a, bb, w, h]) => x > a - pad && x < a + w + pad && y > bb - pad && y < bb + h + pad);
   const gauss = () => (r() + r() + r() - 1.5) / 1.5;
 
@@ -168,10 +173,10 @@ export async function compose({ track, copy, makey, skin = "fusion", arch, fmt, 
   const ub = ttl.getBoundingClientRect().bottom - P.getBoundingClientRect().top;
   Tx(Lo.text[0], ub + 14, `<div class="url">${urlShown}</div>`, `--u:${Lo.urlSize}px${backdrop === "moon" ? `;text-shadow:${[[2, 0], [-2, 0], [0, 2], [0, -2], [2, 2], [-2, -2], [2, -2], [-2, 2]].map(([x, y]) => `${x}px ${y}px 0 ${C.ind}`).join(",")}` : ""}`);
   { // the block must fit above the bottom edge (story: above the reply bar): lift tag, title and URL together if not
-    const url = P.lastElementChild, bot = url.getBoundingClientRect().bottom - P.getBoundingClientRect().top, lim = (fmt === "story" ? 1715 : H) - 22;
+    const url = P.lastElementChild, bot = url.getBoundingClientRect().bottom - P.getBoundingClientRect().top, lim = Lo.textLim - 22;
     if (bot > lim) for (const el of [tag, ttl, url]) el.style.top = parseFloat(el.style.top) - (bot - lim) + "px"; }
   Tx(Lo.qrAt[0], Lo.qrAt[1], qrSVG.replace("<svg", `<svg width="${Lo.qr}" height="${Lo.qr}"`), `width:${Lo.qr + 24 + (sk.comic ? 8 : 0)}px;height:${Lo.qr + 24 + (sk.comic ? 8 : 0)}px`).classList.add("qrpad");
-  P.insertAdjacentHTML("beforeend", `<img class="abs" src="/repo/brand/logo/official/${sk.logo}" style="left:${Lo.logo[0]}px;top:${Lo.logo[1]}px;width:${Lo.logo[2]}px">`);
+  P.insertAdjacentHTML("beforeend", `<img class="abs" src="/repo/brand/logo/official/${sk.logo}" style="left:${Lo.mf[0]}px;top:${Lo.mf[1]}px;width:${Lo.mf[2]}px">` + partnerPlate(...Lo.logo));
   await Promise.all([...P.querySelectorAll("img")].map((i) => i.decode()));
   return { arch, k };
 }

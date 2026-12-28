@@ -63,7 +63,7 @@ Both are the fusion poster of DESIGN.md § 1–7, at the carousel's size:
 - the official Make: Makey, printed in halftone with the light-blue brush outline, in the slide's pose;
 - the headline in the Poster Studio letters (Studio Sans, Air) with misregistered red and cyan plates;
 - the white tag, the yellow caption box, sparkles in the free space;
-- the label MAKE WITH MAKEY and the official **border** lockup, intact and never covered.
+- the label MAKE WITH MAKEY and the official **border** lockup at the bottom left, intact and never covered, with the TinkerSpace logo on its white plate at the top right. Covers don't mirror, so the words always stand over the lockup.
 
 The **cover** has no QR. The **CTA** adds the URL and a QR (error correction M, full quiet zone, white plate) that is
 decoded back from the saved PNG.

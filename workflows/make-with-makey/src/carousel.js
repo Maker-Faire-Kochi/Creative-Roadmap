@@ -16,7 +16,7 @@
 //   carousel.mjs alternates the picture above and below the words from the carousel's round string.
 import { layoutTreatment, appendTreatmentArtwork } from "/studio/src/treatment.js";
 import { drawPosterScene } from "/studio/src/scene.js";
-import { canvas, load, alphaBox, starPath, moonSVG } from "/src/kit.js";
+import { canvas, load, alphaBox, starPath, moonSVG, mfLogo, partnerPlate } from "/src/kit.js";
 import { rng, paintSVG } from "/src/paint.js";
 
 const C = { ind: "#3a3b9f", deep: "#2a2b86", sky: "#9fd5f4", red: "#ea002a", yel: "#fdc902", ink: "#141414", cyan: "#00aeef", white: "#ffffff" };
@@ -130,18 +130,18 @@ const emph = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\n/g,
 export async function cover(o) {
   const { W, H, seed, s, label, makey, mirror = 1, qrSVG } = o, A = makey.anchors, r = rng(seed), R = (a, b) => a + (b - a) * r();
   const { P, svg, Tx } = setup(W, H); await fonts();
-  const img = await load(makey.src), LW = 330, logo = [W - 64 - LW, 58, LW], logoR = [logo[0] - 12, logo[1] - 12, LW + 24, LW * 0.215 + 24], labR = [56, 46, 420, 130];
+  const img = await load(makey.src), LW = 330, logo = [W - 64 - LW, 58, LW], logoR = [logo[0] - 12, logo[1] - 12, LW + 24, LW * 0.215 + 24], mf = [64, H - 64 - LW * 0.215, LW], mfR = [mf[0] - 12, mf[1] - 12, LW + 24, LW * 0.215 + 24], labR = [56, 46, 420, 130]; // TinkerSpace at the top right, the lockup at the bottom left (user, 2026-12-28)
   // layouts: words-top (headline under the label, Makey large below it, the tag and caption in the bottom corner the
   // QR would have had) or words-low (Makey large in the upper middle, headline and text block low)
-  const mx = (x, w = 0) => (mirror > 0 ? x : W - x - w);
+  // the words stand over the lockup at the bottom left, so these layouts don't mirror; `mirror` only turns the tilt
   let L;
-  if (s.layout === "words-low") L = { head: { x: 44, y: 730, w: 992, h: 380 }, headRot: -3 * mirror, text: [64, 1148], fit: [mx(130, 820), 168, 820, 562], ax: 0.5, ay: 1, tilt: R(-7, -3) * mirror };
-  else if (s.layout === "cta") L = { head: { x: 44, y: 204, w: 992, h: 370 }, headRot: -3 * mirror, text: [mx(64, 470), 628], qrAt: [mx(64, 200), H - 64 - 200], fit: [mx(490, 590), 650, 590, 800], ax: 0.5, ay: 1, tilt: R(-8, -4) * mirror };
-  else L = { head: { x: 44, y: 202, w: 992, h: 404 }, headRot: -3 * mirror, text: [mx(64, 440), 1168], fit: [mx(250, 830), 610, 830, 790], ax: 0.5, ay: 1, tilt: R(-9, -5) * mirror };
+  if (s.layout === "words-low") L = { head: { x: 44, y: 606, w: 992, h: 350 }, headRot: -3 * mirror, text: [64, 996], fit: [130, 168, 820, 438], ax: 0.5, ay: 1, tilt: R(-7, -3) * mirror };
+  else if (s.layout === "cta") L = { head: { x: 44, y: 204, w: 992, h: 370 }, headRot: -3 * mirror, text: [64, 628], qrAt: [64, mf[1] - 22 - 200], fit: [490, 650, 590, 800], ax: 0.5, ay: 1, tilt: R(-8, -4) * mirror };
+  else L = { head: { x: 44, y: 202, w: 992, h: 404 }, headRot: -3 * mirror, text: [64, 1010], fit: [470, 610, 610, 790], ax: 0.5, ay: 1, tilt: R(-9, -5) * mirror };
   const textR = [L.text[0] - 8, L.text[1] - 8, 470, qrSVG ? 250 : 190], headR = [L.head.x + 20, L.head.y + 20, L.head.w - 40, L.head.h - 40], qrR = L.qrAt ? [L.qrAt[0] - 10, L.qrAt[1] - 10, 220, 220] : [-999, -999, 0, 0];
   let scale = 1, p, mask;
-  for (let i = 0; i < 30; i++) { p = placeMakey(img, A, L.fit, { ax: L.ax, ay: L.ay, scale, tilt: L.tilt }); mask = makeyMask(img, p, W, H); if (![logoR, labR, textR, headR, qrR].some((q) => mask.inRect(q) > 0)) break; scale *= 0.95; }
-  const keepR = [logoR, labR, [L.head.x, L.head.y, L.head.w, L.head.h], textR, qrR];
+  for (let i = 0; i < 30; i++) { p = placeMakey(img, A, L.fit, { ax: L.ax, ay: L.ay, scale, tilt: L.tilt }); mask = makeyMask(img, p, W, H); if (![logoR, labR, textR, headR, qrR].concat([mfR]).some((q) => mask.inRect(q) > 0)) break; scale *= 0.95; }
+  const keepR = [logoR, mfR, labR, [L.head.x, L.head.y, L.head.w, L.head.h], textR, qrR];
   const keep = (x, y, pad = 0) => keepR.some((q) => inR(x, y, q, pad)), gauss = () => (r() + r() + r() - 1.5) / 1.5, { HX, HY, HR } = p;
   // 1 paint plate; 2 splatter round him and painted stars
   P.insertAdjacentHTML("beforeend", `<div class="abs" style="left:0;top:0">${paintSVG(W, H, seed, { mode: "plate", ground: C.ind })}</div>`);
@@ -174,12 +174,12 @@ export async function cover(o) {
   for (const [lead, x, y] of leads) { const el = Tx(x, y, `<div class="lead">${esc(lead)}</div>`); el.style.transformOrigin = `${L.head.x + L.head.w / 2 - x}px ${L.head.y + L.head.h / 2 - y}px`; el.style.transform = `rotate(${L.headRot}deg) skewX(-7deg)`; }
   let url = null; if (qrSVG) { const cb = box(cap, P); url = Tx(L.text[0], cb[1] + cb[3] + 14, `<div class="url">${esc(s.urlShown)}</div>`, "--u:22px");
     Tx(L.qrAt[0], L.qrAt[1], qrSVG.replace("<svg", `<svg width="176" height="176"`), "width:200px;height:200px").classList.add("qrpad"); }
-  P.insertAdjacentHTML("beforeend", `<img class="abs" src="/repo/brand/logo/official/MF_Kochi_Logo_border.png" style="left:${logo[0]}px;top:${logo[1]}px;width:${LW}px">`);
+  P.insertAdjacentHTML("beforeend", mfLogo(...mf) + partnerPlate(...logo));
   await Promise.all([...P.querySelectorAll("img")].map((i) => i.decode()));
   const capB = box(cap, P);
   const urlB = url && box(url, P);
   return { kind: qrSVG ? "cta" : "cover", urlBox: urlB, qrBox: L.qrAt && [L.qrAt[0], L.qrAt[1], 200, 200], makeyOnQR: mask.inRect(qrR), makeyScale: +scale.toFixed(3), makeyDrawn: mask.bbox(), headBox: [L.head.x, L.head.y, L.head.w, L.head.h], text: [tb, capB],
-    makeyOnText: mask.inRect(tb) + mask.inRect(capB) + (urlB ? mask.inRect(urlB) : 0), makeyOnLogo: mask.inRect(logoR), sparkles: sk.n };
+    makeyOnText: mask.inRect(tb) + mask.inRect(capB) + (urlB ? mask.inRect(urlB) : 0), makeyOnLogo: mask.inRect(logoR) + mask.inRect(mfR), sparkles: sk.n };
 }
 
 
