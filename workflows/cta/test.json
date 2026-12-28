@@ -1,0 +1,16 @@
+{
+  "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
+  "kind": "run",
+  "typed": "/cta maker-faire registrations-open",
+  "extra": "Build the scratch video and stop at gate 1: nobody answers, so nothing is built into the default folder.",
+  "why": "The track made here, start to finish: the words, the striker, Makey, the frames shared by three pages, the sound and the QR decoded from the video. The other tracks run generators that their own workflows test.",
+  "commands": [
+    { "node": "workflows/cta/src/cta.mjs", "args": ["maker-faire", "registrations-open"], "outEnv": { "MFK_OUT": "out" } }
+  ],
+  "probes": ["workflows/cta/src/cta.mjs"],
+  "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js", { "config": "sfxDir" }],
+  "stateAlso": ["workflows/make-with-makey/src", "workflows/makey-animations/src/moves/common.js", "workflows/event-announcements/src"],
+  "timeoutMinutes": 10,
+  "compare": { "rules": [] },
+  "phase2": ["Not in the test: the unicycle and slingshot moves, and the live-action and builder-inside cards, which this workflow puts together from those workflows' own parts."]
+}

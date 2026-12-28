@@ -1,0 +1,13 @@
+{
+  "slug": "registrations-open",
+  "status": "Sample 2026-12-28, awaiting the user's reaction.",
+  "for": "Closes any Maker Faire Kochi video, or stands alone as a story",
+  "direction": "General",
+  "move": "striker",
+  "moveWhy": "A random string drawn in the shell ordered ten ideas not used in an earlier CTA; the first three became the set (striker, unicycle, slingshot) and the first of them is this card's.",
+  "headline": ["REGISTRATIONS", "ARE", "OPEN"],
+  "action": "SCAN TO REGISTER",
+  "url": "https://makerfaire.in/register",
+  "urlShown": "makerfaire.in/register",
+  "copyWhy": "The Registrations open campaign's own words and link (workflows/event-announcements/content/registrations-open.json). No date."
+}

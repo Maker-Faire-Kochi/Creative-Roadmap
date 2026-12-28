@@ -16,6 +16,13 @@
       "date": "2026-12-27",
       "summary": "out/: identical: 11 files, 11 identical, 0 equivalent, 0 different, 0 ignored"
     },
+    "cta": {
+      "state": "sha256:b024d9b30f9a012a8439edce73cb0e438bca771bde31e84f3824d6a641da04eb",
+      "verdict": "identical",
+      "how": "two-agent",
+      "date": "2026-12-28",
+      "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
+    },
     "difference-reels": {
       "state": "sha256:1c3f8b24eaebac620078baf9f91f3f0468f74bc37bfaf8c5eddc9ebe2ee13fd1",
       "verdict": "identical",
