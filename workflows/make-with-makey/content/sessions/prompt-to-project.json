@@ -42,14 +42,8 @@
     "w": 470,
     "h": 330
   },
-  "mentorAt": [
-    70,
-    612
-  ],
-  "whenAt": [
-    70,
-    768
-  ],
+  "mentorAt": [70, 590],
+  "whenAt": [70, 720],
   "auraR": 300,
   "auraOff": [
     10,
@@ -61,21 +55,10 @@
       115
     ]
   ],
-  "makeyHead": [
-    172,
-    962
-  ],
+  "makeyHead": [172, 926],
   "makeyHR": 44,
-  "bubble": [
-    292,
-    866,
-    322,
-    122
-  ],
-  "bubbleTail": [
-    228,
-    936
-  ],
+  "bubble": [292, 818, 322, 122],
+  "bubbleTail": [228, 888],
   "outlineCut": 2760,
   "photoNote": "Magenta colour fringe from the source's green-screen edit neutralised (cheek spot, sleeve edge); nothing else retouched.",
   "backdrop": "window",

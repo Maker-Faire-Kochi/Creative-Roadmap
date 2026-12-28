@@ -19,3 +19,8 @@ export function moonSVG(cx, cy, R) {
     + craters.map(([x, y, s]) => `<circle cx="${cx + x * R}" cy="${cy + y * R}" r="${s * R}" fill="#f39200" stroke="#141414" stroke-width="4"/>`).join("")
     + `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#141414" stroke-width="6"/>`;
 }
+// The two logos (user, 2026-12-28): TinkerSpace by TinkerHub, black on a white plate of the lockup's size, at the top
+// right; the Maker Faire Kochi lockup at the bottom left. mfLogo and partnerPlate: x, y, width.
+export const LOGO_AR = 0.215;
+export const partnerPlate = (x, y, w) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * LOGO_AR}px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="/repo/brand/logo/partners/tinkerspace-by-tinkerhub-black.png" style="height:${w * LOGO_AR * 0.72}px;display:block"></div>`;
+export const mfLogo = (x, y, w) => `<img class="abs" src="/repo/brand/logo/official/MF_Kochi_Logo_border.png" style="left:${x}px;top:${y}px;width:${w}px">`;

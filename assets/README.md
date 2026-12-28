@@ -24,6 +24,7 @@ Clone with git. GitHub's **Download ZIP** leaves out the Poster Studio and the w
 | What | Where |
 |---|---|
 | Logos (long, border, square; PNG and PDF) | `brand/logo/official/` |
+| The TinkerSpace logo (white and black), on every Make with Makey piece | `brand/logo/partners/` |
 | Colours, and all the fonts linked for the web | `brand/tokens.css` |
 | Anton, IBM Plex Mono, Noto Sans Malayalam | `guidelines/brand-guidelines/fonts/` |
 | Dela Gothic One, Inter | `guidelines/references/campaign/fonts/` |

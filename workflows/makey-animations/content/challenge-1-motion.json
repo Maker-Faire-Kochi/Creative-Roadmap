@@ -24,9 +24,9 @@
     "why": "He lands on top of CAPTURE in the middle, between the label and the logo; the balloons sit either side of him, under the label and the logo."
   },
   "layout": {
-    "headline": { "x": 40, "y": 760, "w": 1000, "h": 600 },
-    "text": [64, 1400],
-    "qr": [700, 1400, 270],
+    "headline": { "x": 40, "y": 760, "w": 1000, "h": 560 },
+    "text": [64, 1350],
+    "qr": [700, 1350, 270],
     "urlSize": 23
   },
   "timing": {
