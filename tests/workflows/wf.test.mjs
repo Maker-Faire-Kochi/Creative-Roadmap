@@ -298,6 +298,20 @@ test("check fails: device-specific values in a workflow, a spec, a skill, a test
   assert.equal(r.status, 0, r.stdout);
 });
 
+// A login called "studio" and Poster Studio's "/studio/src/" imports: the name is the repo's own word, not this computer's.
+test("check passes: a login name that main already uses as a path segment; the same name in a home folder still fails", () => {
+  const user = os.userInfo().username;
+  const root = makeRepo();
+  write(root, "workflows/demo/src/page.js", `import "/${user}/src/scene.js";\n`);
+  git(root, "add", "-A");
+  git(root, "commit", "-qm", "the word");
+  write(root, "workflows/demo/content/user.json", `{ "src": "footage/${user}/clip.mov" }\n`);
+  const r = wf(root, ["check", "--no-validator"]);
+  assert.equal(r.status, 0, r.stdout);
+  write(root, "workflows/demo/content/user.json", `{ "src": "${"/ho" + "me/"}${user}/clip.mov" }\n`);
+  expectFail(root, /home-folder path/);
+});
+
 test("machine config: env beats local.json beats defaults, Node and Python agree, a missing input names the key", { skip: spawnSync("python3", ["--version"]).status !== 0 }, () => {
   const CONFIG = path.resolve(path.dirname(TOOL), "../../config");
   const root = tmp("cfg");
