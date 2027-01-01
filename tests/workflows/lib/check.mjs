@@ -221,12 +221,19 @@ export function machinePatterns(root) {
   const out = [];
   let user = "";
   try { user = os.userInfo().username; } catch {}
-  if (user && user.length >= 2) out.push({ what: "user name in a path", re: new RegExp(`(?:^|[\\/])${escapeRe(user)}(?=[\\/])`, "g") });
+  if (user && user.length >= 2 && !repoWord(root, user)) out.push({ what: "user name in a path", re: new RegExp(`(?:^|[\\/])${escapeRe(user)}(?=[\\/])`, "g") });
   const host = os.hostname().replace(/\.(local|lan|home)$/i, "");
   if (host.length >= 4 && !/^(localhost|runner)$/i.test(host)) out.push({ what: "computer name", re: new RegExp(escapeRe(host), "gi") });
   const untracked = (git(root, ["ls-files", "--others", "--exclude-standard", "--directory"], { allowFail: true }) || "").split("\n")
     .filter((p) => /^[^/]+\/$/.test(p)).map((p) => p.slice(0, -1)).filter((d) => !SCAN_SCOPE.some((g) => g.split("/")[0] === d));
   if (untracked.length) out.push({ what: "path into an untracked folder (name the input relative to the config's inputDirs)", re: new RegExp(`(?:^|[\\s"'\`(=:,[])(?:${untracked.map(escapeRe).join("|")})/`, "g") });
   return out;
+}
+// A login name that main already uses as a path segment is the repo's own word, and the check can't tell the two apart
+// (a login called "studio" and Poster Studio's "/studio/src/" imports: every file that imports it failed). The check
+// skips that name there; the home-folder path rule still catches the name inside a home folder on any system.
+function repoWord(root, name) {
+  const ref = git(root, ["rev-parse", "--verify", "-q", "origin/main"], { allowFail: true }) ? "origin/main" : "HEAD";
+  return !!git(root, ["grep", "-l", "-I", "-E", `(^|[/\\\\])${escapeRe(name)}[/\\\\]`, ref, "--", "."], { allowFail: true });
 }
 const isBinary = (f) => { const b = fs.readFileSync(f).subarray(0, 4096); return b.includes(0); };
