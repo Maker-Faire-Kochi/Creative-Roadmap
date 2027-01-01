@@ -10,9 +10,9 @@ Renders the Maker Faire Kochi awareness carousels: **19 topics, post (1080×1350
 |---|---|
 | Cover (slide 1) | The slide's own words as a **Studio Sans callout** (the Poster Studio letters), white on a full-bleed red ground, text only. When Studio Sans can't letter them, the same words in **Anton** (rule below) |
 | Inside | The red clipped-corner frame, inset, holding **one statement in Anton** and **one 3D illustration** (the subject only, whole, clear of the frame). Words first and picture first alternate. A **stat** slide sets the numeral alone in red Anton with its label in IBM Plex Mono: the numeral is the image |
-| Last (CTA) | Full-bleed red: the topic's own CTA lines (Studio Sans, or Anton by the same rule), **COMING SOON** red on a white plate (the fixed sign-off designs A–E carried; no date), the official **border lockup** and the CTA's picture. A wide picture sits above the words; Makey stands beside the lockup. The logo is on this slide only |
+| Last (CTA) | Full-bleed red: the topic's own CTA lines (Studio Sans, or Anton by the same rule), **the event date** (`dates.label` from `content/event.json`, 5–6 FEBRUARY 2027) red on a white plate, where COMING SOON stood until the owner confirmed the dates (2027-01-01), the official **border lockup** and the CTA's picture. A wide picture sits above the words; Makey stands beside the lockup. The logo is on this slide only |
 
-- **Copy is never changed.** Every slide sets its lines from `content/topics.mjs` / `topics-ml.mjs`, one row per line, in order. Nothing is added except COMING SOON on the last slide (as before). The topic `label` and `question` are not set on the slides (A–E set the label only as a small header, the question nowhere); they stay in the gallery.
+- **Copy is never changed.** Every slide sets its lines from `content/topics.mjs` / `topics-ml.mjs`, one row per line, in order. Nothing is added except the event date on the last slide (COMING SOON before 2027-01-01). The topic `label` and `question` are not set on the slides (A–E set the label only as a small header, the question nowhere); they stay in the gallery.
 - **Studio Sans or Anton (the callout rule).** A cover's or CTA's lines are lettered in Studio Sans when every character is one it draws (A–Z, 0–9 and `. , : ’ ' ? ! - = & / + ( )`) and they are short enough to stay poster-sized: at most 4 rows, the longest at most 16 letters (a word gap counts 0.55). Otherwise (Malayalam, `…`, curly quotes, a longer row) the same words are set in Anton, white on the red. Studio Sans appears nowhere else; QA fails it outside a callout or CTA.
 - **Marks.** `*accent*` is red on the white grounds and ink (`#222222`) on the red grounds, in Anton and in Studio Sans alike (designs A–E's red slide did the same). `~strike~` is a bar through the words: red on white, ink on red.
 - **Manglish:** sentence case (Studio callouts are capitals: Latin-only lines), Baloo Chettan 2 ExtraBold for Malayalam letters (`brand/tokens.css`, Malayalam range only), more leading.
@@ -81,7 +81,7 @@ Renders repeat byte for byte (Chrome with one raster thread; the stage is determ
 
 ## Adding or changing a topic
 
-1. Add the slides to `content/topics.mjs` (2–6 slides; the last has `cta: true`; no event date, say "coming soon"; clear descriptive words, `CODING` not `CODE`).
+1. Add the slides to `content/topics.mjs` (2–6 slides; the last has `cta: true`; the build adds the event date from `content/event.json`, never write it into a slide; clear descriptive words, `CODING` not `CODE`).
 2. Add one still per inside slide to `content/studio-assets.mjs` (`null` for the cover and stats; the CTA's picture last). Follow the topic's motion poster storyboard if it has one.
 3. Add its caption and `[Keyword, Keyword]` line to `content/captions.md` (the format: AGENTS.md, captions).
 4. Add the Manglish version to `content/topics-ml.mjs`.
@@ -94,8 +94,8 @@ Renders repeat byte for byte (Chrome with one raster thread; the stage is determ
 - "Maker Faire Kochi" is always in English. The place-name Malayalam (കൊച്ചി) stays in Noto Sans Malayalam, per the guidelines.
 - Sentence case, not capitals (English words in capitals look shouty inside Malayalam lines).
 - Keep Malayalam lines short (about 18 characters or fewer per line): a long line sets the whole statement smaller.
-- Same content rules as English: no event date (`ഉടൻ വരുന്നു` / `coming soon`). **Maker Stories is not released**, so topic 08 says it is coming (`ഉടൻ എത്തും`), never "meet them in Maker Stories".
-- Type: Anton for Latin, **Baloo Chettan 2 ExtraBold** for Malayalam letters; Studio Sans only for a cover or CTA whose lines are all Latin. Baloo is a documented local deviation from upstream (see `guidelines/UPSTREAM.md`). The sign-off stays COMING SOON in English, as in designs A–E.
+- Same content rules as English: the event date comes from `content/event.json` (the captions use its `dates.ml` form, 2027 ഫെബ്രുവരി 5, 6, pending a fluent speaker's review), never `ഉടൻ വരുന്നു` for the event. **Maker Stories is not released**, so topic 08 says it is coming (`ഉടൻ എത്തും`), never "meet them in Maker Stories".
+- Type: Anton for Latin, **Baloo Chettan 2 ExtraBold** for Malayalam letters; Studio Sans only for a cover or CTA whose lines are all Latin. Baloo is a documented local deviation from upstream (see `guidelines/UPSTREAM.md`). The sign-off is the event date in English (`dates.label`), as COMING SOON was.
 - **Have a fluent speaker review `ml/copy-deck.md` before anything is published.** Edit `topics-ml.mjs`, re-render that topic, run `ml-docs.mjs`.
 
 ## Don't

@@ -14,7 +14,7 @@ One look, General direction, status **draft for review**. The design-track explo
 
 ## Stop and ask (gates)
 
-1. **Facts.** Every on-screen fact must be in `content/facts.json` with its doc page or its source. One date only (the 15 December start); challenge names, prizes, named partners and other dates are held back. If a request needs one, stop and ask; when the user releases it, add it to `facts.json` with its source first.
+1. **Facts.** Every on-screen fact must be in `content/facts.json` with its doc page or its source. Dates: the 15 December start (the user) and the ones in `content/event.json` at the repo root (the Maker Faire Kochi dates and the sprint's final deadline, public on makerfaire.in since the owner confirmed them on 2027-01-01; the Who is Makey CTA reads UNTIL 20 JANUARY. from it). Challenge names, prizes, named partners and other dates are held back. If a request needs one, stop and ask; when the user releases it, add it to `facts.json` with its source first.
 2. **Copy changes.** Show the diff to `content/pieces.mjs` (or the specials in `workflows/awareness-carousels/content/topics.mjs`) and get the user's yes before rendering a changed line. Studio Sans stays on callouts and CTAs only. Malayalam waits for a fluent speaker.
 3. **Video only when asked.** Rendering the motion posters is a video render; do it only when the user's message asks for video, a motion poster or an MP4.
 4. **QA fails.** If the build exits 1 or you see a problem QA can't (Makey mirrored or touching letters, the logo cropped or overlapped, a statement unreadable), stop and report it with the file's path and a proposed change.
@@ -44,7 +44,7 @@ Read-only checks; set up only what is missing (README § Make the campaign):
    node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/build.mjs" <piece|all>
    ```
    It writes to `make-with-makey-campaign/carousels/` under the machine config's output root unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root), prints `→ <file>` for each slide and `QA <slide>: <problem>` for each failure, rewrites `qa.json` and the campaign's review page (one folder up), and exits 1 if any slide failed. Run the command exactly as written: no pipe, no redirect, nothing chained. Write the exit code down: 0 passed, 1 a QA failure or a stopped build (gate 4).
-3. **Look at every slide yourself** (Read each PNG at full size). Studio Sans only on the cover callout and the last slide's CTA; the statement the first thing you read; Makey whole, not mirrored, clear of letters, holding his tools where he makes; the logo intact; one date at most.
+3. **Look at every slide yourself** (Read each PNG at full size). Studio Sans only on the cover callout and the last slide's CTA; the statement the first thing you read; Makey whole, not mirrored, clear of letters, holding his tools where he makes; the logo intact; no date but those above (the CTA's date line matches `content/event.json`).
 4. **Share file** (only with `share`):
    ```bash
    node "${CLAUDE_PROJECT_DIR}/workflows/make-with-makey-pre-event/src/share.mjs"

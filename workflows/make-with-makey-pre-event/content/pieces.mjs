@@ -10,10 +10,15 @@
 // the content, no two inside slides in a row alike (the user, 2026-12-05: "sometimes text on top, sometimes bottom").
 // Status: draft for review; every line awaits the user's approval.
 
+import { deadline, dayMonth } from "../../../content/event.mjs";
+
 // A text-only callout (the user, 2026-12-05: callouts are text only, Who is Makey apart): three rows filling the field.
-// No Malayalam in this campaign, and the Who is Makey CTA reads MAKE WITH MAKEY over COMING SOON (the user, 2026-12-08).
+// No Malayalam in this campaign. The Who is Makey CTA reads MAKE WITH MAKEY (the user, 2026-12-08) over the sprint's final
+// deadline from content/event.json, where COMING SOON stood until the dates were confirmed (owner, 2027-01-01).
 // The logo sits on the CTA slide only, never as a footer on every slide (the user, 2026-12-08).
 const MWM3 = "MAKE\nWITH\nMAKEY";
+/** The line under the Who is Makey CTA: the sprint runs until its final deadline (makerfaire.in, in content/event.json). */
+export const SUBMIT_BY = `Until ${dayMonth(deadline("make-with-makey").date)}.`;
 const ST = "STAY\nTUNED";
 
 /** The feed carousel, 1080×1350 (this campaign's one form). `story` (1080×1920) is the same layout with the column
@@ -76,7 +81,7 @@ export const PIECES = {
         { kind: "point", head: "It began in 2009 in *Make:* magazine.", art: "makey-mag", flip: true, facts: ["makey-2009"] },
         { kind: "point", head: "Kids built their own. Makers *everywhere* still do.", art: "makey-trio", facts: ["makey-kids", "makey-everywhere"] },
         { kind: "point", head: "In Kochi, Makey *makes.*", art: "makey-bolt", flip: true, facts: ["makey-kochi"] },
-        { kind: "cta", cta: MWM3, body: "Coming soon", plate: true, art: "makey-tools", facts: ["name"] },
+        { kind: "cta", cta: MWM3, body: SUBMIT_BY, plate: true, art: "makey-tools", facts: ["name", "final-deadline"] },
       ],
     },
   },

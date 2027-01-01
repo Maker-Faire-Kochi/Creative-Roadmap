@@ -3,7 +3,7 @@
   "kind": "run",
   "typed": "/awareness-carousels 12-",
   "extra": "",
-  "why": "One topic in the pre-event look, post and story: the smallest request that renders every slide kind (an Anton cover, two framed 3D illustrations, a stat, a Studio Sans CTA with COMING SOON and the logo), the 3D stills, QA and the strips.",
+  "why": "One topic in the pre-event look, post and story: the smallest request that renders every slide kind (an Anton cover, two framed 3D illustrations, a stat, a Studio Sans CTA with the event date and the logo), the 3D stills, QA and the strips.",
   "commands": [
     { "node": "workflows/awareness-carousels/src/build.mjs", "args": ["12-"], "outEnv": { "MFK_OUT": "out" } }
   ],

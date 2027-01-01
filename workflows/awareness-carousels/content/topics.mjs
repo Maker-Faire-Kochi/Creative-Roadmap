@@ -69,7 +69,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Maker Faire 101",
-    "caption": "It isn't a conference. It's a show-and-tell for people who make things, where you don't just watch: you try. Maker Faire Kochi is coming soon. 🛠️",
+    "caption": "It isn't a conference. It's a show-and-tell for people who make things, where you don't just watch: you try. Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi. 🛠️",
     "sources": [],
     "legacy": true
   },
@@ -109,7 +109,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Kerala already makes",
-    "caption": "Before \"maker\" was a word, Kerala was already making, in repair shops, kitchens, campuses and workshops. Now it gets a stage. Maker Faire Kochi, coming soon.",
+    "caption": "Before \"maker\" was a word, Kerala was already making, in repair shops, kitchens, campuses and workshops. Now it gets a stage. Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi.",
     "sources": [],
     "legacy": true
   },
@@ -143,7 +143,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Not just tech",
-    "caption": "Making = coding? Not just. Woodwork, cooking, repairing, music, fashion, art… and yes, coding too. Maker Faire Kochi is coming soon.",
+    "caption": "Making = coding? Not just. Woodwork, cooking, repairing, music, fashion, art… and yes, coding too. Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi.",
     "sources": [],
     "legacy": true
   },
@@ -174,7 +174,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Who counts as a maker?",
-    "caption": "No degree. No lab. No permission. If you make, you're a maker. Maker Faire Kochi is coming soon. 🔧",
+    "caption": "No degree. No lab. No permission. If you make, you're a maker. Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi. 🔧",
     "sources": [],
     "legacy": true
   },
@@ -199,7 +199,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Repair is making",
-    "caption": "Fixed a fan? Stitched a bag? Rewired a lamp? That's making. 🪛 Maker Faire Kochi is coming soon.",
+    "caption": "Fixed a fan? Stitched a bag? Rewired a lamp? That's making. 🪛 Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi.",
     "sources": [],
     "legacy": true
   },
@@ -238,7 +238,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Version 1",
-    "caption": "Every maker has a version that didn't work: the wrong circuit, the broken print, the burnt first batch. That's not failure. It's version 1. Come show us what changed. Maker Faire Kochi is coming soon.",
+    "caption": "Every maker has a version that didn't work: the wrong circuit, the broken print, the burnt first batch. That's not failure. It's version 1. Come show us what changed. Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi.",
     "sources": [],
     "legacy": true
   },
@@ -271,7 +271,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Kuttimakers",
-    "caption": "How old do you have to be to make? School projects, early experiments, big curiosity. Age is not a barrier to building. 🧒 Maker Faire Kochi is coming soon.",
+    "caption": "How old do you have to be to make? School projects, early experiments, big curiosity. Age is not a barrier to building. 🧒 Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi.",
     "sources": [],
     "legacy": true
   },
@@ -303,7 +303,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Maker Stories",
-    "caption": "Every project has a person behind it: why they make, what failed, and what's next. Meet them in Maker Stories. Maker Faire Kochi is coming soon.",
+    "caption": "Every project has a person behind it: why they make, what failed, and what's next. Meet them in Maker Stories. Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi.",
     "sources": [],
     "legacy": true
   },
@@ -328,7 +328,7 @@ export const TOPICS = {
     ],
     "chapter": "The original awareness series",
     "question": "Curiosity is enough",
-    "caption": "Never made anything? Come anyway. Curiosity is enough. ✨ Maker Faire Kochi is coming soon.",
+    "caption": "Never made anything? Come anyway. Curiosity is enough. ✨ Maker Faire Kochi: 5–6 February 2027, The Grounds @ Chakola Mill, Kochi.",
     "sources": [],
     "legacy": true
   },

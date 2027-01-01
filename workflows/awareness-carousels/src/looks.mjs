@@ -3,7 +3,7 @@
 // drew their art from was removed, and the user picked the pre-event look for the awareness carousels.
 //   cover   the slide's own words as a Studio Sans callout on a full-bleed red ground (Anton when they can't be lettered)
 //   inside  the red clipped-corner frame: one statement in Anton and one 3D illustration (a stat: the numeral alone)
-//   last    the topic's CTA lines, COMING SOON, the official border lockup and Makey with his tools, full-bleed red
+//   last    the topic's CTA lines, the event date (content/event.json), the official border lockup and Makey with his tools, full-bleed red
 // --look is optional. `pre-event` is the look; `general` is accepted and means the same (the pre-event look is the
 // General direction). `noise` is refused: it went with designs A–E.
 import { LOOK as PRE_LOOK } from "../../make-with-makey-pre-event/content/pieces.mjs";

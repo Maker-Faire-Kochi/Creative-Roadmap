@@ -105,6 +105,10 @@
       "text": "The sprint starts on 15 December.",
       "source": "user, 2026-12-04 (the only date released; the event doc's own dates were not re-checked against it)"
     },
+    "final-deadline": {
+      "text": "The sprint's final submission deadline is 20 January 2027 (23:59 IST).",
+      "source": "makerfaire.in/llms.txt, read 2027-01-01 (content/event.json, deadline make-with-makey)"
+    },
     "hw-sw": {
       "text": "It covers hardware and software.",
       "source": "user, 2026-12-04"
@@ -147,8 +151,8 @@
   },
   "held": [
     {
-      "what": "Every date but one: the warm-up, the weekly releases, the deadline and the Maker Faire Kochi dates (the sprint's start, 15 December, was released by the user on 2026-12-04)",
-      "why": "The teaser rule and the repo rule: COMING SOON instead of a date. The event page and registration are not launched yet (doc p. 9)."
+      "what": "The warm-up and weekly release dates (the sprint's start, 15 December, was released by the user on 2026-12-04; the final deadline and the Maker Faire Kochi dates are public on makerfaire.in and live in content/event.json since 2027-01-01)",
+      "why": "Until 2027-01-01 the teaser rule put COMING SOON in place of every date; the owner confirmed the dates then, so the CTA carries the sprint's final deadline."
     },
     {
       "what": "The challenge names and briefs",

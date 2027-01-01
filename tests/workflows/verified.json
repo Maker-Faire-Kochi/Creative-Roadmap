@@ -3,10 +3,10 @@
   "note": "Written by tests/workflows/wf.mjs (repro, or compare --record) when a workflow passes. Don't edit by hand; see tests/workflows/README.md.",
   "workflows": {
     "awareness-carousels": {
-      "state": "sha256:defa8944ecdf7f01656ca69b569660abb9afb3c01984ed2029d10d53bde31c19",
+      "state": "sha256:b60c561d8001ab14ccb1c118f68a833817ac8eed4348dd5a76f828e3dfa50603",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-28",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
     "builder-inside": {
@@ -73,10 +73,10 @@
       "summary": "out/: identical: 19 files, 19 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "make-with-makey-pre-event": {
-      "state": "sha256:1a45eb82c36bd53f830e46003109899a8a22c15ecbacd216737e8f1b899281e3",
+      "state": "sha256:8f64adb88719578811f7b8ae18ee8db0e39070aeba20a647fc13eefe6168b6ed",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-28",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 21 files, 21 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "makey-animations": {
