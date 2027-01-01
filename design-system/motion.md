@@ -7,7 +7,7 @@ How Maker Faire Kochi pieces move. These rules come from the motion posters (`wo
 **Hook → beats → payoff → sign-off.** One beat per idea, usually one carousel slide each.
 - Every beat says a **complete sentence** (see [copy.md](copy.md)).
 - Every beat shows **one object event that acts the sentence out**. No filler: if an object doesn't mean something in the beat, it isn't there. The storyboard records what each beat's objects mean (`means`), and reviewers read it.
-- The payoff is the topic's last slide. Then comes the sign-off: COMING SOON over the beam kit's open gesture, with the blue beam opening its joint. No date.
+- The payoff is the topic's last slide. Then comes the sign-off: the event date from `content/event.json` (COMING SOON until the owner confirmed the dates, 2027-01-01), with Makey popping up and waving (the beam kit's open gesture until 2026-11-02).
 - Length: 12–18 s at 30 fps, silent (music is added on the platform).
 
 ## Timing

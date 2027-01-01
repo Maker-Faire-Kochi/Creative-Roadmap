@@ -28,7 +28,7 @@ list by itself. In `live-action` and `builder-inside` the card is normally built
 (BuilderInside's starts from black instead of the footage's last frame).
 
 Not here, because they can't be taken out of their piece: the event end card and the on-camera calls of
-[how-things-work](../how-things-work/README.md) (`--variant=cta-…`), the COMING SOON beat of the
+[how-things-work](../how-things-work/README.md) (`--variant=cta-…`), the date sign-off beat of the
 [motion posters](../motion-posters/README.md), and the last slide of every carousel ([workflows/README.md § Carousels](../README.md#carousels)).
 
 ## Requirements

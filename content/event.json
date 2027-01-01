@@ -22,7 +22,7 @@
   },
   "admission": { "label": "Free entry", "source": "makerfaire.in/llms.txt (read 2027-01-01): \"Admission: Free entry.\"" },
   "deadlines": [
-    { "what": "Call for Makers (exhibits, workshops and talks): apply by", "date": "2027-01-09", "source": "makerfaire.in/cfp (read 2027-01-01): \"Apply by 9 January 2027.\"" },
-    { "what": "Make with Makey: final submission", "date": "2027-01-20", "time": "23:59 IST", "source": "makerfaire.in/llms.txt (read 2027-01-01): \"Final submission deadline: Wednesday 20 January 2027, 23:59 IST.\"" }
+    { "id": "call-for-makers", "what": "Call for Makers (exhibits, workshops and talks): apply by", "date": "2027-01-09", "source": "makerfaire.in/cfp (read 2027-01-01): \"Apply by 9 January 2027.\"" },
+    { "id": "make-with-makey", "what": "Make with Makey: final submission", "date": "2027-01-20", "time": "23:59 IST", "source": "makerfaire.in/llms.txt (read 2027-01-01): \"Final submission deadline: Wednesday 20 January 2027, 23:59 IST.\"" }
   ]
 }
