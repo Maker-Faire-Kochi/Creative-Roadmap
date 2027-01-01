@@ -13,6 +13,7 @@ city stops (use [road-to-maker-faire](../road-to-maker-faire/README.md), which s
 | `registrations-open` | REGISTRATIONS / ARE / OPEN | `boats` | `makerfaire.in/register` | The user liked the boats (2026-12-24); the rest awaits a reaction |
 | `call-for-makers` | CALLING / ALL / MAKERS | `net` | `makerfaire.in/interestform` | Sample, words not approved |
 | `workshop` | HANDS-ON / WORKSHOPS, COMING SOON | `city` | `makerfaire.in` | Sample, words not approved |
+| `call-for-workshops` | CALL / FOR / WORKSHOPS, the event's date and venue | `stall` (story only) | `makerfaire.in/cfp` | The media team's words (2026-12-30), draft; needs `content/event.mjs` (PR #13) |
 
 ## Requirements
 
@@ -23,13 +24,13 @@ Node 24+, Google Chrome, `ffmpeg`. No `package.json` here: `npm install` in `wor
 ## Build
 
 ```bash
-node workflows/event-announcements/src/build.mjs <slug> [--idea=boats|net|stripes|city] [--formats=post,story]
+node workflows/event-announcements/src/build.mjs <slug> [--idea=boats|net|stripes|city|stall] [--formats=post,story]
 node workflows/event-announcements/src/build.mjs <slug> --film[=stripes|city|pull|open|days|kids] [--at=<s>,<s>…] [--no-music]
 ```
 
 Output goes to `MFK_OUT`, else `<outputRoot>/event-announcements/<slug>/`:
 
-- without `--film`: `<slug>-<idea>-post.png` (2160×2700), `-story.png` (2160×3840) and a contact sheet;
+- without `--film`: `<slug>-<idea>-post.png` (2160×2700), `-story.png` (2160×3840) and a contact sheet (`stall`: the story only);
 - with `--film`: `<slug>-<film>-motion-story.mp4` (1080×1920, 30 fps, sound effects and music), its reel cover and the
   music credit line for the caption. `--at` gives only those seconds as a contact sheet: look at that first, since a
   film takes minutes and is rendered only when the user asks;
@@ -46,6 +47,7 @@ Exit 1 means a QR didn't read as the spec's `url`, or the page threw; 2 is a usa
 | `action` | The line by the QR in `stripes` and `city`, e.g. SCAN TO REGISTER |
 | `small` | One optional extra line (FREE ENTRY, COMING SOON). `smallIn` limits it to some ideas |
 | `when`, `venue` | Optional, only from the user. Shown instead of `small`, never with it. No event date unless asked: say COMING SOON |
+| `event` | `true` sets `when` and `venue` to the event's confirmed date and venue (`EVENT.dates.label`, `EVENT.venue.label` from the repo's `content/event.mjs`, added by PR #13), so no spec types them. Leave out `when` and `venue` with it; the build stops if that file is missing |
 | `idea`, `formats`, `film` | The defaults for the flags above |
 | `layout` | Only for a poster whose measures must not move (`registrations-open`, the approved originals). Leave it out: the lines are fitted for you |
 | `caption` | The Instagram caption, line by line; hashtags from [content/hashtags.json](../../content/hashtags.json). It needs no approval |
@@ -58,10 +60,14 @@ Exit 1 means a QR didn't read as the spec's `url`, or the page threw; 2 is a usa
 | `net` | A crew at a Fort Kochi fishing net hauls the last word out of the water | The last word is the news: 3–8 letters | no |
 | `stripes` | Makey pushes up through op-art lines | Short words | any words |
 | `city` | The words stand as solid blocks and Makey lands on them | Words of up to about 9 letters | any words |
+| `stall` | A block-print Kerala tea stall serves tools and crafts; hand-cut letters, the QR is the signboard (after the media team's workshops poster, 2026-12-30; draft) | Story only. Two rows of up to about 10 letters (three or four words are paired), an `action` question of up to about 30 letters, a link of up to 30 | no |
 
 `pull`, `open`, `days` and `kids` are films only. They act out REGISTRATIONS ARE OPEN letter by letter (a projector
 screen, a pump, juggling 5 and 6 February, a seesaw), so the build refuses them for any other words or link. `days`
 shows the event dates because the user asked for them in that film.
+
+The stall is drawn for the story: the build makes only the story, and refuses `--formats=post`. Its sign says REGISTER NOW; a
+link longer than 18 letters leaves out the crow on the awning.
 
 Long words with a W or an M are set lighter, because at full weight in a narrow cell the W closes up and reads as a V.
 
