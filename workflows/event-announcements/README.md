@@ -6,7 +6,7 @@ the idea; the build renders it and decodes every QR back.
 
 **Direction:** General (red `#EA002A`, cyan, white; headline in Studio Sans, the link in Anton, small lines in IBM Plex
 Mono). Makey is the official Make: Makey. This is not for the Make with Makey sprint (use its own workflows) or for
-city stops (use [road-to-maker-faire](../road-to-maker-faire/README.md), which imports this workflow's `src/stage.js`).
+city stops (use [road-to-maker-faire](../road-to-maker-faire/README.md), which shares this workflow's stage, `design-system/stage/stage.js`).
 
 | Spec | Words | Idea | Link | Status |
 |---|---|---|---|---|

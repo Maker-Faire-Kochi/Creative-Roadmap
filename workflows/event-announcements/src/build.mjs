@@ -8,7 +8,7 @@
 // <slug>-<film>-motion-story.mp4, <slug>-<film>-reel-cover.png, caption.md and qa.json, and prints "→ <file>" for each.
 // Exit 0 all well; 1 (after writing everything) a QR didn't decode or a page threw; 2 usage error or a bad spec.
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process";
-import { SRC, CONTENT, ANIM, req, out, cache, sfxDir, rel } from "./paths.mjs";
+import { SRC, CONTENT, ANIM, SHARED, req, out, cache, sfxDir, rel } from "./paths.mjs";
 import { launch, route } from "../../make-with-makey/src/browser.mjs";
 import { mix, track } from "./mix.mjs";
 const QR = req("qrcode"), jsQR = req("jsqr"), IDEAS = ["boats", "net", "stripes", "city"], ANY = ["stripes", "city"], FIXED = ["pull", "open", "days", "kids"], FORMATS = { post: 1350, story: 1920 }, W = 1080, FPS = 30;
@@ -40,7 +40,7 @@ const problems = [], b = await launch();
 const open = async (mod, fmt, dpr) => {
   const H = FORMATS[fmt], p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: dpr });
   p.on("pageerror", (e) => { problems.push(e.message); console.error("page error:", e.message); }); p.on("console", (x) => x.type() === "error" && console.error(x.text().slice(0, 300)));
-  await route(p, { "/anim/": ANIM, "/ann/": SRC }); await p.goto("http://mfk.local/");
+  await route(p, { "/anim/": ANIM, "/ann/": SRC, ...SHARED }); await p.goto("http://mfk.local/");
   const info = [spec.when, spec.venue].filter(Boolean), i = await p.evaluate(async (a) => { const S = await (await import("/ann/stage.js")).stage({ W: a.W, H: a.H, dpr: a.dpr, ground: "#ea002a" }), q = await import(`/ann/${a.mod}.js`), k = await q.create(S, a); window.__f = (t) => k.frame(t); window.__S = S; return { T: k.T ?? q.T, still: k.still ?? q.still, sfx: k.sfx ?? q.sfx }; }, { mod, W, H, dpr, fmt, mods, link: spec.urlShown, lines, layout: spec.layout?.[mod.split("/")[1]], action: spec.action || "SCAN TO REGISTER", small: !spec.smallIn || spec.smallIn.includes(mod.split("/")[1]) ? spec.small || "" : "", info });
   return { p, i, H, shot: async (t, f) => { await p.evaluate((t) => window.__f(t), t); await p.locator("#poster").screenshot({ path: f }); } };
 };

@@ -1,13 +1,13 @@
 // node workflows/event-announcements/src/carousel.mjs <set> [--formats=post,story]
 // A General carousel from content/carousels/<set>.json in the look the awareness carousels use (slides.mjs): a Studio Sans cover on red, one Anton statement and one picture per inside slide in
 // the red clipped-corner frame, and a call to action with the link on a white plate, the QR, the border lockup and Makey.
-// Pictures are design-system models (`props`) or the official Makey (`makeys`, posed with src/stage.js).
+// Pictures are design-system models (`props`) or the official Makey (`makeys`, posed with design-system/stage/stage.js).
 // Writes, under MFK_OUT (else <outputRoot>/event-announcements/<set>-carousel): <set>-<format>-01.png …, a strip per format,
 // caption.md and qa.json. Exit 0 all well; 1 (after writing everything) a slide or QR check failed; 2 usage error or a bad spec.
 import fs from "node:fs"; import path from "node:path";
 import { CONTENT, REPO, cache as cacheFor, rel } from "./paths.mjs";
 import { outDir } from "../../../config/mfk.mjs";
-import { launch } from "../../make-with-makey/src/browser.mjs"; import { slideKit, FORMATS } from "./slides.mjs";
+import { launch } from "../../make-with-makey/src/browser.mjs"; import { slideKit, FORMATS } from "../../../design-system/stage/slides.mjs";
 const SETS = path.join(CONTENT, "carousels");
 const usage = (m) => { if (m) console.error(m); console.error("usage: node workflows/event-announcements/src/carousel.mjs <set> [--formats=post,story]"); process.exit(2); };
 let fmts = ["post", "story"]; const pos = []; for (const a of process.argv.slice(2)) { if (/^--formats=.+/.test(a)) fmts = a.slice(10).split(","); else if (a.startsWith("--")) usage(`unknown or empty option: ${a}`); else pos.push(a); }

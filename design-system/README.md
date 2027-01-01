@@ -10,6 +10,7 @@ Maker Faire Kochi's working design system for motion and 3D: it shows how the br
 | [3d/manifest.json](3d/manifest.json) + `3d/models/` | The CC0 model library: the source, licence, sha256, triangle count and restyle rules of every model |
 | [3d/CREDITS.md](3d/CREDITS.md) | Where every model comes from |
 | `3d/src/` | The code. Every workflow uses it: `palette`, `restyle` (any model → the standard), `beams` (the beam kit), `maps` (map plates from public-domain outlines), `kit` (lights, glow; no shadows), `motions`, `fx` (effects), `camera` (moves), `library` |
+| `stage/` | The General 2D/3D stage as code: `stage.js` (one orthographic Three.js scene with the official Makey, Studio Sans lettering, the QR plate and beams), `kit.js` and `solid.js` (glyph lettering, the bottom block, solid letters), served in a page at `/ann/`; `slides.mjs`, the carousel slide kit in the awareness look. Used by event-announcements, cta, road-to-maker-faire, how-things-work and builder-inside, which list the files they use in their `test.json` `stateAlso` |
 | `3d/specimen.html` | A live specimen of every model and beam assembly, restyled and turning |
 | [motion.md](motion.md) | The motion language: beats, timing, letters, objects, camera |
 | [color-motion.md](color-motion.md) | The six motion looks, the grounds and their contrast pairs, the logo on each ground, and the colour transitions |

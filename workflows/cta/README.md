@@ -71,7 +71,7 @@ rocket, pump, projector screen, juggling, seesaw, jumping along roofs.
 `src/moves/<name>.js` exports `T` (seconds), `still`, `sfx` (`[file, seconds, volume]`) and `create(S, o)`, which returns
 `{ frame(t) }`. Any frame must draw on its own: three pages share the frames. Shake the picture by whole pixels, or two runs differ by a pixel. `src/moves/common.js` has the layout (`BAR`, the
 link plate he stands on), the words row by row, the QR's two arrivals (`ticketQR` up out of the plate, `slideQR` along it) and solid bars; the stage, lettering, Makey and his poses come
-from event-announcements (`stage.js`, `kit.js`).
+from the shared General stage, `design-system/stage/` (`stage.js`, `kit.js`, `solid.js`), which event-announcements uses too.
 
 How the first three were found, and how to find the next (the steps of
 [this Lenny's Newsletter article](https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world), its free part):
@@ -99,4 +99,4 @@ dominoes, a knife switch, the QR as a yo-yo.
 
 - The official Makey only, no clothing or mouth; the lockup and the QR are never covered at the end.
 - Sound is effects only and no sparkle chime (user, 2026-12-16), so the striker's bell is a thud and a pop, not a ding.
-- Don't edit `event-announcements/src/stage.js` or `kit.js` for a card without re-rendering their own films.
+- Don't edit `design-system/stage/stage.js` or `kit.js` for a card without re-rendering their own films.

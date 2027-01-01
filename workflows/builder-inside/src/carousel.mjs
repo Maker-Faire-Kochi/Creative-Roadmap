@@ -6,7 +6,7 @@
 // qa.json. Exit 0 all well; 1 (after writing everything) a check failed; 2 a bad spec.
 import fs from "node:fs"; import path from "node:path";
 import { REPO, SRC, KIT, CONTENT, W, H, rel, ff, probe, input, readSpec } from "./paths.mjs"; import { outDir } from "../../../config/mfk.mjs";
-import { sampleClips } from "./sample.mjs"; import { launch, route } from "./browser.mjs"; import { openStudioPage } from "../../live-action/src/studio-page.mjs"; import { decode, qrSVG } from "../../event-announcements/src/slides.mjs";
+import { sampleClips } from "./sample.mjs"; import { launch, route } from "./browser.mjs"; import { openStudioPage } from "../../live-action/src/studio-page.mjs"; import { decode, qrSVG } from "../../../design-system/stage/slides.mjs";
 const pos = process.argv.slice(2); if (pos.length !== 1 || pos[0].startsWith("--")) { console.error("usage: node workflows/builder-inside/src/carousel.mjs <slug>"); process.exit(2); }
 const [slug] = pos, { spec, bad } = readSpec(slug), set = spec.carousel, CTAS = JSON.parse(fs.readFileSync(path.join(CONTENT, "cta.json"), "utf8")), problems = [];
 if (spec.slug !== slug) bad(`slug is "${spec.slug}", expected "${slug}"`); if (!set) bad("this reel has no `carousel` key yet (README § Carousel)");

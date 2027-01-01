@@ -8,6 +8,8 @@ import { outDir, cacheDir, need } from "../../../config/mfk.mjs";
 const env = process.env;
 export const SRC = import.meta.dirname, ROOT = path.resolve(SRC, ".."), REPO = path.resolve(ROOT, "../.."), CONTENT = path.join(ROOT, "content");
 export const ANIM = path.join(REPO, "workflows/makey-animations/src");
+// The shared General stage (design-system/stage/: stage.js, kit.js, solid.js), served at /ann/ beside this workflow's scenes and films.
+export const STAGE = path.join(REPO, "design-system/stage"), SHARED = Object.fromEntries(["stage.js", "kit.js", "solid.js"].map((f) => [`/ann/${f}`, path.join(STAGE, f)]));
 export const req = createRequire(path.join(REPO, "workflows/make-with-makey/package.json"));
 export const out = (slug) => path.resolve(REPO, env.MFK_OUT || outDir("event-announcements", slug));
 export const cache = (OUT) => (env.MFK_CACHE ? path.resolve(REPO, env.MFK_CACHE) : env.MFK_OUT ? path.join(OUT, "_cache") : cacheDir("event-announcements", "_cache"));

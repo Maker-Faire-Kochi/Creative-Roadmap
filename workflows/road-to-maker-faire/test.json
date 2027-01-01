@@ -10,9 +10,9 @@
   "probes": [],
   "requires": [
     "workflows/motion-posters/vendor/poster-studio/src/treatment.js",
-    "workflows/event-announcements/src/stage.js"
+    "design-system/stage/stage.js"
   ],
-  "stateAlso": ["workflows/event-announcements/src/stage.js", "workflows/make-with-makey/src/makey", "workflows/make-with-makey/src/browser.mjs", "workflows/makey-animations/src/moves/common.js"],
+  "stateAlso": ["design-system/stage/stage.js", "workflows/make-with-makey/src/makey", "workflows/make-with-makey/src/browser.mjs", "workflows/makey-animations/src/moves/common.js"],
   "timeoutMinutes": 10,
   "compare": {
     "rules": []

@@ -74,8 +74,13 @@
   "stateAlso": [
     "workflows/live-action/src",
     "workflows/builder-inside/src",
-    "workflows/event-announcements/src",
-    "workflows/make-with-makey-pre-event/src",
+    "design-system/stage/slides.mjs",
+    "design-system/stage/stage.js",
+    "workflows/make-with-makey-pre-event/src/art.mjs",
+    "workflows/make-with-makey-pre-event/src/browser.mjs",
+    "workflows/make-with-makey-pre-event/src/compose.mjs",
+    "workflows/make-with-makey-pre-event/src/kit.mjs",
+    "workflows/make-with-makey-pre-event/src/paths.mjs",
     "workflows/make-with-makey/src"
   ],
   "sharedCaches": [

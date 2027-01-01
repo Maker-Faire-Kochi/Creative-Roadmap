@@ -9,7 +9,7 @@
   ],
   "probes": ["workflows/cta/src/cta.mjs"],
   "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js", { "config": "sfxDir" }],
-  "stateAlso": ["workflows/make-with-makey/src", "workflows/makey-animations/src/moves/common.js", "workflows/event-announcements/src"],
+  "stateAlso": ["workflows/make-with-makey/src", "workflows/makey-animations/src/moves/common.js", "design-system/stage/stage.js", "design-system/stage/kit.js", "design-system/stage/solid.js"],
   "timeoutMinutes": 10,
   "compare": {
     "rules": [

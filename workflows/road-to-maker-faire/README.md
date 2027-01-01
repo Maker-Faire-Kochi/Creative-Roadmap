@@ -70,5 +70,5 @@ Every word on the artwork comes from here; nothing is written in the code.
 ## How it is built
 
 - `src/build.mjs` checks the spec, renders, mixes and writes the review files; `src/lib.js` has the lettering, the print head, the details block and the type fitting; `src/ideas/*.js` are the ideas; `src/mix.mjs` lays the music.
-- It has no packages of its own. The stage is `workflows/event-announcements/src/stage.js`; the browser helper and the official Makey come from `workflows/make-with-makey/` (run `npm install` there and in `design-system/`); the letters come from the Poster Studio submodule (`git submodule update --init`).
+- It has no packages of its own. The stage is `design-system/stage/stage.js`, shared with event-announcements; the browser helper and the official Makey come from `workflows/make-with-makey/` (run `npm install` there and in `design-system/`); the letters come from the Poster Studio submodule (`git submodule update --init`).
 - The stills repeat byte for byte. A change to a shared module can change them: re-render `trivandrum` to a scratch `MFK_OUT` and compare.

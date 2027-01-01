@@ -1,5 +1,5 @@
 // What the Maker Faire Kochi moves share (runs in the page): the card's layout, the acting helpers and the ending.
-// The stage, lettering, link plate, QR, logo and Makey's white edge come from event-announcements (stage.js, kit.js).
+// The stage, lettering, link plate, QR, logo and Makey's white edge come from the shared General stage, design-system/stage/ (stage.js, kit.js).
 // Page pixels, 1080 × 1920. The link plate is the ground he stands on: its top edge is BAR.
 import { kit, THREE, KIT, C, clamp, lerp, sm, jelly, REST } from "/ann/kit.js"; import { weight } from "/ann/solid.js"; import { spring } from "/anim/moves/common.js";
 export { THREE, KIT, C, clamp, lerp, sm, jelly, REST, spring };

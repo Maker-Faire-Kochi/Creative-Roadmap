@@ -25,7 +25,7 @@ export async function build({ slug, move, at, OUT }) {
   // everything on the card is drawn in the one WebGL canvas, so a frame is read straight from it (page screenshots took four times as long)
   const b = await launch(), open = async () => {
     const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); p.on("pageerror", (e) => problems.push(e.message)); p.on("console", (x) => x.type() === "error" && console.error(x.text().slice(0, 300)));
-    await route(p, { "/anim/": path.join(WF, "makey-animations/src"), "/ann/": path.join(WF, "event-announcements/src"), "/cta/": SRC }); await p.goto("http://mfk.local/");
+    await route(p, { "/anim/": path.join(WF, "makey-animations/src"), "/ann/": path.join(WF, "../design-system/stage"), "/cta/": SRC }); await p.goto("http://mfk.local/");
     const info = await p.evaluate(async (a) => { const S = await (await import("/ann/stage.js")).stage({ W: a.W, H: a.H, dpr: 1, ground: "#ea002a" }), q = await import(`/cta/moves/${a.mv}.js`), k = await q.create(S, a); S.rd.setClearColor("#ea002a", 1); window.__f = (t) => { k.frame(t); return S.rd.domElement.toDataURL("image/png"); }; return { T: q.T, sfx: q.sfx }; }, { mv, W, H, mods, link: spec.urlShown, lines: spec.headline, action: spec.action });
     return { p, info, shot: async (t, f) => fs.writeFileSync(f, Buffer.from((await p.evaluate((t) => window.__f(t), t)).split(",")[1], "base64")) };
   };
