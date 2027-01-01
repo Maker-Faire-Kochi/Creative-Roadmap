@@ -1,0 +1,28 @@
+{
+  "$comment": "The event's confirmed facts, one source of truth for every workflow (owner, 2027-01-01: the dates are confirmed, so no more COMING SOON). Read it with content/event.mjs (Node) or content/event.py (Python); never copy these values into a spec or a script. Add a fact only with its public source.",
+  "name": "Maker Faire Kochi 2027",
+  "dates": {
+    "start": "2027-02-05",
+    "end": "2027-02-06",
+    "label": "5–6 FEBRUARY 2027",
+    "short": "5–6 FEB 2027",
+    "sentence": "5–6 February 2027",
+    "gates": "Gates open at 9:00 AM IST",
+    "ml": "2027 ഫെബ്രുവരി 5, 6",
+    "source": "makerfaire.in/llms.txt (read 2027-01-01): \"Dates: 5–6 February 2027. Gates open at 9:00 AM IST.\"; the same in the Website repo's EVENT constant (app/composables/useCountdown.ts); the owner confirmed the dates on 2027-01-01. The Malayalam form (ml) awaits a fluent speaker's review."
+  },
+  "venue": {
+    "name": "The Grounds @ Chakola Mill",
+    "city": "Kochi",
+    "area": "North Kalamassery",
+    "label": "THE GROUNDS @ CHAKOLA MILL, KOCHI",
+    "address": "Metro Pillar 241, NH 544, North Kalamassery, Kochi, Kerala 683104",
+    "map": "https://maps.app.goo.gl/2oxa6AnE5HrnsaJ17",
+    "source": "makerfaire.in/llms.txt (read 2027-01-01): \"Venue: The Grounds @ Chakola Mill, Metro Pillar 241, NH 544, North Kalamassery, Kochi, Kerala 683104, India\"; the Website repo's EVENT.venueLabel (confirmed by the owner on 2026-10-22)."
+  },
+  "admission": { "label": "Free entry", "source": "makerfaire.in/llms.txt (read 2027-01-01): \"Admission: Free entry.\"" },
+  "deadlines": [
+    { "what": "Call for Makers (exhibits, workshops and talks): apply by", "date": "2027-01-09", "source": "makerfaire.in/cfp (read 2027-01-01): \"Apply by 9 January 2027.\"" },
+    { "what": "Make with Makey: final submission", "date": "2027-01-20", "time": "23:59 IST", "source": "makerfaire.in/llms.txt (read 2027-01-01): \"Final submission deadline: Wednesday 20 January 2027, 23:59 IST.\"" }
+  ]
+}
