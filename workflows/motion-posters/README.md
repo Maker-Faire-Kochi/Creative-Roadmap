@@ -1,6 +1,6 @@
 # Motion posters
 
-Renders one **motion poster per awareness topic**: 19 topics × post (1080×1350) and story (1080×1920), in six looks. Each poster is a short **story** (12–18 s, 30 fps, silent MP4) with **one beat per carousel slide**, then a COMING SOON sign-off. One-off specials, such as the Makey story below, are opt-in and leave the 19-topic run untouched.
+Renders one **motion poster per awareness topic**: 19 topics × post (1080×1350) and story (1080×1920), in six looks. Each poster is a short **story** (12–18 s, 30 fps, silent MP4) with **one beat per carousel slide**, then a sign-off with the event's date (from `content/event.json` at the repo root; COMING SOON until the owner confirmed the dates, 2027-01-01). One-off specials, such as the Makey story below, are opt-in and leave the 19-topic run untouched.
 
 A beat has two layers:
 - **The sentence:** the slide's full sentence in the [Poster Studio](https://github.com/niyamax/maker-faire-kochi-poster-studio)'s letters, one carousel line per row, rows coming in at reading pace.
@@ -95,7 +95,7 @@ Per topic: `place` (`text-top` or `model-top`), then per beat:
 | `bubble` | Per topic: an actor's name. The sentence is said in a speech bubble whose tail points at that actor's head through every camera move; the end card's bubble is the sign-off Makey's. General look and `text-top` only |
 | `set`, `opts`, `shot`, `act` | Cut to a makerfaire.in scene instead |
 
-Times are seconds from the beat's start, or `"r1"` (when row 1 comes in), `"r1+0.3"`, or `"end-0.4"`. `END_STAGE` is the sign-off on every poster: the official Makey pops up and waves under COMING SOON (it was the beam kit's open gesture until 2026-11-02).
+Times are seconds from the beat's start, or `"r1"` (when row 1 comes in), `"r1+0.3"`, or `"end-0.4"`. `END_STAGE` is the sign-off on every poster: the official Makey pops up and waves under the event date, `END_SAY` (5-6 / FEBRUARY / 2027 in the Poster Studio letters, which have a hyphen but no en dash; COMING SOON until 2027-01-01). The footer's second line is `MAKER FAIRE KOCHI · 5–6 FEB 2027` (`signoff({ short: true })` from `content/event.mjs`). It was the beam kit's open gesture until 2026-11-02.
 
 ### One-off specials
 
@@ -136,7 +136,7 @@ The one-off special writes to its own `MFK_OUT` folder, `output/motion-posters-g
 
 ## Rules and credits
 
-- The same content rules as the carousels: no event date (COMING SOON), no invented places or claims, clear words. There is no Manglish edition, because the letters are Latin only.
+- The same content rules as the carousels: the event date only from `content/event.json`, no invented places or claims, clear words. There is no Manglish edition, because the letters are Latin only.
 - **All 3D is illustration**: never documentation of real makers, exhibits or Kerala participants.
 - Don't hand-edit the MP4s; change the storyboard, the slide copy or the library, and re-render.
 - **Poster Studio:** code MIT (Studio Sans included), fonts OFL (notices in `vendor/poster-studio/licenses/`).

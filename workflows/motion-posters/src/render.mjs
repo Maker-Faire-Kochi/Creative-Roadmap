@@ -14,6 +14,7 @@ import { chromium } from "playwright-core";
 import { outDir, chromePath } from "../../../config/mfk.mjs";
 import { TOPICS, SPECIALS } from "../../awareness-carousels/content/topics.mjs";
 import { STORYBOARDS, SPECIAL_STORYBOARDS, END_SAY, END_STAGE } from "../content/storyboards.mjs";
+import { signoff } from "../../../content/event.mjs";
 import { beatRows, rowText, wordCount, sentence, SETTABLE } from "./copy.mjs";
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -232,14 +233,14 @@ function timeline(key, look = LOOK) {
     beats.push(beat);
     clock = end;
   });
-  // The end card: COMING SOON with Makey waving (END_STAGE), the same sign-off on every poster. A special may give
+  // The end card: the event date (END_SAY) with Makey waving (END_STAGE), the same sign-off on every poster. A special may give
   // its own (storyboard `end`: { say, stage, ground }), always in the look's face: the call to action.
   const last = beats.at(-1);
   if (last) beats.push({
     index: beats.length, start: clock, end: clock + END, set: "tableau", cam: "pull-out", camStart: clock,
-    // Weave: COMING SOON is set first, then Makey pops up in the middle of it and waves.
+    // Weave: the date is set first, then Makey pops up in the middle of it and waves.
     stage: sb.end?.stage ?? (look.weave ? { ...END_STAGE, do: END_STAGE.do.map(([m, w, tt, p]) => [m, w, tt + 0.7, p]), act: END_STAGE.act.map(([a, w, tt, o]) => [a, w, tt + 0.5, o]) } : END_STAGE),
-    rows: beatRows({ lines: sb.end?.say ?? [END_SAY] }).map((r) => ({ ...r, t: clock + (look.shift ? 0.3 : 0.12) })),
+    rows: beatRows({ lines: sb.end?.say ?? END_SAY }).map((r) => ({ ...r, t: clock + (look.shift ? 0.3 : 0.12) })),
     ground: sb.end?.ground ?? g.end, flip: Boolean(sb.end?.flip), tx: "iris", txDir: [1, 0], cues: [], last: true, cut: CUT, pop: clock + 0.75, exit: Infinity,
     // A bubble poster's sign-off is said by the sign-off Makey.
     bubble: sb.bubble ? END_STAGE.actors[0].name : null,
@@ -268,7 +269,7 @@ function timeline(key, look = LOOK) {
   const seconds = clock + END;
   if (beats.length && (seconds < minS - 0.01 || seconds > maxS + 0.01)) issues.push(`${seconds.toFixed(1)} s, outside ${minS}–${maxS} s`);
   const label = t.special ? t.label.toUpperCase() : `${key.slice(0, 2)} / ${t.label.toUpperCase()}`;
-  // A special may set its own footer line (its call to action may not be COMING SOON).
+  // A special may set its own footer line (its call to action may not be the event date).
   return { beats, seconds, issues, place, bubble: Boolean(sb.bubble), label, signoff: t.signoff, footerText: t.footerText, logoEnd: t.logoEnd };
 }
 
@@ -386,7 +387,7 @@ for (const key of Object.keys(ALL_TOPICS)) {
     });
     const plan = {
       width: F.w, height: F.h, fps: FPS, warm: WARM, layout: L, look: { ...LOOK, grounds: undefined }, fonts: LOOK.fonts, grounds: GROUNDS, beats: holed,
-      maxRows: MAX_ROWS, label: story.label, signoff: story.signoff ?? "MAKER FAIRE KOCHI · COMING SOON", footerText: story.footerText, logoEnd: Boolean(story.logoEnd), logos: LOGOS,
+      maxRows: MAX_ROWS, label: story.label, signoff: story.signoff ?? signoff({ short: true }), footerText: story.footerText, logoEnd: Boolean(story.logoEnd), logos: LOGOS,
     };
     await page.evaluate((p) => window.poster.init(p), plan);
     // Weave: measure every in-text object's footprint first (a 3D-only pass), so the letters make room once.
