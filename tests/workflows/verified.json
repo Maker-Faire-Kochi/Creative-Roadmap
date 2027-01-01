@@ -24,10 +24,10 @@
       "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "difference-reels": {
-      "state": "sha256:1c3f8b24eaebac620078baf9f91f3f0468f74bc37bfaf8c5eddc9ebe2ee13fd1",
+      "state": "sha256:6797a1bdd07e4a2a27de9f4ea3efa5474e3878db0fca02ded1b266fe4cb0b63e",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-27",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "event-announcements": {
