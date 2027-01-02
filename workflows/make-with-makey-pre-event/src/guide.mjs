@@ -3,7 +3,8 @@
 // the campaign folder (CAMPAIGN, the parent of this workflow's MFK_OUT):
 //   carousels/<piece>/…                 this workflow (src/build.mjs)
 //   motion/<special>/{post,story}…      motion-posters specials 22–25 (MFK_OUT=<campaign>/motion, MFK_KEYFRAMES=1)
-//   teaser/…coming-soon-tools…          the finished Coming soon callout; its workflow was retired 2026-12-28, so these files are kept, not made
+//   teaser/…coming-soon-tools…          the finished Coming soon callout, published before the dates were confirmed; its workflow
+//                                       was retired 2026-12-28, so these files are kept as the record, not made
 // Used by src/review.mjs (the local page, linking the files) and src/share.mjs (one self-contained file). No
 // scripts in the page (the host doesn't run them), no paths, account ids or personal names.
 import fs from "node:fs";
@@ -11,6 +12,7 @@ import path from "node:path";
 import { ROOT } from "./paths.mjs";
 import { PIECES, HISTORY } from "../content/pieces.mjs";
 import { SPECIALS } from "../../awareness-carousels/content/topics.mjs";
+import { SPECIAL_STORYBOARDS } from "../../motion-posters/content/storyboards.mjs";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plain = (s) => String(s).replace(/\*/g, "").replace(/\n/g, " ");
@@ -18,12 +20,14 @@ const plain = (s) => String(s).replace(/\*/g, "").replace(/\n/g, " ");
 /** The campaign's sections, in the order the user listed them. */
 export const SECTIONS = [
   { id: "who-is-makey", title: "1 · Who is Makey", carousel: "who-is-makey", motion: "22-who-is-makey" },
-  { id: "coming-soon", title: "2 · Make with Makey, coming soon", teaser: "coming-soon-tools" },
+  { id: "coming-soon", title: "2 · Make with Makey callout (before the dates)", teaser: "coming-soon-tools" },
   { id: "stay-tuned", title: "3a · Stay tuned", carousel: "stay-tuned", motion: "23-make-with-makey-stay-tuned" },
   { id: "explainer", title: "3b · What it is", carousel: "explainer", motion: "24-make-with-makey-explainer" },
   { id: "hook", title: "3c · Hook reel", motion: "25-make-with-makey-hook" },
 ];
-const END = { "22-who-is-makey": "COMING SOON" };
+// A motion poster's end card says what its storyboard says (special 22: MAKE WITH MAKEY UNTIL 20 JANUARY., the sprint's
+// deadline from content/event.json, where COMING SOON stood until the owner confirmed the dates, 2027-01-01).
+const endSay = (id) => plain((SPECIAL_STORYBOARDS[id]?.end?.say ?? ["STAY TUNED"]).join(" "));
 
 /** Every file a section shows, as paths relative to the campaign folder. */
 export function sectionFiles(sec) {
@@ -59,11 +63,11 @@ export function campaignHtml({ img, video, note = "", scores = null }) {
         const v = vid(`motion/${sec.motion}/${f}.mp4`, null, `${f} (plays here)`);
         h += `<div class="strip ${f}">${v}${Array.from({ length: n }, (_, k) => fig(`motion/${sec.motion}/${f}-beat-${String(k + 1).padStart(2, "0")}.png`, `${f} beat ${k + 1}`)).join("")}</div>`;
       }
-      h += `<ol class="say">${t.slides.map((s) => `<li>${esc(plain(s.lines.join(" ")))}</li>`).join("")}<li>${esc(END[sec.motion] ?? "STAY TUNED")} <span class="body">(end card)</span></li></ol>`;
+      h += `<ol class="say">${t.slides.map((s) => `<li>${esc(plain(s.lines.join(" ")))}</li>`).join("")}<li>${esc(endSay(sec.motion))} <span class="body">(end card)</span></li></ol>`;
     }
     if (sec.teaser) {
       h += `<h3>Callout <span class="meta">post and story, the Poster Studio's own 8-second loop</span></h3><div class="strip teaser">${["post", "story"].map((f) => fig(`teaser/make-with-makey-${sec.teaser}-${f}.png`, f) + vid(`teaser/make-with-makey-${sec.teaser}-${f}.mp4`, null, `${f} loop`)).join("")}</div>`;
-      h += `<ol class="say"><li>MAKE WITH MAKEY</li><li>COMING SOON</li></ol>`;
+      h += `<ol class="say"><li>MAKE WITH MAKEY</li><li>COMING SOON <span class="body">(as published before the owner confirmed the dates on 2027-01-01; the callout's workflow is retired, so it is kept as it was, not re-made)</span></li></ol>`;
     }
     return h + "</section>";
   };

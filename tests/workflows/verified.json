@@ -3,11 +3,12 @@
   "note": "Written by tests/workflows/wf.mjs (repro, or compare --record) when a workflow passes. Don't edit by hand; see tests/workflows/README.md.",
   "workflows": {
     "awareness-carousels": {
-      "state": "sha256:b60c561d8001ab14ccb1c118f68a833817ac8eed4348dd5a76f828e3dfa50603",
+      "state": "sha256:6aa693378a34ea93f62bdc337dbc1e355cc2bcf8eccd74e680e3dd0e299a9056",
       "verdict": "identical",
-      "how": "two-agent",
-      "date": "2027-01-01",
-      "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
+      "how": "repro",
+      "date": "2027-01-02",
+      "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored",
+      "platform": "linux-x64"
     },
     "builder-inside": {
       "state": "sha256:48caae99bdded96c35ca4b8906884e97c294d254dc0f1bc49bb9cfcbeaa554a7",
@@ -68,11 +69,12 @@
       "platform": "linux-x64"
     },
     "make-with-makey": {
-      "state": "sha256:429a2e72e72678c0ff8353fda414639615b89eb56c1ebe9785f7d2ccdef210dc",
+      "state": "sha256:7ba168166f6adfd4bdab8320d8a4ee9ce186c902578cdfe31ba088da986cbcb5",
       "verdict": "identical",
       "how": "repro",
-      "date": "2026-12-28",
-      "summary": "out/: identical: 20 files, 20 identical, 0 equivalent, 0 different, 0 ignored"
+      "date": "2027-01-02",
+      "summary": "out/: identical: 20 files, 20 identical, 0 equivalent, 0 different, 0 ignored",
+      "platform": "linux-x64"
     },
     "make-with-makey-8bit": {
       "state": "sha256:6ad610d08c11e05c06aa6a0d4f83ae869f838c1ac1a53d7cdc732af86b31faba",
@@ -82,11 +84,12 @@
       "summary": "out/: identical: 19 files, 19 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "make-with-makey-pre-event": {
-      "state": "sha256:8f64adb88719578811f7b8ae18ee8db0e39070aeba20a647fc13eefe6168b6ed",
+      "state": "sha256:9fa60a5526a988e26c7f27f7435ab581ec66949a53cd799ecdfd81d0309025bc",
       "verdict": "identical",
-      "how": "two-agent",
-      "date": "2027-01-01",
-      "summary": "out/: identical: 21 files, 21 identical, 0 equivalent, 0 different, 0 ignored"
+      "how": "repro",
+      "date": "2027-01-02",
+      "summary": "out/: identical: 21 files, 21 identical, 0 equivalent, 0 different, 0 ignored",
+      "platform": "linux-x64"
     },
     "makey-animations": {
       "state": "sha256:09ef0b2015c5ad08595e271e7001eee75fd03545eb48c69f580217457136e260",
