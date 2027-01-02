@@ -1,14 +1,14 @@
 // node workflows/how-things-work/src/carousel.mjs <slug> [--formats=post,story]
 // An episode as a carousel, from the `carousel` key of its spec (content/<slug>.json): HOW THINGS WORK in the Poster Studio
 // letters with the EP stamp, one slide per step (the episode's own 3D machine at a moment of the video, and one statement), and
-// a call to action with the link and a QR. The slides are the awareness look (event-announcements/src/slides.mjs); the machine
+// a call to action with the link and a QR. The slides are the awareness look (design-system/stage/slides.mjs); the machine
 // is the episode's module, src/machines/<machine>.js, drawn at `at` (voice seconds, as in cues and shots). No footage needed.
 // Writes, under MFK_OUT (else <outputRoot>/how-things-work/<slug>-carousel): <slug>-<format>-NN.png, a strip per format and
 // qa.json. Exit 0 all well; 1 (after writing everything) a slide or QR check failed; 2 usage error or a bad spec.
 import fs from "node:fs"; import path from "node:path";
 import { REPO, outDir, cacheDir } from "../../../config/mfk.mjs";
 import { launch, route } from "../../make-with-makey/src/browser.mjs";
-import { slideKit, TRIM, FORMATS } from "../../event-announcements/src/slides.mjs";
+import { slideKit, TRIM, FORMATS } from "../../../design-system/stage/slides.mjs";
 const SRC = import.meta.dirname, CONTENT = path.resolve(SRC, "../content"), rel = (f) => path.relative(REPO, f), esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const specs = () => fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json")).filter((f) => JSON.parse(fs.readFileSync(path.join(CONTENT, f), "utf8")).carousel).map((f) => f.slice(0, -5));
 const usage = (m) => { if (m) console.error(m); console.error(`usage: node workflows/how-things-work/src/carousel.mjs <slug> [--formats=post,story]   (episodes with a carousel: ${specs().join(", ")})`); process.exit(2); };

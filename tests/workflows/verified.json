@@ -10,14 +10,14 @@
       "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
     "builder-inside": {
-      "state": "sha256:3cc1de3cc1d1a3015bdb3c3b16a7e2890f7c96d896245f74f14b27cb5d060573",
+      "state": "sha256:b569be3330f3afcbf55e6fdfd1bcc6ab11b73169ac8d1ce0c829d640e8f90c67",
       "verdict": "identical",
       "how": "two-agent",
-      "date": "2026-12-27",
+      "date": "2027-01-01",
       "summary": "out/: identical: 11 files, 11 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "cta": {
-      "state": "sha256:abcfa3c3c344188155a491454612afdef778b1462cb524a67101786a984aaba6",
+      "state": "sha256:ce3710a32d83bb242bc08914c0931282f29fd02534758a52a403d811791c6427",
       "verdict": "identical",
       "how": "repro",
       "date": "2027-01-02",
@@ -32,14 +32,14 @@
       "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "event-announcements": {
-      "state": "sha256:e64acf628da10d27e46d8117701fc85b51182a1d3fcda6ad8b15cc8d2c9c7d0d",
+      "state": "sha256:08f30d42823c1b878a49d11e3936b94d4262d4e7f232b92108ee97cc8a15610f",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-28",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 24 files, 24 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "how-things-work": {
-      "state": "sha256:0041bdafabfac44bb64bc450672dff7ecf1ff4ef7ccca00d9ce563b6bf32607a",
+      "state": "sha256:cbc19fdf41404222b6b3f28b08bf5c85667553810c1fd41eb6533084ab5b397e",
       "verdict": "identical",
       "how": "repro",
       "date": "2027-01-02",
@@ -113,10 +113,10 @@
       "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "road-to-maker-faire": {
-      "state": "sha256:45a4f53e9d5946c1dec16b68123bb934e31e61e0ada8c2fdb5376ac28d66a266",
+      "state": "sha256:560ec192eb451386f66aac5eedf00582423f61cd8f7b636e3eec1e8e4c8d23ea",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-27",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 8 files, 8 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "social-scheduling": {

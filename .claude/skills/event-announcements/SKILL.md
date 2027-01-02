@@ -69,5 +69,5 @@ Read-only checks; set up only what is missing:
 
 - Don't propose an idea on the README's rejected list.
 - Don't change `layout` in `registrations-open`: those are the approved posters' measures.
-- Don't edit `src/stage.js` without re-rendering road-to-maker-faire, which imports it.
+- Don't edit the shared stage (`design-system/stage/`) without re-rendering the workflows that import it (cta, road-to-maker-faire, how-things-work, builder-inside).
 - Don't write the link in capitals, post anything, or paint over a PNG.

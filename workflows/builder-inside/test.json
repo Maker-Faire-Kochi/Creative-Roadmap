@@ -35,7 +35,7 @@
     "workflows/live-action/src",
     "workflows/make-with-makey/src/browser.mjs",
     "assets/BuilderInside",
-    "workflows/event-announcements/src/slides.mjs"
+    "design-system/stage/slides.mjs"
   ],
   "timeoutMinutes": 10,
   "compare": {

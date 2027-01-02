@@ -1,14 +1,15 @@
 // The slides of a General carousel in the look the awareness carousels use (the pre-event campaign's slide composer, imported
 // unchanged): a Studio Sans cover on red, one Anton statement and one picture per inside slide in the red clipped-corner frame,
 // and a call to action with the link on a white plate, the QR (decoded back), the border lockup and Makey.
-// Shared by this workflow's carousel.mjs and how-things-work's.
+// Shared by event-announcements' carousel.mjs and how-things-work's; builder-inside takes decode and qrSVG. The Makeys are posed with stage.js, beside it.
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process";
-import { SRC, REPO, ANIM, req } from "./paths.mjs";
-import { route } from "../../make-with-makey/src/browser.mjs";
-import { FORMS, LOOK } from "../../make-with-makey-pre-event/content/pieces.mjs";
-import { compose, rules } from "../../make-with-makey-pre-event/src/compose.mjs";
-import { renderArt } from "../../make-with-makey-pre-event/src/art.mjs";
-import { BRAND, GUIDELINES, STUDIO } from "../../make-with-makey-pre-event/src/paths.mjs";
+import { createRequire } from "node:module"; import { REPO } from "../../config/mfk.mjs";
+import { route } from "../../workflows/make-with-makey/src/browser.mjs";
+import { FORMS, LOOK } from "../../workflows/make-with-makey-pre-event/content/pieces.mjs";
+import { compose, rules } from "../../workflows/make-with-makey-pre-event/src/compose.mjs";
+import { renderArt } from "../../workflows/make-with-makey-pre-event/src/art.mjs";
+import { BRAND, GUIDELINES, STUDIO } from "../../workflows/make-with-makey-pre-event/src/paths.mjs";
+const SRC = import.meta.dirname, ANIM = path.join(REPO, "workflows/makey-animations/src"), req = createRequire(path.join(REPO, "workflows/make-with-makey/package.json")); // packages from make-with-makey
 const QR = req("qrcode"), jsQR = req("jsqr"), PRE = path.join(REPO, "workflows/make-with-makey-pre-event/src");
 export const FORMATS = { post: "carousel", story: "story" };
 /** the text of the QR in a picture, or null */
