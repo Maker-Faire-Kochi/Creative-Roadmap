@@ -118,7 +118,7 @@ With only the engine named, the voice comes from the spec's `voices`, then from 
 ## Rules
 
 - **Trial status.** The wording is a draft and changes need the user. The Malayalam needs a fluent speaker's review before release. Write an approval into `status` only when someone has actually given it.
-- **Copy:** Malayalam grammar with the English maker words kept in English on screen (`lines.ml`), spelled in Malayalam script for the voice (`speak.ml`). "Maker Faire Kochi" stays in English. No event date: COMING SOON (`ഉടൻ വരുന്നു`).
+- **Copy:** Malayalam grammar with the English maker words kept in English on screen (`lines.ml`), spelled in Malayalam script for the voice (`speak.ml`). "Maker Faire Kochi" stays in English. The event date comes from `content/event.json` (the footer and the full cut's closer; its Malayalam form awaits a fluent speaker's review), never COMING SOON (`ഉടൻ വരുന്നു`): the owner confirmed the dates on 2027-01-01.
 - **Voice:** an English voice is a neutral US voice unless the user asks for another (`voicesWhy`). Ask before using HeyGen; say when a line goes to Microsoft or Google.
 - **Render only when asked.** Build, then review in Studio.
 - **AI label:** a reel narrated by a text-to-speech voice must carry Instagram's AI label when it is posted (posting is done by hand).

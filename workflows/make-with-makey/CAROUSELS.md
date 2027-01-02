@@ -16,7 +16,7 @@ The words come from [makerfaire.in/makewithmakey/challenges/1](https://makerfair
 [makerfaire.in/makewithmakey](https://makerfaire.in/makewithmakey). **Status: draft, awaiting the user's review.** One
 line is flagged for a yes of its own: "FINAL DEADLINE / 20 JAN, 23:59 IST" on the brief's CTA.
 
-This is **not** `make-with-makey-pre-event` (the red Poster Studio look, COMING SOON) and not the single
+This is **not** `make-with-makey-pre-event` (the red Poster Studio look with the media team's frame) and not the single
 posters of this workflow ([README.md](README.md)); it reuses their pieces (below).
 
 **Direction:** General, Make with Makey fusion variant (DESIGN.md § Direction). The brand lead's sign-off on the indigo ground is still open: get it before anything is scheduled.
