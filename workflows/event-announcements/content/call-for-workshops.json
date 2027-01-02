@@ -1,0 +1,13 @@
+{
+  "slug": "call-for-workshops",
+  "status": "Draft, 2026-12-30: the media team's call for workshops (their poster's words and link) as a story in the stall. The date and venue come from content/event.mjs (PR #13). Awaits the team's yes.",
+  "direction": "General",
+  "headline": ["CALL", "FOR", "WORKSHOPS"],
+  "url": "https://makerfaire.in/cfp",
+  "urlShown": "makerfaire.in/cfp",
+  "action": "GOT SOMETHING TO TEACH?",
+  "copyWhy": "Headline, question and link from the media team's workshops poster (2026-12-30); makerfaire.in/cfp opened 2026-12-30: the call for makers form, where \"Conduct a workshop\" is a choice.",
+  "event": true,
+  "idea": "stall",
+  "formats": ["story"]
+}

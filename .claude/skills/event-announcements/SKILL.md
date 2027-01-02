@@ -1,7 +1,7 @@
 ---
 name: event-announcements
-description: "Builds Maker Faire Kochi's general announcements from one spec each: registrations, a call for makers, workshops, volunteer calls and other event updates, as a post (1080x1350) and a story (1080x1920) in the General direction, with the QR decoded back. Four ideas take any headline of two to four words (snake boats, a Fort Kochi fishing net, op-art stripes, solid letter blocks); carousels (cover, one fact per slide, call to action) in the awareness look; motion stories with sound only when the user asks. Use when the user asks to announce something about the event, or to write, change or render an announcement or its carousel."
-argument-hint: "[slug] [boats | net | stripes | city] [post | story] [film] [carousel <set>]"
+description: "Builds Maker Faire Kochi's general announcements from one spec each: registrations, a call for makers, workshops, volunteer calls and other event updates, as a post (1080x1350) and a story (1080x1920) in the General direction, with the QR decoded back. Four ideas take any headline of two to four words (snake boats, a Fort Kochi fishing net, op-art stripes, solid letter blocks), and a block-print Kerala tea stall makes a story; carousels (cover, one fact per slide, call to action) in the awareness look; motion stories with sound only when the user asks. Use when the user asks to announce something about the event, or to write, change or render an announcement or its carousel."
+argument-hint: "[slug] [boats | net | stripes | city | stall] [post | story] [film] [carousel <set>]"
 ---
 # Event announcements
 
@@ -14,7 +14,7 @@ Direction: **General**. Say so in the report. Not for the Make with Makey sprint
 ## Stop and ask (gates)
 
 1. **Scratch first.** Build to a scratch `MFK_OUT` (step 2), show the user the pictures and ask before building into the default folder, `output/event-announcements/<slug>/`.
-2. **Facts.** Never invent a date, venue, mentor, deadline, price or requirement. What the user hasn't given is left out or says COMING SOON. For a new announcement, ask for the link if there is none; open the page and check it is the right one.
+2. **Facts.** Never invent a date, venue, mentor, deadline, price or requirement. What the user hasn't given is left out or says COMING SOON. The event's own date and venue come only from `content/event.mjs`: set `"event": true` in the spec, never type them. For a new announcement, ask for the link if there is none; open the page and check it is the right one.
 3. **Words.** Show new or changed wording on the artwork and get a yes. The Instagram caption needs no approval; posting is the user's.
 4. **A QR fails or a check fails.** If the build exits 1, or a word is cropped, covered or misread, stop and report the file.
 5. **Films.** Render one only when the user asks. Show its moments (`--at`) first.
@@ -24,12 +24,12 @@ Direction: **General**. Say so in the report. Not for the Make with Makey sprint
 | Typed | Becomes |
 |---|---|
 | a slug, e.g. `call-for-makers` | `content/<slug>.json`. None: list the specs and ask, or write a new one from what the user said (gates 2 and 3) |
-| `boats`, `net`, `stripes`, `city` | `--idea=<name>`. None: leave the flag out; the spec's own idea is used |
-| `post` or `story` | `--formats=post` or `--formats=story`. None: leave the flag out; both are built |
+| `boats`, `net`, `stripes`, `city`, `stall` | `--idea=<name>`. None: leave the flag out; the spec's own idea is used |
+| `post` or `story` | `--formats=post` or `--formats=story`. None: leave the flag out; both are built. With `stall`, never add `--formats`: the build makes the story only |
 | `film` | `--film` (gate 5), after `--film --at=<seconds>` |
 | `carousel <set>`, e.g. `carousel registrations-open` | Step 7 with `content/carousels/<set>.json`. The word after `carousel` is always a carousel set, never a poster slug |
 
-`/event-announcements call-for-makers net` builds `call-for-makers --idea=net`.
+`/event-announcements call-for-makers net` builds `call-for-makers --idea=net`; `/event-announcements workshop stall` builds `workshop --idea=stall` (the story only).
 
 ## Before you start
 

@@ -32,11 +32,12 @@
       "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "event-announcements": {
-      "state": "sha256:08f30d42823c1b878a49d11e3936b94d4262d4e7f232b92108ee97cc8a15610f",
+      "state": "sha256:aa2d6cb4b6f1c5c830df3fdf10a02aa366d7b4ed2351e44a1b64463e4ac9a779",
       "verdict": "identical",
       "how": "two-agent",
-      "date": "2027-01-01",
-      "summary": "out/: identical: 24 files, 24 identical, 0 equivalent, 0 different, 0 ignored"
+      "date": "2027-01-02",
+      "summary": "out/: identical: 28 files, 28 identical, 0 equivalent, 0 different, 0 ignored",
+      "platform": "linux-x64"
     },
     "how-things-work": {
       "state": "sha256:cbc19fdf41404222b6b3f28b08bf5c85667553810c1fd41eb6533084ab5b397e",

@@ -1,4 +1,4 @@
-// node workflows/event-announcements/src/build.mjs <slug> [--idea=<boats|net|stripes|city>] [--formats=post,story]
+// node workflows/event-announcements/src/build.mjs <slug> [--idea=<boats|net|stripes|city|stall>] [--formats=post,story]
 //      [--film[=<stripes|city|pull|open|days|kids>]] [--at=<s>[,<s>…]] [--no-music]
 // One announcement from content/<slug>.json, the single source of its words. Without --film: the callout poster as a post
 // (1080×1350, saved 2160×2700) and a story (1080×1920, saved 2160×3840). With --film: the motion story (1080×1920, 30 fps,
@@ -7,25 +7,32 @@
 // Writes, under MFK_OUT (else <outputRoot>/event-announcements/<slug>): <slug>-<idea>-<format>.png, <slug>-<idea>-sheet.png,
 // <slug>-<film>-motion-story.mp4, <slug>-<film>-reel-cover.png, caption.md and qa.json, and prints "→ <file>" for each.
 // Exit 0 all well; 1 (after writing everything) a QR didn't decode or a page threw; 2 usage error or a bad spec.
-import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process";
-import { SRC, CONTENT, ANIM, SHARED, req, out, cache, sfxDir, rel } from "./paths.mjs";
+import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { pathToFileURL } from "node:url";
+import { SRC, CONTENT, ANIM, REPO, SHARED, req, out, cache, sfxDir, rel } from "./paths.mjs";
 import { launch, route } from "../../make-with-makey/src/browser.mjs";
 import { mix, track } from "./mix.mjs";
-const QR = req("qrcode"), jsQR = req("jsqr"), IDEAS = ["boats", "net", "stripes", "city"], ANY = ["stripes", "city"], FIXED = ["pull", "open", "days", "kids"], FORMATS = { post: 1350, story: 1920 }, W = 1080, FPS = 30;
+const QR = req("qrcode"), jsQR = req("jsqr"), IDEAS = ["boats", "net", "stripes", "city", "stall"], STORY_ONLY = ["stall"], ANY = ["stripes", "city"], FIXED = ["pull", "open", "days", "kids"], FORMATS = { post: 1350, story: 1920 }, W = 1080, FPS = 30;
 
-const usage = (m) => { if (m) console.error(m); console.error("usage: node workflows/event-announcements/src/build.mjs <slug> [--idea=boats|net|stripes|city] [--formats=post,story] [--film[=stripes|city|pull|open|days|kids]] [--at=<s>[,…]] [--no-music]"); process.exit(2); };
+const usage = (m) => { if (m) console.error(m); console.error("usage: node workflows/event-announcements/src/build.mjs <slug> [--idea=boats|net|stripes|city|stall] [--formats=post,story] [--film[=stripes|city|pull|open|days|kids]] [--at=<s>[,…]] [--no-music]"); process.exit(2); };
 const flags = {}, pos = []; for (const a of process.argv.slice(2)) { if (!a.startsWith("--")) { pos.push(a); continue; } const [k, ...v] = a.slice(2).split("="); if (!["idea", "formats", "film", "at", "no-music"].includes(k) || (["idea", "formats", "at"].includes(k) && !v.join("="))) usage(`unknown or empty option: ${a}`); flags[k] = v.length ? v.join("=") : true; }
 if (pos.length !== 1) usage(pos.length ? `one slug only, got: ${pos.join(" ")}` : `no slug given (specs: ${fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).join(", ")})`);
 const [slug] = pos, file = path.join(CONTENT, `${slug}.json`); if (!fs.existsSync(file)) usage(`no spec: ${rel(file)}`);
 let spec; try { spec = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { usage(`${rel(file)}: ${e.message}`); }
 const bad = (m) => usage(`${rel(file)}: ${m}`);
 if (spec.slug !== slug) bad(`slug is "${spec.slug}", expected "${slug}"`);
+if (spec.event) { // the confirmed date and venue, from the event's one source (content/event.mjs), never typed into a spec
+  if (spec.when || spec.venue) bad("\"event\": true takes the date and venue from content/event.mjs: leave out when and venue");
+  const ef = path.join(REPO, "content", "event.mjs"); let ev; try { ({ EVENT: ev } = await import(pathToFileURL(ef).href)); } catch (e) { bad(`"event": true needs ${rel(ef)} (${e.code || e.message})`); }
+  if (!ev?.dates?.label || !ev?.venue?.label) bad(`${rel(ef)} gives no dates.label or venue.label`);
+  spec.when = ev.dates.label; spec.venue = ev.venue.label;
+}
 const lines = spec.headline; if (!Array.isArray(lines) || lines.length < 2 || lines.length > 4 || lines.some((l) => !/^[A-Z0-9][A-Z0-9'’&,.!?-]{1,13}$/.test(l))) bad("headline needs 2–4 lines, one word of 2–14 capital letters on each (the Studio letters stack a second word under the first)");
 if (!/^https:\/\//.test(spec.url || "") || spec.urlShown !== spec.url.slice(8)) bad("url must start with https://, and urlShown must be the same address without it");
 if (spec.urlShown !== spec.urlShown.toLowerCase()) bad("the link stays in lower case (makerfaire.in/REGISTER does not reach the form)");
 if (spec.small && (spec.when || spec.venue)) bad("room for two extra lines only: when and venue, or one small line, not both");
-const idea = flags.idea || spec.idea, fmts = flags.formats ? flags.formats.split(",") : spec.formats || ["post", "story"];
+const idea = flags.idea || spec.idea, fmts = flags.formats ? flags.formats.split(",") : STORY_ONLY.includes(idea) ? ["story"] : spec.formats || ["post", "story"];
 if (!IDEAS.includes(idea)) usage(`idea "${idea}" is not one of ${IDEAS.join(", ")}`); for (const f of fmts) if (!FORMATS[f]) usage(`format "${f}" is not post or story`);
+if (STORY_ONLY.includes(idea) && fmts.includes("post") && !flags.film) usage(`the ${idea} is drawn for the story only: leave out --formats, or use another idea for the post`);
 if (idea === "net" && !/^[A-Z0-9]{3,8}$/.test(lines.at(-1)) && !flags.film) usage(`the net holds one word of 3–8 letters, and the last line is "${lines.at(-1)}": use another idea or reword`);
 if (idea === "boats" && fmts.includes("post") && lines.length === 4 && (spec.when || spec.venue || spec.small) && !flags.film) usage("four boats fill the post: there is no room for the date, venue or small line. Use another idea, or three words");
 const film = flags.film === true ? spec.film : flags.film; if (flags.film && ![...ANY, ...FIXED].includes(film)) usage(film ? `film "${film}" is not one of ${[...ANY, ...FIXED].join(", ")}` : "the spec names no film: use --film=stripes or --film=city");

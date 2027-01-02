@@ -1,11 +1,12 @@
 {
   "$comment": "Test declaration: what the workflow test runs and how its two runs are compared. Format and rules: tests/workflows/README.md.",
   "kind": "run",
-  "typed": "/event-announcements call-for-makers net, and the carousel registrations-open",
+  "typed": "/event-announcements call-for-makers net, then workshop stall, and the carousel registrations-open",
   "extra": "Build the scratch stills and stop at gate 1: nobody answers, so nothing is built into the default folder and no film is rendered.",
-  "why": "A headline other than the approved one, in both formats: covers the fitted layout, the shared stage, the solid letters, Makey, the lockup and the decoded QR. The carousel covers the imported slide composer, models and Makeys.",
+  "why": "A headline other than the approved one, in both formats: covers the fitted layout, the shared stage, the solid letters, Makey, the lockup and the decoded QR. The workshop in the stall covers the story-only idea, its hand-cut letters for a headline other than the one it was drawn for, the small line and the link. The carousel covers the imported slide composer, models and Makeys.",
   "commands": [
     { "node": "workflows/event-announcements/src/build.mjs", "args": ["call-for-makers", "--idea=net"], "outEnv": { "MFK_OUT": "out/poster" } },
+    { "node": "workflows/event-announcements/src/build.mjs", "args": ["workshop", "--idea=stall"], "outEnv": { "MFK_OUT": "out/stall" } },
     { "node": "workflows/event-announcements/src/carousel.mjs", "args": ["registrations-open"], "outEnv": { "MFK_OUT": "out/carousel" } }
   ],
   "probes": [],
