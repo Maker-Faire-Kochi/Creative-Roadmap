@@ -14,7 +14,7 @@ Direction: **General**. Say so in the report. Not for the Make with Makey sprint
 ## Stop and ask (gates)
 
 1. **Scratch first.** Build to a scratch `MFK_OUT` (step 2), show the user the pictures and ask before building into the default folder, `output/event-announcements/<slug>/`.
-2. **Facts.** Never invent a date, venue, mentor, deadline, price or requirement. What the user hasn't given is left out or says COMING SOON. The event's own date and venue come only from `content/event.mjs`: set `"event": true` in the spec, never type them. For a new announcement, ask for the link if there is none; open the page and check it is the right one.
+2. **Facts.** Never invent a date, venue, mentor, deadline, price or requirement. What the user hasn't given is left out (never COMING SOON: the dates are confirmed, owner 2027-01-01). The event's own date and venue come only from `content/event.mjs`: set `"event": true` in the spec, never type them. For a new announcement, ask for the link if there is none; open the page and check it is the right one.
 3. **Words.** Show new or changed wording on the artwork and get a yes. The Instagram caption needs no approval; posting is the user's.
 4. **A QR fails or a check fails.** If the build exits 1, or a word is cropped, covered or misread, stop and report the file.
 5. **Films.** Render one only when the user asks. Show its moments (`--at`) first.

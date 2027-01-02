@@ -12,7 +12,7 @@ city stops (use [road-to-maker-faire](../road-to-maker-faire/README.md), which s
 |---|---|---|---|---|
 | `registrations-open` | REGISTRATIONS / ARE / OPEN | `boats` | `makerfaire.in/register` | The user liked the boats (2026-12-24); the rest awaits a reaction |
 | `call-for-makers` | CALLING / ALL / MAKERS | `net` | `makerfaire.in/interestform` | Sample, words not approved |
-| `workshop` | HANDS-ON / WORKSHOPS, COMING SOON | `city` | `makerfaire.in` | Sample, words not approved |
+| `workshop` | HANDS-ON / WORKSHOPS, the event's date and venue | `city` | `makerfaire.in` | Sample, words not approved |
 | `call-for-workshops` | CALL / FOR / WORKSHOPS, the event's date and venue | `stall` (story only) | `makerfaire.in/cfp` | The media team's words (2026-12-30), draft; needs `content/event.mjs` (PR #13) |
 
 ## Requirements
@@ -45,8 +45,8 @@ Exit 1 means a QR didn't read as the spec's `url`, or the page threw; 2 is a usa
 | `headline` | 2–4 lines, **one word on each**, capitals. The Studio letters stack a second word under the first, so the build refuses it; a hyphen is fine (HANDS-ON) |
 | `url`, `urlShown` | The QR's address, and the same without `https://`. **Lower case**: `makerfaire.in/REGISTER` doesn't reach the form. Open the page before using it |
 | `action` | The line by the QR in `stripes` and `city`, e.g. SCAN TO REGISTER |
-| `small` | One optional extra line (FREE ENTRY, COMING SOON). `smallIn` limits it to some ideas |
-| `when`, `venue` | Optional, only from the user. Shown instead of `small`, never with it. No event date unless asked: say COMING SOON |
+| `small` | One optional extra line (e.g. FREE ENTRY, from `content/event.json`'s admission). `smallIn` limits it to some ideas |
+| `when`, `venue` | Optional, only from the user. Shown instead of `small`, never with it. For the event's own date and venue use `event` (below); COMING SOON is no longer used (owner, 2027-01-01) |
 | `event` | `true` sets `when` and `venue` to the event's confirmed date and venue (`EVENT.dates.label`, `EVENT.venue.label` from the repo's `content/event.mjs`, added by PR #13), so no spec types them. Leave out `when` and `venue` with it; the build stops if that file is missing |
 | `idea`, `formats`, `film` | The defaults for the flags above |
 | `layout` | Only for a poster whose measures must not move (`registrations-open`, the approved originals). Leave it out: the lines are fitted for you |

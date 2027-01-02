@@ -35,7 +35,7 @@
       "platform": "linux-x64"
     },
     "event-announcements": {
-      "state": "sha256:aa2d6cb4b6f1c5c830df3fdf10a02aa366d7b4ed2351e44a1b64463e4ac9a779",
+      "state": "sha256:78ea528f8d22b3e36f18b36dc5a25ded51a25cf3a331c2958b865013de9b9c3c",
       "verdict": "identical",
       "how": "two-agent",
       "date": "2027-01-02",
