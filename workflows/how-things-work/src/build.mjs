@@ -62,8 +62,10 @@ const fromRepo = (p) => path.resolve(REPO, p);
 // name relative to the machine config's inputDirs; a missing clip stops here, naming the key to set.
 const SOURCES = Object.fromEntries(Object.entries({ ...(spec.source ? { main: spec.source } : {}), ...(spec.sources ?? {}) })
   .map(([id, v]) => [id, typeof v === "string" ? { src: resolveInput(v, `source ${id}`) } : { ...v, src: resolveInput(v.src, `source ${id}`) }]));
-const CLEAN = spec.voice.clean ?? "mossformer2";
-if (!["mossformer2", "afftdn", "none"].includes(CLEAN)) { console.error(`voice.clean "${CLEAN}" is not mossformer2, afftdn or none`); process.exit(2); }
+// MFK_VOICE_CLEAN overrides the spec for one build: the workflow test sets it to afftdn on a computer that can't run
+// mossformer2 (tests/workflows/README.md § Platform-dependent steps).
+const CLEAN = process.env.MFK_VOICE_CLEAN || (spec.voice.clean ?? "mossformer2");
+if (!["mossformer2", "afftdn", "none"].includes(CLEAN)) { console.error(`voice.clean "${CLEAN}" is not mossformer2, afftdn or none${process.env.MFK_VOICE_CLEAN ? " (from MFK_VOICE_CLEAN)" : ""}`); process.exit(2); }
 const DEF = spec.source ? "main" : Object.keys(SOURCES)[0];
 const srcOf = (id) => { const s = SOURCES[id ?? DEF]; if (!s) throw new Error(`no source "${id}"`); return s; };
 const MACHINE = path.join(PKG, "src/machines", `${spec.machine}.js`);

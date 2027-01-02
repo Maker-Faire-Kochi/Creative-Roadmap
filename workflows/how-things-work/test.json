@@ -58,7 +58,18 @@
   ],
   "timeoutMinutes": 30,
   "compare": {
-    "rules": []
+    "rules": [
+      {
+        "glob": "carousel/*.png",
+        "rule": "image",
+        "tolerance": {
+          "changedPctMax": 0.1,
+          "maxAbsMax": 64,
+          "ssimMin": 0.99999
+        },
+        "why": "Chrome's WebGL on a GPU through Mesa's D3D12 driver (Linux under WSL, the compute pool's Chrome) doesn't always repeat: of ten carousel builds there on 2027-01-02, one cover came out with 0.0562% of its pixels changed (at most 60/255, along the machine's edges; SSIM 0.999999) and its strip 0.0153% (8/255); the other nine and fifteen pairs among six of them were identical, as are runs without a GPU (SwiftShader). Limits: 0.1%, 64/255, SSIM 0.99999; a changed word or label differs by well over 100/255."
+      }
+    ]
   },
   "stateAlso": [
     "workflows/live-action/src",
@@ -71,9 +82,23 @@
     "output/builder-inside/_cache"
   ],
   "network": "Once per computer: the voice cleaner's model (221 MB, checked by sha256) and its Python packages download. The voice never leaves the computer.",
+  "platformSteps": [
+    {
+      "step": "the mossformer2 voice cleaner",
+      "runsOn": [
+        "darwin-arm64"
+      ],
+      "elsewhere": {
+        "env": {
+          "MFK_VOICE_CLEAN": "afftdn"
+        }
+      },
+      "why": "MossFormer2 runs through MLX, which needs Apple silicon (builder-inside/src/audio.mjs stops elsewhere). Elsewhere the voice is cleaned with ffmpeg's afftdn instead: only the cleaned voice differs, and the voice cuts, captions, machine, cards, end card, footage and carousel are built and compared as on the Mac. The cleaner itself is tested only on a Mac."
+    }
+  ],
   "phase2": [
     "The cleaned voice is kept in the shared cache by the hash of its input, so a second run may use the first one's. Cleaned three times without the cache, a voice came out byte-identical (2026-12-27).",
-    "Measure the footage MP4s between two builds; strict until then.",
+    "The footage MP4s came out identical in two builds on Linux (2027-01-02, encoded on the GPU); strict.",
     "The clips are read from the machine config's inputDirs (git-ignored footage): the test runs only on a computer that has them."
   ]
 }

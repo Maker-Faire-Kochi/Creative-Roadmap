@@ -7,7 +7,7 @@ import { exists, readJSON, shQuote } from "./util.mjs";
 import { FORBIDDEN_SCRIPTS, FORBIDDEN_FLAGS, OUTPUT_ENV } from "./policy.mjs";
 import { KEYS } from "../../../config/mfk.mjs";
 
-const RUN_KEYS = ["$schema", "$comment", "kind", "typed", "extra", "why", "commands", "probes", "requires", "sharedCaches", "network", "timeoutMinutes", "compare", "stateAlso", "phase2"];
+const RUN_KEYS = ["$schema", "$comment", "kind", "typed", "extra", "why", "commands", "probes", "requires", "sharedCaches", "network", "timeoutMinutes", "compare", "stateAlso", "platformSteps", "phase2"];
 const PAPER_KEYS = ["$schema", "$comment", "kind", "reason", "requests", "stateAlso", "phase2"];
 const CMD_KEYS = ["node", "python3", "npm", "prefix", "args", "outEnv", "env", "expectExit", "why"];
 const RULES = ["ignore", "bytes", "text", "json", "image", "video", "audio"];
@@ -93,8 +93,43 @@ export function validateDeclaration(root, wf, d) {
     if (!r.glob || !RULES.includes(r.rule)) e.push(`${at}: compare.rules entries need a glob and a rule (${RULES.join(", ")})`);
     if (r.rule === "ignore" && !r.why) e.push(`${at}: an ignore rule needs a "why" (${r.glob})`);
   }
+  for (const [i, s] of (d.platformSteps || []).entries()) {
+    const w = `platformSteps[${i}]`;
+    if (!s || typeof s !== "object") { e.push(`${at}: ${w} must be an object`); continue; }
+    unknown(s, ["step", "runsOn", "elsewhere", "why"], w);
+    if (!s.step || !s.why) e.push(`${at}: ${w} needs "step" (what can't run everywhere) and "why" (what the stand-in leaves out)`);
+    if (!Array.isArray(s.runsOn) || !s.runsOn.length || s.runsOn.some((p) => typeof p !== "string" || !PLATFORM_RE.test(p))) e.push(`${at}: ${w}.runsOn must list platforms as Node names them, "<platform>" or "<platform>-<arch>" (e.g. "darwin-arm64", "linux")`);
+    const env = s.elsewhere?.env;
+    if (!s.elsewhere || typeof s.elsewhere !== "object" || Object.keys(s.elsewhere).some((k) => k !== "env") || !env || typeof env !== "object" || !Object.keys(env).length) e.push(`${at}: ${w}.elsewhere must be {"env": {…}}: the variables that switch the step to its stand-in`);
+    for (const [k, v] of Object.entries(env || {})) {
+      if (OUTPUT_ENV.includes(k)) e.push(`${at}: ${w}: ${k} may only be set through "outEnv"`);
+      if (typeof v !== "string" || path.isAbsolute(v) || /output\//.test(v) || /^~/.test(v)) e.push(`${at}: ${w}: env ${k} must be a plain value, not a path`);
+    }
+  }
   if (!Array.isArray(d.phase2)) e.push(`${at}: "phase2" must list what is still unknown without a live run ([] when nothing)`);
   return e;
+}
+
+// ---------- platforms ----------
+// A step that runs only on some computers (the MLX voice cleaner needs Apple silicon) is declared in `platformSteps`
+// with the variables that switch it to a stand-in that runs anywhere. On a platform outside its `runsOn`, every
+// declared command gets those variables, the report and the record name the step as not run, and the two runs are
+// compared as usual: both used the stand-in. On a listed platform nothing changes.
+const PLATFORM_RE = /^(aix|android|darwin|freebsd|linux|openbsd|sunos|win32|cygwin|netbsd)(-(arm|arm64|ia32|loong64|mips|mipsel|ppc|ppc64|riscv64|s390|s390x|x64))?$/;
+export const currentPlatform = () => `${process.platform}-${process.arch}`;
+export function platformPlan(decl, platform = currentPlatform()) {
+  const env = {}, notRun = [];
+  for (const s of decl?.platformSteps || []) {
+    if (s.runsOn.some((p) => p === platform || p === platform.split("-")[0])) continue;
+    Object.assign(env, s.elsewhere.env);
+    notRun.push({ step: s.step, runsOn: s.runsOn, env: s.elsewhere.env });
+  }
+  return { platform, env, notRun };
+}
+// The declared commands as this platform runs them (a command's own env wins over a stand-in's).
+export function commandsFor(decl, platform = currentPlatform()) {
+  const { env } = platformPlan(decl, platform);
+  return (decl.commands || []).map((c) => (Object.keys(env).length ? { ...c, env: { ...env, ...(c.env || {}) } } : c));
 }
 
 // The invocation for one declared command: program, argv, env, and a commands.txt line with $RUN and

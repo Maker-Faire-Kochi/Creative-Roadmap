@@ -136,6 +136,7 @@ Every build takes the room and machine noise out of the voice, brings all the cl
 
 - `mossformer2` (default) is a speech-enhancement model that runs on this computer. It needs a Mac with Apple silicon and `uv`; the model (221 MB) downloads once. On the laser cutter's clips the pauses came out 12 dB quieter, with the timing unchanged.
 - `afftdn` is ffmpeg's own filter: milder (about 3–6 dB), and it runs on any computer.
+- `MFK_VOICE_CLEAN=afftdn` (or `none`) overrides the spec for one build without editing it. The workflow test sets it on a computer that can't run `mossformer2`, so the rest of the build is still tested there ([tests/workflows/README.md § Platform-dependent steps](../../tests/workflows/README.md#platform-dependent-steps)).
 - 10% of the recording stays in, so the pauses don't go dead. If a word sounds thin or swallowed, compare with `"clean": "none"`.
 - Versions built before 2026-12-27 have the uncleaned voice. A rebuild cleans it, so listen before replacing a version the user has seen.
 
