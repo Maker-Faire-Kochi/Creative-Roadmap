@@ -106,11 +106,12 @@
       "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "motion-posters": {
-      "state": "sha256:a30742f79d297f4f453f9af39e0c6db84a5d37852bcbf92a5812c7a5b58bea30",
+      "state": "sha256:5e89b067f79d99103921f58a3c6c61ba4bca3ce7c7e21246ae3e7169a6e54277",
       "verdict": "identical",
-      "how": "two-agent",
-      "date": "2027-01-01",
-      "summary": "out/: identical: 7 files, 7 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
+      "how": "repro",
+      "date": "2027-01-02",
+      "summary": "out/: identical: 7 files, 7 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored",
+      "platform": "linux-x64"
     },
     "profile-pictures": {
       "state": "sha256:22caa91cfa8d13ac22810a20c810ead1fe1f70d0229fa0c2c187180ecd2371b3",
