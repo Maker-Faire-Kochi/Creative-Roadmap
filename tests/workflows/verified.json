@@ -10,9 +10,9 @@
       "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
     "builder-inside": {
-      "state": "sha256:e4bffd4711dfb6637cc1392c4bc29c9793e377e71eda49499579343b76cf1d2c",
+      "state": "sha256:48caae99bdded96c35ca4b8906884e97c294d254dc0f1bc49bb9cfcbeaa554a7",
       "verdict": "identical",
-      "how": "two-agent",
+      "how": "repro",
       "date": "2027-01-02",
       "summary": "out/: identical: 11 files, 11 identical, 0 equivalent, 0 different, 0 ignored",
       "platform": "linux-x64"
@@ -26,11 +26,12 @@
       "platform": "linux-x64"
     },
     "difference-reels": {
-      "state": "sha256:6797a1bdd07e4a2a27de9f4ea3efa5474e3878db0fca02ded1b266fe4cb0b63e",
+      "state": "sha256:40cf40988dc48ba2028a1a7d1fd5ea6d122b4b59460e9656a4f6527a449e34c5",
       "verdict": "identical",
-      "how": "two-agent",
-      "date": "2027-01-01",
-      "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
+      "how": "repro",
+      "date": "2027-01-02",
+      "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored",
+      "platform": "linux-x64"
     },
     "event-announcements": {
       "state": "sha256:aa2d6cb4b6f1c5c830df3fdf10a02aa366d7b4ed2351e44a1b64463e4ac9a779",
@@ -41,7 +42,7 @@
       "platform": "linux-x64"
     },
     "how-things-work": {
-      "state": "sha256:3ba66efd32a73a98f9010f945d56df7d0f02e82e3f455a55e54ff08a735959c7",
+      "state": "sha256:a99444fccd5921a9f2b6ab4811843b6aa074c4a3d8743ff4d5293d792ea77f0b",
       "verdict": "identical",
       "how": "repro",
       "date": "2027-01-02",
@@ -59,11 +60,12 @@
       "summary": "paper: 2 requests"
     },
     "live-action": {
-      "state": "sha256:60ddab4c74391ba78e7b5860fce9de0b32c95e56ca5ae5b5d7110e2b8d569dda",
+      "state": "sha256:45378a8e047bab1b20f50bf5be359bc8f73264276f0803d79669fd4859054605",
       "verdict": "identical",
       "how": "two-agent",
-      "date": "2026-12-27",
-      "summary": "out/: identical: 29 files, 25 identical, 0 equivalent, 0 different, 4 ignored"
+      "date": "2027-01-02",
+      "summary": "out/: identical: 29 files, 25 identical, 0 equivalent, 0 different, 4 ignored",
+      "platform": "linux-x64"
     },
     "make-with-makey": {
       "state": "sha256:429a2e72e72678c0ff8353fda414639615b89eb56c1ebe9785f7d2ccdef210dc",

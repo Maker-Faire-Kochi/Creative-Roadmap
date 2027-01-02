@@ -2,7 +2,8 @@
 // in the model-top window, with the footer (lockup + labels) drawn by the ground. It reuses the motion-posters
 // render page (workflows/motion-posters/src/page.mjs) and 3D stage (build/stage.js) unmodified; the plan below
 // mirrors what workflows/motion-posters/src/render.mjs builds for a General story's last beat, with no lettering
-// (maxRows 0: the live-action CTA puts its QR codes where COMING SOON would be).
+// (maxRows 0: the live-action CTA puts its QR codes where the lettering would be). The footer's sign-off is the event's
+// confirmed date from content/event.mjs, MAKER FAIRE KOCHI · 5–6 FEB 2027, as on the motion posters (owner, 2027-01-01).
 // usage (module): await renderEndCard({ ground: "blue", seconds: 6, label: "WHY KOCHI", out: "end.mp4" })
 import fs from "node:fs";
 import path from "node:path";
@@ -12,6 +13,7 @@ import { chromium } from "playwright-core";
 import { chromePath } from "../../../config/mfk.mjs";
 import { REPO } from "./studio-page.mjs";
 import { END_STAGE } from "../../motion-posters/content/storyboards.mjs";
+import { signoff as eventSignoff } from "../../../content/event.mjs";
 
 const MP = path.join(REPO, "workflows/motion-posters");
 const DS = path.join(REPO, "design-system");
@@ -39,7 +41,7 @@ const LOOK = {
 const FONTS = [{ family: "IBM Plex Mono", url: "/repo/guidelines/brand-guidelines/fonts/IBMPlexMono-Medium.ttf", descriptors: { weight: "500" } }];
 
 // base: the footer's baseline in px (default the story's 1670; the difference reels set it lower).
-export async function renderEndCard({ ground = "blue", seconds = 6, label, signoff = "MAKER FAIRE KOCHI · COMING SOON", out, base }) {
+export async function renderEndCard({ ground = "blue", seconds = 6, label, signoff = eventSignoff({ short: true }), out, base }) {
   if (!GROUNDS[ground]) throw new Error(`end card ground "${ground}": one of ${Object.keys(GROUNDS).join(", ")}`);
   if (!fs.existsSync(path.join(MP, "build/stage.js"))) throw new Error("workflows/motion-posters/build/stage.js missing: run npm run build:stage there");
   const F = base ? { ...STORY, base } : STORY;

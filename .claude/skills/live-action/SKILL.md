@@ -1,6 +1,6 @@
 ---
 name: live-action
-description: "Turns talking-to-camera footage into a 1080x1920 Maker Faire Kochi story: a Poster Studio opener, the footage with its own sound and Anton subtitle cards in the speaker's words (Manglish or English), timed moments on stressed words (photo cutouts, 3D objects, the year, the logo) and a COMING SOON or QR end card. Use when the user gives a talking clip for a story, asks for phrase breaks, wants to add, move or remove a moment, or to build, preview or render a story. Renders the MP4 only when the user asks."
+description: "Turns talking-to-camera footage into a 1080x1920 Maker Faire Kochi story: a Poster Studio opener, the footage with its own sound and Anton subtitle cards in the speaker's words (Manglish or English), timed moments on stressed words (photo cutouts, 3D objects, the year, the logo) and an end card with the event date or QR codes. Use when the user gives a talking clip for a story, asks for phrase breaks, wants to add, move or remove a moment, or to build, preview or render a story. Renders the MP4 only when the user asks."
 argument-hint: "[slug] [breaks <clip>] [render]"
 ---
 # Live-action stories
