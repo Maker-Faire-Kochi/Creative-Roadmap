@@ -2,13 +2,14 @@
 // A BuilderInside reel (1080×1920, 30 fps) from one spec: the pieces of the clips stitched in order, cutaways over them, the
 // viewfinder frame and logo, the name and socials card, live captions, fact cards, the voice cleaned and levelled, and the
 // ending with the call to action. By default a DRAFT at half size, to review; --render makes the full-size file, only when the
-// user asks for it; --check reads the spec and prints the plan, no pictures.
+// user asks for it; --check reads the spec and prints the plan, no pictures. Both check every join against the sound
+// (joins.mjs: no piece ends while someone speaks or starts on dead air) and that each card shows its maker's profile picture.
 // Writes, under MFK_OUT (else <outputRoot>/builder-inside/<slug>): <slug>-draft.mp4 or <slug>.mp4, <slug>-sheet.jpg (a frame per
 // caption), captions.srt, caption.md and qa.json. Exit 0 all well; 1 (after writing everything) a check failed; 2 a bad spec.
 import fs from "node:fs"; import path from "node:path"; import { spawn, execFileSync } from "node:child_process";
 import { SRC, KIT, CONTENT, FPS, W, H, REPO, rel, out, ff, probe, input, readSpec } from "./paths.mjs";
 import { RATE, WET, read, master } from "./audio.mjs"; import { endCard, ENC, SWEEP, length } from "./endcard.mjs"; import { sampleClips } from "./sample.mjs";
-import { launch, route, png as shoot } from "./browser.mjs"; import { need } from "../../../config/mfk.mjs";
+import { launch, route, png as shoot } from "./browser.mjs"; import { need } from "../../../config/mfk.mjs"; import { joinProblems } from "./joins.mjs";
 const args = process.argv.slice(2), RENDER = args.includes("--render"), CHECK = args.includes("--check"), pos = args.filter((a) => !["--render", "--check"].includes(a));
 if (pos.length !== 1 || pos[0].startsWith("--")) { console.error("usage: node workflows/builder-inside/src/build.mjs <slug> [--render] [--check]"); process.exit(2); }
 const { file: specFile, spec, bad } = readSpec(pos[0]), slug = pos[0], CTAS = JSON.parse(fs.readFileSync(path.join(CONTENT, "cta.json"), "utf8")), problems = [], notes = [];
@@ -26,6 +27,7 @@ for (const [i, c] of spec.cut.entries()) {
   if (!c.captions) problems.push(`${at} has no captions yet: run captions.mjs, or write "captions": [] if nobody speaks`);
 }
 for (const m of spec.makers || []) if (!m.name || !m.craft || !num(m.at) || !num(m.for)) bad("each of makers needs name, craft, at and for");
+if (spec.socials && (!Array.isArray(spec.socials) || spec.socials.some((h) => typeof h !== "string"))) bad("socials is a list of the profile links or @handles the user gave");
 for (const f of spec.facts || []) if (!f.title || !f.text || !num(f.at) || !num(f.for)) bad("each of facts needs title, text, at and for");
 for (const c of spec.cutaways || []) if (!spec.clips?.[c.clip] || !num(c.from) || !num(c.at) || !num(c.for)) bad("each of cutaways needs clip, from, at and for");
 
@@ -37,6 +39,16 @@ const EASE = 9, span = (l) => (l || []).map((m) => ({ ...m, f0: fr(m.at), f1: Ma
 for (const [what, l] of [["name card", makers], ["fact card", facts], ["cutaway", cuts]]) l.forEach((m, i) => { if (m.f0 >= N) problems.push(`${what} ${i + 1} starts after the footage ends (${T.toFixed(1)} s)`); if (i && m.f0 < l[i - 1].f1) problems.push(`${what}s ${i} and ${i + 1} overlap`); });
 for (const c of caps) if (c.f1 - c.f0 < 12) notes.push(`"${c.say}" is on screen for only ${((c.f1 - c.f0) / FPS).toFixed(1)} s`);
 if (!makers.length && spec.frame !== false) notes.push("no name and socials card");
+// what the user asked for on the iLab reel (2026-12-29), checked so it can't be missed again; not for the made-up sample
+if (!Object.values(spec.clips).some((s) => s.startsWith("sample:"))) {
+  const handle = (h) => "@" + String(h).replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "").toLowerCase();
+  for (const m of spec.makers || []) {
+    if (m.photo && typeof m.photo === "object" && !m.photoFromFootage) problems.push(`the card of ${m.name}: its picture is cut from a clip. A card shows the picture of the maker's social profile (fetch the profile link: it gives <handle>-profile-picture.jpg). A frame of the footage only when the user asks for it, with their words in "photoFromFootage"`);
+    if (/@/.test(m.line || "") && !m.photo) problems.push(`the card of ${m.name} (${m.line}) has no picture: use the profile picture from ${m.line}'s profile`);
+  }
+  for (const h of spec.socials || []) if (!makers.some((m) => (m.line || "").toLowerCase().includes(handle(h)))) problems.push(`${handle(h)} has no card: every profile the user gave gets one (spec "socials")`);
+  problems.push(...joinProblems(pieces, (k) => input(spec.clips[k], `clip "${k}"`)));
+}
 const clock = (f) => (f / FPS).toFixed(2); console.log(`${slug}: ${T.toFixed(1)} s of footage in ${pieces.length} pieces, ${caps.length} captions, then ${length(cta)} s of ending (${ctaName})`);
 if (CHECK) { pieces.forEach((p, i) => console.log(`  ${clock(p.start)}  ${i + 1}. ${p.clip} ${p.from}–${p.to}${p.sound === "voice" ? "" : ` (${p.sound})`}  ${(p.captions || []).map((c) => c.say).join(" / ")}`)); [...notes, ...problems].forEach((m) => console.log(`  note: ${m}`)); process.exit(problems.length ? 1 : 0); }
 

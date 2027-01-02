@@ -17,13 +17,13 @@ Node 24+, Google Chrome, `ffmpeg`, and after a fresh clone `node assets/setup.mj
    node workflows/builder-inside/src/transcribe.mjs <slug> <clip> [<clip> …] [--lang=en|manglish] [--prompt="names and words to expect"]
    ```
    Read `_ingest/transcript.md` and look at each clip's strip of frames. Whisper mishears names, and it can invent a line where nobody speaks.
-2. **Choose the cut.** Write the spec (below) with the pieces to keep, in story order: who they are, what they made, how or why, a good last line. Aim for 20–60 seconds. Cut repeats, false starts and questions. Start a piece about 0.1 s before its first word and end it after the last one.
+2. **Choose the cut.** Write the spec (below) with the pieces to keep, in story order: who they are, what they made, how or why, a good last line. Aim for 20–60 seconds. Cut repeats, false starts and questions. Start a piece about 0.1 s before its first word and end it after the last one: a piece ends where a sentence ends, never while someone is still speaking, and starts on speech, not while someone gets ready. Step 4 checks every join against the sound. When the reel is about a place or a group (iLab, a makerspace), include the clip where someone properly introduces it. From a scene with no talk (a crowd, a workshop) into someone explaining, bridge with a line or a cutaway that names who comes next; don't jump into the middle of a thought.
 3. **Draft the captions.** This fills in `captions` for every piece that has none:
    ```bash
    node workflows/builder-inside/src/captions.mjs <slug> [--redo]
    ```
    Then correct them in the spec by listening, and put `*stars*` round one word or phrase in a caption to make it lime. `--redo` drafts all of them again and loses the corrections.
-4. **Check the plan,** which takes a second: `node workflows/builder-inside/src/build.mjs <slug> --check`
+4. **Check the plan,** which takes a few seconds: `node workflows/builder-inside/src/build.mjs <slug> --check`. Besides the spec it checks, for real footage (not the sample): every spoken piece ends in a pause after its last word and starts on speech (`src/joins.mjs`, live-action's voice breaks; each problem says the time to use instead); every card with a handle shows that profile's picture, never a frame of the footage; every profile in `socials` has a card.
 5. **Build the draft** (half size, about a minute for a 15-second reel), look at the sheet, watch it and listen to it:
    ```bash
    node workflows/builder-inside/src/build.mjs <slug>
@@ -42,7 +42,9 @@ Copy `content/sample.json`. Times in `cut` and `captions` are seconds **in the c
 | `cut[]` | `{ clip, from, to, sound?, focus?, captions? }`, in order. `focus` is 0–1: which part of a wide clip to keep, left to right (0.5) |
 | `cut[].sound` | `voice` (default: 90% cleaned), `natural` (a laugh, a machine, a demo: half) or `music` (never cleaned) |
 | `cut[].captions[]` | `{ from, to, say, at? }`. `at` is the start of each word, so the words appear as they are spoken. Two lines at most. `[]` means nobody speaks |
-| `makers[]` | The socials card: `{ name, craft, line, at, for, photo?, focus? }`. `line` is the handle or place. `photo` is an image file, or a moment of a clip, `{ clip, at, box: [x, y, size] }`; without one the BuilderInside B is shown. `focus: [x, y]` (0–1) says which part of it to keep. One entry per person |
+| `makers[]` | The socials card: `{ name, craft, line, at, for, photo?, focus? }`. `line` is the handle or place. `photo` is the profile picture from the maker's social profile (an image file); without one the BuilderInside B is shown. A moment of a clip, `{ clip, at, box: [x, y, size] }`, only when the user asks for it, with their words in `photoFromFootage`. `focus: [x, y]` (0–1) says which part of it to keep. One entry per person |
+| `socials[]` | The profile links or @handles the user gave. Each one needs a card in `makers` |
+| `cut[].join` | The user's words accepting a join that ends in speech or starts on dead air (step 4 then leaves it) |
 | `cutaways[]` | `{ clip, from, at, for, volume? }`: another picture over the voice |
 | `facts[]` | `{ title, text, at, for }`: a small card about a part, only when it helps and only with a source |
 | `cta` | `register` (default), `make-with-makey` or `none`, from `content/cta.json` |
