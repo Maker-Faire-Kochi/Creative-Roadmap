@@ -1,6 +1,6 @@
 ---
 name: awareness-carousels
-description: "Renders the Maker Faire Kochi awareness carousels (19 topics, post and story PNGs) in the pre-event look (Studio Sans cover callout, red-framed 3D illustration slides, CTA with COMING SOON and the logo), in English or Manglish, then builds the review gallery and contact sheets and runs layout QA. Use when the user asks to render, re-render, package or QA carousel slides, to add or change a topic's slide copy or illustration, or to produce the Manglish edition or its copy deck."
+description: "Renders the Maker Faire Kochi awareness carousels (19 topics, post and story PNGs) in the pre-event look (Studio Sans cover callout, red-framed 3D illustration slides, CTA with the event date and the logo), in English or Manglish, then builds the review gallery and contact sheets and runs layout QA. Use when the user asks to render, re-render, package or QA carousel slides, to add or change a topic's slide copy or illustration, or to produce the Manglish edition or its copy deck."
 argument-hint: "[ml] [topic prefixes, e.g. 05- 12-] [package]"
 disable-model-invocation: true
 ---
@@ -10,7 +10,7 @@ Request (may be empty): $ARGUMENTS
 
 Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path contains a space, so quote every path). Runbook, the reference for every detail: [workflows/awareness-carousels/README.md](../../../workflows/awareness-carousels/README.md). `AGENTS.md` wins if anything here disagrees.
 
-Below, `<out>` is the output folder: `${CLAUDE_PROJECT_DIR}/output/awareness-carousels-pre-event` unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root).
+Below, `<out>` is the output folder: `${CLAUDE_PROJECT_DIR}/output/awareness-carousels-pre-event` unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root). When you set it, put it inline on the build command (`MFK_OUT="<folder>" node …`), never as a separate `export`, so the command as run and as written down is one line.
 
 ## Stop and ask (gates)
 
@@ -44,7 +44,7 @@ Below, `<out>` is the output folder: `${CLAUDE_PROJECT_DIR}/output/awareness-car
 1. **Edit copy or illustrations (only when asked).** Copy: README § Adding or changing a topic and, for Manglish, README § Manglish rules (the `--lang=ml` edition); apply gate 4. Illustrations: README § Illustrations (every inside slide needs one; follow the topic's motion poster storyboard if it has one).
 2. **Render** the requested topics:
    ```bash
-   node "${CLAUDE_PROJECT_DIR}/workflows/awareness-carousels/src/build.mjs" [--lang=ml] [prefixes]
+   [MFK_OUT="<folder>"] node "${CLAUDE_PROJECT_DIR}/workflows/awareness-carousels/src/build.mjs" [--lang=ml] [prefixes]
    ```
    Each topic and format prints `ok` or `ISSUES …`; exit code 1 means at least one issue.
 3. **QA.** Read `<out>/build/qa-report.json` (or `qa-report-ml.json`). `issues` must be 0. Fix the copy or the still, never the checks. A filtered run overwrites the report with only its own renders, so after any fix, finish with one full render of the language you changed (no prefixes) and read the report again.
@@ -71,7 +71,7 @@ Below, `<out>` is the output folder: `${CLAUDE_PROJECT_DIR}/output/awareness-car
 ## Don't
 
 - Don't hand-edit PNGs, the gallery or anything in `output/`. Change the copy or the still and re-render.
-- Don't add words to a slide, an event date ("COMING SOON" / `ഉടൻ വരുന്നു`), recolour or crop the logo, or use the K as a logo.
+- Don't add words to a slide or write an event date into one (the build sets the date from `content/event.json` on the last slide; never COMING SOON or `ഉടൻ വരുന്നു`), recolour or crop the logo, or use the K as a logo.
 - Don't say Maker Stories is out; copy says it is coming.
 - Don't weaken a QA check to make a render pass.
 - Don't run the scheduling scripts from here; scheduling has its own workflow and gates.

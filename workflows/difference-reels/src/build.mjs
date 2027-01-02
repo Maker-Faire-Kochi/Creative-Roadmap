@@ -2,7 +2,7 @@
 // The trend's grammar, pair by pair: "This is X." (X's picture pops in on the right, Makey turns to it) → "This is Y."
 // (Y on the left) → "What's the difference?" (Makey faces the viewer, a red ? pops) → X's definition → Y's definition
 // (each picture swaps to its second photo halfway through its definition). Then the end card (Makey waving, lockup,
-// COMING SOON) with the closing line. General direction: paper ground, Anton labels, ink hairline plates, red only
+// the event date from content/event.json) with the closing line. General direction: paper ground, Anton labels, ink hairline plates, red only
 // for the question. One voice clip per line (src/voice.mjs), so every cue hangs off a line's start.
 // Forked in part from workflows/live-action/src/build.mjs (SFX table and lanes, composition helper, project tail).
 // usage: node src/build.mjs <slug> --lang=ml|en --voice=edge[:<voice>]|kokoro[:<voice>]|heygen:<id>|file:<wav>
@@ -14,6 +14,10 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { renderEndCard } from "../../live-action/src/end-card.mjs";
+import { signoff } from "../../../content/event.mjs";
+// The footer's second line, on the reel and its end card: MAKER FAIRE KOCHI · 5–6 FEB 2027 (content/event.json; it
+// read COMING SOON until the owner confirmed the dates, 2027-01-01).
+const SIGNOFF = signoff({ short: true });
 import { plateFor } from "../../live-action/src/photos.mjs";
 import { parseVoice, voiceLines } from "./voice.mjs";
 import { makeyStills } from "./makey.mjs";
@@ -154,7 +158,7 @@ const MK = await makeyStills({ cache: CACHE });
 for (const [k, m] of Object.entries(MK)) fs.copyFileSync(m.file, path.join(OUT, `assets/makey/${k}.png`));
 for (const f of [FACES[lang].file, ANTON, LABEL_FONT, "brand/fonts/BalooChettan2-800-malayalam.woff2"]) fs.copyFileSync(path.join(REPO, f), path.join(OUT, "assets/fonts", path.basename(f)));
 fs.copyFileSync(path.join(REPO, "brand/logo/official/MF_Kochi_Logo_long.png"), path.join(OUT, "assets/MF_Kochi_Logo_long.png"));
-const end = END && await renderEndCard({ ground: spec.end?.ground ?? "red", seconds: END_SEC, label: spec.end?.label ?? spec.label, out: path.join(OUT, "assets/end.mp4"), base: L.footer.base });
+const end = END && await renderEndCard({ ground: spec.end?.ground ?? "red", seconds: END_SEC, label: spec.end?.label ?? spec.label, signoff: SIGNOFF, out: path.join(OUT, "assets/end.mp4"), base: L.footer.base });
 
 // ── Captions: the largest size at which each line wraps into the box, measured in the real fonts (Chrome) ──
 const FACE = FACES[lang];
@@ -332,7 +336,7 @@ if (END) write("compositions/end.html", composition("end",
     #end-text { position: absolute; left: 60px; right: 60px; top: ${L.endText.top}px; text-align: center; }
     .end-row { display: block; font-family: "Baloo MF", "Anton MF"; font-weight: 400; font-size: ${L.endText.size}px; line-height: 1.12; color: ${end.ground.fg}; white-space: nowrap; }
     .end-row.ml { font-weight: 800; font-size: ${Math.round(L.endText.size * 0.92)}px; line-height: 1.3; }`,
-  `    <!-- The end card (Makey waving, ${esc(spec.end?.ground ?? "red")} ground, lockup + "${esc(spec.end?.label ?? spec.label)}" / MAKER FAIRE KOCHI · COMING SOON), workflows/live-action/src/end-card.mjs -->
+  `    <!-- The end card (Makey waving, ${esc(spec.end?.ground ?? "red")} ground, lockup + "${esc(spec.end?.label ?? spec.label)}" / ${esc(SIGNOFF)}), workflows/live-action/src/end-card.mjs -->
     <video id="end-video" class="clip" data-start="0" data-duration="${END_SEC}" data-track-index="0" src="assets/end.mp4" muted playsinline></video>
 ${endRows.length ? `    <div id="end-text" class="clip" data-start="${endIn}" data-duration="${r3(END_SEC - endIn)}" data-track-index="1">
 ${endRows.map((r, i) => `      <span id="end-row-${i + 1}" class="end-row${/[\u0D00-\u0D7F]/.test(r) ? " ml" : ""}">${esc(r)}</span>`).join("\n")}
@@ -351,7 +355,7 @@ write("compositions/frame.html", composition("frame",
   `    <div id="ground" class="clip" data-start="0" data-duration="${endAt}" data-track-index="0"></div>
     <img id="lockup" class="clip" data-start="0" data-duration="${endAt}" data-track-index="1" src="assets/MF_Kochi_Logo_long.png" alt="Maker Faire Kochi" />
     <div id="foot-label" class="clip foot" data-start="0" data-duration="${endAt}" data-track-index="2">${esc(spec.label)}</div>
-    <div id="foot-signoff" class="clip foot" data-start="0" data-duration="${endAt}" data-track-index="3">MAKER FAIRE KOCHI · COMING SOON</div>`,
+    <div id="foot-signoff" class="clip foot" data-start="0" data-duration="${endAt}" data-track-index="3">${esc(SIGNOFF)}</div>`,
   ""));
 
 // ── Main ─────────────────────────────────────────────────────────────────────
@@ -405,7 +409,8 @@ write("CREDITS.md", `# ${spec.title}: credits\n\nPhotos (whole, cropped square, 
 console.log(`project: ${path.relative(REPO, OUT)}  (${total} s: ${P.length} pairs 0–${endAt}${END ? `, end card ${endAt}–${total}` : ", no end card"})`);
 
 // ── Check and render ─────────────────────────────────────────────────────────
-const hf = (a, o = {}) => execFileSync("npx", ["--yes", HF, ...a], { cwd: OUT, encoding: "utf8", maxBuffer: 1 << 28, ...o });
+// npx is npx.cmd on Windows, which Node starts only through a shell (the arguments are fixed words).
+const hf = (a, o = {}) => execFileSync("npx", ["--yes", HF, ...a], { cwd: OUT, encoding: "utf8", maxBuffer: 1 << 28, shell: process.platform === "win32", ...o });
 if (!args.includes("--no-check")) {
   const j = JSON.parse(hf(["check", "--json"], { stdio: ["ignore", "pipe", "ignore"] }));
   const errs = Object.entries(j).filter(([, v]) => v && typeof v === "object" && v.errorCount).map(([k, v]) => `${k}: ${v.errorCount}`);

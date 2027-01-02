@@ -3,10 +3,10 @@
   "note": "Written by tests/workflows/wf.mjs (repro, or compare --record) when a workflow passes. Don't edit by hand; see tests/workflows/README.md.",
   "workflows": {
     "awareness-carousels": {
-      "state": "sha256:defa8944ecdf7f01656ca69b569660abb9afb3c01984ed2029d10d53bde31c19",
+      "state": "sha256:b60c561d8001ab14ccb1c118f68a833817ac8eed4348dd5a76f828e3dfa50603",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-28",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 16 files, 16 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
     "builder-inside": {
@@ -24,10 +24,10 @@
       "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "difference-reels": {
-      "state": "sha256:1c3f8b24eaebac620078baf9f91f3f0468f74bc37bfaf8c5eddc9ebe2ee13fd1",
+      "state": "sha256:6797a1bdd07e4a2a27de9f4ea3efa5474e3878db0fca02ded1b266fe4cb0b63e",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-27",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 61 files, 57 identical, 0 equivalent, 0 different, 4 ignored"
     },
     "event-announcements": {
@@ -73,10 +73,10 @@
       "summary": "out/: identical: 19 files, 19 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "make-with-makey-pre-event": {
-      "state": "sha256:1a45eb82c36bd53f830e46003109899a8a22c15ecbacd216737e8f1b899281e3",
+      "state": "sha256:8f64adb88719578811f7b8ae18ee8db0e39070aeba20a647fc13eefe6168b6ed",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-28",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 21 files, 21 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "makey-animations": {
@@ -94,10 +94,10 @@
       "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "motion-posters": {
-      "state": "sha256:e03bcad0a9432a92821ffd831db6aadb5c2dba55917f4c29f3bf3d466df1cc63",
+      "state": "sha256:a30742f79d297f4f453f9af39e0c6db84a5d37852bcbf92a5812c7a5b58bea30",
       "verdict": "identical",
-      "how": "repro",
-      "date": "2026-12-27",
+      "how": "two-agent",
+      "date": "2027-01-01",
       "summary": "out/: identical: 7 files, 7 identical (1 after normalising paths and volatile fields), 0 equivalent, 0 different, 0 ignored"
     },
     "profile-pictures": {

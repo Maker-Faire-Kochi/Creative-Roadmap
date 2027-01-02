@@ -25,7 +25,7 @@ The design-track exploration that came before (eight tracks, then four) ended wi
 
 ## Rules this workflow enforces
 
-- **Studio Sans only on callouts and CTAs** (WHO IS MAKEY?, MAKE WITH MAKEY, COMING SOON, STAY TUNED). Statements are Anton, small lines IBM Plex Mono. QA fails a slide that breaks this.
+- **Studio Sans only on callouts and CTAs** (WHO IS MAKEY?, MAKE WITH MAKEY, STAY TUNED). Dates come from `content/event.json` at the repo root, never typed in: the Who is Makey CTA sets the sprint's final deadline (UNTIL 20 JANUARY.) on its white plate, where COMING SOON stood until the owner confirmed the dates (2027-01-01). Statements are Anton, small lines IBM Plex Mono. QA fails a slide that breaks this.
 - **Facts come with their source.** Every slide names the facts it carries; each must be in `content/facts.json` with its doc page or its source (the user's release, or Make:'s own pages for Makey), or the build stops. One date only (the 15 December start); no challenge names, prizes or named partners.
 - **The official lockup intact, on the call to action only** (the last slide; the motion posters' end card): never a footer on every slide (the user, 2026-12-08). Border on red, 28 px clear of everything. It stands at the bottom left, with the TinkerSpace logo on a white plate at the top right (`partner` in `src/kit.mjs`; user, 2026-12-28), switched on by `partner` in `content/pieces.mjs`, because the awareness and event-announcement carousels share this composer and must not carry it.
 - **Illustrations, not evidence.** Makey, CC0 models, the beam kit (the spanner and screwdriver are beam-kit geometry) and the Natural Earth Kerala plate. No photographs.

@@ -14,10 +14,11 @@
     }
   },
   "closer": {
-    "en": "Maker Faire Kochi. Coming soon.",
-    "ml": "Maker Faire Kochi ഉടൻ വരുന്നു.",
-    "speak": { "ml": "മേക്കർ ഫെയർ കൊച്ചി ഉടൻ വരുന്നു." },
-    "rows": { "en": ["MAKER FAIRE KOCHI.", "COMING SOON."], "ml": ["MAKER FAIRE KOCHI", "ഉടൻ വരുന്നു."] }
+    "why": "The event's confirmed date from content/event.json (owner, 2027-01-01), where \"Coming soon.\" stood. The Malayalam (shown and spoken) awaits a fluent speaker's review.",
+    "en": "Maker Faire Kochi. 5–6 February 2027.",
+    "ml": "Maker Faire Kochi, 2027 ഫെബ്രുവരി 5, 6.",
+    "speak": { "en": "Maker Faire Kochi. The fifth and sixth of February, 2027.", "ml": "മേക്കർ ഫെയർ കൊച്ചി, ഫെബ്രുവരി അഞ്ച്, ആറ് തീയതികളിൽ." },
+    "rows": { "en": ["MAKER FAIRE KOCHI.", "5–6 FEBRUARY 2027."], "ml": ["MAKER FAIRE KOCHI", "ഫെബ്രുവരി 5, 6"] }
   },
   "voicesWhy": "English is a neutral US voice, not Indian English: the user didn't ask for an accent (2026-11-04). Malayalam is Sobhana 10% faster, picked by the user from the bake-off (2026-11-04).",
   "voices": {

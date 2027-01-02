@@ -20,13 +20,13 @@ Each pair has up to five lines, one voice clip per line, so every cue hangs off 
 | `defineX` | X's definition | X swaps to its second photo halfway through the line, with a soft click | Right |
 | `defineY` | Y's definition | Y swaps likewise | Left |
 
-- **Layout:** the labels sit above the plates (Anton, ink), the caption band sits under them, Makey stands below it, and the footer holds the long lockup, the spec's `label` and MAKER FAIRE KOCHI · COMING SOON (IBM Plex Mono Medium). Layout v2 (user, 2026-11-04): pictures higher, footer lower, more air between pictures, caption, Makey and footer.
+- **Layout:** the labels sit above the plates (Anton, ink), the caption band sits under them, Makey stands below it, and the footer holds the long lockup, the spec's `label` and MAKER FAIRE KOCHI · 5–6 FEB 2027 (IBM Plex Mono Medium; `signoff({ short: true })` from `content/event.mjs`, COMING SOON until the owner confirmed the dates, 2027-01-01). Layout v2 (user, 2026-11-04): pictures higher, footer lower, more air between pictures, caption, Makey and footer.
 - **Captions:** one card per line, from just before the voice to just after it. English is Anton in capitals, Malayalam is Noto Sans Malayalam SemiBold, up to three rows each. Each line is set at the largest size that fits the band; a line that won't fit stops the build.
 - **Makey:** four stills (right, left, front, wave) drawn from the motion posters' 3D stage by `src/makey.mjs`. A pose change is a hard switch with a small settle. A still is never mirrored: the M badge would read backwards.
 - **Sound:** soft pops, clicks and a short whoosh under the voice (the media-use SFX library).
 - **Endings:**
   - The last pair can stop early (`stopAfter`), say an `outro` line ("Comment your answers.", Makey waving) and hold its last frame for `hold` seconds. With `end.kind: "none"` the reel ends there. This is how `event-types` ends by default.
-  - With an `end` card (`kind: "cta"`), the live-action end card follows: Makey waving on a brand ground with the lockup, the label and COMING SOON, plus the `closer` line, spoken and lettered under Makey (Latin in Anton, Malayalam in Baloo Chettan 2). `--cut=full` builds `event-types` this way.
+  - With an `end` card (`kind: "cta"`), the live-action end card follows: Makey waving on a brand ground with the lockup, the label and the date line, plus the `closer` line ("Maker Faire Kochi. 5–6 February 2027."), spoken and lettered under Makey (Latin in Anton, Malayalam in Baloo Chettan 2). `--cut=full` builds `event-types` this way.
 
 ## Setup
 

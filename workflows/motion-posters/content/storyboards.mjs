@@ -24,10 +24,15 @@
 // tx: the colour transition in the Colour looks (iris wipe shutter rise). place: "text-top" | "model-top".
 // A beat may instead cut to a makerfaire.in scene: set (backwater electronics workshop people makey hero pin-map),
 // opts, shot, act: { cue: time }.
-// Never show an event date: the website's machines scene (a live countdown) is not used.
-export const END_SAY = "COMING SOON";
+// The website's machines scene (a live countdown) is not used.
+// The sign-off's words: the event's confirmed date from content/event.json, one row per part (5-6 / FEBRUARY / 2027;
+// the Poster Studio letters have a hyphen, no en dash). COMING SOON stood here until the owner confirmed the dates
+// (2027-01-01).
+import { EVENT, studio } from "../../../content/event.mjs";
+import { SUBMIT_BY } from "../../make-with-makey-pre-event/content/pieces.mjs";
+export const END_SAY = studio(EVENT.dates.label).split(" ");
 // The sign-off on every end card: Makey, the makerfaire.in maker robot, pops up and waves the viewer in under
-// COMING SOON. (Until 2026-11-02 this was the beam kit's open gesture; replaced at the user's request.)
+// the date. (Until 2026-11-02 this was the beam kit's open gesture; replaced at the user's request.)
 // The name is unique so it never clashes with a Makey a topic's own beats put on stage.
 export const END_STAGE = {
   actors: [{ name: "signoff-makey", kind: "makey", at: [0, 0, 0], yaw: -0.5 }],
@@ -532,7 +537,7 @@ export const SPECIAL_STORYBOARDS = {
       { means: "Makey turns a bolt on a cog with his spanner: in Kochi, Makey makes.", cam: "push-in",
         stage: workMakey("m4", "bolt") },
     ],
-    end: { say: ["MAKE WITH", "MAKEY", "*COMING SOON*"], why: "The user (2026-12-08): MAKE WITH MAKEY on top and COMING SOON under it, as the carousel's call to action.", ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
+    end: { say: ["MAKE WITH", "MAKEY", `*${SUBMIT_BY.toUpperCase()}*`], why: "The user (2026-12-08): MAKE WITH MAKEY on top and the carousel's call to action under it; since the dates were confirmed (owner, 2027-01-01) that line is the sprint's final deadline (pre-event pieces.mjs SUBMIT_BY, from content/event.json), where COMING SOON stood.", ground: "red", stage: { ...toolMakey("signoff-makey", [0, 0, 0], -0.4), do: [["pop", "signoff-makey", 0.05, { dur: 0.45 }]], act: [["hop", "signoff-makey", 0.6]] } },
   },
   "23-make-with-makey-stay-tuned": {
     place: "model-top",

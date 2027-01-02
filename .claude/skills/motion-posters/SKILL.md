@@ -12,7 +12,7 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path co
 
 Every run of `render.mjs` encodes MP4s; there is no build-only mode. The wording table is the dry run.
 
-`<out>` below is the render's folder: `${CLAUDE_PROJECT_DIR}/output/motion-posters-<look>[-<place>][-beams]` (`-<place>` only when `--place=` is passed, `-beams` only for a Weave look with `--hero=beams`), unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root).
+`<out>` below is the render's folder: `${CLAUDE_PROJECT_DIR}/output/motion-posters-<look>[-<place>][-beams]` (`-<place>` only when `--place=` is passed, `-beams` only for a Weave look with `--hero=beams`), unless `MFK_OUT` is set (a relative `MFK_OUT` resolves against the repo root). Set `MFK_OUT` and `MFK_WORDING` inline on the command that writes that output (`MFK_OUT="<folder>" node …`), never as a separate `export`, so each command is one line as run and as written down.
 
 ## Stop and ask (gates)
 
@@ -38,7 +38,7 @@ Every run of `render.mjs` encodes MP4s; there is no build-only mode. The wording
 | `wording` | Step 1 only; render nothing |
 | `makey-different` | The one-off special: its own wording table and render (step 3b) |
 | `specimen` | `npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run specimen:studio-sans` (writes `output/studio-sans-specimen.png`) |
-| `ml`, a date, or new copy | There is no Manglish edition (the letters are Latin only) and no event date: say so and stop |
+| `ml`, a date, or new copy | There is no Manglish edition (the letters are Latin only), and the only date is the event's, which the end card takes from `content/event.json`: say so and stop |
 | nothing | Ask what to render |
 
 ## Before you start
@@ -54,12 +54,12 @@ Read-only checks first; set up only what is missing (README § Setup):
 
 1. **Wording table** (always, before a render):
    ```bash
-   npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run wording
+   [MFK_WORDING="<file>"] npm --prefix "${CLAUDE_PROJECT_DIR}/workflows/motion-posters" run wording
    ```
    It writes `output/motion-posters-wording.html` and prints the count of rewrites and problems. Read the requested topics' sections (marked `staged` or `wording only`), then apply gate 2.
 2. **Render:**
    ```bash
-   node "${CLAUDE_PROJECT_DIR}/workflows/motion-posters/src/render.mjs" --look=<look> [--place=<place>] [--hero=beams] [topic prefixes]
+   [MFK_OUT="<folder>"] node "${CLAUDE_PROJECT_DIR}/workflows/motion-posters/src/render.mjs" --look=<look> [--place=<place>] [--hero=beams] [topic prefixes]
    ```
    Each format prints its length, render time and `ok` or `ISSUES …`. Exit code 1 means at least one issue.
 3. **One-off special** (only when asked; README § One-off specials):
@@ -86,5 +86,5 @@ Read-only checks first; set up only what is missing (README § Setup):
 - Don't hand-edit MP4s or the gallery. Change the storyboard (`content/storyboards.mjs`), the slide copy or the library, and re-render.
 - Never use the website's `machines` scene: it shows the live countdown to the event date.
 - Don't present the 3D as documentation of real makers or exhibits; it is illustration. No trademarked characters, and no model outside the CC0 manifest or the beam kit.
-- Don't add an event date; the sign-off is COMING SOON.
+- Don't write an event date into a beat; the end card's sign-off is the event date from `content/event.json` (`END_SAY`; COMING SOON until the owner confirmed the dates, 2027-01-01).
 - Don't edit `vendor/` (pinned submodules) to make a render work.

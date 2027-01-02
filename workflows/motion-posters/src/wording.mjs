@@ -32,7 +32,7 @@ const sections = Object.entries(ALL_TOPICS).map(([key, t]) => {
   }).join("");
   const status = sb?.beats?.some((b) => b.stage || b.set) ? "staged" : "wording only";
   const no = t.special ? "special" : key.slice(0, 2);
-  return `<section><h2>${esc(no)} · ${esc(t.label)} <span class="st">${status}</span></h2><table><thead><tr><th>#</th><th>${source}</th><th>Motion poster lettering</th><th>Note</th></tr></thead><tbody>${rows}<tr><td>end</td><td>—</td><td class="l">${esc(END_SAY)}</td><td>Every poster</td></tr></tbody></table></section>`;
+  return `<section><h2>${esc(no)} · ${esc(t.label)} <span class="st">${status}</span></h2><table><thead><tr><th>#</th><th>${source}</th><th>Motion poster lettering</th><th>Note</th></tr></thead><tbody>${rows}<tr><td>end</td><td>—</td><td class="l">${esc(END_SAY.join(" "))}</td><td>Every poster</td></tr></tbody></table></section>`;
 }).join("");
 
 fs.mkdirSync(path.dirname(out), { recursive: true });

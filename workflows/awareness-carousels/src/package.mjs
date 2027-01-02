@@ -41,7 +41,7 @@ const T = entries.length;
 // as-is. The Manglish captions and copy deck come from src/ml-docs.mjs.
 if (!ML) {
   fs.copyFileSync(path.join(CONTENT, 'captions.md'), path.join(OUT, 'captions.md'));
-  fs.writeFileSync(path.join(OUT, 'copy-deck.md'), '# Awareness / slide copy\n\nOriginal topics 01–09, followed by new topics 10–19. Slide numbers restart within each carousel. Every final slide carries COMING SOON.\n\n' + entries.map(([key, t]) => `## ${key.slice(0, 2)} / ${t.question}\n\n${t.slides.map((sl, i) => `${i + 1}. ${sl.stat ? `${sl.stat} — ${sl.label}` : sl.lines.map(plain).join(' / ')}`).join('\n')}\n\n${t.sources.length ? 'Sources: ' + sourceLinks(t) : 'Basis: existing campaign, supplied brief and Creative Content Roadmap.'}\n`).join('\n'));
+  fs.writeFileSync(path.join(OUT, 'copy-deck.md'), '# Awareness / slide copy\n\nOriginal topics 01–09, followed by new topics 10–19. Slide numbers restart within each carousel. Every final slide carries the event date (content/event.json).\n\n' + entries.map(([key, t]) => `## ${key.slice(0, 2)} / ${t.question}\n\n${t.slides.map((sl, i) => `${i + 1}. ${sl.stat ? `${sl.stat} — ${sl.label}` : sl.lines.map(plain).join(' / ')}`).join('\n')}\n\n${t.sources.length ? 'Sources: ' + sourceLinks(t) : 'Basis: existing campaign, supplied brief and Creative Content Roadmap.'}\n`).join('\n'));
   fs.copyFileSync(path.join(CONTENT, 'sources.md'), path.join(OUT, 'sources.md'));
   fs.copyFileSync(path.join(CONTENT, 'topic-review.md'), path.join(OUT, 'topic-review.md'));
 }

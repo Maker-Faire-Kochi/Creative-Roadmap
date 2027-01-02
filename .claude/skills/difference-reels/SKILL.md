@@ -45,9 +45,9 @@ Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; outside Cla
 1. **Confirm** the slug, language, voice (and where its text goes), pairs and cut with the user, unless the request already says all of them.
 2. **Build** (voices every uncached line, downloads and checks the photos, runs the HyperFrames check):
    ```bash
-   node "${CLAUDE_PROJECT_DIR}/workflows/difference-reels/src/build.mjs" <slug> --lang=<ml|en> --voice=<engine[:voice]> [--pairs=a,b] [--cut=<name>] [--say-as-shown]
+   [MFK_OUT="<dir>"] node "${CLAUDE_PROJECT_DIR}/workflows/difference-reels/src/build.mjs" <slug> --lang=<ml|en> --voice=<engine[:voice]> [--pairs=a,b] [--cut=<name>] [--say-as-shown]
    ```
-   Output: `output/difference-reels/<slug>/<lang>-<engine>[-<cut>]/` with `SUBTITLES.md` and `CREDITS.md`. The folder is named by engine, not voice: set `MFK_OUT=<dir>` to keep two voices of one engine side by side. `check: FAILED` writes `check.json` and exits 1: fix the spec and rebuild rather than pass `--no-check`. A caption that won't fit stops the build: don't shorten the line yourself; ask (gate 4).
+   Output: `output/difference-reels/<slug>/<lang>-<engine>[-<cut>]/` with `SUBTITLES.md` and `CREDITS.md`. The folder is named by engine, not voice: set `MFK_OUT=<dir>` to keep two voices of one engine side by side, inline on the build command (`MFK_OUT="<dir>" node …`), never as a separate `export`. `check: FAILED` writes `check.json` and exits 1: fix the spec and rebuild rather than pass `--no-check`. A caption that won't fit stops the build: don't shorten the line yourself; ask (gate 4).
 3. **Snapshots** of each pair (both pictures, the question, each swap) and the ending:
    ```bash
    cd "<output folder>" && npx --yes hyperframes@0.8.229 snapshot --at <seconds>
@@ -78,5 +78,5 @@ To check Makey's four poses on their own, `node "${CLAUDE_PROJECT_DIR}/workflows
 - Don't pick a language or a voice, or switch engines after a failure, without asking.
 - Don't hand-edit generated files; change the spec (`lines`, `speak`, `pairs`, `cuts`) and rebuild.
 - Don't mirror Makey (the M badge would read backwards), and don't caption a photo as Kochi or as Maker Faire Kochi.
-- Don't put an event date in the copy (COMING SOON, `ഉടൻ വരുന്നു`).
+- Don't write an event date into a line yourself: the footer and the full cut's closer carry the date from `content/event.json` (owner, 2027-01-01), never COMING SOON or `ഉടൻ വരുന്നു`.
 - Don't commit the cache, the bake-off, voice clips or anything from `output/`.

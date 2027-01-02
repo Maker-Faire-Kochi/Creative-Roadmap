@@ -18,6 +18,7 @@ import { STUDIO_ASSETS, CTA_ART } from "../content/studio-assets.mjs";
 import { FORMS } from "../../make-with-makey-pre-event/content/pieces.mjs";
 import { compose, rules } from "../../make-with-makey-pre-event/src/compose.mjs";
 import { renderArt } from "../../make-with-makey-pre-event/src/art.mjs";
+import { EVENT } from "../../../content/event.mjs";
 
 const LOOK = lookFromArgs();
 const ARGS = process.argv.slice(2);
@@ -44,7 +45,9 @@ function studioRows(lines) {
   if (plain.some((r) => !STUDIO_OK.test(r)) || rows.length > MAX_ROWS || Math.max(...plain.map(letters)) > MAX_LETTERS) return null;
   return rows.join("\n");
 }
-const SIGNOFF = "COMING SOON"; // the fixed sign-off every final slide carried in designs A–E (no event date)
+// The sign-off on every final slide: the event's confirmed date from content/event.json, where COMING SOON stood until
+// the owner confirmed the dates (2027-01-01).
+const SIGNOFF = EVENT.dates.label;
 // Sizes per form: the statement box, and the CTA's Studio block (its box is 1.2 × this wide: the whole column).
 // A statement of 4 or more lines gets a taller box (its picture's box gives the room up), so the type stays large.
 const SIZE = { carousel: { headH: [430, 500, 760], ctaMaxh: 780 }, story: { headH: [560, 640, 900], ctaMaxh: 780 } };
@@ -61,7 +64,7 @@ function slidesOf(key, T, formId, shape) {
   return T.slides.map((sl, i) => {
     const text = sl.lines?.join("\n"), id = `${key}-${i + 1}`;
     if (i === n - 1) {
-      // The CTA: the topic's own CTA lines, then COMING SOON on a white plate, the border lockup and the picture.
+      // The CTA: the topic's own CTA lines, then the event date on a white plate, the border lockup and the picture.
       if (!sl.cta) throw new Error(`${key}: the last slide isn't a CTA`);
       const rows = studioRows(sl.lines);
       return { kind: "cta", ...(rows ? { cta: rows, ctaMaxh: z.ctaMaxh } : { ctaHead: text, headCls: ON_RED }), body: SIGNOFF, plate: true, art: id, flip: shape(id) > 1.2 };
