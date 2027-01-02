@@ -21,10 +21,24 @@ export function git(root, args, opts = {}) {
 
 export const exists = (p) => { try { fs.statSync(p); return true; } catch { return false; } };
 export const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch { return false; } };
-export const readText = (p) => fs.readFileSync(p, "utf8");
+// Text as git stores it: a checkout with core.autocrlf (the Windows default) has CRLF line ends on disk.
+export const readText = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 export const readJSON = (p) => JSON.parse(readText(p));
 export const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 export const gitBlobSha = (buf) => crypto.createHash("sha1").update(`blob ${buf.length}\0`).update(buf).digest("hex");
+
+// The blob ids git would give these working-tree files if they were added now: the same clean filters (autocrlf,
+// .gitattributes) as `git add`, so a Windows checkout with CRLF line ends hashes like the commit that holds it.
+// One git process for the lot. Returns a Map of repo-relative path to blob id.
+export function gitBlobShas(root, paths) {
+  const out = new Map();
+  if (!paths.length) return out;
+  const r = run("git", ["-C", root, "hash-object", "--stdin-paths"], { input: paths.join("\n") + "\n" });
+  const ids = r.status === 0 ? r.stdout.split("\n").map((l) => l.trim()).filter(Boolean) : [];
+  if (ids.length !== paths.length) throw new Error(`git hash-object: ${r.stderr || r.error || "unexpected output"}`);
+  paths.forEach((p, i) => out.set(p, ids[i]));
+  return out;
+}
 
 // Every file under dir, as forward-slash paths relative to dir (symlinked files followed, symlinked dirs not).
 export function walk(dir, rel = "") {

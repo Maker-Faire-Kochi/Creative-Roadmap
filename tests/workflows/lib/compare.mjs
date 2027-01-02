@@ -3,11 +3,13 @@
 //   <run>/scheduling/request-<n>.txt   (paper runs of the scheduling skills)
 // Verdict per workflow: identical, equivalent (within the declared tolerance, with the numbers) or different.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { exists, isDir, readText, walk, globToRegExp, lineDiff, sha256 } from "./util.mjs";
 import { parseCommandLine } from "./markdown.mjs";
 import { DEFAULT_RULES, PROBE_PROGRAMS, PROBE_GIT, PROBE_SCRIPTS } from "./policy.mjs";
 import { compareImage, compareVideo, compareAudio } from "./media.mjs";
+import { commandsFor, platformPlan } from "./declaration.mjs";
 
 export const RANK = { identical: 0, equivalent: 1, different: 2 };
 export const worst = (vs) => vs.reduce((a, b) => (RANK[b] > RANK[a] ? b : a), "identical");
@@ -15,9 +17,14 @@ export const worst = (vs) => vs.reduce((a, b) => (RANK[b] > RANK[a] ? b : a), "i
 // ---------- path normalisation ----------
 // Every spelling of a run folder (absolute, real path, relative to the repo) becomes <run>; the repo becomes
 // <repo>; the home folder becomes <home>. Then <run>/<workflow> becomes <wf>.
+// On Windows each spelling also comes with forward slashes (C:/x/y), the form Node, Git Bash and agents often write.
 export function pathNormaliser(root, runRoot, wf) {
   const reps = [];
-  const add = (from, to) => { if (from && from.length > 1) reps.push([from, to]); };
+  const add = (from, to) => {
+    if (!from || from.length <= 1) return;
+    reps.push([from, to]);
+    if (from.includes("\\")) reps.push([from.replace(/\\/g, "/"), to]);
+  };
   const variants = (p) => { const v = new Set([p]); try { v.add(fs.realpathSync(p)); } catch {} return [...v]; };
   const roots = variants(root);
   if (runRoot) for (const r of variants(runRoot)) {
@@ -25,7 +32,7 @@ export function pathNormaliser(root, runRoot, wf) {
     for (const rr of roots) { add(path.relative(rr, r), "<run>"); }
   }
   for (const rr of roots) add(rr, "<repo>");
-  if (process.env.HOME) add(process.env.HOME, "<home>");
+  for (const h of new Set([process.env.HOME, os.homedir()])) add(h, "<home>");
   reps.sort((a, b) => b[0].length - a[0].length);
   return (s) => {
     let t = s;
@@ -79,7 +86,7 @@ function isProbe(program, args, probes) {
 export function expectedCommands(root, wf, decl, invocationFn) {
   const fakeRun = "/__run__";
   const norm = pathNormaliser(root, fakeRun, wf);
-  const text = decl.commands.map((c) => invocationFn(root, wf, c, fakeRun).display).join("\n");
+  const text = commandsFor(decl).map((c) => invocationFn(root, wf, c, fakeRun).display).join("\n");
   return normaliseCommands(text, norm, decl.probes).work;
 }
 
@@ -279,10 +286,12 @@ export function compareWorkflowRun(root, wf, decl, dirA, dirB, runA, runB, invoc
   const cB = normaliseCommands(readText(path.join(dirB, "commands.txt")), normB, decl.probes);
   const cmd = compareCommandLists(cA, cB, expectedCommands(root, wf, decl, invocationFn));
   const tree = compareTrees(path.join(dirA, "out"), path.join(dirB, "out"), decl.compare?.rules, normA, normB);
+  const plat = platformPlan(decl);
+  for (const s of plat.notRun) lines.push(`not run on ${plat.platform}: ${s.step} (runs on ${s.runsOn.join(", ")}); both runs used the stand-in, ${Object.entries(s.env).map(([k, v]) => `${k}=${v}`).join(" ")}`);
   lines.push(`commands: ${cmd.verdict}`, ...cmd.lines.map((l) => `  ${l}`));
   const c = tree.counts;
   lines.push(`out/: ${tree.verdict}: ${tree.total} files, ${c.identical} identical${c.normalised ? ` (${c.normalised} after normalising paths and volatile fields)` : ""}, ${c.equivalent} equivalent, ${c.different} different, ${c.ignored} ignored`);
   for (const f of tree.findings) lines.push(`  ${f.verdict.padEnd(10)} ${f.rel}${f.rule ? ` [${f.rule}]` : ""}: ${f.detail ?? ""}`);
   const state = [dirA, dirB].map((d) => (exists(path.join(d, "state.txt")) ? readText(path.join(d, "state.txt")).trim() : null));
-  return { verdict: worst([cmd.verdict, tree.verdict]), lines, state, digest: sha256(lines.join("\n")).slice(0, 12) };
+  return { verdict: worst([cmd.verdict, tree.verdict]), lines, state, platform: plat.platform, notRun: plat.notRun.map((s) => s.step), digest: sha256(lines.join("\n")).slice(0, 12) };
 }

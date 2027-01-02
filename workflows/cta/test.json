@@ -11,6 +11,11 @@
   "requires": ["workflows/motion-posters/vendor/poster-studio/src/treatment.js", { "config": "sfxDir" }],
   "stateAlso": ["workflows/make-with-makey/src", "workflows/makey-animations/src/moves/common.js", "workflows/event-announcements/src"],
   "timeoutMinutes": 10,
-  "compare": { "rules": [] },
+  "compare": {
+    "rules": [
+      {"glob": "*-last.png", "rule": "image", "tolerance": {"changedPctMax": 0.002, "maxAbsMax": 1, "ssimMin": 0.99999}, "why": "Chrome's WebGL on a GPU through Mesa's D3D12 driver (Linux under WSL, the compute pool's Chrome) doesn't repeat bit for bit; on macOS (Metal), Windows (Direct3D 11) and Linux without a GPU (SwiftShader) two runs were identical (2026-12-28, 2027-01-02). Six pairs on that GPU, 2027-01-02: the last frame identical in three, in the other three 0.0011% of its pixels changed by at most 1/255, SSIM 1.0. Limits: 0.002%, 1/255, SSIM 0.99999."},
+      {"glob": "*.mp4", "rule": "video", "tolerance": {"durationMaxDiffS": 0, "frameCountMaxDiff": 0, "changedFramesPctMax": 100, "pixelChangedPctMax": 0.5, "pixelMaxAbsMax": 12, "ssimMin": 0.99999, "ssimMeanMin": 0.99999}, "why": "Chrome's WebGL on a GPU through Mesa's D3D12 driver (Linux under WSL, the compute pool's Chrome) doesn't repeat bit for bit; on macOS (Metal), Windows (Direct3D 11) and Linux without a GPU (SwiftShader) two runs were identical (2026-12-28, 2027-01-02). H.264 spreads those 1/255 source differences over whole blocks: six pairs, 2027-01-02, 99.5-100% of frames differed, 0.02-0.28% of decoded pixels, at most 10/255, SSIM min 0.999995, mean 0.999998 or more; duration, frame count and sound identical. Limits: 0.5%, 12/255, SSIM 0.99999; the sound must stay identical, and a real change (a wrong letter, a moved QR) differs by well over 100/255."}
+    ]
+  },
   "phase2": ["Not in the test: the unicycle and slingshot moves, and the live-action and builder-inside cards, which this workflow puts together from those workflows' own parts."]
 }

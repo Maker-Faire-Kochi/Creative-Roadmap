@@ -17,11 +17,12 @@
       "summary": "out/: identical: 11 files, 11 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "cta": {
-      "state": "sha256:620c720ad0419d698735e1bbb5aba333ae16cf980af5de4ca9104d4f65983379",
+      "state": "sha256:abcfa3c3c344188155a491454612afdef778b1462cb524a67101786a984aaba6",
       "verdict": "identical",
       "how": "repro",
-      "date": "2026-12-28",
-      "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored"
+      "date": "2027-01-02",
+      "summary": "out/: identical: 3 files, 3 identical, 0 equivalent, 0 different, 0 ignored",
+      "platform": "linux-x64"
     },
     "difference-reels": {
       "state": "sha256:6797a1bdd07e4a2a27de9f4ea3efa5474e3878db0fca02ded1b266fe4cb0b63e",
@@ -38,11 +39,15 @@
       "summary": "out/: identical: 24 files, 24 identical, 0 equivalent, 0 different, 0 ignored"
     },
     "how-things-work": {
-      "state": "sha256:d63b6fbb857213a22da786658b5f67ded8055afeb55f1d4160121f656adb4f34",
+      "state": "sha256:0041bdafabfac44bb64bc450672dff7ecf1ff4ef7ccca00d9ce563b6bf32607a",
       "verdict": "identical",
       "how": "repro",
-      "date": "2026-12-28",
-      "summary": "out/: identical: 54 files, 50 identical, 0 equivalent, 0 different, 4 ignored"
+      "date": "2027-01-02",
+      "summary": "out/: identical: 54 files, 50 identical, 0 equivalent, 0 different, 4 ignored",
+      "platform": "linux-x64",
+      "notRun": [
+        "the mossformer2 voice cleaner"
+      ]
     },
     "instagram-scheduling": {
       "state": "sha256:bfa671740cc756857869934718e6ffffc4408411982b0024a233c670e76a80d1",

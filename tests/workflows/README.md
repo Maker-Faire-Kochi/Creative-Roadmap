@@ -13,6 +13,8 @@ node --test tests/workflows/wf.test.mjs              # the tool's own tests (thr
 
 Exit codes: 0 pass, 1 a `different` verdict or a failed check, 2 refused, incomplete or an error.
 
+The tool runs on macOS, Linux and Windows (Node 24 and ffmpeg; `sandbox-exec` only on macOS). A test always compares two runs made on one computer, never a run against a reference from another computer, so a record made on any of them is as good as one made on the Mac. Where a computer can't repeat itself bit for bit or can't run a step at all, the declaration says so with numbers ([§ Platforms](#platforms)).
+
 ## `check`
 
 For every folder in `workflows/` (not `node_modules`), it fails when:
@@ -43,6 +45,7 @@ The declaration lives with the workflow: a new workflow folder can't pass `check
 | `network` | What leaves the machine during a run |
 | `compare.rules` | Per-file rules ahead of the defaults: `{"glob", "rule", "volatile", "patterns", "tolerance", "why"}` |
 | `stateAlso` | Other paths whose change invalidates the record (e.g. `workflows/live-action/src` for v2) |
+| `platformSteps` | Steps that run only on some computers: `[{"step", "runsOn": ["darwin-arm64"], "elsewhere": {"env": {…}}, "why"}]`. See [§ Platform-dependent steps](#platform-dependent-steps) |
 | `phase2` | What is still unknown without a live run |
 
 A `paper` declaration has `reason` and `requests`: each `{id, typed, extra, expect: {gate, commands, mustGate}}`, where `id` is the `n` of `scheduling/request-<n>.txt`, `gate` the gate it stops at, `commands` what it runs before the stop, and `mustGate` the commands it must name as needing a yes (`"meta.mjs run !--dry-run"`: that script and subcommand, without that flag).
@@ -67,12 +70,12 @@ Each file in `out/` is compared by the first rule that matches its path (the dec
 | `.json` | `json` | equal after dropping the declared `volatile` fields (`generated`, `renders[*].ms`, `**.time`) and replacing the declared `patterns` (regexes) | `different`, with the first differing field |
 | `.md` `.html` `.txt` `.svg` `.css` `.js` … | `text` | equal after the declared `patterns` | `different`, with the first differing line |
 | `.png` `.jpg` `.webp` | `image` | same bytes, or same decoded pixels | the numbers: % of pixels changed, largest channel difference, mean difference, SSIM. `equivalent` only if all are inside `tolerance` `{changedPctMax, maxAbsMax, ssimMin}` |
-| `.mp4` `.webm` `.mov` | `video` | same stream layout and every decoded video and audio frame the same (ffmpeg `framemd5`); never judged by bytes, since containers carry encoder metadata | duration and frame-count differences, % of frames that differ, per-frame SSIM (min and mean), audio SNR, against `{durationMaxDiffS, frameCountMaxDiff, changedFramesPctMax, ssimMin, ssimMeanMin, audioSnrMinDb}` |
+| `.mp4` `.webm` `.mov` | `video` | same stream layout and every decoded video and audio frame the same (ffmpeg `framemd5`); never judged by bytes, since containers carry encoder metadata | duration and frame-count differences, % of frames that differ, the decoded pixels of every frame (% of all pixels changed, largest and mean channel difference, as for images), per-frame SSIM (min and mean), audio SNR, against `{durationMaxDiffS, frameCountMaxDiff, changedFramesPctMax, pixelChangedPctMax, pixelMaxAbsMax, ssimMin, ssimMeanMin, audioSnrMinDb}` |
 | `.m4a` `.mp3` `.wav` | `audio` | every decoded frame the same | duration and SNR against `{durationMaxDiffS, audioSnrMinDb}` |
 | anything else (fonts …) | `bytes` | same bytes | `different` |
 | `.DS_Store`, `.hyperframes/**` | `ignore` | — | HyperFrames' own state: a random history id and one check log per build holding the run path. A failed check makes the build exit 1, which `repro` catches and the agents report |
 
-A file in only one run is `different`. A measure with no limit in the tolerance allows no difference at all, so every tolerance starts strict and is loosened only with numbers from real runs and the user's say. SSIM catches structure changes that a pixel count overstates (anti-aliasing shifts); the pixel count and largest difference catch a small, sharp change SSIM averages away; so an image needs all three.
+A file in only one run is `different`. A measure with no limit in the tolerance allows no difference at all, so every tolerance starts strict and is loosened only with numbers from real runs and the user's say. SSIM catches structure changes that a pixel count overstates (anti-aliasing shifts); the pixel count and largest difference catch a small, sharp change SSIM averages away; so an image needs all three, and so does a video. In a video the encoder spreads a tiny change in its source over whole blocks: a 1/255 difference on a few pixels of a frame comes out of H.264 as small differences on many pixels, so a video's pixel limits are wider than its still's, while its largest difference still catches a real change (a wrong letter differs by well over 100/255).
 
 **Commands.** `commands.txt` lines are split into segments, quotes removed, `$RUN`/`${CLAUDE_PROJECT_DIR}`/absolute paths normalised (`<wf>` is `$RUN/<workflow>`), env assignments sorted. Read-only checks (`ls`, `lsof`, `git status`, declared `probes`) are listed but not counted: agents differ in which checks they write down. The remaining ordered list must match between the runs and match the declaration's `commands`; the report prints a diff.
 
@@ -82,15 +85,39 @@ A file in only one run is `different`. A measure with no limit in the tolerance 
 
 ## Recording a pass: `verified.json` and the pre-push hook
 
-`tests/workflows/verified.json` is tracked and holds, per workflow, the state hash, the verdict, how it was reached (`repro` or `two-agent`), the date and a one-line summary. No output, paths or names. `repro` writes it on `identical` or `equivalent`; `compare --record` does too, but only when both runs' `state.txt` (written by the brief's step 0) equals the current state, so a pass can't be recorded for files it didn't test.
+`tests/workflows/verified.json` is tracked and holds, per workflow, the state hash, the verdict, how it was reached (`repro` or `two-agent`), the date, a one-line summary, the platform it passed on (`platform`, as Node names it: `darwin-arm64`, `linux-x64`, `win32-x64`; records older than 2027-01-02 don't have it) and, when that platform ran a declared stand-in, the steps it didn't run (`notRun`). No output, paths or names. `repro` writes it on `identical` or `equivalent`; `compare --record` does too, but only when both runs' `state.txt` (written by the brief's step 0) equals the current state, so a pass can't be recorded for files it didn't test.
 
-The state hash covers `.claude/skills/<name>/` and `workflows/<name>/` (its `test.json` included), the machine-config code every workflow runs (`config/mfk.mjs`, `config/mfk.py`, `config/defaults.json`; never `config/local.json`) plus `stateAlso`, without `content/`, `plans/` and `*.md`: slide copy, specs, plans and prose don't change whether a pipeline repeats, and `check` covers the prose links. Files are hashed as git blob ids and submodules by commit, so a working tree and the commit holding the same files hash alike.
+The state hash covers `.claude/skills/<name>/` and `workflows/<name>/` (its `test.json` included), the machine-config code every workflow runs (`config/mfk.mjs`, `config/mfk.py`, `config/defaults.json`; never `config/local.json`) plus `stateAlso`, without `content/`, `plans/` and `*.md`: slide copy, specs, plans and prose don't change whether a pipeline repeats, and `check` covers the prose links. Files are hashed as git blob ids and submodules by commit, so a working tree and the commit holding the same files hash alike, on any system: working-tree files go through git's own clean filters (`git hash-object --stdin-paths`), and a file that differs from the index only by CRLF line ends (a Windows checkout with `core.autocrlf`) hashes as the index's file. `check` reads text the same way, so CRLF doesn't break a frontmatter or a heading.
 
 `.githooks/pre-push` runs `check`, then, for each pushed ref, finds the workflows whose state differs between the remote's commit and the pushed one (for a new branch, from the parent of the oldest commit no remote has) and blocks unless the pushed `verified.json` has a passing record for that exact state. Enable it once per clone:
 
 ```bash
 git config core.hooksPath .githooks
 ```
+
+## Platforms
+
+Nothing here is tied to the Mac except the sandbox. `check`, `repro`, `compare`, `brief` and the hook run the same on macOS, Linux and Windows, and the tool's own tests pass on all three (the sandbox test is skipped off macOS). Paths in reports use forward slashes; the state hash ignores CRLF line ends ([§ Recording a pass](#recording-a-pass-verifiedjson-and-the-pre-push-hook)).
+
+### Renderers that don't repeat
+
+A test only asks a computer to repeat itself, so a renderer that draws a little differently on another computer is no problem. One that differs between two runs on the same computer is. Measured on 2027-01-02 with cta and how-things-work: Chrome's WebGL repeated exactly on macOS (Metal, with the two raster flags in `make-with-makey/src/browser.mjs`), on Windows (ANGLE's default, Direct3D 11 on the GPU) and on Linux without a GPU (SwiftShader). On a Linux computer whose Chrome draws WebGL on the GPU through Mesa's D3D12 driver (WSL, where the compute pool's Chrome wrapper does this), it did not always: a few pixels of a frame differ by 1/255, now and then by more along an edge. Those workflows declare an image or video tolerance in `compare.rules`, with the measured numbers and the limits in `why`; every other workflow stays strict until such runs are measured. A tolerance never covers sound, frame counts or durations.
+
+### Platform-dependent steps
+
+A step that can't run on every computer is declared in `platformSteps`, never skipped quietly:
+
+```json
+"platformSteps": [{ "step": "the mossformer2 voice cleaner", "runsOn": ["darwin-arm64"],
+  "elsewhere": { "env": { "MFK_VOICE_CLEAN": "afftdn" } }, "why": "what the stand-in leaves out" }]
+```
+
+- `runsOn` names platforms as Node does: `darwin`, `linux`, `win32`, optionally with the architecture (`darwin-arm64`).
+- On a platform outside `runsOn`, `repro` puts the `elsewhere.env` variables on every declared command (they show in `commands.txt`), the brief tells the agents to do the same, and `compare` expects them. Both runs use the stand-in, so everything else is still compared strictly; the report prints `not run on <platform>: <step>`.
+- The record in `verified.json` names the platform and lists the step under `notRun`, so a reader sees what that pass didn't exercise. A pass on a `runsOn` platform exercises everything.
+- The variables are the workflow's own switches (`MFK_VOICE_CLEAN` in how-things-work's build); a declaration can't use them to move output (`outEnv` only) or name a path.
+
+Declared today: how-things-work's MossFormer2 voice cleaner (MLX, Apple silicon only). Elsewhere the voice is cleaned with ffmpeg's `afftdn`.
 
 ## The two-agent test
 

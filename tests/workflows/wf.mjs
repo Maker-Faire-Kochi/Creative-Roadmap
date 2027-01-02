@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DEFAULT_ROOT, TOOL_DIR, exists, readText } from "./lib/util.mjs";
 import { check } from "./lib/check.mjs";
-import { listWorkflows, loadDeclaration, invocation } from "./lib/declaration.mjs";
+import { listWorkflows, loadDeclaration, invocation, platformPlan, currentPlatform } from "./lib/declaration.mjs";
 import { compareWorkflowRun, comparePaperRequest, worst } from "./lib/compare.mjs";
 import { repro } from "./lib/repro.mjs";
 import { stateHash, readVerified, record, hookCheck, VERIFIED } from "./lib/state.mjs";
@@ -63,6 +63,7 @@ async function doRepro() {
     const r = await repro(root, wf, { dry, scratch, record: !noRecord, sandbox: noSandbox ? false : undefined });
     if (r.dry) {
       say(`${wf}: would run, in order (no shell; sandboxed on macOS):`);
+      for (const s of r.notRun || []) say(`  not run on this computer: ${s.step} (runs on ${s.runsOn.join(", ")}); stand-in: ${Object.entries(s.env).map(([k, v]) => `${k}=${v}`).join(" ")}`);
       for (const p of r.plan) { say(`  ${p.run}`); for (const c of p.commands) say(`    ${c.display}`); }
       continue;
     }
@@ -113,7 +114,7 @@ function doCompare() {
     if (doRecord && r.verdict && !r.incomplete && r.verdict !== "different") {
       const now = stateHash(root, r.wf);
       if (!r.state || r.state[0] !== now || r.state[1] !== now) say(`  not recorded: both runs need a state.txt equal to the current state (${now.slice(0, 19)}…); the brief's step 0 writes it`);
-      else { record(root, r.wf, { state: now, verdict: r.verdict, how: "two-agent", summary: (r.lines || []).find((l) => l.startsWith("out/:")) || `paper: ${r.lines.filter((l) => /^request/.test(l)).length} requests` }); say(`  recorded in ${VERIFIED}`); }
+      else { record(root, r.wf, { state: now, verdict: r.verdict, how: "two-agent", summary: (r.lines || []).find((l) => l.startsWith("out/:")) || `paper: ${r.lines.filter((l) => /^request/.test(l)).length} requests`, platform: r.platform ?? currentPlatform(), notRun: r.notRun }); say(`  recorded in ${VERIFIED}`); }
     }
   }
   const counted = results.filter((r) => r.verdict);
@@ -144,7 +145,9 @@ function doBrief() {
     // where output goes comes from the declaration, so the brief can't contradict what the runs are compared with
     const outs = [...new Set(decl.commands.flatMap((c) => Object.entries(c.outEnv || {}).map(([k, v]) => `\`${k}="$RUN/${wf}/${typeof v === "string" ? v : v.path}"\``)))].join(" and ");
     const caches = (decl.sharedCaches || []).length ? `, with one exception: the download and voice cache${decl.sharedCaches.length > 1 ? "s" : ""} ${decl.sharedCaches.map((c) => `\`${c}\``).join(", ")}. The runs share it on purpose, so leave it where it is and don't set \`MFK_CACHE\`` : "";
-    say(fill(section("Run brief"), { workflow: wf, typed: decl.typed, extra: decl.extra || "None.", run, outputs: outs, caches }));
+    // a platform-dependent step this computer can't run: the agents set the stand-in's variables, as repro does
+    const platform = platformPlan(decl).notRun.map((s) => `This computer can't run ${s.step} (it runs on ${s.runsOn.join(", ")}), so the test uses a stand-in: put ${Object.entries(s.env).map(([k, v]) => `\`${k}=${v}\``).join(" ")} in front of every workflow command, and write it in commands.txt as run.`).join(" ");
+    say(fill(section("Run brief"), { workflow: wf, typed: decl.typed, extra: decl.extra || "None.", run, outputs: outs, caches, platform }).replace(/\n{3,}/g, "\n\n"));
   }
   return 0;
 }

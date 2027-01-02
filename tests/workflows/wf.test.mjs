@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { githubSlug, parseFrontmatter, headings, parseCommandLine } from "./lib/markdown.mjs";
 import { tokenize, globMatch } from "./lib/util.mjs";
 import { pathNormaliser, normaliseCommands, parsePaper, matchesSignature, compareFile } from "./lib/compare.mjs";
@@ -62,6 +62,7 @@ fs.writeFileSync(path.join(out, "result.txt"), "built " + (process.argv.find((a)
 fs.writeFileSync(path.join(out, "report.json"), JSON.stringify({ generated: new Date().toISOString(), issues: 0 }));
 if (process.argv.includes("--noisy")) fs.writeFileSync(path.join(out, "noise.txt"), String(Math.random()));
 if (process.argv.includes("--sneaky")) fs.writeFileSync(new URL("../../../output/demo-final.txt", import.meta.url), "x");
+if (process.env.DEMO_STANDIN) fs.writeFileSync(path.join(out, "standin.txt"), process.env.DEMO_STANDIN);
 `;
 
 const DECL = {
@@ -189,7 +190,14 @@ test("video: decoded frames, not bytes; frame-level numbers when they differ", {
   assert.equal(r.measures.frameCountDiff, 0);
   assert.equal(r.measures.changedFramesPct, 100);
   assert.ok(r.measures.ssimMin < 1 && r.measures.ssimMin > 0.5);
-  assert.equal(compareVideo(a, b, { durationMaxDiffS: 0, frameCountMaxDiff: 0, changedFramesPctMax: 100, ssimMin: 0.5, ssimMeanMin: 0.5 }).verdict, "equivalent");
+  // the decoded pixels: the white box is 400 of 14,400 pixels a frame (2.8%) plus the encoder's spill around it
+  assert.ok(r.measures.pixelChangedPct > 2.5 && r.measures.pixelChangedPct < 20, String(r.measures.pixelChangedPct));
+  assert.ok(r.measures.pixelMaxAbs > 100);
+  assert.match(r.detail, /% of pixels changed, max channel diff \d+\/255/);
+  const loose = { durationMaxDiffS: 0, frameCountMaxDiff: 0, changedFramesPctMax: 100, ssimMin: 0.5, ssimMeanMin: 0.5 };
+  assert.equal(compareVideo(a, b, loose).verdict, "different"); // the pixel measures have no limit, so none is allowed
+  assert.equal(compareVideo(a, b, { ...loose, pixelChangedPctMax: 20, pixelMaxAbsMax: 10 }).verdict, "different"); // a sharp change: max diff over its limit
+  assert.equal(compareVideo(a, b, { ...loose, pixelChangedPctMax: 20, pixelMaxAbsMax: 255 }).verdict, "equivalent");
 });
 
 // ---------- check ----------
@@ -337,13 +345,13 @@ test("machine config: env beats local.json beats defaults, Node and Python agree
   // A missing input: the lookup says which key to set, and a script stops with that message, not a stack trace.
   write(root, "config/local.json", JSON.stringify({ inputDirs: ["shoot-a"] }));
   write(root, "shoot-a/IMG_1.MOV", "x");
-  const probe = `import { loadConfig, findInput } from ${JSON.stringify(path.join(CONFIG, "mfk.mjs"))};
+  const probe = `import { loadConfig, findInput } from ${JSON.stringify(pathToFileURL(path.join(CONFIG, "mfk.mjs")).href)};
     const c = loadConfig({ root: ${JSON.stringify(root)}, env: {} });
     console.log(JSON.stringify([findInput("IMG_1.MOV", c), findInput("IMG_2.MOV", c)]));`;
   const [found, missing] = JSON.parse(spawnSync(process.execPath, ["--input-type=module", "-e", probe], { encoding: "utf8" }).stdout);
   assert.equal(found.path, path.join(root, "shoot-a/IMG_1.MOV"));
   assert.match(missing.error, /"IMG_2\.MOV" is in none of inputDirs[\s\S]*set "inputDirs" in config\/local\.json \(or MFK_INPUT_DIRS\)/);
-  const stop = spawnSync(process.execPath, ["--input-type=module", "-e", `import { need } from ${JSON.stringify(path.join(CONFIG, "mfk.mjs"))}; need("sfxDir", "SFX library");`], { encoding: "utf8", env: { ...process.env, MFK_SFX_DIR: path.join(root, "no-such-folder") } });
+  const stop = spawnSync(process.execPath, ["--input-type=module", "-e", `import { need } from ${JSON.stringify(pathToFileURL(path.join(CONFIG, "mfk.mjs")).href)}; need("sfxDir", "SFX library");`], { encoding: "utf8", env: { ...process.env, MFK_SFX_DIR: path.join(root, "no-such-folder") } });
   assert.equal(stop.status, 2);
   assert.match(stop.stderr, /^SFX library missing: .*no-such-folder \(config "sfxDir" from env MFK_SFX_DIR\); set "sfxDir" in config\/local\.json/);
   assert.doesNotMatch(stop.stderr, /\n\s+at /);
@@ -393,7 +401,7 @@ test("declarations: requires names a config key or an input, never a place; a mi
   let r = wf(root, ["repro", "demo"]);
   assert.equal(r.status, 2, r.stdout);
   assert.match(r.stdout, /missing input: "shoot\/IMG_1\.MOV" is in none of inputDirs[\s\S]*set "inputDirs" in config\/local\.json/);
-  assert.match(r.stdout, /missing input: .*assets\/sfx \(config "sfxDir", from defaults\) does not exist; run: node assets\/setup\.mjs/);
+  assert.match(r.stdout, /missing input: .*assets[\\/]sfx \(config "sfxDir", from defaults\) does not exist; run: node assets\/setup\.mjs/);
   write(root, "input/shoot/IMG_1.MOV", "x");
   write(root, "sfx/pop.mp3", "x");
   write(root, "config/local.json", JSON.stringify({ sfxDir: "sfx" }));
@@ -469,9 +477,52 @@ test("hash: the working tree and the commit that holds it agree", () => {
   const root = makeRepo();
   const head = git(root, "rev-parse", "HEAD").trim();
   const a = wf(root, ["hash", "demo"]).stdout.trim();
-  const b = spawnSync(process.execPath, ["--input-type=module", "-e", `import { stateHash } from ${JSON.stringify(path.join(path.dirname(TOOL), "lib/state.mjs"))}; console.log(stateHash(${JSON.stringify(root)}, "demo", ${JSON.stringify(head)}))`], { encoding: "utf8" }).stdout.trim();
+  const b = spawnSync(process.execPath, ["--input-type=module", "-e", `import { stateHash } from ${JSON.stringify(pathToFileURL(path.join(path.dirname(TOOL), "lib/state.mjs")).href)}; console.log(stateHash(${JSON.stringify(root)}, "demo", ${JSON.stringify(head)}))`], { encoding: "utf8" }).stdout.trim();
   assert.match(a, /^sha256:[0-9a-f]{64}$/);
   assert.equal(a, b);
+});
+
+test("hash: CRLF line ends in the working tree (a Windows checkout) are not a change", () => {
+  const root = makeRepo();
+  const head = git(root, "rev-parse", "HEAD").trim();
+  const before = wf(root, ["hash", "demo"]).stdout.trim();
+  edit(root, "workflows/demo/src/build.mjs", (t) => t.replace(/\n/g, "\r\n"));
+  edit(root, ".claude/skills/demo/SKILL.md", (t) => t.replace(/\n/g, "\r\n"));
+  assert.equal(wf(root, ["hash", "demo"]).stdout.trim(), before);
+  const r = wf(root, ["check", "--no-validator"]);
+  assert.equal(r.status, 0, r.stdout); // the frontmatter and the gates heading still read with CRLF
+  edit(root, "workflows/demo/src/build.mjs", (t) => t + "// changed\r\n");
+  assert.notEqual(wf(root, ["hash", "demo"]).stdout.trim(), before);
+  assert.ok(head);
+});
+
+test("platformSteps: a step this computer can't run uses its stand-in, and the report and record say so", () => {
+  const root = makeRepo();
+  const step = (runsOn) => ({ step: "the demo's special cleaner", runsOn, elsewhere: { env: { DEMO_STANDIN: "plain" } }, why: "only on a made-up platform" });
+  write(root, "workflows/demo/test.json", JSON.stringify({ ...DECL, platformSteps: [step(["aix-ppc64"])] }));
+  const r = wf(root, ["repro", "demo"]);
+  assert.equal(r.status, 0, r.stdout);
+  assert.ok(r.stdout.includes(`not run on ${process.platform}-${process.arch}: the demo's special cleaner (runs on aix-ppc64); both runs used the stand-in, DEMO_STANDIN=plain`), r.stdout);
+  const rec = JSON.parse(fs.readFileSync(path.join(root, "tests/workflows/verified.json"), "utf8")).workflows.demo;
+  assert.equal(rec.platform, `${process.platform}-${process.arch}`);
+  assert.deepEqual(rec.notRun, ["the demo's special cleaner"]);
+  const runA = fs.readdirSync(path.join(root, "output/workflow-tests")).filter((f) => !f.startsWith("."))[0];
+  const a = path.join(root, "output/workflow-tests", runA, "run-a/demo");
+  assert.equal(fs.readFileSync(path.join(a, "out/standin.txt"), "utf8"), "plain");
+  assert.match(fs.readFileSync(path.join(a, "commands.txt"), "utf8"), /^DEMO_STANDIN=plain MFK_OUT=|MFK_OUT=\S+ DEMO_STANDIN=plain /m);
+  assert.match(wf(root, ["brief", "demo", "--run", "/x"]).stdout, /This computer can't run the demo's special cleaner \(it runs on aix-ppc64\), so the test uses a stand-in: put `DEMO_STANDIN=plain` in front of every workflow command/);
+  // On a listed platform nothing changes: no stand-in, no note.
+  write(root, "workflows/demo/test.json", JSON.stringify({ ...DECL, platformSteps: [step([process.platform])] }));
+  const r2 = wf(root, ["repro", "demo", "--scratch", path.join(root, "output/workflow-tests/listed")]);
+  assert.equal(r2.status, 0, r2.stdout);
+  assert.doesNotMatch(r2.stdout, /not run on/);
+  assert.doesNotMatch(wf(root, ["brief", "demo", "--run", "/x"]).stdout, /can't run/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, "tests/workflows/verified.json"), "utf8")).workflows.demo.notRun, undefined);
+  // A platform is named as Node names it.
+  write(root, "workflows/demo/test.json", JSON.stringify({ ...DECL, platformSteps: [step(["mac"])] }));
+  expectFail(root, /platformSteps\[0\]\.runsOn must list platforms as Node names them/);
+  write(root, "workflows/demo/test.json", JSON.stringify({ ...DECL, platformSteps: [{ ...step(["darwin-arm64"]), elsewhere: { env: { MFK_OUT: "x" } } }] }));
+  expectFail(root, /MFK_OUT may only be set through "outEnv"/);
 });
 
 test("repro: a nondeterministic script is DIFFERENT and not recorded", () => {

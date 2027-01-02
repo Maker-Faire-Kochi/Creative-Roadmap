@@ -1,10 +1,11 @@
 // A workflow's state hash, the tracked record of passing runs (verified.json), and the pre-push check.
 // The hash covers .claude/skills/<wf>/ and workflows/<wf>/ (its test.json included) minus STATE_EXCLUDE,
 // plus the shared machine-config code (STATE_SHARED) and the declaration's `stateAlso` paths. Files are hashed as git blob ids and submodules by their commit,
-// so the hash of a working tree equals the hash of the commit that holds the same files.
+// so the hash of a working tree equals the hash of the commit that holds the same files. Working-tree files go through
+// git's own clean filters, so the CRLF line ends of a Windows checkout (core.autocrlf) don't change the hash.
 import fs from "node:fs";
 import path from "node:path";
-import { git, exists, readJSON, gitBlobSha, sha256, globMatch, today } from "./util.mjs";
+import { git, exists, isDir, readJSON, gitBlobSha, gitBlobShas, sha256, globMatch, today } from "./util.mjs";
 import { STATE_EXCLUDE, STATE_SHARED } from "./policy.mjs";
 import { listWorkflows } from "./declaration.mjs";
 
@@ -44,12 +45,24 @@ export function stateHash(root, wf, commit = null) {
     const staged = git(root, ["ls-files", "-s", "--", ...bases]) || "";
     const links = new Map(staged.split("\n").filter((l) => l.startsWith("160000 ")).map((l) => [l.split("\t")[1], true]));
     const files = (git(root, ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...bases]) || "").split("\n").filter(Boolean);
+    const blobs = [];
     for (const p of new Set(files)) {
       if (!inScope(p)) continue;
       const abs = path.join(root, p);
       if (links.has(p)) { const h = git(root, ["-C", abs, "rev-parse", "HEAD"], { allowFail: true }); entries.push(`${p}\0${(h || "uninitialised").trim()}`); continue; }
-      if (!exists(abs)) continue; // deleted in the working tree
-      entries.push(`${p}\0${gitBlobSha(fs.readFileSync(abs))}`);
+      if (!exists(abs) || isDir(abs)) continue; // deleted in the working tree
+      blobs.push(p);
+    }
+    // A file that differs from the index only by CRLF line ends (a checkout made with core.autocrlf, later turned
+    // off) counts as the index's file: line ends are not a change of state.
+    const index = new Map(staged.split("\n").filter(Boolean).map((l) => [l.split("\t")[1], l.split(" ")[1]]));
+    for (const [p, id] of gitBlobShas(root, blobs)) {
+      let use = id;
+      if (index.has(p) && id !== index.get(p)) {
+        const buf = fs.readFileSync(path.join(root, p));
+        if (buf.includes("\r\n") && gitBlobSha(Buffer.from(buf.toString("latin1").replace(/\r\n/g, "\n"), "latin1")) === index.get(p)) use = index.get(p);
+      }
+      entries.push(`${p}\0${use}`);
     }
   }
   entries.sort();
@@ -69,6 +82,9 @@ export function record(root, wf, entry) {
   v.note = "Written by tests/workflows/wf.mjs (repro, or compare --record) when a workflow passes. Don't edit by hand; see tests/workflows/README.md.";
   v.workflows = v.workflows || {};
   v.workflows[wf] = { state: entry.state, verdict: entry.verdict, how: entry.how, date: today(), summary: entry.summary };
+  // where it passed ("linux-x64"), and the platform-dependent steps that ran as their stand-ins there
+  if (entry.platform) v.workflows[wf].platform = entry.platform;
+  if (entry.notRun?.length) v.workflows[wf].notRun = entry.notRun;
   v.workflows = Object.fromEntries(Object.entries(v.workflows).sort(([a], [b]) => a.localeCompare(b)));
   fs.mkdirSync(path.dirname(path.join(root, VERIFIED)), { recursive: true });
   fs.writeFileSync(path.join(root, VERIFIED), JSON.stringify(v, null, 2) + "\n");

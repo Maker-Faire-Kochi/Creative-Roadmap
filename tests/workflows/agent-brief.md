@@ -10,6 +10,7 @@ Request, as the user typed it: `{{typed}}`
 Also from the user: {{extra}}
 Repo root: `${CLAUDE_PROJECT_DIR}` (the folder that holds AGENTS.md; the path has a space, so quote every path).
 Run folder: `RUN={{run}}`. Write only inside `"$RUN/{{workflow}}/"`.
+{{platform}}
 
 0. First, make the folder and record the state you are testing:
    `mkdir -p "$RUN/{{workflow}}/out" && node "${CLAUDE_PROJECT_DIR}/tests/workflows/wf.mjs" hash {{workflow}} > "$RUN/{{workflow}}/state.txt"`

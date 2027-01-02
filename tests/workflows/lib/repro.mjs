@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { exists, git, walk } from "./util.mjs";
-import { loadDeclaration, invocation, paperScriptDirs, listWorkflows } from "./declaration.mjs";
+import { loadDeclaration, invocation, paperScriptDirs, listWorkflows, commandsFor, platformPlan } from "./declaration.mjs";
 import { FORBIDDEN_SCRIPTS, FORBIDDEN_FLAGS, SCRUB_ENV, blockedPorts, blockedWrites } from "./policy.mjs";
 import { loadConfig, findInput } from "../../../config/mfk.mjs";
 import { compareWorkflowRun } from "./compare.mjs";
@@ -46,7 +46,7 @@ export function vet(root, wf, decl, scratch, cfg = runConfig(root)) {
   const no = [];
   if (decl.kind === "paper") return [`${wf} is declared paper-only (${decl.reason}). It is never executed in a test; use the two-agent paper run and \`compare\`.`];
   const paperDirs = paperScriptDirs(root, listWorkflows(root));
-  for (const c of decl.commands) {
+  for (const c of commandsFor(decl)) {
     const script = c.node ?? c.python3 ?? `${c.prefix}/`;
     if (FORBIDDEN_SCRIPTS.some((re) => re.test(script))) no.push(`${script} is never run by a test`);
     if (paperDirs.some((d) => script.startsWith(d))) no.push(`${script} belongs to a paper-only workflow`);
@@ -114,7 +114,7 @@ function strayWrites(root, scratch, decl, since, wf, cfg) {
     const files = fs.statSync(base).isDirectory() ? walk(base).map((f) => path.join(base, f)) : [base];
     for (const f of files) {
       if (allow.some((a) => f.startsWith(a + path.sep))) continue;
-      try { if (fs.statSync(f).mtimeMs >= since) stray.push(path.relative(root, f)); } catch {}
+      try { if (fs.statSync(f).mtimeMs >= since) stray.push(path.relative(root, f).split(path.sep).join("/")); } catch {}
     }
   }
   }
@@ -129,8 +129,9 @@ export async function repro(root, wf, opts = {}) {
   const refusals = vet(root, wf, decl, scratch, cfg);
   if (refusals.length) return { wf, verdict: null, refused: true, error: refusals.join("\n") };
   const runs = ["run-a", "run-b"].map((r) => path.join(scratch, r));
-  const plan = runs.map((r) => decl.commands.map((c) => invocation(root, wf, c, r)));
-  if (opts.dry) return { wf, verdict: null, dry: true, plan: plan.map((p, i) => ({ run: runs[i], commands: p.map((x) => ({ display: x.display, program: x.program, argv: x.argv, env: x.env })) })) };
+  const plat = platformPlan(decl);
+  const plan = runs.map((r) => commandsFor(decl, plat.platform).map((c) => invocation(root, wf, c, r)));
+  if (opts.dry) return { wf, verdict: null, dry: true, notRun: plat.notRun, plan: plan.map((p, i) => ({ run: runs[i], commands: p.map((x) => ({ display: x.display, program: x.program, argv: x.argv, env: x.env })) })) };
 
   const lock = path.join(root, "output", "workflow-tests", ".lock");
   fs.mkdirSync(path.dirname(lock), { recursive: true });
@@ -167,7 +168,7 @@ export async function repro(root, wf, opts = {}) {
     res.wf = wf; res.scratch = scratch;
     if (before !== after) res.lines.push("not recorded: the workflow's files changed during the run");
     else if (opts.record !== false && ["identical", "equivalent"].includes(res.verdict)) {
-      record(root, wf, { state: after, verdict: res.verdict, how: "repro", summary: res.lines.find((l) => l.startsWith("out/:")) });
+      record(root, wf, { state: after, verdict: res.verdict, how: "repro", summary: res.lines.find((l) => l.startsWith("out/:")), platform: plat.platform, notRun: plat.notRun.map((s) => s.step) });
       res.recorded = true;
     }
     return res;
